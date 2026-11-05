@@ -8,15 +8,29 @@ function readData<T>(file: string): T {
   return JSON.parse(fs.readFileSync(fullPath, "utf-8")) as T;
 }
 
+type WasteBreakdown = { n: number; withdrawn_gw: number; gw_years: number; study_quarters: number };
+
 export type RealizedWaste = {
   placeholder: boolean;
+  n_withdrawn: number;
   total_withdrawn_gw: number;
   total_built_gw: number;
   gw_years_wasted: number;
-  dollars_forfeited_est: number;
-  study_phases_wasted: number;
-  by_cohort: { cohort: string; withdrawn_gw: number; gw_years: number }[];
-  by_tech: { tech: string; withdrawn_gw: number; gw_years: number }[];
+  median_years_to_withdrawal: number;
+  study_quarters_wasted: number;
+  n_withdrew_after_ia: number;
+  gw_withdrew_after_ia: number;
+  n_ia_executed_without_usable_date: number;
+  gw_ia_executed_without_usable_date: number;
+  dollars_forfeited_est: number | null;
+  by_cohort: (WasteBreakdown & { cohort: string })[];
+  by_tech: (WasteBreakdown & { tech: string })[];
+  by_stage_at_withdrawal: (WasteBreakdown & { stage: string })[];
+  by_withdrawal_year: (WasteBreakdown & {
+    year: number;
+    in_studies_gw: number;
+    after_ia_gw: number;
+  })[];
 };
 
 export type EstimatorRow = {
@@ -50,10 +64,27 @@ export type Forecast = {
 
 export type Drivers = {
   placeholder: boolean;
+  model: {
+    name: string;
+    train_window: string;
+    comparison: string;
+    ci_method: string;
+    not_estimated: string[];
+  };
+  overall_withdraw_share: number;
   rows: {
+    source: "model" | "descriptive";
+    stage: string | null;
     factor: string;
     level: string;
-    withdraw_odds_ratio: number;
+    reference: string | null;
+    withdraw_odds_ratio: number | null;
+    ci_lo: number | null;
+    ci_hi: number | null;
+    withdraw_share: number | null;
+    n: number | null;
+    n_withdrawn: number | null;
+    effect_size: number;
     plain_language: string;
     suggestion: string;
   }[];

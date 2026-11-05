@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
-import { Card, PageHeader } from "@/components/Page";
+import { PageHeader } from "@/components/Page";
 import { getDrivers } from "@/lib/data";
+import { DriversTable } from "./DriversTable";
 
 export const metadata: Metadata = { title: "Drivers | PJM Queue Waste" };
 
 export default function DriversPage() {
-  const { placeholder } = getDrivers();
+  const data = getDrivers();
   return (
     <>
       <PageHeader
         title="Drivers"
-        description="Why projects withdraw: risk factors and suggestions."
-        placeholder={placeholder}
+        description="Why projects withdraw: factors associated with withdrawal, sorted by effect size."
+        placeholder={data.placeholder}
       />
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Card title="Risk factors" />
-        <Card title="Suggestions" />
-      </div>
+      <DriversTable data={data} />
     </>
   );
 }

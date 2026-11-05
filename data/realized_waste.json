@@ -1,52 +1,349 @@
 {
-  "placeholder": true,
-  "total_withdrawn_gw": 100,
-  "total_built_gw": 10,
-  "gw_years_wasted": 500,
-  "dollars_forfeited_est": 1000000000,
-  "study_phases_wasted": 1000,
+  "placeholder": false,
+  "n_withdrawn": 5081,
+  "total_withdrawn_gw": 595.18,
+  "total_built_gw": 96.63,
+  "gw_years_wasted": 1447.96,
+  "median_years_to_withdrawal": 1.95,
+  "study_quarters_wasted": 49125,
+  "n_withdrew_after_ia": 481,
+  "gw_withdrew_after_ia": 25.34,
+  "n_ia_executed_without_usable_date": 486,
+  "gw_ia_executed_without_usable_date": 70.98,
+  "dollars_forfeited_est": null,
   "by_cohort": [
     {
-      "cohort": "2015",
-      "withdrawn_gw": 10,
-      "gw_years": 50
+      "cohort": "<=2010",
+      "n": 1169,
+      "withdrawn_gw": 228.79,
+      "gw_years": 543.93,
+      "study_quarters": 12518
     },
     {
-      "cohort": "2016",
-      "withdrawn_gw": 20,
-      "gw_years": 100
+      "cohort": "2011-15",
+      "n": 837,
+      "withdrawn_gw": 92.11,
+      "gw_years": 215.37,
+      "study_quarters": 5605
     },
     {
-      "cohort": "2017",
-      "withdrawn_gw": 30,
-      "gw_years": 150
+      "cohort": "2016-20",
+      "n": 1910,
+      "withdrawn_gw": 173.75,
+      "gw_years": 434.45,
+      "study_quarters": 17841
     },
     {
-      "cohort": "2018",
-      "withdrawn_gw": 40,
-      "gw_years": 200
+      "cohort": "2021+",
+      "n": 1165,
+      "withdrawn_gw": 100.53,
+      "gw_years": 254.21,
+      "study_quarters": 13161
     }
   ],
   "by_tech": [
     {
       "tech": "Solar",
-      "withdrawn_gw": 40,
-      "gw_years": 200
+      "n": 2549,
+      "withdrawn_gw": 119.14,
+      "gw_years": 299.44,
+      "study_quarters": 22164
     },
     {
       "tech": "Wind",
-      "withdrawn_gw": 30,
-      "gw_years": 150
+      "n": 559,
+      "withdrawn_gw": 116.47,
+      "gw_years": 380.0,
+      "study_quarters": 7454
     },
     {
       "tech": "Storage",
-      "withdrawn_gw": 20,
-      "gw_years": 100
+      "n": 624,
+      "withdrawn_gw": 40.88,
+      "gw_years": 108.57,
+      "study_quarters": 6845
     },
     {
-      "tech": "Gas",
-      "withdrawn_gw": 10,
-      "gw_years": 50
+      "tech": "Hybrid",
+      "n": 361,
+      "withdrawn_gw": 27.88,
+      "gw_years": 73.39,
+      "study_quarters": 3945
+    },
+    {
+      "tech": "Gas/fossil",
+      "n": 704,
+      "withdrawn_gw": 264.29,
+      "gw_years": 512.85,
+      "study_quarters": 6051
+    },
+    {
+      "tech": "Other",
+      "n": 284,
+      "withdrawn_gw": 26.52,
+      "gw_years": 73.71,
+      "study_quarters": 2666
+    }
+  ],
+  "by_stage_at_withdrawal": [
+    {
+      "stage": "In studies",
+      "n": 4600,
+      "withdrawn_gw": 569.83,
+      "gw_years": 1292.02,
+      "study_quarters": 44853
+    },
+    {
+      "stage": "After IA",
+      "n": 481,
+      "withdrawn_gw": 25.34,
+      "gw_years": 155.94,
+      "study_quarters": 4272
+    }
+  ],
+  "by_withdrawal_year": [
+    {
+      "year": 1999,
+      "n": 12,
+      "withdrawn_gw": 6.71,
+      "gw_years": 4.15,
+      "study_quarters": 41,
+      "in_studies_gw": 6.71,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2000,
+      "n": 12,
+      "withdrawn_gw": 6.12,
+      "gw_years": 9.64,
+      "study_quarters": 81,
+      "in_studies_gw": 6.12,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2001,
+      "n": 14,
+      "withdrawn_gw": 6.09,
+      "gw_years": 11.25,
+      "study_quarters": 115,
+      "in_studies_gw": 6.09,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2002,
+      "n": 71,
+      "withdrawn_gw": 30.65,
+      "gw_years": 49.14,
+      "study_quarters": 544,
+      "in_studies_gw": 30.65,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2003,
+      "n": 32,
+      "withdrawn_gw": 9.42,
+      "gw_years": 20.47,
+      "study_quarters": 276,
+      "in_studies_gw": 9.42,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2004,
+      "n": 30,
+      "withdrawn_gw": 7.33,
+      "gw_years": 15.34,
+      "study_quarters": 202,
+      "in_studies_gw": 7.33,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2005,
+      "n": 43,
+      "withdrawn_gw": 7.96,
+      "gw_years": 8.07,
+      "study_quarters": 261,
+      "in_studies_gw": 7.96,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2006,
+      "n": 43,
+      "withdrawn_gw": 8.41,
+      "gw_years": 8.03,
+      "study_quarters": 184,
+      "in_studies_gw": 8.41,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2007,
+      "n": 33,
+      "withdrawn_gw": 13.83,
+      "gw_years": 6.4,
+      "study_quarters": 134,
+      "in_studies_gw": 13.83,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2008,
+      "n": 80,
+      "withdrawn_gw": 24.26,
+      "gw_years": 25.13,
+      "study_quarters": 383,
+      "in_studies_gw": 24.26,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2009,
+      "n": 110,
+      "withdrawn_gw": 31.76,
+      "gw_years": 52.64,
+      "study_quarters": 882,
+      "in_studies_gw": 31.76,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2010,
+      "n": 135,
+      "withdrawn_gw": 17.22,
+      "gw_years": 38.88,
+      "study_quarters": 993,
+      "in_studies_gw": 17.22,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2011,
+      "n": 248,
+      "withdrawn_gw": 11.5,
+      "gw_years": 23.23,
+      "study_quarters": 1236,
+      "in_studies_gw": 11.5,
+      "after_ia_gw": 0.0
+    },
+    {
+      "year": 2012,
+      "n": 274,
+      "withdrawn_gw": 33.9,
+      "gw_years": 99.85,
+      "study_quarters": 2426,
+      "in_studies_gw": 33.7,
+      "after_ia_gw": 0.2
+    },
+    {
+      "year": 2013,
+      "n": 183,
+      "withdrawn_gw": 25.74,
+      "gw_years": 67.08,
+      "study_quarters": 2234,
+      "in_studies_gw": 25.27,
+      "after_ia_gw": 0.47
+    },
+    {
+      "year": 2014,
+      "n": 155,
+      "withdrawn_gw": 16.77,
+      "gw_years": 47.35,
+      "study_quarters": 1774,
+      "in_studies_gw": 16.04,
+      "after_ia_gw": 0.72
+    },
+    {
+      "year": 2015,
+      "n": 152,
+      "withdrawn_gw": 15.48,
+      "gw_years": 35.68,
+      "study_quarters": 938,
+      "in_studies_gw": 15.01,
+      "after_ia_gw": 0.47
+    },
+    {
+      "year": 2016,
+      "n": 214,
+      "withdrawn_gw": 24.01,
+      "gw_years": 56.96,
+      "study_quarters": 1371,
+      "in_studies_gw": 22.87,
+      "after_ia_gw": 1.14
+    },
+    {
+      "year": 2017,
+      "n": 228,
+      "withdrawn_gw": 15.67,
+      "gw_years": 21.69,
+      "study_quarters": 1259,
+      "in_studies_gw": 15.12,
+      "after_ia_gw": 0.54
+    },
+    {
+      "year": 2018,
+      "n": 269,
+      "withdrawn_gw": 30.46,
+      "gw_years": 58.62,
+      "study_quarters": 1977,
+      "in_studies_gw": 29.1,
+      "after_ia_gw": 1.36
+    },
+    {
+      "year": 2019,
+      "n": 295,
+      "withdrawn_gw": 34.38,
+      "gw_years": 67.77,
+      "study_quarters": 2038,
+      "in_studies_gw": 31.17,
+      "after_ia_gw": 3.21
+    },
+    {
+      "year": 2020,
+      "n": 291,
+      "withdrawn_gw": 25.5,
+      "gw_years": 50.47,
+      "study_quarters": 1971,
+      "in_studies_gw": 24.42,
+      "after_ia_gw": 1.08
+    },
+    {
+      "year": 2021,
+      "n": 274,
+      "withdrawn_gw": 18.59,
+      "gw_years": 39.98,
+      "study_quarters": 1764,
+      "in_studies_gw": 15.9,
+      "after_ia_gw": 2.68
+    },
+    {
+      "year": 2022,
+      "n": 155,
+      "withdrawn_gw": 20.51,
+      "gw_years": 54.71,
+      "study_quarters": 1456,
+      "in_studies_gw": 17.45,
+      "after_ia_gw": 3.06
+    },
+    {
+      "year": 2023,
+      "n": 300,
+      "withdrawn_gw": 24.63,
+      "gw_years": 112.84,
+      "study_quarters": 3739,
+      "in_studies_gw": 21.11,
+      "after_ia_gw": 3.52
+    },
+    {
+      "year": 2024,
+      "n": 821,
+      "withdrawn_gw": 67.65,
+      "gw_years": 253.68,
+      "study_quarters": 12247,
+      "in_studies_gw": 65.6,
+      "after_ia_gw": 2.05
+    },
+    {
+      "year": 2025,
+      "n": 607,
+      "withdrawn_gw": 60.62,
+      "gw_years": 208.9,
+      "study_quarters": 8599,
+      "in_studies_gw": 55.79,
+      "after_ia_gw": 4.83
     }
   ]
 }

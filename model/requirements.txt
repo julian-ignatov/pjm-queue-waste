@@ -1,5 +1,7 @@
-pandas
-openpyxl
-pyarrow
-statsmodels
-scikit-learn
+# Pinned to the versions that reproduce the midpoint numbers.
+pandas==2.3.3
+numpy==2.0.2
+openpyxl==3.1.5
+pyarrow==21.0.0
+statsmodels==0.14.6
+scikit-learn==1.6.1

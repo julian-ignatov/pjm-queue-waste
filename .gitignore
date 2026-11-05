@@ -1,0 +1,13 @@
+amplytico/
+node_modules/
+.next/
+.vercel/
+.venv/
+__pycache__/
+*.pyc
+.env*
+*.xlsx
+*.parquet
+*.pkl
+model/out/
+.DS_Store

@@ -1,0 +1,19 @@
+{
+  "placeholder": true,
+  "rows": [
+    {
+      "factor": "Placeholder factor A",
+      "level": "High",
+      "withdraw_odds_ratio": 2.0,
+      "plain_language": "Placeholder: projects like this withdraw twice as often.",
+      "suggestion": "Placeholder suggestion A."
+    },
+    {
+      "factor": "Placeholder factor B",
+      "level": "Low",
+      "withdraw_odds_ratio": 0.5,
+      "plain_language": "Placeholder: projects like this withdraw half as often.",
+      "suggestion": "Placeholder suggestion B."
+    }
+  ]
+}

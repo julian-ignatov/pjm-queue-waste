@@ -1,0 +1,69 @@
+{
+  "placeholder": true,
+  "rows": [
+    {
+      "quarter": "2027Q1",
+      "ias_pred": 10,
+      "withdrawals_pred": 20,
+      "cods_pred": 5,
+      "lo": 0,
+      "hi": 50
+    },
+    {
+      "quarter": "2027Q2",
+      "ias_pred": 10,
+      "withdrawals_pred": 20,
+      "cods_pred": 5,
+      "lo": 0,
+      "hi": 50
+    },
+    {
+      "quarter": "2027Q3",
+      "ias_pred": 10,
+      "withdrawals_pred": 20,
+      "cods_pred": 5,
+      "lo": 0,
+      "hi": 50
+    },
+    {
+      "quarter": "2027Q4",
+      "ias_pred": 10,
+      "withdrawals_pred": 20,
+      "cods_pred": 5,
+      "lo": 0,
+      "hi": 50
+    },
+    {
+      "quarter": "2028Q1",
+      "ias_pred": 10,
+      "withdrawals_pred": 20,
+      "cods_pred": 5,
+      "lo": 0,
+      "hi": 50
+    },
+    {
+      "quarter": "2028Q2",
+      "ias_pred": 10,
+      "withdrawals_pred": 20,
+      "cods_pred": 5,
+      "lo": 0,
+      "hi": 50
+    },
+    {
+      "quarter": "2028Q3",
+      "ias_pred": 10,
+      "withdrawals_pred": 20,
+      "cods_pred": 5,
+      "lo": 0,
+      "hi": 50
+    },
+    {
+      "quarter": "2028Q4",
+      "ias_pred": 10,
+      "withdrawals_pred": 20,
+      "cods_pred": 5,
+      "lo": 0,
+      "hi": 50
+    }
+  ]
+}

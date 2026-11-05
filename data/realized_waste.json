@@ -1,0 +1,52 @@
+{
+  "placeholder": true,
+  "total_withdrawn_gw": 100,
+  "total_built_gw": 10,
+  "gw_years_wasted": 500,
+  "dollars_forfeited_est": 1000000000,
+  "study_phases_wasted": 1000,
+  "by_cohort": [
+    {
+      "cohort": "2015",
+      "withdrawn_gw": 10,
+      "gw_years": 50
+    },
+    {
+      "cohort": "2016",
+      "withdrawn_gw": 20,
+      "gw_years": 100
+    },
+    {
+      "cohort": "2017",
+      "withdrawn_gw": 30,
+      "gw_years": 150
+    },
+    {
+      "cohort": "2018",
+      "withdrawn_gw": 40,
+      "gw_years": 200
+    }
+  ],
+  "by_tech": [
+    {
+      "tech": "Solar",
+      "withdrawn_gw": 40,
+      "gw_years": 200
+    },
+    {
+      "tech": "Wind",
+      "withdrawn_gw": 30,
+      "gw_years": 150
+    },
+    {
+      "tech": "Storage",
+      "withdrawn_gw": 20,
+      "gw_years": 100
+    },
+    {
+      "tech": "Gas",
+      "withdrawn_gw": 10,
+      "gw_years": 50
+    }
+  ]
+}

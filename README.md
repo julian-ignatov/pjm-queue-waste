@@ -1,6 +1,6 @@
 # PJM Queue Waste
 
-A dashboard that measures what the PJM interconnection queue wastes when projects withdraw: time spent waiting, money forfeited, and study effort consumed. It reports realized waste across PJM, estimates expected waste for a single project, explains why projects withdraw, and forecasts queue activity over the next 4–8 quarters. Overview and Drivers show real data. Estimator and Forecast still show placeholder data and carry a "Placeholder data" badge.
+A dashboard that measures what the PJM interconnection queue wastes when projects withdraw: time spent waiting, money forfeited, and study effort consumed. It reports realized waste across PJM, estimates expected waste for a single project, explains why projects withdraw, and forecasts queue activity over the next 4–8 quarters. All four pages show real data. Dollar amounts aren't estimated yet.
 
 ## Run the site
 
@@ -17,7 +17,7 @@ The model uses LBNL's "Queued Up" interconnection queue dataset. Download the da
 ## Repo layout
 
 ```text
-model/   Python pipeline: build_panel → stage_model → export
+model/   Python pipeline: build_panel → stage_model → simulate → export
 web/     Next.js dashboard, reads data/ at build time
 data/    JSON the site reads, plus small CSVs
 ```

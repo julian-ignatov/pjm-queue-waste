@@ -29,6 +29,12 @@ def fit_final(panel):
     return fits
 
 
+def anchor_shift(fit, panel, stage, first_year, last_year):
+    """(shifts, clipped): intercept shifts matching actual counts over these calendar years."""
+    a = stage_rows(panel, stage, (f"{first_year}Q1", f"{last_year}Q4"))
+    return intercept_shift(linear_predictor(fit, a), outcome_index(a, stage).to_numpy())
+
+
 def reanchored(fit, panel, stage, rows, window=ANCHOR_YEARS):
     """Score each test year t with intercepts shifted so that predicted counts over the
     `window` calendar years before t (pooled) equal actual counts there (coefficients
@@ -38,8 +44,7 @@ def reanchored(fit, panel, stage, rows, window=ANCHOR_YEARS):
     years = rows["cal_year"].to_numpy()
     fit["shifts"] = []
     for t in np.unique(years):
-        a = stage_rows(panel, stage, (f"{t - window}Q1", f"{t - 1}Q4"))
-        d, clipped = intercept_shift(linear_predictor(fit, a), outcome_index(a, stage).to_numpy())
+        d, clipped = anchor_shift(fit, panel, stage, t - window, t - 1)
         for out, v in zip(STAGES[stage]["names"][1:], d):
             fit["shifts"].append({"year": int(t), "anchor": f"{t - window}-{t - 1}", "outcome": out,
                                   "shift": v, "clipped": clipped})

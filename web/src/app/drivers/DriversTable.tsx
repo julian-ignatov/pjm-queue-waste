@@ -11,6 +11,8 @@ const VIEWS: { key: Source; label: string }[] = [
   { key: "descriptive", label: "Withdrawal shares (descriptive)" },
 ];
 
+const TOP_ROWS = 10;
+
 const th = "px-3 py-2 font-medium whitespace-nowrap";
 const td = "px-3 py-2 align-top";
 
@@ -47,9 +49,11 @@ function DescriptiveCells({ row }: { row: Row }) {
 
 export function DriversTable({ data }: { data: Drivers }) {
   const [source, setSource] = useState<Source>("model");
-  const rows = data.rows
+  const [showAll, setShowAll] = useState(false);
+  const sorted = data.rows
     .filter((row) => row.source === source)
     .sort((a, b) => b.effect_size - a.effect_size);
+  const rows = showAll ? sorted : sorted.slice(0, TOP_ROWS);
   const isModel = source === "model";
 
   return (
@@ -60,7 +64,10 @@ export function DriversTable({ data }: { data: Drivers }) {
             key={view.key}
             type="button"
             aria-pressed={source === view.key}
-            onClick={() => setSource(view.key)}
+            onClick={() => {
+              setSource(view.key);
+              setShowAll(false);
+            }}
             className={`rounded-md border border-line px-3 py-1.5 text-sm ${
               source === view.key ? "bg-foreground font-medium text-background" : "hover:bg-surface"
             }`}
@@ -107,6 +114,15 @@ export function DriversTable({ data }: { data: Drivers }) {
           </tbody>
         </table>
       </div>
+      {sorted.length > TOP_ROWS && (
+        <button
+          type="button"
+          onClick={() => setShowAll(!showAll)}
+          className="mt-3 rounded-md border border-line px-3 py-1.5 text-sm hover:bg-surface"
+        >
+          {showAll ? `Show top ${TOP_ROWS}` : `Show all ${sorted.length}`}
+        </button>
+      )}
     </div>
   );
 }

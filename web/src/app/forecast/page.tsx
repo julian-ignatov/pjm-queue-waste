@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
-import { Card, PageHeader } from "@/components/Page";
+import { PageHeader } from "@/components/Page";
 import { getForecast } from "@/lib/data";
+import { ForecastView } from "./ForecastView";
 
 export const metadata: Metadata = { title: "Forecast | PJM Queue Waste" };
 
 export default function ForecastPage() {
-  const { placeholder } = getForecast();
+  const data = getForecast();
   return (
     <>
       <PageHeader
         title="Forecast"
-        description="Queue forecast for the next 4–8 quarters, with a scenario toggle."
-        placeholder={placeholder}
+        description={`Expected queue outcomes for 2026Q1–2027Q4, starting from the ${data.n_active.toLocaleString("en-US")} projects active at the end of 2025Q4.`}
+        placeholder={data.placeholder}
       />
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Card title="Scenario" />
-        <Card title="IAs, withdrawals and CODs by quarter" />
-      </div>
+      <ForecastView data={data} />
     </>
   );
 }

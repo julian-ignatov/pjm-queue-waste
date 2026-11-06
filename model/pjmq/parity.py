@@ -3,6 +3,7 @@
 import pandas as pd
 
 TOLERANCE = 0.01   # relative
+GATE_TOLERANCE = 0.10
 
 
 def ia_coverage(projects):
@@ -29,3 +30,9 @@ def parity_table(panel, projects, pred_ia, actual_ia):
         out.append({"metric": name, "deck": fmt.format(want), "rebuilt": fmt.format(got),
                     "diff": f"{diff:.2%}", "result": "PASS" if diff < TOLERANCE else "FAIL"})
     return pd.DataFrame(out)
+
+
+def backtest_gate(simulated, one_step):
+    """Simulator vs one-step model on the same starting queue, IAs 2022-24."""
+    diff = abs(simulated - one_step) / one_step
+    return diff, diff <= GATE_TOLERANCE

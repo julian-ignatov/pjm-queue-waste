@@ -33,33 +33,68 @@ export type RealizedWaste = {
   })[];
 };
 
+type CumYear = { year: number; p_cod: number; p_withdraw: number };
+
 export type EstimatorRow = {
   tech: string;
   mw_bin: string;
-  stage: string;
-  age_bin: string;
-  p_cod_5y: number;
-  p_withdraw_5y: number;
-  p_waiting_5y: number;
-  exp_quarters_lost: number;
-  exp_mw_years_wasted: number;
-  exp_dollars_lo: number;
-  exp_dollars_hi: number;
-  exp_study_phases: number;
+  mw: number;
+  service_type: string;
+  cohort: string;
+  scored_as_cohort?: string;
+  stage: "in_studies" | "ia_signed";
+  stage_age_bin: string;
+  quarters_in_stage: number;
+  prior_studies_quarters: number;
+  prior_studies_is_cohort_median?: boolean;
+  p_cod_5y_today: number;
+  p_withdraw_5y_today: number;
+  p_waiting_5y_today: number;
+  cum_by_year_today: CumYear[];
+  exp_quarters_lost_today: number;
+  exp_mw_years_wasted_today: number;
+  exp_study_quarters_today: number;
+  p_withdraw_after_ia_today: number;
+  p_cod_5y_hist: number;
+  p_withdraw_5y_hist: number;
+  p_waiting_5y_hist: number;
+  cum_by_year_hist: CumYear[];
+  exp_quarters_lost_hist: number;
+  exp_mw_years_wasted_hist: number;
+  exp_study_quarters_hist: number;
+  p_withdraw_after_ia_hist: number;
+  risk_flags: string[];
+  exp_dollars_lo: number | null;
+  exp_dollars_hi: number | null;
 };
 
-export type EstimatorLookup = { placeholder: boolean; rows: EstimatorRow[] };
+export type EstimatorLookup = {
+  placeholder: boolean;
+  horizon_quarters: number;
+  cum_years: number[];
+  notes: string[];
+  rows: EstimatorRow[];
+};
+
+export type ForecastMetric = "ias" | "withdrawals" | "cods";
+type ForecastValue = `${ForecastMetric}${"" | "_gw"}`;
+type ForecastBand = `${ForecastValue}_${"lo" | "hi"}`;
+
+export type ForecastRow = { quarter: string; actual: boolean } & Record<ForecastValue, number> &
+  Partial<Record<ForecastBand, number>>;
 
 export type Forecast = {
   placeholder: boolean;
-  rows: {
-    quarter: string;
-    ias_pred: number;
-    withdrawals_pred: number;
-    cods_pred: number;
-    lo: number;
-    hi: number;
-  }[];
+  n_active: number;
+  active_by_stage: Record<string, number>;
+  band_label: string;
+  notes: string[];
+  rows: ForecastRow[];
+  deadline_wave: {
+    label: string;
+    withdraw_odds_multiplier: number;
+    series_by_shock_quarter: Record<string, ForecastRow[]>;
+  };
 };
 
 export type Drivers = {

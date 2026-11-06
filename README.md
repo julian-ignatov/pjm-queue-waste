@@ -22,4 +22,4 @@ web/     Next.js dashboard, reads data/ at build time
 data/    JSON the site reads, plus small CSVs
 ```
 
-`amplytico/` is a local working folder. It is gitignored and is not in the repo.
+The model code was ported from a separate local working folder. To run the pipeline, point `--xlsx` at your own copy of the LBNL file.

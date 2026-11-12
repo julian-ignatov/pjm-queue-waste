@@ -4,10 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/", label: "Overview" },
-  { href: "/estimator", label: "Estimator" },
-  { href: "/drivers", label: "Drivers" },
-  { href: "/forecast", label: "Forecast" },
+  { href: "/", label: "Project outlook" },
+  { href: "/drivers", label: "Drivers & environment" },
+  { href: "/forecast", label: "Queue forecast" },
+  { href: "/history", label: "Queue history" },
+  { href: "/methodology", label: "Methodology" },
+  { href: "/estimator", label: "Research: waste estimator" },
 ];
 
 export function Sidebar() {

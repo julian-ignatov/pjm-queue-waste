@@ -14,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PJM Queue Waste",
-  description: "Time, money and effort lost to withdrawals in the PJM interconnection queue.",
+  title: "Queue Outlook · PJM beta",
+  description:
+    "Quarterly interconnection forecasts for PJM projects: queue environment, project outlook and timing-related present-value sensitivity.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,7 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <header className="border-b border-line px-4 py-3 md:px-6">
-          <h1 className="text-lg font-semibold">PJM Queue Waste</h1>
+          <h1 className="text-lg font-semibold">
+            Queue Outlook <span className="font-normal text-muted">· PJM beta</span>
+          </h1>
         </header>
         <div className="flex flex-1 flex-col md:flex-row">
           <Sidebar />

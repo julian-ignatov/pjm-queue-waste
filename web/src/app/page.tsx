@@ -1,88 +1,78 @@
-import { BreakdownTable } from "@/components/BreakdownTable";
-import { Card, PageHeader } from "@/components/Page";
-import { WithdrawnChart } from "@/components/WithdrawnChart";
-import { getRealizedWaste } from "@/lib/data";
+import { CategoryLegend, band, pct } from "@/components/Category";
+import { EnvironmentPanel } from "@/components/outlook/EnvironmentPanel";
+import { FinancialPanel } from "@/components/outlook/FinancialPanel";
+import { ForecastPanel } from "@/components/outlook/ForecastPanel";
+import { getOutlookExample } from "@/lib/data";
 
-const whole = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 0 });
+const STAGE_LABEL = { in_studies: "In studies", ia_signed: "IA signed" } as const;
 
-function Stat({ title, value, note }: { title: string; value: string; note: string }) {
+function Status({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "ok" }) {
   return (
-    <Card title={title}>
-      <p className="text-2xl font-semibold tabular-nums">{value}</p>
-      <p className="mt-1 text-xs text-muted">{note}</p>
-    </Card>
+    <div className="rounded-lg border border-line px-3.5 py-2.5">
+      <p className="text-[11px] tracking-wider text-muted uppercase">{label}</p>
+      <p className={`mt-0.5 text-lg font-semibold whitespace-nowrap tabular-nums ${tone === "ok" ? "text-ok" : ""}`}>
+        {value} {sub && <span className="text-xs font-normal text-muted">{sub}</span>}
+      </p>
+    </div>
   );
 }
 
-export default function OverviewPage() {
-  const data = getRealizedWaste();
-  const peak = data.by_withdrawal_year.reduce((a, b) => (b.withdrawn_gw > a.withdrawn_gw ? b : a));
+export default function OutlookPage() {
+  const data = getOutlookExample();
+  const p = data.project;
+  const ia3 = data.ia_by_horizon.find((h) => h.years === 3);
   return (
     <>
-      <PageHeader
-        title="Overview"
-        description="Realized waste in PJM: the headline numbers."
-        placeholder={data.placeholder}
-      />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Stat
-          title="Capacity withdrawn"
-          value={`${whole(data.total_withdrawn_gw)} GW`}
-          note={`${whole(data.n_withdrawn)} projects, against ${whole(data.total_built_gw)} GW built`}
-        />
-        <Stat
-          title="GW-years wasted"
-          value={whole(data.gw_years_wasted)}
-          note="MW × time from queue entry to withdrawal"
-        />
-        <Stat
-          title="Median time to withdrawal"
-          value={`${data.median_years_to_withdrawal.toFixed(2)} years`}
-          note="From queue entry, across withdrawn projects"
-        />
-        <Stat
-          title="Study quarters wasted"
-          value={whole(data.study_quarters_wasted)}
-          note="Quarters withdrawn projects spent in studies"
-        />
-        <Stat
-          title="Withdrew after an IA"
-          value={`At least ${whole(data.n_withdrew_after_ia)}`}
-          note={`${whole(data.gw_withdrew_after_ia)} GW. Another ${whole(data.n_ia_executed_without_usable_date)} projects (${whole(data.gw_ia_executed_without_usable_date)} GW) are marked IA executed but have no usable IA date, so they count as in studies.`}
-        />
-        <Stat
-          title="Dollars forfeited"
-          value={data.dollars_forfeited_est === null ? "Not estimated yet" : `$${whole(data.dollars_forfeited_est)}`}
-          note="Needs the deposit schedule"
-        />
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-widest text-muted uppercase">
+        <span>Project outlook · {p.region} calibration · forecast origin {data.as_of}</span>
+        <span className="rounded-full border border-line px-2.5 py-0.5">Beta · validated example project</span>
       </div>
 
-      <div className="mt-4">
-        <Card title="Withdrawn GW by withdrawal year and stage at withdrawal">
-          <p className="mb-3 text-sm">
-            {peak.year} is the largest year, with {peak.withdrawn_gw.toFixed(1)} GW withdrawn.
+      <div className="mb-5 grid items-end gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div>
+          <h2 className="text-3xl font-semibold tracking-tight">
+            {p.mw} MW {p.technology} — {p.region} / {p.location}
+          </h2>
+          <p className="mt-1.5 text-muted">
+            <b className="text-foreground">{p.service}</b> · {STAGE_LABEL[p.stage]} · <b className="text-foreground">{p.quarters_in_stage} quarters</b> in queue · Default environment: <b className="text-foreground">long-run PJM processing</b>
           </p>
-          <WithdrawnChart rows={data.by_withdrawal_year} />
-          <details className="mt-3 text-sm">
-            <summary className="cursor-pointer text-muted">Show the data as a table</summary>
-            <div className="mt-2 max-w-xl">
-              <BreakdownTable label="Year" rows={data.by_withdrawal_year} name={(r) => r.year} />
-            </div>
-          </details>
-        </Card>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-3">
+          {ia3 && <Status label="IA within 3 years" value={pct(ia3.central)} sub={`(${band(ia3)})`} />}
+          <Status label="IA timing, if it signs" value={data.ia_timing.central} sub="central" />
+          <Status label="Deadline risk" value={data.deadline.flagged ? "Flagged" : "Not flagged"} tone={data.deadline.flagged ? undefined : "ok"} />
+        </div>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <Card title="By stage at withdrawal">
-          <BreakdownTable label="Stage" rows={data.by_stage_at_withdrawal} name={(r) => r.stage} />
-        </Card>
-        <Card title="By entry cohort">
-          <BreakdownTable label="Cohort" rows={data.by_cohort} name={(r) => r.cohort} />
-        </Card>
-        <Card title="By technology">
-          <BreakdownTable label="Technology" rows={data.by_tech} name={(r) => r.tech} />
-        </Card>
+      <CategoryLegend />
+
+      <div className="mt-5 hidden grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-3 font-mono text-[11px] tracking-widest text-muted uppercase xl:grid">
+        <span>01 · <b className="text-foreground">Environment</b></span>
+        <span aria-hidden="true">→</span>
+        <span>02 · <b className="text-foreground">Project forecast</b></span>
+        <span aria-hidden="true">→</span>
+        <span>03 · <b className="text-foreground">Financial sensitivity</b></span>
       </div>
+
+      <div className="mt-3 grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)]">
+        <EnvironmentPanel data={data} />
+        <ForecastPanel data={data} />
+        <FinancialPanel timing={data.ia_timing} />
+      </div>
+
+      <div className="mt-5 grid gap-3 rounded-xl border border-line p-4 text-sm text-muted md:grid-cols-[14rem_minmax(0,1fr)]">
+        <b className="text-foreground">Deliberately not shown in this beta</b>
+        <p>
+          Project-specific multi-year withdrawal probability · any 5-year forecast · probability still unresolved ·
+          incremental-delay estimate · model-estimated financial loss · backlog-vs-regime attribution · queue position as
+          a causal driver · precise operation probability. These did not pass historical validation, or remain under
+          review. See Methodology.
+        </p>
+      </div>
+      <p className="mt-3 text-xs text-muted">
+        This page shows one validated example project. An interactive version for any project needs the Phase 2 data
+        export, which is pending review.
+      </p>
     </>
   );
 }

@@ -11,9 +11,26 @@
   --series-1: #2a78d6;
   --series-2: #eb6834;
   --series-3: #1baf7a;
+  /* Output categories: model output, historical benchmark, scenario assumption */
+  --model: #1f4fbf;
+  --model-bg: #e6edfb;
+  --bench: #3f6158;
+  --bench-bg: #e4eeea;
+  --scen: #93520f;
+  --scen-bg: #f8eddf;
+  --ok: #2f6b3d;
+  --ok-bg: #e4f1e6;
 }
 
 @theme inline {
+  --color-model: var(--model);
+  --color-model-bg: var(--model-bg);
+  --color-bench: var(--bench);
+  --color-bench-bg: var(--bench-bg);
+  --color-scen: var(--scen);
+  --color-scen-bg: var(--scen-bg);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -37,6 +54,14 @@
     --series-1: #3987e5;
     --series-2: #d95926;
     --series-3: #199e70;
+    --model: #8fb0f0;
+    --model-bg: #18243d;
+    --bench: #9cc2b6;
+    --bench-bg: #16241f;
+    --scen: #e9b36f;
+    --scen-bg: #2e2110;
+    --ok: #8fd19e;
+    --ok-bg: #132a18;
   }
 }
 

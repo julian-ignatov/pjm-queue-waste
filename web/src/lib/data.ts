@@ -125,6 +125,39 @@ export type Drivers = {
   }[];
 };
 
+type Band = { central: number; lo: number; hi: number };
+
+export type OutlookExample = {
+  status: string;
+  source: string;
+  as_of: string;
+  project: {
+    region: string;
+    location: string;
+    technology: string;
+    mw: number;
+    service: string;
+    stage: "in_studies" | "ia_signed";
+    quarters_in_stage: number;
+  };
+  environments: { key: string; label: string; note: string; ia_3y: Band }[];
+  deadline: {
+    flagged: boolean;
+    message: string;
+    scope: string;
+    history: { label: string; share: number }[];
+  };
+  queue_position: { sensitive: boolean; ia_3y_reported: number; ia_3y_neutral: number };
+  next_quarter: { quarter: string; ia: Band; operation: string; no_ia_or_operation: number };
+  ia_by_horizon: ({ years: number } & Band)[];
+  operation_by_horizon: { years: number; coarse: string }[];
+  ia_timing: { p10: string; central: string; p90: string; axis_start: string; axis_end: string };
+  peer: { group: string; n: number; quarters: number; reached_ia: Band; waited_longer_than: Band };
+  flags: { label: string; level: "warn" | "info" }[];
+  validation: { ia_1y_auc: number; timing_coverage: number; origins: number; origin_range: string };
+};
+
+export const getOutlookExample = () => readData<OutlookExample>("outlook_example.json");
 export const getRealizedWaste = () => readData<RealizedWaste>("realized_waste.json");
 export const getEstimatorLookup = () => readData<EstimatorLookup>("estimator_lookup.json");
 export const getForecast = () => readData<Forecast>("forecast.json");

@@ -1,0 +1,66 @@
+{
+  "status": "beta-example",
+  "source": "Scratch beta generator (quarterly engine, production spec re-fit 2005Q1-2025Q4 on six plausible IA-date variants). Values are fixed here until the Phase 2 export is approved.",
+  "as_of": "2025Q4",
+  "project": {
+    "region": "PJM",
+    "location": "Virginia",
+    "technology": "Solar",
+    "mw": 20,
+    "service": "NRIS",
+    "stage": "in_studies",
+    "quarters_in_stage": 12
+  },
+  "environments": [
+    { "key": "long_run", "label": "Long-run", "note": "default", "ia_3y": { "central": 0.37, "lo": 0.32, "hi": 0.42 } },
+    { "key": "recent", "label": "Recent processing", "note": "2023Q3+, deadline quarters excluded", "ia_3y": { "central": 0.27, "lo": 0.24, "hi": 0.32 } },
+    { "key": "baseline", "label": "2015–19 baseline", "note": "historical", "ia_3y": { "central": 0.30, "lo": 0.23, "hi": 0.35 } }
+  ],
+  "deadline": {
+    "flagged": false,
+    "message": "No active deadline-risk flag identified for this project.",
+    "scope": "Rules-based check against documented PJM decision points (Transition Cycles 1 and 2). Not a withdrawal probability.",
+    "history": [
+      { "label": "TC1 affected group, 2023Q3", "share": 0.11 },
+      { "label": "TC2 affected group, 2024Q4", "share": 0.77 },
+      { "label": "Projects not exposed", "share": 0.035 }
+    ]
+  },
+  "queue_position": { "sensitive": true, "ia_3y_reported": 0.30, "ia_3y_neutral": 0.37 },
+  "next_quarter": {
+    "quarter": "2026Q1",
+    "ia": { "central": 0.05, "lo": 0.02, "hi": 0.05 },
+    "operation": "under 5%",
+    "no_ia_or_operation": 0.95
+  },
+  "ia_by_horizon": [
+    { "years": 1, "central": 0.19, "lo": 0.14, "hi": 0.22 },
+    { "years": 2, "central": 0.30, "lo": 0.23, "hi": 0.34 },
+    { "years": 3, "central": 0.37, "lo": 0.32, "hi": 0.42 }
+  ],
+  "operation_by_horizon": [
+    { "years": 1, "coarse": "under 5%" },
+    { "years": 2, "coarse": "under 5%" },
+    { "years": 3, "coarse": "under 5%" }
+  ],
+  "ia_timing": { "p10": "2026Q1", "central": "2027Q1", "p90": "2029Q1", "axis_start": "2026Q1", "axis_end": "2029Q4" },
+  "peer": {
+    "group": "2015–19 PJM solar projects ≤50 MW",
+    "n": 787,
+    "quarters": 12,
+    "reached_ia": { "central": 0.32, "lo": 0.23, "hi": 0.32 },
+    "waited_longer_than": { "central": 0.61, "lo": 0.56, "hi": 0.61 }
+  },
+  "flags": [
+    { "label": "IA-date sensitivity · 32–42% at 3 yrs", "level": "warn" },
+    { "label": "Queue-position sensitivity", "level": "warn" },
+    { "label": "Weak operation support", "level": "warn" },
+    { "label": "PJM-only calibration", "level": "info" }
+  ],
+  "validation": {
+    "ia_1y_auc": 0.76,
+    "timing_coverage": 0.84,
+    "origins": 14,
+    "origin_range": "2011Q4–2024Q4"
+  }
+}

@@ -24,7 +24,12 @@ function ModelCells({ row }: { row: Row }) {
   return (
     <>
       <td className={td}>{row.stage}</td>
-      <td className={td}>{row.factor}</td>
+      <td className={td}>
+        {row.factor}
+        {/ahead in queue/i.test(row.factor) && (
+          <span className="ml-2 rounded-full bg-warn-bg px-2 py-0.5 text-xs whitespace-nowrap text-warn">Under review</span>
+        )}
+      </td>
       <td className={td}>{levelText(row)}</td>
       <td className={`${td} text-right font-medium`}>{row.withdraw_odds_ratio?.toFixed(2)}×</td>
       <td className={`${td} text-right whitespace-nowrap`}>

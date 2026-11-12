@@ -1,0 +1,56 @@
+== (a) WITHDRAWAL: model vs naive benchmark (trailing-8q withdrawal rate by stage x tech, no age), same snapshots
+  1y production model               AUC 0.570 Brier 0.161 BSS -0.024 mean pred 0.167 obs 0.195
+  1y benchmark: stage x tech rate   AUC 0.537 Brier 0.161 BSS -0.024 mean pred 0.168 obs 0.195
+  1y benchmark: stage x age rate    AUC 0.589 Brier 0.157 BSS +0.001 mean pred 0.175 obs 0.195
+  2y production model               AUC 0.470 Brier 0.260 BSS -0.160 mean pred 0.277 obs 0.340
+  2y benchmark: stage x tech rate   AUC 0.454 Brier 0.254 BSS -0.132 mean pred 0.295 obs 0.340
+  2y benchmark: stage x age rate    AUC 0.470 Brier 0.256 BSS -0.143 mean pred 0.298 obs 0.340
+  3y production model               AUC 0.427 Brier 0.311 BSS -0.254 mean pred 0.385 obs 0.453
+  3y benchmark: stage x tech rate   AUC 0.452 Brier 0.288 BSS -0.164 mean pred 0.431 obs 0.453
+  3y benchmark: stage x age rate    AUC 0.450 Brier 0.301 BSS -0.216 mean pred 0.424 obs 0.453
+
+== (b) ENVIRONMENTS on common origins 2019Q4-2024Q4 only (Brier | mean pred - obs)
+env               A production anchor B recent, abnormal excluded C baseline 2015-19 Cz trained intercepts
+outcome   horizon                                                                                         
+IA        1y          0.0570 | +0.004             0.0566 | +0.005    0.0568 | -0.012       0.0565 | +0.002
+          2y          0.0957 | +0.013             0.0955 | +0.012    0.0955 | -0.021       0.0949 | +0.002
+          3y          0.1390 | +0.009             0.1387 | +0.006    0.1388 | -0.041       0.1373 | -0.011
+          5y          0.2519 | -0.074             0.2537 | -0.105    0.2572 | -0.144       0.2529 | -0.118
+operation 1y          0.0248 | -0.002             0.0248 | -0.002    0.0245 | -0.002       0.0246 | -0.001
+          2y          0.0427 | -0.003             0.0419 | -0.004    0.0412 | -0.004       0.0413 | -0.001
+          3y          0.0625 | -0.005             0.0604 | -0.004    0.0596 | -0.009       0.0596 | -0.002
+          5y          0.1386 | +0.013             0.1329 | -0.019    0.1306 | -0.033       0.1314 | -0.017
+withdraw  1y          0.1432 | -0.038             0.1498 | -0.050    0.1461 | -0.016       0.1469 | -0.026
+          2y          0.2596 | -0.122             0.2664 | -0.113    0.2577 | -0.064       0.2604 | -0.081
+          3y          0.3412 | -0.174             0.3342 | -0.141    0.3145 | -0.078       0.3199 | -0.100
+          5y          0.2874 | +0.055             0.2905 | +0.111    0.2904 | +0.144       0.2892 | +0.127
+
+== (c) event counts by period (2011-2025), using actual dates
+IA (dated): per month median 6 (zero months 0.07); per quarter median 19 (zero quarters 0.02)
+IA dropped because same quarter as exit: 59 | IA outside entry/exit window: 36
+
+== (d) PROTOTYPE: fits trained 2005Q1-2025Q4 (as in validation), projects active at 2025Q4
+
+-- Small solar (<=50 MW): {'type_clean': 'Solar', 'service': 'NRIS', 'q_year': 2020, 'mw': 20.0, 'mw_ahead': 106848.8334, 'n_ahead': 995, 'stage': 'studies', 'quarters_in_stage': 12}
+   Cz long-run            next-q stay 0.98 wd 0.02 IA 0.02 | IA 1y 0.12 (0.11-0.15) 2y 0.20 (0.19-0.25) 3y 0.29 (0.27-0.33) 5y 0.38 (0.34-0.39) | COD 3y 0.02 (0.02-0.03) | WD 1y 0.19 (0.19-0.23) 3y 0.49 (0.49-0.57) | IA timing p10/50/90 2/8/16q | IA 3y with position neutral 0.31 (0.28-0.35)
+   B current processing   next-q stay 0.98 wd 0.02 IA 0.01 | IA 1y 0.08 (0.07-0.10) 2y 0.14 (0.13-0.17) 3y 0.22 (0.20-0.24) 5y 0.31 (0.26-0.31) | COD 3y 0.02 (0.01-0.02) | WD 1y 0.16 (0.16-0.20) 3y 0.46 (0.46-0.54) | IA timing p10/50/90 2/9/17q | IA 3y with position neutral 0.23 (0.21-0.26)
+   C baseline 2015-19     next-q stay 0.98 wd 0.02 IA 0.01 | IA 1y 0.08 (0.08-0.12) 2y 0.15 (0.13-0.20) 3y 0.22 (0.19-0.27) 5y 0.29 (0.25-0.33) | COD 3y 0.02 (0.02-0.03) | WD 1y 0.21 (0.21-0.25) 3y 0.54 (0.54-0.63) | IA timing p10/50/90 2/8/16q | IA 3y with position neutral 0.23 (0.20-0.28)
+   DELAY: ratio P(IA 3y) B/C 1.02 (0.88-1.03) | extra processing quarters to IA (cap 5y, wd off) 0.3 (0.3-1.4)
+
+-- Large solar (>150 MW): {'type_clean': 'Solar', 'service': 'NRIS', 'q_year': 2020, 'mw': 215.0, 'mw_ahead': 112694.80040000001, 'n_ahead': 1057, 'stage': 'studies', 'quarters_in_stage': 8}
+   Cz long-run            next-q stay 0.97 wd 0.03 IA 0.01 | IA 1y 0.04 (0.04-0.06) 2y 0.09 (0.09-0.12) 3y 0.14 (0.13-0.17) 5y 0.24 (0.20-0.26) | COD 3y 0.01 (0.01-0.01) | WD 1y 0.07 (0.07-0.08) 3y 0.35 (0.35-0.39) | IA timing p10/50/90 3/11/18q | IA 3y with position neutral 0.15 (0.15-0.19)
+   B current processing   next-q stay 0.98 wd 0.02 IA 0.01 | IA 1y 0.03 (0.02-0.04) 2y 0.06 (0.06-0.07) 3y 0.10 (0.08-0.11) 5y 0.18 (0.13-0.18) | COD 3y 0.01 (0.00-0.01) | WD 1y 0.06 (0.06-0.07) 3y 0.30 (0.30-0.34) | IA timing p10/50/90 3/12/18q | IA 3y with position neutral 0.11 (0.10-0.13)
+   C baseline 2015-19     next-q stay 0.97 wd 0.03 IA 0.01 | IA 1y 0.03 (0.03-0.05) 2y 0.06 (0.06-0.09) 3y 0.10 (0.09-0.13) 5y 0.17 (0.15-0.21) | COD 3y 0.01 (0.00-0.01) | WD 1y 0.08 (0.08-0.09) 3y 0.37 (0.37-0.43) | IA timing p10/50/90 3/11/18q | IA 3y with position neutral 0.11 (0.10-0.15)
+   DELAY: ratio P(IA 3y) B/C 0.97 (0.80-0.97) | extra processing quarters to IA (cap 5y, wd off) 0.2 (0.2-0.7)
+
+-- Battery: {'type_clean': 'Battery', 'service': 'NRIS', 'q_year': 2020, 'mw': 100.0, 'mw_ahead': 97207.0634, 'n_ahead': 883, 'stage': 'studies', 'quarters_in_stage': 14}
+   Cz long-run            next-q stay 0.94 wd 0.06 IA 0.01 | IA 1y 0.03 (0.03-0.07) 2y 0.07 (0.06-0.13) 3y 0.10 (0.09-0.19) 5y 0.14 (0.13-0.24) | COD 3y 0.01 (0.01-0.01) | WD 1y 0.21 (0.21-0.23) 3y 0.53 (0.53-0.60) | IA timing p10/50/90 2/9/17q | IA 3y with position neutral 0.10 (0.09-0.18)
+   B current processing   next-q stay 0.95 wd 0.05 IA 0.01 | IA 1y 0.02 (0.02-0.04) 2y 0.05 (0.04-0.08) 3y 0.07 (0.07-0.13) 5y 0.11 (0.10-0.18) | COD 3y 0.01 (0.00-0.01) | WD 1y 0.18 (0.18-0.20) 3y 0.48 (0.48-0.55) | IA timing p10/50/90 2/10/17q | IA 3y with position neutral 0.07 (0.06-0.12)
+   C baseline 2015-19     next-q stay 0.94 wd 0.06 IA 0.01 | IA 1y 0.02 (0.02-0.06) 2y 0.05 (0.04-0.10) 3y 0.07 (0.06-0.15) 5y 0.10 (0.09-0.19) | COD 3y 0.01 (0.01-0.01) | WD 1y 0.22 (0.22-0.26) 3y 0.56 (0.56-0.65) | IA timing p10/50/90 2/9/17q | IA 3y with position neutral 0.07 (0.06-0.14)
+   DELAY: ratio P(IA 3y) B/C 1.02 (0.86-1.02) | extra processing quarters to IA (cap 5y, wd off) 0.1 (0.1-0.9)
+
+-- Gas: {'type_clean': 'Gas', 'service': 'NRIS', 'q_year': 2020, 'mw': 69.0, 'mw_ahead': 152977.3484, 'n_ahead': 1471, 'stage': 'studies', 'quarters_in_stage': 3}
+   Cz long-run            next-q stay 0.97 wd 0.03 IA 0.00 | IA 1y 0.02 (0.02-0.04) 2y 0.04 (0.03-0.09) 3y 0.05 (0.05-0.14) 5y 0.11 (0.09-0.25) | COD 3y 0.01 (0.01-0.03) | WD 1y 0.08 (0.08-0.10) 3y 0.19 (0.19-0.25) | IA timing p10/50/90 3/12/19q | IA 3y with position neutral 0.10 (0.09-0.30)
+   B current processing   next-q stay 0.98 wd 0.02 IA 0.00 | IA 1y 0.01 (0.01-0.03) 2y 0.02 (0.02-0.06) 3y 0.04 (0.03-0.09) 5y 0.07 (0.06-0.17) | COD 3y 0.01 (0.01-0.01) | WD 1y 0.07 (0.07-0.08) 3y 0.16 (0.16-0.21) | IA timing p10/50/90 3/13/19q | IA 3y with position neutral 0.07 (0.06-0.21)
+   C baseline 2015-19     next-q stay 0.97 wd 0.03 IA 0.00 | IA 1y 0.01 (0.01-0.03) 2y 0.02 (0.02-0.07) 3y 0.04 (0.03-0.11) 5y 0.08 (0.06-0.19) | COD 3y 0.01 (0.01-0.02) | WD 1y 0.09 (0.09-0.11) 3y 0.20 (0.20-0.27) | IA timing p10/50/90 3/12/19q | IA 3y with position neutral 0.07 (0.07-0.24)
+   DELAY: ratio P(IA 3y) B/C 0.94 (0.78-0.94) | extra processing quarters to IA (cap 5y, wd off) 0.0 (0.0-0.5)

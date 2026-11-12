@@ -1,0 +1,1177 @@
+<title>ERCOT Stage 1 Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --ground:#f5f7f9;
+  --surface:#ffffff;
+  --surface-2:#eef2f5;
+  --ink:#141e28;
+  --ink-2:#3d4d5c;
+  --muted:#66788a;
+  --rule:#d9e1e8;
+  --rule-strong:#b9c6d1;
+  --accent:#1d6b87;
+  --accent-soft:#e2eef3;
+  --scarcity:#a8412a;
+  --scarcity-soft:#f6e7e2;
+  --gas:#8f6a1e;
+  --gas-soft:#f5eedc;
+  --good:#2f6b4f;
+  --good-soft:#e4efe8;
+  --measure:66ch;
+  --fs-base:17px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0d151c;
+    --surface:#131f29;
+    --surface-2:#18262f;
+    --ink:#e7eef4;
+    --ink-2:#bccbd7;
+    --muted:#8ba0b1;
+    --rule:#25353f;
+    --rule-strong:#3b4e5a;
+    --accent:#63b6d3;
+    --accent-soft:#16303c;
+    --scarcity:#e08767;
+    --scarcity-soft:#33201a;
+    --gas:#d3ac5c;
+    --gas-soft:#2e2617;
+    --good:#7cc39c;
+    --good-soft:#16281f;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0d151c;
+  --surface:#131f29;
+  --surface-2:#18262f;
+  --ink:#e7eef4;
+  --ink-2:#bccbd7;
+  --muted:#8ba0b1;
+  --rule:#25353f;
+  --rule-strong:#3b4e5a;
+  --accent:#63b6d3;
+  --accent-soft:#16303c;
+  --scarcity:#e08767;
+  --scarcity-soft:#33201a;
+  --gas:#d3ac5c;
+  --gas-soft:#2e2617;
+  --good:#7cc39c;
+  --good-soft:#16281f;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:var(--fs-base);
+  line-height:1.62;
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding-inline:20px;
+  padding-block:0 72px;
+  display:grid;
+  grid-template-columns:200px minmax(0,1fr);
+  gap:0 56px;
+  align-items:start;
+}
+@media (max-width:1000px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .rail{display:none}
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  grid-column:1/-1;
+  border-bottom:2px solid var(--ink);
+  padding-block:44px 22px;
+  margin-bottom:44px;
+}
+.kicker{
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  font-size:.68rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin:0 0 18px;
+  display:flex;flex-wrap:wrap;gap:6px 18px;
+}
+h1{
+  font-family:Spectral,Georgia,"Times New Roman",serif;
+  font-weight:700;
+  font-size:clamp(2rem,5.2vw,3.15rem);
+  line-height:1.08;
+  letter-spacing:-.015em;
+  margin:0 0 14px;
+  text-wrap:balance;
+  max-width:20ch;
+}
+.standfirst{
+  font-family:Spectral,Georgia,serif;
+  font-size:clamp(1.05rem,2.1vw,1.28rem);
+  line-height:1.5;
+  color:var(--ink-2);
+  margin:0 0 30px;
+  max-width:58ch;
+}
+.meta{
+  display:flex;flex-wrap:wrap;gap:0;
+  border-top:1px solid var(--rule);
+  padding-top:16px;
+}
+.meta div{
+  flex:1 1 120px;
+  padding-right:20px;
+  border-right:1px solid var(--rule);
+  padding-left:20px;
+}
+.meta div:first-child{padding-left:0}
+.meta div:last-child{border-right:0}
+.meta dt{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 3px;
+}
+.meta dd{
+  margin:0;font-family:"IBM Plex Mono",monospace;
+  font-size:.9rem;font-weight:500;font-variant-numeric:tabular-nums;
+}
+
+/* ---------- rail ---------- */
+.rail{
+  position:sticky;top:22px;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;line-height:1.45;
+  padding-bottom:40px;
+}
+.rail p{
+  font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px;
+}
+.rail a{
+  display:block;color:var(--ink-2);text-decoration:none;
+  padding:3px 0 3px 12px;border-left:2px solid var(--rule);
+}
+.rail a:hover,.rail a:focus-visible{color:var(--accent);border-left-color:var(--accent)}
+.rail .grp{margin-bottom:14px}
+
+/* ---------- body ---------- */
+main{grid-column:2;min-width:0}
+@media (max-width:1000px){main{grid-column:1}}
+
+section{margin-bottom:56px;scroll-margin-top:20px}
+h2{
+  font-family:Spectral,Georgia,serif;
+  font-size:1.72rem;font-weight:600;line-height:1.18;
+  letter-spacing:-.01em;
+  margin:0 0 6px;text-wrap:balance;
+  max-width:24ch;
+}
+h2 .num{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;font-weight:500;letter-spacing:.12em;
+  color:var(--accent);display:block;margin-bottom:8px;
+}
+h3{
+  font-family:"IBM Plex Sans",sans-serif;
+  font-size:1.02rem;font-weight:600;letter-spacing:-.005em;
+  margin:34px 0 8px;color:var(--ink);
+}
+h4{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:28px 0 8px;font-weight:500;
+}
+p{margin:0 0 15px;max-width:var(--measure)}
+ul,ol{max-width:var(--measure);margin:0 0 15px;padding-left:1.2em}
+li{margin-bottom:7px}
+strong{font-weight:600}
+em{font-style:italic}
+a{color:var(--accent)}
+code{
+  font-family:"IBM Plex Mono",monospace;font-size:.86em;
+  background:var(--surface-2);padding:1px 5px;border-radius:2px;
+}
+.lede{
+  font-family:Spectral,Georgia,serif;font-size:1.12rem;line-height:1.55;
+  color:var(--ink-2);margin-bottom:22px;
+}
+.sec-intro{
+  border-left:2px solid var(--accent);padding-left:16px;
+  color:var(--ink-2);margin:0 0 26px;max-width:calc(var(--measure) - 2ch);
+}
+
+/* ---------- readouts ---------- */
+.readouts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin:0 0 30px;
+}
+.readout{background:var(--surface);padding:14px 16px}
+.readout .v{
+  font-family:"IBM Plex Mono",monospace;font-size:1.42rem;font-weight:500;
+  font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:-.02em;
+  display:block;margin-bottom:4px;
+}
+.readout .l{font-size:.76rem;color:var(--muted);line-height:1.35;display:block}
+.readout.sc .v{color:var(--scarcity)}
+.readout.ac .v{color:var(--accent)}
+.readout.gs .v{color:var(--gas)}
+
+/* ---------- findings ---------- */
+.finding{
+  border-top:1px solid var(--rule-strong);
+  padding-top:16px;margin-bottom:26px;
+}
+.finding .n{
+  font-family:"IBM Plex Mono",monospace;font-size:.66rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  display:block;margin-bottom:6px;
+}
+.finding h3{margin-top:0;font-size:1.14rem;font-family:Spectral,Georgia,serif;font-weight:600}
+
+/* ---------- verdict chips ---------- */
+.chip{
+  display:inline-block;font-family:"IBM Plex Mono",monospace;
+  font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;
+  padding:3px 7px;border-radius:2px;font-weight:500;
+  vertical-align:2px;white-space:nowrap;
+}
+.chip.keep{background:var(--good-soft);color:var(--good)}
+.chip.drop{background:var(--scarcity-soft);color:var(--scarcity)}
+.chip.warn{background:var(--gas-soft);color:var(--gas)}
+.chip.note{background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl{
+  margin:0 0 12px;overflow-x:auto;
+  border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule-strong);
+}
+table{
+  border-collapse:collapse;width:100%;min-width:520px;
+  font-size:.83rem;font-variant-numeric:tabular-nums;
+}
+th{
+  text-align:left;font-family:"IBM Plex Mono",monospace;font-weight:500;
+  font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);padding:9px 12px 9px 0;vertical-align:bottom;
+  border-bottom:1px solid var(--rule-strong);
+}
+td{
+  padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);
+  vertical-align:top;
+}
+th.n,td.n{text-align:right;padding-right:0;font-family:"IBM Plex Mono",monospace}
+tr:last-child td{border-bottom:0}
+tbody tr.hl td{background:var(--accent-soft)}
+tbody tr.hl td:first-child{font-weight:600}
+caption{
+  caption-side:bottom;text-align:left;font-size:.76rem;color:var(--muted);
+  padding-top:10px;line-height:1.45;
+}
+.tbl-cap{font-size:.76rem;color:var(--muted);margin:0 0 26px;max-width:var(--measure);line-height:1.45}
+.tbl-num{
+  font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 6px;
+}
+
+/* ---------- figures ---------- */
+figure{margin:0 0 30px}
+figure img{
+  width:100%;max-width:100%;height:auto;display:block;
+  border:1px solid var(--rule);background:#fff;
+}
+figcaption{
+  font-size:.76rem;color:var(--muted);margin-top:9px;line-height:1.45;
+  max-width:var(--measure);
+}
+figcaption b{
+  font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;
+  display:block;margin-bottom:3px;
+}
+.breakout{margin-inline:0}
+@media (min-width:1001px){
+  .breakout{width:calc(100% + 90px);max-width:none}
+}
+
+/* ---------- callouts ---------- */
+.callout{
+  background:var(--surface);border:1px solid var(--rule);
+  border-left:3px solid var(--accent);
+  padding:16px 18px;margin:0 0 26px;max-width:var(--measure);
+}
+.callout.sc{border-left-color:var(--scarcity)}
+.callout p:last-child{margin-bottom:0}
+.callout h4{margin-top:0}
+
+.twocol{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:0 34px;max-width:none;
+}
+.twocol > div{min-width:0}
+.twocol h3:first-child{margin-top:0}
+
+hr.rule{border:0;border-top:1px solid var(--rule);margin:44px 0}
+
+footer{
+  grid-column:1/-1;border-top:2px solid var(--ink);padding-top:22px;
+  font-size:.8rem;color:var(--muted);
+}
+footer a{color:var(--accent)}
+footer .srcs{columns:2;column-gap:34px;margin-top:12px}
+@media (max-width:640px){footer .srcs{columns:1}}
+footer .srcs a{display:block;margin-bottom:5px;font-size:.78rem;break-inside:avoid}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="kicker"><span>ERCOT · Stage 1</span><span>2019-01 → 2026-06</span><span>n = 90 months</span><span>Independent audit</span></p>
+  <h1>What actually moves ERCOT wholesale prices</h1>
+  <p class="standfirst">An audit and re-analysis of the Stage 1 monthly panel. The data are sound. The February 2021 problem was never an outlier problem — it was a functional-form problem, and fixing it changes which conclusions survive.</p>
+  <dl class="meta">
+    <div><dt>Dependent variable</dt><dd>HB_NORTH DAM $/MWh</dd></div>
+    <div><dt>Observations</dt><dd>90 monthly</dd></div>
+    <div><dt>Models fitted</dt><dd>75</dd></div>
+    <div><dt>Price verified to</dt><dd>4.5 × 10⁻¹³</dd></div>
+    <div><dt>Report date</dt><dd>2026-09-09</dd></div>
+  </dl>
+</header>
+
+<nav class="rail" aria-label="Contents">
+  <p>Contents</p>
+  <div class="grp">
+    <a href="#summary">Summary</a>
+    <a href="#audit">1 · Data audit</a>
+    <a href="#trend">2 · The trend problem</a>
+    <a href="#context">3 · Market context</a>
+  </div>
+  <div class="grp">
+    <a href="#form">4 · Functional form</a>
+    <a href="#tightness">5 · Tightness</a>
+    <a href="#scarcity">6 · Scarcity events</a>
+    <a href="#decomp">7 · Decomposition</a>
+  </div>
+  <div class="grp">
+    <a href="#diag">8 · Diagnostics</a>
+    <a href="#robust">9 · Robustness</a>
+    <a href="#breaks">10 · Regimes</a>
+    <a href="#diff">11 · First differences</a>
+  </div>
+  <div class="grp">
+    <a href="#econ">12 · Magnitudes</a>
+    <a href="#defend">13 · Defensible</a>
+    <a href="#nodefend">14 · Not claimable</a>
+    <a href="#limits">15 · Limitations</a>
+  </div>
+  <div class="grp">
+    <a href="#models">16 · Recommended</a>
+    <a href="#stage2">17 · Queue stage</a>
+    <a href="#next">18 · Next data</a>
+    <a href="#end">19 · Conclusion</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== SUMMARY ===================== -->
+<section id="summary">
+  <h2><span class="num">Executive summary</span>The specification was the problem, not the data</h2>
+
+  <div class="readouts">
+    <div class="readout ac"><span class="v">0.48</span><span class="l">R² of the log model on all 90 months, versus 0.06 in levels</span></div>
+    <div class="readout sc"><span class="v">56 → 11</span><span class="l">Feb-2021 studentised residual, levels → logs</span></div>
+    <div class="readout gs"><span class="v">0.77–0.87</span><span class="l">Gas-price elasticity; cannot reject 1.0</span></div>
+    <div class="readout ac"><span class="v">0.856</span><span class="l">R² explaining the <em>median</em> hourly price with two regressors</span></div>
+    <div class="readout sc"><span class="v">251 MW</span><span class="l">Dispatchable headroom in Aug 2023, the sample's tightest month</span></div>
+  </div>
+
+  <p class="lede">Ninety consecutive months, no gaps, no missing values, capacity that sums to the total exactly, and a Day-Ahead price series reproduced to thirteen decimal places from the raw ERCOT hub workbooks. The data are not the problem.</p>
+
+  <p>The prior analysis found that regressing monthly average price on load, capacity and Henry Hub explains 6% of the variance with February 2021 in the sample and 64% with extreme months deleted, and concluded that scarcity months must be excluded. That conclusion does not survive scrutiny.</p>
+
+  <p>Fitting the same three variables <strong>in logs, on the full 90-month sample with nothing deleted</strong>, gives R² = 0.48, coefficients stable across every subsample, and residual diagnostics that pass tests the "normal conditions" levels model fails. February 2021's studentised residual falls from 56 to 11. A Box-Cox test on the levels model returns λ̂ = −0.92 with a 95% interval of [−1.18, −0.69]: the levels form (λ = 1) is rejected by an enormous margin. Out of sample the log model's median absolute forecast error is <strong>$8.52/MWh against the levels model's $30.93</strong>, and its MAPE is 42% against 172%.</p>
+
+  <p>The $200 threshold was doing work that the log transform does better, and without discarding the evidence.</p>
+
+  <div class="finding">
+    <span class="n">Finding 01 · <span class="chip keep">Defensible</span></span>
+    <h3>Gas sets the price of ordinary power, at close to one-for-one pass-through</h3>
+    <p>Elasticity of 0.77–0.87 across specifications; the hypothesis that it equals exactly 1.0 cannot be rejected (F = 1.27, p = 0.26). The median implied heat rate across the sample is <strong>10.0 MMBtu/MWh</strong> — squarely a mid-efficiency combined-cycle unit. This coefficient barely moves under HC3 or Newey-West errors, moves less than 5% under a robust MM-estimator, and is flat across every quantile of the price distribution. A $1/MMBtu move in Henry Hub is worth roughly 22–25% on the monthly average price.</p>
+  </div>
+
+  <div class="finding">
+    <span class="n">Finding 02 · <span class="chip drop">Not identified</span></span>
+    <h3>The capacity variable in the prior model is not measuring capacity</h3>
+    <p><code>total_capacity_mw</code> has an R² of <strong>0.967 against a linear time trend</strong>. Add an explicit trend to the prior preferred model and the capacity coefficient's p-value moves from 1.8 × 10⁻⁶ to 0.227 while its VIF jumps to 31. The same fate befalls every technology-share variable: the wind-plus-solar share correlates 0.990 with time, and its coefficient flips from −2.88 to +4.32 depending on what else is in the equation.</p>
+  </div>
+
+  <div class="finding">
+    <span class="n">Finding 03 · <span class="chip keep">Defensible</span></span>
+    <h3>There is a capacity measure that works, and it is not total nameplate</h3>
+    <p>ERCOT's nameplate fleet grew 61%, from 110 GW to 177 GW. Its <em>dispatchable</em> fleet — coal plus gas plus nuclear — grew 2.7%, from 83.8 GW to 86.1 GW, while peak load grew about 2.3 GW per year. The gap between them ("firm headroom") is the only supply-side variable in this dataset that is not a disguised time trend. Its coefficient is stable across the full, ex-Uri and price-capped samples (−0.0238 / −0.0233 / −0.0192 per GW), survives robust standard errors, and passes the RESET functional-form test with p = 0.65 — the best of any specification tested. <strong>Each gigawatt of dispatchable headroom ≈ 2.4% lower monthly price and ~10% fewer hours above $500/MWh.</strong></p>
+  </div>
+
+  <div class="finding">
+    <span class="n">Finding 04 · <span class="chip keep">Defensible</span></span>
+    <h3>The monthly mean is two economically different prices added together</h3>
+    <p>Recomputed from the raw hourly files: in February 2021 the <em>median</em> hour cleared at $25.19/MWh while the monthly mean was $1,485.49. Split the mean into a median-hour component and a scarcity premium and model each separately, and the picture resolves completely.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Dependent variable</th><th class="n">Tightness</th><th class="n">Gas elasticity</th><th class="n">R²</th></tr></thead>
+      <tbody>
+        <tr><td>log(monthly <b>mean</b> price)</td><td class="n">3.61 <span class="chip keep">p&lt;.001</span></td><td class="n">0.87 <span class="chip keep">p&lt;.001</span></td><td class="n">0.485</td></tr>
+        <tr class="hl"><td>log(monthly <b>median</b> price)</td><td class="n">0.82 <span class="chip keep">p&lt;.001</span></td><td class="n">0.79 <span class="chip keep">p&lt;.001</span></td><td class="n">0.856</td></tr>
+        <tr><td>log(<b>scarcity premium</b>)</td><td class="n">2.79 <span class="chip keep">p&lt;.001</span></td><td class="n">0.08 <span class="chip drop">p = 0.53</span></td><td class="n">0.164</td></tr>
+      </tbody>
+    </table></div>
+    <p>Gas price explains the ordinary market and has <strong>nothing whatsoever</strong> to do with the scarcity premium. Capacity tightness explains the scarcity premium and only weakly touches the ordinary market. And 84% of the variation in scarcity is unexplained by anything in this dataset — which is exactly the space that weather, forced outages, congestion and actual renewable output occupy.</p>
+  </div>
+
+  <div class="callout">
+    <h4>What this changes for the queue-risk stage</h4>
+    <p>The mechanism by which interconnection-queue attrition would affect ERCOT prices is <em>not</em> through the average level of prices, which gas dominates and which has no relationship to capacity adequacy. It is through the frequency and severity of tight hours, which dispatchable headroom governs and which currently has an R² of 0.16. Stage 2 should be built around scarcity-hour counts and tail prices, not monthly averages — and around dependable capacity, not nameplate.</p>
+  </div>
+</section>
+
+<!-- ===================== AUDIT ===================== -->
+<section id="audit">
+  <h2><span class="num">Section 1</span>Data audit</h2>
+  <p class="sec-intro">90 rows for 90 expected calendar months. No duplicate month keys. Months strictly increasing. Zero missing values in any source column. <code>peak_load_mw</code> exceeds <code>avg_load_mw</code> and falls below <code>total_capacity_mw</code> in all 90 months. Capacity sums to the total to within 2.9 × 10⁻¹¹ MW.</p>
+
+  <h3>The price series is verified against source</h3>
+  <p>I re-read all eight annual ERCOT workbooks, filtered to <code>HB_NORTH</code>, and recomputed the monthly mean independently. Maximum absolute discrepancy against the merged file: <strong>4.5 × 10⁻¹³</strong>. The Henry Hub column matches the raw EIA file exactly. The demand series is corroborated by ERCOT's own published records — August 2019's all-time peak of 74,531 MW against the dataset's 74,533; August 2023's 85,435 MW against 85,432.</p>
+
+  <h3>Six issues found</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Issue</th><th>Detail</th><th>Severity</th></tr></thead>
+    <tbody>
+      <tr><td><b>Capacity provenance undocumented</b></td><td><code>MergedDataSets.R</code> merges an object <code>monthly_capacity</code> that no script in the repository creates. The entire supply side of Stage 1 cannot be regenerated — no source, no vintage, no definition of "installed."</td><td><span class="chip drop">Fix first</span></td></tr>
+      <tr><td><b>Two months discarded</b></td><td>The 2026 workbook holds complete HB_NORTH data for July 2026 (744 h, $31.82/MWh) and August 2026 (744 h, $33.13/MWh). Henry Hub extends to August. The panel stops at June because capacity does.</td><td><span class="chip warn">Free data</span></td></tr>
+      <tr><td><b><code>model1_residual</code> in the file</b></td><td>Residual of a prior regression, reproducible to 4.5 × 10⁻¹³, correlating 0.969 with the dependent variable. Excluded from everything here.</td><td><span class="chip warn">Do not model</span></td></tr>
+      <tr><td><b><code>nuclear_mw</code> is constant</b></td><td>5,138.6 MW for all 90 months — the correct ERCOT figure, but not a regressor. <code>lm()</code> drops it silently.</td><td><span class="chip note">Expected</span></td></tr>
+      <tr><td><b><code>total_load_mwh</code> is redundant</b></td><td>Correlates 0.9999998 with <code>avg_load_mw × hours</code>. Carries no independent information.</td><td><span class="chip note">Expected</span></td></tr>
+      <tr><td><b><code>other_mw</code> jumps 30% in one month</b></td><td>+405.6 MW in 2022-01, −185.4 MW in 2020-01. Proportional moves this size in a residual fuel category suggest reclassification rather than construction.</td><td><span class="chip warn">Verify</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">One genuine data gap: implied hours for 2021-11 are 719 rather than 720, so one hourly demand observation is missing from the EIA pull. DAM months show 743 hours each March and 721 each November, reflecting daylight-saving transitions in ERCOT local time.</p>
+
+  <h3>Coal capacity changes three times in ninety months</h3>
+  <p><code>coal_mw</code> takes four distinct values and changes in exactly three months: 2019-10 (−453.5 MW), 2021-01 (+44.5 MW), 2025-01 (−1,008.0 MW). Any coefficient on <code>d_coal_mw</code> is estimated from three events. It is not an elasticity; it is three date dummies with a common scaling.</p>
+
+  <div class="tbl breakout"><table>
+    <caption>Capacity series behaviour across 89 month-pairs. Solar and storage are pure ratchets — they never decline. Total capacity declines in 3 of 89 months, which is why it behaves as a time trend.</caption>
+    <thead><tr><th>Series</th><th class="n">Increases</th><th class="n">No change</th><th class="n">Decreases</th><th class="n">Largest up</th><th class="n">Largest down</th></tr></thead>
+    <tbody>
+      <tr><td>Coal</td><td class="n">1</td><td class="n">86</td><td class="n">2</td><td class="n">+44.5</td><td class="n">−1,008.0</td></tr>
+      <tr><td>Gas</td><td class="n">43</td><td class="n">34</td><td class="n">12</td><td class="n">+685.7</td><td class="n">−402.6</td></tr>
+      <tr><td>Nuclear</td><td class="n">0</td><td class="n">89</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td>Other</td><td class="n">6</td><td class="n">75</td><td class="n">8</td><td class="n">+405.6</td><td class="n">−185.4</td></tr>
+      <tr><td>Solar</td><td class="n">64</td><td class="n">25</td><td class="n">0</td><td class="n">+1,608.8</td><td class="n">0</td></tr>
+      <tr><td>Storage</td><td class="n">62</td><td class="n">27</td><td class="n">0</td><td class="n">+1,179.0</td><td class="n">0</td></tr>
+      <tr><td>Wind</td><td class="n">43</td><td class="n">44</td><td class="n">2</td><td class="n">+1,272.3</td><td class="n">−429.9</td></tr>
+      <tr class="hl"><td>Total</td><td class="n">85</td><td class="n">1</td><td class="n">3</td><td class="n">+2,436.3</td><td class="n">−453.5</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">All figures in MW.</p>
+
+  <figure class="breakout">
+    {{FIG:fig01_price_levels.png}}
+    <figcaption><b>Figure 1</b>The dependent variable. February 2021 is 5.6× the next-highest month and 27× the sample median. This single chart is why the levels regression fails.</figcaption>
+  </figure>
+</section>
+
+<!-- ===================== TREND ===================== -->
+<section id="trend">
+  <h2><span class="num">Section 2</span>Almost everything on the supply side is a time trend</h2>
+  <p class="sec-intro">This is the dominant structural fact of the dataset, and it governs which capacity conclusions are available.</p>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Series</th><th class="n">Corr. with <i>t</i></th><th class="n">R² on trend</th><th class="n">Slope / year</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>total_capacity_mw</td><td class="n">0.983</td><td class="n">0.967</td><td class="n">+9,106 MW</td></tr>
+      <tr class="hl"><td>vre_share</td><td class="n">0.990</td><td class="n">0.981</td><td class="n">+2.71 pp</td></tr>
+      <tr><td>wind_mw</td><td class="n">0.978</td><td class="n">0.957</td><td class="n">+2,563 MW</td></tr>
+      <tr><td>solar_mw</td><td class="n">0.966</td><td class="n">0.934</td><td class="n">+4,115 MW</td></tr>
+      <tr><td>gas_mw</td><td class="n">0.960</td><td class="n">0.921</td><td class="n">+600 MW</td></tr>
+      <tr><td>storage_mw</td><td class="n">0.878</td><td class="n">0.770</td><td class="n">+1,905 MW</td></tr>
+      <tr><td>coal_mw</td><td class="n">−0.764</td><td class="n">0.584</td><td class="n">−155 MW</td></tr>
+      <tr><td>avg_load_mw</td><td class="n">0.563</td><td class="n">0.317</td><td class="n">+2,118 MW</td></tr>
+      <tr><td>peak_load_mw</td><td class="n">0.484</td><td class="n">0.234</td><td class="n">+2,299 MW</td></tr>
+      <tr><td>util_peak</td><td class="n">−0.446</td><td class="n">0.199</td><td class="n">−1.58 pp</td></tr>
+      <tr><td>henry_hub_price</td><td class="n">0.114</td><td class="n">0.013</td><td class="n">+$0.09</td></tr>
+      <tr><td>avg_dam_price</td><td class="n">−0.071</td><td class="n">0.005</td><td class="n">−$5.10</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">Total capacity, the VRE share, wind, solar and gas capacity are all, statistically, restatements of the calendar. Demand is only partly trending. Gas price and electricity price are not trending at all.</p>
+
+  <p>Regressing a non-trending dependent variable on a trending regressor is a high-risk setup for spurious inference. Interpreting the capacity coefficient as a supply-curve slope requires believing that nothing else about ERCOT changed monotonically over 2019–2026 — which is plainly false. The system-wide offer cap fell from $9,000 to $5,000/MWh in January 2022, ORDC parameters changed, and 17 GW of batteries arrived.</p>
+
+  <div class="callout sc">
+    <h4>The decisive test</h4>
+    <p>Adding a single linear trend term to the prior preferred model moves the capacity coefficient's p-value from <strong>1.8 × 10⁻⁶ to 0.227</strong> and inflates its VIF to <strong>31</strong>. Neither capacity nor trend is individually significant; jointly they are. This does not prove capacity has no effect. It proves this dataset cannot separate a capacity effect from any other smooth downward drift.</p>
+  </div>
+
+  <figure class="breakout">
+    {{FIG:fig04_capacity_mix.png}}
+    <figcaption><b>Figure 2</b>Installed nameplate capacity by technology. Nameplate is not dependable capacity: one megawatt of solar and one megawatt of combined-cycle gas enter <code>total_capacity_mw</code> identically, and at the ERCOT evening net peak they are not remotely the same thing.</figcaption>
+  </figure>
+
+  <figure class="breakout">
+    {{FIG:fig20_correlation.png}}
+    <figcaption><b>Figure 3</b>Spearman rank correlations, used so that February 2021 does not dominate the matrix. Within the capacity block, correlations run 0.94–1.00. These six variables are one variable wearing six hats.</figcaption>
+  </figure>
+</section>
+
+<!-- ===================== CONTEXT ===================== -->
+<section id="context">
+  <h2><span class="num">Section 3</span>Market context</h2>
+  <p class="sec-intro">External sources, used to interpret the estimates rather than generate them. Everything estimated from the dataset is confined to the sections that follow.</p>
+
+  <h3>Winter Storm Uri was partly an administrative price</h3>
+  <p>On 15 and 16 February 2021 the Public Utility Commission of Texas ordered prices set at the system-wide offer cap of $9,000/MWh, on the grounds that clearing prices below the cap during firm load shed were inconsistent with ERCOT's market design. Prices sat at or near the cap for roughly <strong>77 hours</strong>. ERCOT's independent market monitor subsequently estimated that holding prices at the cap longer than necessary cost consumers $16 billion; litigation reached the Texas Supreme Court, which upheld the orders in 2024.</p>
+  <p>A regression cannot explain an administrative decision from load and capacity, and should not be asked to. The offer cap was then lowered to $5,000/MWh effective 1 January 2022 — itself a structural break in the price-generating process that the dataset cannot observe.</p>
+
+  <h3>Summer 2022 was a different animal from August 2019 and August 2023</h3>
+  <p>Henry Hub averaged $8.14–$8.81/MMBtu in May and August 2022. The hourly data draw the distinction sharply: in August 2022 the <em>median</em> hour cleared at $78.37/MWh with only 5 hours above $500 and none above $1,000. High prices all month, but no scarcity. In August 2019 the median hour was $20.02 with 25 hours above $1,000.</p>
+  <p><strong>Summer 2022 was a fuel-cost event; August 2019 and August 2023 were scarcity events.</strong> The models confirm this independently: the 2022 summer months are high-leverage but well-fitted in every specification, while August 2019 and August 2023 are persistent positive outliers.</p>
+
+  <h3>Henry Hub is a mismeasured fuel cost</h3>
+  <p>Henry Hub is a Louisiana benchmark; ERCOT's gas fleet buys at Texas points. In 2024, Waha spot in West Texas traded <strong>below zero on 42% of trading days</strong> as Permian associated-gas production outran pipeline takeaway. This is classical measurement error, which attenuates the estimated gas elasticity toward zero — making the 0.77–0.87 estimates here a <em>lower</em> bound on true pass-through.</p>
+
+  <h3>Corroboration from ERCOT's own records</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Event</th><th>Published by ERCOT / regulators</th><th class="n">This dataset</th></tr></thead>
+    <tbody>
+      <tr><td>Aug 2019 all-time peak</td><td>74,531 MW (12 Aug); EEA declared 13 Aug with reserves below 2,300 MW; 8.6% planning reserve margin</td><td class="n">74,533 MW</td></tr>
+      <tr><td>Aug 2023 all-time peak</td><td>85,435 MW (10 Aug); ten new peak records that summer</td><td class="n">85,432 MW</td></tr>
+      <tr><td>Feb 2021 cap</td><td>$9,000/MWh held ~77 hours by PUCT order</td><td class="n">158 h above $1,000; max $8,999</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">Small discrepancies in the peak figures reflect EIA's UTC-stamped hourly demand series versus ERCOT's own local-time settlement data.</p>
+</section>
+
+<!-- ===================== FUNCTIONAL FORM ===================== -->
+<section id="form">
+  <h2><span class="num">Section 4</span>Functional form: the single most consequential change</h2>
+
+  <div class="tbl breakout"><table>
+    <caption>Model A in levels versus Model F in logs. Identical data, identical variables, one transformation. p-values in parentheses.</caption>
+    <thead><tr><th>Term</th><th class="n">Levels, full</th><th class="n">Levels, ex-Uri</th><th class="n">Levels, ≤200</th><th class="n">Logs, full</th><th class="n">Logs, ex-Uri</th><th class="n">Logs, ≤200</th></tr></thead>
+    <tbody>
+      <tr><td>Load</td><td class="n">0.00158 (0.51)</td><td class="n">0.00246 (1e−8)</td><td class="n">0.00154 (4e−10)</td><td class="n">2.013 (7e−7)</td><td class="n">2.096 (4e−13)</td><td class="n">1.765 (1e−12)</td></tr>
+      <tr><td>Capacity</td><td class="n">−0.00124 (0.21)</td><td class="n">−0.00062 (2e−4)</td><td class="n">−0.00044 (2e−6)</td><td class="n">−1.692 (2e−4)</td><td class="n">−1.439 (2e−6)</td><td class="n">−1.267 (5e−7)</td></tr>
+      <tr><td>Henry Hub</td><td class="n">20.65 (0.043)</td><td class="n">7.24 (3e−5)</td><td class="n">8.24 (1e−14)</td><td class="n">0.861 (7e−10)</td><td class="n">0.714 (2e−13)</td><td class="n">0.740 (&lt;1e−16)</td></tr>
+      <tr class="hl"><td>R²</td><td class="n">0.062</td><td class="n">0.428</td><td class="n">0.643</td><td class="n">0.482</td><td class="n">0.651</td><td class="n">0.706</td></tr>
+      <tr><td>n</td><td class="n">90</td><td class="n">89</td><td class="n">88</td><td class="n">90</td><td class="n">89</td><td class="n">88</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">Note the levels Henry Hub coefficient: $20.65, then $7.24, then $8.24. A coefficient that moves by a factor of three depending on one observation is not an estimate of anything. The log elasticities move from 0.861 to 0.714 to 0.740.</p>
+
+  <h3>Box-Cox rejects levels decisively</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Sample</th><th class="n">λ̂</th><th class="n">95% interval</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Full, 90 months</td><td class="n">−0.915</td><td class="n">[−1.175, −0.690]</td><td><span class="chip drop">λ = 1 excluded</span></td></tr>
+      <tr><td>ex-Feb-2021</td><td class="n">−0.725</td><td class="n">[−1.030, −0.450]</td><td><span class="chip drop">λ = 1 excluded</span></td></tr>
+      <tr><td>price ≤ 200</td><td class="n">−0.525</td><td class="n">[−0.880, −0.205]</td><td><span class="chip drop">λ = 1 excluded</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">λ = 0 (the log) also lies outside every interval, on the other side — the data want a transformation <em>more</em> concave than the log. I use logs anyway, because the coefficients are elasticities and a reciprocal transform is nearly uninterpretable. Stated honestly: <b>the log is a compromise, not the MLE. It is simply far closer to it than levels.</b></p>
+
+  <figure class="breakout">
+    {{FIG:fig14_residuals.png}}
+    <figcaption><b>Figure 4</b>Studentised residuals on a shared vertical scale. February 2021 remains an outlier in logs — no honest analysis would claim otherwise — but it goes from a singularity that defines the regression line to a large observation the model can accommodate.</figcaption>
+  </figure>
+
+  <h3>Out of sample, the difference is threefold</h3>
+  <div class="tbl"><table>
+    <caption>Expanding-window one-step-ahead forecasts, 54 forecasts beginning 2022-01. February 2021 is always in the training window. Log models retransformed with a Duan smearing factor so all errors are on the dollar scale.</caption>
+    <thead><tr><th>Model</th><th class="n">MAE</th><th class="n">RMSE</th><th class="n">Median AE</th><th class="n">MAPE</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Tightness, in logs</td><td class="n">$22.22</td><td class="n">$41.86</td><td class="n">$8.52</td><td class="n">41.5%</td></tr>
+      <tr><td>Log-log baseline</td><td class="n">$24.81</td><td class="n">$39.83</td><td class="n">$15.51</td><td class="n">56.0%</td></tr>
+      <tr><td>Log gas price alone</td><td class="n">$31.93</td><td class="n">$45.43</td><td class="n">$20.74</td><td class="n">78.0%</td></tr>
+      <tr><td>Firm headroom, in logs</td><td class="n">$35.96</td><td class="n">$48.39</td><td class="n">$29.44</td><td class="n">84.6%</td></tr>
+      <tr><td>Gas price alone, levels</td><td class="n">$56.72</td><td class="n">$92.06</td><td class="n">$25.09</td><td class="n">124.5%</td></tr>
+      <tr><td>Levels baseline (prior)</td><td class="n">$71.47</td><td class="n">$118.65</td><td class="n">$30.93</td><td class="n">172.3%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">Independent confirmation, on data the models never saw, that the specification change is a genuine improvement and not in-sample overfitting. No forecast error exceeded $500/MWh for any model.</p>
+
+  <figure class="breakout">
+    {{FIG:fig07_gas_vs_price.png}}
+    <figcaption><b>Figure 5</b>Gas price against power price on log axes. Most months sit close to a constant heat rate; the months above the green locus are the scarcity months. The median implied heat rate across all 90 months is 10.0 MMBtu/MWh.</figcaption>
+  </figure>
+</section>
+
+<!-- ===================== TIGHTNESS ===================== -->
+<section id="tightness">
+  <h2><span class="num">Section 5</span>The capacity measure that works</h2>
+  <p class="sec-intro">Three tightness measures were constructed. Their economic content differs materially, and only one escapes the trend problem.</p>
+
+  <div class="twocol">
+    <div>
+      <h3>Peak ÷ nameplate capacity</h3>
+      <p>The share of the nameplate fleet needed at the monthly system peak. Rising values mean less headroom and a position further up the supply stack. <em>Weakness:</em> it treats 1 MW of solar as 1 MW of gas. Over this sample it <em>falls</em> from 0.555 to 0.427 — implying the grid got dramatically more comfortable. Anyone who followed ERCOT over that period knows it did not.</p>
+    </div>
+    <div>
+      <h3>Firm headroom</h3>
+      <p>(coal + gas + nuclear) − peak load. Headroom against <em>dispatchable</em> capacity only: the closest object in this dataset to a physical reserve margin, and the only supply-side variable that is not a disguised time trend (correlation with <i>t</i> = −0.41, versus +0.98 for total capacity).</p>
+    </div>
+  </div>
+
+  <figure class="breakout">
+    {{FIG:fig05_firm_headroom.png}}
+    <figcaption><b>Figure 6</b>The single most important chart in this study. Nameplate capacity climbs steadily away from peak load while the dispatchable fleet sits flat and the peak rises toward it. The gap between the green and orange lines is <code>firm_slack_mw</code>.</figcaption>
+  </figure>
+
+  <div class="tbl"><table>
+    <caption>The six tightest months in the sample. The two tightest produced prices of $263 and $35 — which is the correct economics, not a defect in the variable. Firm headroom describes the <i>risk</i> of scarcity; whether it materialises depends on weather, outages and the actual output of the 90 GW of wind, solar and storage the measure deliberately ignores.</caption>
+    <thead><tr><th>Month</th><th class="n">Peak load</th><th class="n">Dispatchable</th><th class="n">Firm headroom</th><th class="n">Mean price</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>2023-08</td><td class="n">85,432</td><td class="n">85,683</td><td class="n">251 MW</td><td class="n">$263.45</td></tr>
+      <tr><td>2024-08</td><td class="n">85,544</td><td class="n">86,380</td><td class="n">836 MW</td><td class="n">$34.79</td></tr>
+      <tr><td>2023-09</td><td class="n">84,185</td><td class="n">85,683</td><td class="n">1,498 MW</td><td class="n">$68.84</td></tr>
+      <tr><td>2025-08</td><td class="n">83,597</td><td class="n">85,820</td><td class="n">2,223 MW</td><td class="n">$38.47</td></tr>
+      <tr><td>2023-07</td><td class="n">83,046</td><td class="n">85,683</td><td class="n">2,637 MW</td><td class="n">$56.31</td></tr>
+      <tr><td>2026-06</td><td class="n">82,591</td><td class="n">86,129</td><td class="n">3,538 MW</td><td class="n">$28.98</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tbl"><table>
+    <caption>Log-price tightness specifications. Two regressors, full sample, nothing deleted. The firm-headroom coefficient's stability across all three samples is the strongest sign in this study that the relationship is real rather than an artefact of one month.</caption>
+    <thead><tr><th>Model</th><th>Sample</th><th class="n">Tightness coef.</th><th class="n">ln(HH)</th><th class="n">R²</th><th class="n">Adj R²</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>ln p ~ peak/cap + ln HH</td><td>Full (90)</td><td class="n">3.607 (3e−7)</td><td class="n">0.868</td><td class="n">0.485</td><td class="n">0.473</td></tr>
+      <tr><td></td><td>ex-Uri (89)</td><td class="n">3.092 (6e−9)</td><td class="n">0.753</td><td class="n">0.563</td><td class="n">0.553</td></tr>
+      <tr><td></td><td>≤200 (88)</td><td class="n">2.672 (1e−9)</td><td class="n">0.772</td><td class="n">0.649</td><td class="n">0.641</td></tr>
+      <tr class="hl"><td>ln p ~ firm headroom + ln HH</td><td>Full (90)</td><td class="n">−0.0238 (3e−5)</td><td class="n">0.773</td><td class="n">0.429</td><td class="n">0.416</td></tr>
+      <tr><td></td><td>ex-Uri (89)</td><td class="n">−0.0233 (3e−8)</td><td class="n">0.652</td><td class="n">0.545</td><td class="n">0.534</td></tr>
+      <tr><td></td><td>≤200 (88)</td><td class="n">−0.0192 (7e−8)</td><td class="n">0.687</td><td class="n">0.616</td><td class="n">0.607</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure class="breakout">
+    {{FIG:fig10_price_vs_firmslack.png}}
+    <figcaption><b>Figure 7</b>Every month with a monthly mean above $100/MWh sits at low firm headroom, high gas price, or both.</figcaption>
+  </figure>
+
+  <h3>Renewable penetration: the sign is not identified</h3>
+  <div class="tbl"><table>
+    <caption>The VRE-share coefficient across four conditioning sets, price ≤ 200 sample. Its VIF against a time trend is 83.</caption>
+    <thead><tr><th>Conditioning set</th><th class="n">VRE-share coef.</th><th class="n">p</th><th class="n">VIF</th></tr></thead>
+    <tbody>
+      <tr><td>ln load + ln HH</td><td class="n">−2.876</td><td class="n">6e−6</td><td class="n">1.56</td></tr>
+      <tr><td>+ storage share</td><td class="n">−0.767</td><td class="n">0.421</td><td class="n">4.32</td></tr>
+      <tr><td>+ linear trend</td><td class="n">+4.317</td><td class="n">0.316</td><td class="n">83.1</td></tr>
+      <tr><td>tightness instead of load + capacity</td><td class="n">+1.702</td><td class="n">0.003</td><td class="n">—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">The merit-order effect is well established in the literature. It is simply not identified <em>here</em>, because capacity share is a poor proxy for an effect that operates through <em>output</em>.</p>
+
+  <div class="callout">
+    <h4>One unambiguous piece of renewable evidence, obtained by counting rather than regression</h4>
+    <p>Negative-price hours at HB_NORTH in the Day-Ahead market were <strong>zero in 2019–2023, six in all of 2024, and 63 in the first six months of 2026</strong>.</p>
+  </div>
+
+  <figure class="breakout">
+    {{FIG:fig11_penetration.png}}
+    <figcaption><b>Figure 8</b>Capacity shares, not generation shares. Each of these series has an R² above 0.90 against a linear time trend, which is exactly why their coefficients cannot be interpreted.</figcaption>
+  </figure>
+
+  <h3>Interactions: three tested on economic grounds, none supported</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Interaction</th><th>Hypothesis</th><th class="n">ex-Uri</th><th class="n">≤200</th></tr></thead>
+    <tbody>
+      <tr><td>Tightness × gas</td><td>Tight months put an inefficient peaker on the margin, so gas passes through at a higher heat rate</td><td class="n">−0.204 (0.864)</td><td class="n">+0.033 (0.973)</td></tr>
+      <tr><td>Load × gas</td><td>The same idea in load space</td><td class="n">−0.252 (0.701)</td><td class="n">−0.021 (0.970)</td></tr>
+      <tr><td>Tightness × VRE share</td><td>A larger VRE fleet blunts the price response to a tight month</td><td class="n">+3.558 (0.674)</td><td class="n">−3.188 (0.649)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">All three point estimates are small relative to their standard errors and flip sign across samples. The multiplicative structure of the log model already captures whatever interaction exists. <b>No interaction terms are recommended for Stage 1.</b></p>
+</section>
+
+<!-- ===================== SCARCITY ===================== -->
+<section id="scarcity">
+  <h2><span class="num">Section 6</span>The extreme months are not bad data</h2>
+  <p class="sec-intro">Recomputing the hourly price distribution from the raw ERCOT workbooks settles the question definitively.</p>
+
+  <div class="tbl breakout"><table>
+    <caption>In every flagged month the median hour is ordinary. The monthly mean is a scarcity-rent counter driven by a handful of hours. That is a statement about the <i>aggregation</i>, not about data quality.</caption>
+    <thead><tr><th>Month</th><th class="n">Monthly mean</th><th class="n">Monthly median</th><th class="n">Max hour</th><th class="n">h &gt; $100</th><th class="n">h &gt; $500</th><th class="n">h &gt; $1,000</th><th class="n">Top 1% of hours as share of month</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>2021-02</td><td class="n">$1,485.49</td><td class="n">$25.19</td><td class="n">$8,998.99</td><td class="n">194</td><td class="n">163</td><td class="n">158</td><td class="n">6.3%</td></tr>
+      <tr class="hl"><td>2023-08</td><td class="n">$263.45</td><td class="n">$30.25</td><td class="n">$4,200.00</td><td class="n">223</td><td class="n">88</td><td class="n">54</td><td class="n">13.8%</td></tr>
+      <tr class="hl"><td>2019-08</td><td class="n">$126.52</td><td class="n">$20.02</td><td class="n">$3,500.92</td><td class="n">118</td><td class="n">39</td><td class="n">25</td><td class="n">22.8%</td></tr>
+      <tr><td>2022-07</td><td class="n">$122.41</td><td class="n">$64.80</td><td class="n">$2,100.11</td><td class="n">219</td><td class="n">26</td><td class="n">6</td><td class="n">12.0%</td></tr>
+      <tr><td>2022-08</td><td class="n">$100.77</td><td class="n">$78.37</td><td class="n">$809.23</td><td class="n">228</td><td class="n">5</td><td class="n">0</td><td class="n">5.4%</td></tr>
+      <tr><td>2026-01</td><td class="n">$80.27</td><td class="n">$26.15</td><td class="n">$1,899.19</td><td class="n">93</td><td class="n">19</td><td class="n">14</td><td class="n">18.9%</td></tr>
+      <tr><td>2019-09</td><td class="n">$79.92</td><td class="n">$21.03</td><td class="n">$5,010.22</td><td class="n">50</td><td class="n">16</td><td class="n">10</td><td class="n">43.2%</td></tr>
+      <tr><td>2023-06</td><td class="n">$70.64</td><td class="n">$23.13</td><td class="n">$2,491.96</td><td class="n">57</td><td class="n">17</td><td class="n">8</td><td class="n">27.3%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">In September 2019 the top 1% of hours — seven hours — accounted for 43% of the entire month's price sum. The mean-to-median ratio separates the cases perfectly: 59.0 for Feb 2021, 8.7 for Aug 2023, 6.3 for Aug 2019, but only 1.29 for Aug 2022.</p>
+
+  <h3>Influence collapses under the log transform</h3>
+  <div class="tbl breakout"><table>
+    <caption>Studentised residuals and Cook's distance by specification, full sample.</caption>
+    <thead><tr><th>Month</th><th class="n">Levels <i>t</i></th><th class="n">Levels Cook</th><th class="n">Log-log <i>t</i></th><th class="n">Log-log Cook</th><th class="n">Tightness <i>t</i></th><th class="n">Firm headroom <i>t</i></th></tr></thead>
+    <tbody>
+      <tr><td>2019-08</td><td class="n">0.36</td><td class="n">0.003</td><td class="n">2.13</td><td class="n">0.096</td><td class="n">2.18</td><td class="n">2.88</td></tr>
+      <tr class="hl"><td>2021-02</td><td class="n">56.27</td><td class="n">0.899</td><td class="n">10.89</td><td class="n">0.621</td><td class="n">8.81</td><td class="n">9.38</td></tr>
+      <tr><td>2022-05</td><td class="n">−0.58</td><td class="n">0.011</td><td class="n">−0.39</td><td class="n">0.003</td><td class="n">−0.39</td><td class="n">−0.06</td></tr>
+      <tr><td>2022-07</td><td class="n">−0.26</td><td class="n">0.002</td><td class="n">0.01</td><td class="n">0.000</td><td class="n">0.32</td><td class="n">0.59</td></tr>
+      <tr><td>2022-08</td><td class="n">−0.60</td><td class="n">0.017</td><td class="n">−0.49</td><td class="n">0.007</td><td class="n">−0.39</td><td class="n">−0.04</td></tr>
+      <tr class="hl"><td>2023-08</td><td class="n">1.37</td><td class="n">0.049</td><td class="n">3.64</td><td class="n">0.243</td><td class="n">4.17</td><td class="n">3.91</td></tr>
+      <tr><td>2026-01</td><td class="n">−0.19</td><td class="n">0.001</td><td class="n">0.59</td><td class="n">0.009</td><td class="n">0.57</td><td class="n">−0.09</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">The 2022 summer months are not outliers in any specification — they are high-<i>leverage</i> but well-fitted. August 2019 and August 2023 become <i>more</i> visible in logs, not less, because they are genuine scarcity events that load, capacity and gas price do not explain.</p>
+
+  <h3>The $200 threshold was doing too much work</h3>
+  <div class="tbl breakout"><table>
+    <caption>Coefficient sensitivity to the exclusion threshold. The levels coefficient on load moves by a factor of 3.5 and on gas by a factor of 3.1. The log gas elasticity moves by 25%.</caption>
+    <thead><tr><th class="n">Threshold</th><th class="n">n</th><th class="n">Levels: load</th><th class="n">capacity</th><th class="n">Henry Hub</th><th class="n">R²</th><th class="n">Logs: load</th><th class="n">capacity</th><th class="n">ln HH</th><th class="n">R²</th></tr></thead>
+    <tbody>
+      <tr><td class="n">≤ 60</td><td class="n">77</td><td class="n">0.000693</td><td class="n">−0.000155</td><td class="n">6.70</td><td class="n">0.706</td><td class="n">1.085</td><td class="n">−0.648</td><td class="n">0.690</td><td class="n">0.698</td></tr>
+      <tr><td class="n">≤ 80</td><td class="n">83</td><td class="n">0.001084</td><td class="n">−0.000279</td><td class="n">7.03</td><td class="n">0.616</td><td class="n">1.480</td><td class="n">−0.988</td><td class="n">0.702</td><td class="n">0.661</td></tr>
+      <tr><td class="n">≤ 100</td><td class="n">85</td><td class="n">0.001076</td><td class="n">−0.000265</td><td class="n">7.70</td><td class="n">0.679</td><td class="n">1.475</td><td class="n">−0.954</td><td class="n">0.737</td><td class="n">0.698</td></tr>
+      <tr class="hl"><td class="n">≤ 200</td><td class="n">88</td><td class="n">0.001542</td><td class="n">−0.000438</td><td class="n">8.24</td><td class="n">0.643</td><td class="n">1.765</td><td class="n">−1.267</td><td class="n">0.740</td><td class="n">0.706</td></tr>
+      <tr><td class="n">≤ 500</td><td class="n">89</td><td class="n">0.002459</td><td class="n">−0.000617</td><td class="n">7.24</td><td class="n">0.428</td><td class="n">2.096</td><td class="n">−1.439</td><td class="n">0.714</td><td class="n">0.651</td></tr>
+      <tr><td class="n">none</td><td class="n">90</td><td class="n">0.001581</td><td class="n">−0.001240</td><td class="n">20.65</td><td class="n">0.062</td><td class="n">2.013</td><td class="n">−1.692</td><td class="n">0.861</td><td class="n">0.482</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap"><b>Was $200 defensible?</b> Not really. It is not the offer cap ($9,000, then $5,000), not an ORDC parameter, not a scarcity threshold. It excludes 2023-08 while including 2022-07 and 2022-08, which by every economic criterion belong in different categories from one another. A threshold based on hours above $500/MWh sorts the months correctly; a threshold on the monthly mean does not.</p>
+
+  <h3>Winsorisation is not the answer either</h3>
+  <p>Capping the dependent variable at the 95th percentile produces significant coefficients and R² = 0.669 — by <em>changing the dependent variable</em>, replacing $1,485 with $91.65. The resulting coefficients then describe a counterfactual market where scarcity pricing has been legislated away. For a study whose entire eventual purpose is scarcity, that is self-defeating.</p>
+
+  <figure class="breakout">
+    {{FIG:fig13_scarcity_hours.png}}
+    <figcaption><b>Figure 9</b>Hours per month above $500/MWh, counted from the raw hourly file. Four months — Aug 2019, Feb 2021, Jul 2022, Aug 2023 — contain 316 of the 460 such hours in the entire sample.</figcaption>
+  </figure>
+</section>
+
+<!-- ===================== DECOMPOSITION ===================== -->
+<section id="decomp">
+  <h2><span class="num">Section 7</span>Decomposing the monthly mean</h2>
+  <p class="sec-intro">If the monthly mean is (ordinary price) + (scarcity rent), model the two separately. Both are recoverable from the same raw ERCOT file that produced <code>avg_dam_price</code> — this introduces no new data source, only a different aggregation.</p>
+
+  <figure class="breakout">
+    {{FIG:fig12_mean_vs_median.png}}
+    <figcaption><b>Figure 10</b>The median hour accounts for a median of 81.9% of the monthly mean across the sample. Scarcity rent exceeds half the monthly mean in 10 of 90 months, and February 2021 alone accounts for 55.7% of all scarcity rent in the sample.</figcaption>
+  </figure>
+
+  <div class="tbl breakout"><table>
+    <caption>The same two regressors, three dependent variables, full 90-month sample. This is the sharpest economic result in the study.</caption>
+    <thead><tr><th>Dependent variable</th><th class="n">Tightness (peak/cap)</th><th class="n">ln(Henry Hub)</th><th class="n">R²</th><th class="n">Firm headroom /GW</th><th class="n">ln(Henry Hub)</th><th class="n">R²</th></tr></thead>
+    <tbody>
+      <tr><td>log(monthly <b>mean</b>)</td><td class="n">3.607 (3e−7)</td><td class="n">0.868</td><td class="n">0.485</td><td class="n">−0.0238 (3e−5)</td><td class="n">0.773</td><td class="n">0.429</td></tr>
+      <tr class="hl"><td>log(monthly <b>median</b>)</td><td class="n">0.819 (4e−5)</td><td class="n">0.789 (t=22.3)</td><td class="n">0.856</td><td class="n">−0.0059 (2e−4)</td><td class="n">0.765</td><td class="n">0.850</td></tr>
+      <tr><td>log(<b>scarcity premium</b>)</td><td class="n">2.788 (1e−4)</td><td class="n">0.079 (p=0.53)</td><td class="n">0.164</td><td class="n">−0.0179 (2e−3)</td><td class="n">0.008 (p=0.95)</td><td class="n">0.109</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="twocol">
+    <div>
+      <h3>Gas explains the ordinary market</h3>
+      <p>Elasticity 0.789 with a t-statistic of 22.3 on the median price. On the scarcity premium it is 0.079 with p = 0.53, and 0.008 with p = 0.95. This is the correct economics of scarcity pricing: when the ORDC adder or the offer cap is setting the price, the marginal unit's fuel cost is irrelevant.</p>
+    </div>
+    <div>
+      <h3>Tightness explains scarcity</h3>
+      <p>The tightness coefficient is 3.4× larger on the scarcity premium than on the median price; the firm-headroom coefficient is 3.0× larger. And most of scarcity remains unexplained: R² of 0.11–0.16. Roughly 85% of the variation in when and how hard ERCOT prices spike is driven by weather, forced outages, congestion and real-time renewable output — none of which this dataset contains.</p>
+    </div>
+  </div>
+
+  <figure class="breakout">
+    {{FIG:fig16_median_fit.png}}
+    <figcaption><b>Figure 11</b>Two regressors, no exclusions, R² = 0.856. Compare with the mean-price fit below: the fundamentals in this dataset price the normal market well and the tail poorly.</figcaption>
+  </figure>
+
+  <figure class="breakout">
+    {{FIG:fig15_fitted_actual.png}}
+    <figcaption><b>Figure 12</b>The mean-price model tracks the level and direction of the scarcity months but not their magnitude.</figcaption>
+  </figure>
+
+  <h3>A count model for scarcity hours</h3>
+  <p>The quantity a queue-attrition study ultimately cares about is not the price level but how often the market runs out of headroom. Negative-binomial regression of hours above $500/MWh per month:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Term</th><th class="n">Coefficient</th><th class="n">Incidence-rate ratio</th><th class="n">p</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Firm headroom (per GW)</td><td class="n">−0.1009</td><td class="n">0.904</td><td class="n">0.010</td></tr>
+      <tr><td>ln(Henry Hub)</td><td class="n">+1.7637</td><td class="n">5.834</td><td class="n">0.008</td></tr>
+      <tr><td>Peak / capacity</td><td class="n">+17.822</td><td class="n">—</td><td class="n">0.0002</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap"><b>Each additional gigawatt of dispatchable headroom is associated with about 10% fewer hours above $500/MWh.</b> For hours above $100/MWh the equivalent figure is 4.7% (p = 0.003). These are the coefficients Stage 2 should be trying to move.</p>
+
+  <p><em>Diagnostic caveat:</em> the median-price models have strong residual serial correlation (DW = 1.02, Breusch-Godfrey p &lt; 10⁻⁵) — the median hourly price is a smooth, persistent series and a static regression leaves autocorrelated residuals. Newey-West errors leave both coefficients overwhelmingly significant. The point estimates are trustworthy; the model is not the final word on the dynamics.</p>
+</section>
+
+<!-- ===================== DIAGNOSTICS ===================== -->
+<section id="diag">
+  <h2><span class="num">Section 8</span>Statistical diagnostics</h2>
+
+  <div class="tbl breakout"><table>
+    <caption>Diagnostic battery. p-values; the null hypothesis is stated in each header. Values below 0.05 are the problematic ones for BP, BG and RESET.</caption>
+    <thead><tr><th>Model</th><th class="n">n</th><th class="n">Max VIF</th><th class="n">BP (homosk.)</th><th class="n">BG(2) (no AR)</th><th class="n">DW</th><th class="n">RESET (form OK)</th><th class="n">Max Cook</th></tr></thead>
+    <tbody>
+      <tr><td>Levels, full</td><td class="n">90</td><td class="n">1.45</td><td class="n">0.413</td><td class="n">0.997</td><td class="n">1.99</td><td class="n">0.136</td><td class="n">0.90</td></tr>
+      <tr><td>Levels, ≤200 <span class="chip drop">prior preferred</span></td><td class="n">88</td><td class="n">1.48</td><td class="n">0.004</td><td class="n">0.028</td><td class="n">1.45</td><td class="n">0.207</td><td class="n">0.77</td></tr>
+      <tr><td>Log-log, full</td><td class="n">90</td><td class="n">1.52</td><td class="n">0.371</td><td class="n">0.533</td><td class="n">1.78</td><td class="n">0.074</td><td class="n">0.62</td></tr>
+      <tr class="hl"><td>Tightness, full <span class="chip keep">primary</span></td><td class="n">90</td><td class="n">1.00</td><td class="n">0.064</td><td class="n">0.252</td><td class="n">1.66</td><td class="n">0.172</td><td class="n">0.67</td></tr>
+      <tr class="hl"><td>Firm headroom, full <span class="chip keep">secondary</span></td><td class="n">90</td><td class="n">1.03</td><td class="n">0.323</td><td class="n">0.127</td><td class="n">1.59</td><td class="n">0.651</td><td class="n">0.49</td></tr>
+      <tr><td>Shares, ≤200</td><td class="n">88</td><td class="n">4.32</td><td class="n">0.002</td><td class="n">0.048</td><td class="n">1.51</td><td class="n">0.368</td><td class="n">0.53</td></tr>
+      <tr><td>Dynamic (lags), full</td><td class="n">89</td><td class="n">5.90</td><td class="n">0.026</td><td class="n">0.542</td><td class="n">1.89</td><td class="n">0.015</td><td class="n">1.12</td></tr>
+      <tr><td>First difference (prior)</td><td class="n">85</td><td class="n">1.33</td><td class="n">0.990</td><td class="n">0.024</td><td class="n">2.36</td><td class="n">0.128</td><td class="n">1.44</td></tr>
+      <tr><td>Log first difference</td><td class="n">85</td><td class="n">1.33</td><td class="n">0.998</td><td class="n">0.060</td><td class="n">2.30</td><td class="n">0.014</td><td class="n">0.99</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="twocol">
+    <div>
+      <h3>Heteroskedasticity lives entirely in the tail</h3>
+      <p>Residual standard deviation by tercile of fitted value is 4.90 / 7.17 / 20.74 for the prior model and 0.169 / 0.407 / 0.740 for the firm-headroom model. HC3 errors inflate the prior model's load and capacity standard errors by 73% and 69%; the Henry Hub error inflates by only 12%. Its published t-statistics overstate precision materially.</p>
+    </div>
+    <div>
+      <h3>RESET is the deciding test</h3>
+      <p>The firm-headroom model in logs is the only specification RESET is entirely comfortable with (p = 0.65). The log first-difference model (p = 0.014) and the dynamic model (p = 0.015) both fail it.</p>
+      <h3>Normality is rejected everywhere</h3>
+      <p>This biases no coefficient; it invalidates exact small-sample t and F distributions. With n = 90 the CLT gives approximate validity — except when one observation carries most of the residual mass, which is exactly the levels model's condition: February 2021 alone contributes <strong>93%</strong> of its residual sum of squares.</p>
+    </div>
+  </div>
+
+  <h3>Residuals are stationary, so the levels regressions are probably not spurious</h3>
+  <p>Total capacity and the VRE share fail every stationarity test in levels <em>and</em> in trend — they are I(1) with drift, or close enough. Price is stationary. Regressing a stationary variable on an I(1) variable is the textbook spurious-regression setup. The saving grace is that model residuals are stationary in every specification (ADF p = 0.010–0.020), which is consistent with a cointegrating relationship. With n = 90 these tests have low power; read this as "not obviously spurious" rather than "demonstrably cointegrated."</p>
+</section>
+
+<!-- ===================== ROBUSTNESS ===================== -->
+<section id="robust">
+  <h2><span class="num">Section 9</span>Robustness</h2>
+
+  <h3>The gas elasticity is immune to downweighting the extreme months; the tightness effect is not</h3>
+  <div class="tbl"><table>
+    <caption>OLS versus an MM-estimator that downweights outliers. In every specification the MM estimator downweights 2019-08, 2019-09, 2021-02, 2023-06 through 2023-09 and 2024-05 — precisely the scarcity months.</caption>
+    <thead><tr><th>Model</th><th>Term</th><th class="n">OLS</th><th class="n">MM-robust</th><th class="n">Change</th></tr></thead>
+    <tbody>
+      <tr><td>Levels, full</td><td>Load</td><td class="n">0.001581</td><td class="n">0.000609</td><td class="n">−62%</td></tr>
+      <tr><td>Levels, full</td><td>Henry Hub</td><td class="n">20.649</td><td class="n">8.104</td><td class="n">−61%</td></tr>
+      <tr><td>Log-log, full</td><td>ln load</td><td class="n">2.013</td><td class="n">1.074</td><td class="n">−47%</td></tr>
+      <tr class="hl"><td>Log-log, full</td><td>ln Henry Hub</td><td class="n">0.861</td><td class="n">0.819</td><td class="n">−5%</td></tr>
+      <tr><td>Tightness, full</td><td>peak / capacity</td><td class="n">3.607</td><td class="n">1.477</td><td class="n">−59%</td></tr>
+      <tr class="hl"><td>Tightness, full</td><td>ln Henry Hub</td><td class="n">0.868</td><td class="n">0.848</td><td class="n">−2%</td></tr>
+      <tr><td>Firm headroom, full</td><td>headroom / GW</td><td class="n">−0.0238</td><td class="n">−0.0125</td><td class="n">−48%</td></tr>
+      <tr class="hl"><td>Firm headroom, full</td><td>ln Henry Hub</td><td class="n">0.773</td><td class="n">0.795</td><td class="n">+3%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">The interpretation is <em>not</em> that the tightness effect is fragile. It is that the tightness effect on the monthly <em>mean</em> operates through the scarcity tail, which robust regression is designed to discard. For a study about resource adequacy, discarding the tail discards the phenomenon — which is why Section 7 splits the components instead.</p>
+
+  <figure class="breakout">
+    {{FIG:fig18_quantile.png}}
+    <figcaption><b>Figure 13</b>Quantile regression on the full 90-month sample. The gas elasticity is flat: 0.86 / 0.91 / 0.87 / 0.67 / 0.69 from the 10th to the 90th percentile. The tightness elasticity triples: 1.70 / 1.50 / 1.67 / 2.77 / 5.01. This is the convexity of the supply stack, measured directly — and a warning that the OLS tightness coefficient of 3.61 describes no particular month.</figcaption>
+  </figure>
+</section>
+
+<!-- ===================== BREAKS ===================== -->
+<section id="breaks">
+  <h2><span class="num">Section 10</span>Regimes and structural breaks</h2>
+
+  <div class="tbl"><table>
+    <caption>Chow tests at economically motivated dates, p-values. On the full sample every test finds Uri, which is uninformative. Excluding February 2021 changes the picture.</caption>
+    <thead><tr><th>Break date</th><th>Rationale</th><th class="n">Tightness, full</th><th class="n">Tightness, ex-Uri</th><th class="n">Firm headroom, ex-Uri</th></tr></thead>
+    <tbody>
+      <tr><td>2021-03</td><td>Post-Uri reform package</td><td class="n">1.3e−6</td><td class="n">0.005</td><td class="n">0.514</td></tr>
+      <tr><td>2022-01</td><td>Offer cap cut to $5,000/MWh</td><td class="n">0.005</td><td class="n">0.0006</td><td class="n">0.728</td></tr>
+      <tr><td>2023-01</td><td>Solar + storage build-out</td><td class="n">0.032</td><td class="n">0.0002</td><td class="n">0.090</td></tr>
+      <tr class="hl"><td>2024-01</td><td>Large-load / data-centre era</td><td class="n">0.517</td><td class="n">0.480</td><td class="n">5.6e−5</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">Unknown-breakpoint supF tests locate a break at 2023-02 for the tightness model and 2024-05 for the log-log and firm-headroom models once Uri is excluded. OLS-CUSUM rejects parameter stability for both preferred specifications (p = 0.005, p = 0.003).</p>
+
+  <div class="callout">
+    <h4>A level shift, not a slope change</h4>
+    <p>A post-March-2021 dummy is <strong>+0.335 (p = 0.0004)</strong> — roughly a 40% higher price level conditional on tightness and gas. Interactions with tightness and gas are both insignificant (p = 0.78, p = 0.48). The post-Uri change in ERCOT raised the baseline cost of serving load without changing the shape of the supply curve.</p>
+  </div>
+
+  <h3>The gas elasticity has drifted; the tightness coefficient has not</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Regime</th><th class="n">n</th><th class="n">Peak/cap coef.</th><th class="n">ln HH (tightness model)</th><th class="n">Firm headroom /GW</th><th class="n">ln HH (headroom model)</th></tr></thead>
+    <tbody>
+      <tr><td>2019–2020, pre-Uri</td><td class="n">24</td><td class="n">3.98</td><td class="n">0.883</td><td class="n">−0.0345</td><td class="n">1.014</td></tr>
+      <tr><td>2021–2022, post-Uri high gas</td><td class="n">24</td><td class="n">3.71</td><td class="n">0.971</td><td class="n">−0.0226</td><td class="n">0.902</td></tr>
+      <tr><td>2023–2026, build-out era</td><td class="n">42</td><td class="n">4.83</td><td class="n">0.642</td><td class="n">−0.0282</td><td class="n">0.316</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">Rolling 36-month windows confirm it: the firm-headroom model's gas elasticity drifts from 1.31 to 0.21. Three plausible explanations this dataset cannot separate — rising renewable penetration putting gas on the margin in fewer hours; growing Waha–Henry Hub basis divergence making Henry Hub a worse proxy; battery arbitrage flattening the intraday shape. All three predict the same drift.</p>
+
+  <figure class="breakout">
+    {{FIG:fig17_rolling.png}}
+    <figcaption><b>Figure 14</b>Rolling 36-month coefficients. Windows containing February 2021 are not excluded.</figcaption>
+  </figure>
+</section>
+
+<!-- ===================== FIRST DIFFERENCES ===================== -->
+<section id="diff">
+  <h2><span class="num">Section 11</span>First differences: what survives</h2>
+  <p class="sec-intro">The corrected first-difference specification reproduces exactly: n = 85, R² = 0.4539, adjusted R² = 0.4043, all VIFs 1.02–1.33. Two of its findings are robust and three are not.</p>
+
+  <div class="tbl breakout"><table>
+    <thead><tr><th>Term</th><th class="n">Coefficient</th><th class="n">p (OLS)</th><th class="n">p (HC3)</th><th class="n">p (Newey-West)</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>d_load</td><td class="n">0.001952</td><td class="n">6.6e−7</td><td class="n">6.3e−5</td><td class="n">2.0e−4</td><td><span class="chip keep">Robust</span></td></tr>
+      <tr class="hl"><td>d_henry_hub</td><td class="n">9.142</td><td class="n">4.7e−5</td><td class="n">4.7e−5</td><td class="n">1.5e−5</td><td><span class="chip keep">Robust</span></td></tr>
+      <tr><td>d_gas_mw</td><td class="n">−0.02434</td><td class="n">0.047</td><td class="n">0.010</td><td class="n">0.014</td><td><span class="chip drop">Implausible magnitude</span></td></tr>
+      <tr><td>d_coal_mw</td><td class="n">+0.02532</td><td class="n">0.085</td><td class="n">0.604</td><td class="n">0.018</td><td><span class="chip drop">3 events, wrong sign</span></td></tr>
+      <tr><td>d_wind_mw</td><td class="n">−0.00496</td><td class="n">0.392</td><td class="n">0.451</td><td class="n">0.416</td><td><span class="chip drop">Jointly zero</span></td></tr>
+      <tr><td>d_solar_mw</td><td class="n">+0.00111</td><td class="n">0.836</td><td class="n">0.818</td><td class="n">0.745</td><td><span class="chip drop">Jointly zero</span></td></tr>
+      <tr><td>d_storage_mw</td><td class="n">−0.00525</td><td class="n">0.469</td><td class="n">0.323</td><td class="n">0.234</td><td><span class="chip drop">Jointly zero</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Why the gas-capacity coefficient does not make economic sense</h3>
+  <p>−0.02434 $/MWh per MW means that adding 1 GW of gas capacity in a single month would lower that month's average price by <strong>$24.3/MWh</strong> — roughly 80% of the median monthly price. One gigawatt is 1.5% of ERCOT's gas fleet. No supply curve is that steep.</p>
+  <p>The variation available to estimate it explains what is happening: the standard deviation of monthly gas-capacity changes is 151 MW and the maximum is 686 MW. The fitted contribution of <code>d_gas_mw</code> to <code>d_price</code> therefore has a standard deviation of $3.67/MWh against a <code>d_price</code> standard deviation of $29.2/MWh. It is fitting a handful of months where a gas addition coincided with a price fall.</p>
+  <p><code>d_coal_mw</code> is worse and more clearly diagnosable: coal capacity changes in exactly three months of the sample, the coefficient has the <em>wrong</em> sign, and its p-value moves from 0.085 under OLS to 0.604 under HC3 — the hallmark of a coefficient driven by one or two leverage points.</p>
+  <p>A nested F-test dropping the three renewable delta terms gives <strong>F = 0.372, p = 0.773</strong>. They contribute nothing, and the parsimonious version has a higher adjusted R² and lower AIC.</p>
+
+  <div class="callout sc">
+    <h4>Differencing throws away the identifying variation</h4>
+    <p>Total capacity is a near-monotone ratchet. Differencing leaves only month-to-month construction noise — 151 MW of gas, three coal events — which is not enough to estimate a supply-curve effect. The levels and log models, whatever their trend problems, have 67 GW of capacity variation to work with. <strong>First differences solve the collinearity problem by destroying the signal along with it.</strong></p>
+  </div>
+
+  <p>What the first-difference model <em>does</em> establish, robustly: a +1 GW month-over-month change in average load is worth <strong>$1.95/MWh</strong>, and in the log version of the same model the gas-price elasticity is <strong>1.017</strong> — essentially exactly one-for-one pass-through, which is what a competitive gas-marginal market should deliver.</p>
+</section>
+
+<!-- ===================== ECONOMIC ===================== -->
+<section id="econ">
+  <h2><span class="num">Section 12</span>Economic magnitudes</h2>
+  <p class="sec-intro">Evaluated at sample means — average load 49,038 MW, peak load 67,193 MW, nameplate 135,676 MW, Henry Hub $3.35/MMBtu, firm headroom 17,571 MW — and expressed at the sample <em>median</em> price of $29.74/MWh, since the sample mean of $55.05 is itself distorted by one month.</p>
+
+  <div class="tbl breakout"><table>
+    <thead><tr><th>Effect</th><th>Model</th><th class="n">% change</th><th class="n">$ at median price</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td><b>+$1/MMBtu Henry Hub</b> (from $3.35)</td><td>Log-log</td><td class="n">+25.2%</td><td class="n">+$7.50/MWh</td></tr>
+      <tr><td>+$1/MMBtu Henry Hub</td><td>Firm headroom</td><td class="n">+22.4%</td><td class="n">+$6.66/MWh</td></tr>
+      <tr><td>+$1/MMBtu Henry Hub — <i>median-hour price</i></td><td>Median model</td><td class="n">+22.1%</td><td class="n">+$5.74/MWh</td></tr>
+      <tr><td>+1,000 MW average load</td><td>Log-log</td><td class="n">+4.15%</td><td class="n">+$1.23/MWh</td></tr>
+      <tr><td>+1,000 MW peak load (capacity fixed)</td><td>Tightness</td><td class="n">+2.69%</td><td class="n">+$0.80/MWh</td></tr>
+      <tr><td>+1,000 MW nameplate capacity (peak fixed)</td><td>Tightness</td><td class="n">−3.13%</td><td class="n">−$0.93/MWh</td></tr>
+      <tr class="hl"><td><b>+1,000 MW dispatchable capacity</b></td><td>Firm headroom</td><td class="n">−2.35%</td><td class="n">−$0.70/MWh</td></tr>
+      <tr><td>+1,000 MW dispatchable — <i>median-hour price</i></td><td>Median model</td><td class="n">−0.59%</td><td class="n">−$0.15/MWh</td></tr>
+      <tr><td>+1,000 MW dispatchable — <i>scarcity premium</i></td><td>Premium model</td><td class="n">−1.78%</td><td class="n">—</td></tr>
+      <tr class="hl"><td><b>+1,000 MW dispatchable — <i>hours above $500/MWh</i></b></td><td>Negative binomial</td><td class="n">−9.6%</td><td class="n">—</td></tr>
+      <tr><td>+1 pp renewable capacity share</td><td>Shares</td><td class="n">−2.83%</td><td><span class="chip drop">Not identified</span></td></tr>
+      <tr><td>+1 pp storage capacity share</td><td>Shares</td><td class="n">−5.22%</td><td><span class="chip warn">Weakly identified</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="twocol">
+    <div>
+      <h3>The gas result</h3>
+      <p>An elasticity of 1.0 is what a market with a constant-heat-rate gas unit on the margin in every hour would produce, and the estimate cannot be distinguished from it (p = 0.26). For the <em>median-hour</em> price the elasticity is 0.789 and this <em>is</em> significantly below 1 (p = 4.9 × 10⁻⁸) — economically sensible, since in some ordinary hours the marginal unit is coal or wind at near-zero marginal cost.</p>
+    </div>
+    <div>
+      <h3>The capacity result</h3>
+      <p>A gigawatt of new dispatchable capacity is associated with about 2.4% lower monthly average prices, of which only ~0.6 points shows up in the ordinary price and ~1.8 in the scarcity premium. <strong>Firm capacity in ERCOT does not mainly earn its keep by shifting the everyday supply curve. It earns it by reducing the frequency of the hours when the curve goes vertical.</strong></p>
+    </div>
+  </div>
+
+  <div class="callout sc">
+    <h4>None of these are causal estimates</h4>
+    <p>The design is a 90-observation observational time series with no exogenous variation in capacity, no instrument, and a supply-side regressor 97% explained by calendar time. Every coefficient here is a conditional association that survives a wide battery of robustness checks — which is useful, and is not identification. The specific threat to a causal reading of the capacity coefficient is straightforward simultaneity: high expected prices induce capacity investment, which lowers prices. Nothing in Stage 1 addresses it.</p>
+  </div>
+</section>
+
+<!-- ===================== DEFENSIBLE ===================== -->
+<section id="defend">
+  <h2><span class="num">Section 13</span>Findings we can defend</h2>
+  <ol>
+    <li><strong>The dataset is internally sound.</strong> 90 complete consecutive months; capacity sums exactly; price verified to 4.5 × 10⁻¹³ against source; demand peaks match ERCOT's published all-time records to within 3 MW.</li>
+    <li><strong>Gas price is the dominant driver, at close to one-for-one pass-through.</strong> Elasticity 0.77–0.87, indistinguishable from 1.0 (p = 0.26); median implied heat rate 10.0 MMBtu/MWh; stable under HC3, Newey-West, MM-robust estimation and across every quantile.</li>
+    <li><strong>Demand tightness raises prices, and the effect is strongly convex.</strong> The tightness elasticity triples from the 10th to the 90th percentile (1.70 → 5.02).</li>
+    <li><strong>Firm headroom is a usable, non-spurious capacity measure; total nameplate is not.</strong> Coefficient stable across all three samples, robust to HC3 and Newey-West, moves 2.3% when February 2021 is dropped, best RESET p-value of any model.</li>
+    <li><strong>The extreme months are legitimate scarcity events, and deleting them was the wrong response.</strong> February 2021's median hour cleared at $25.19/MWh. In logs the same 90 observations give R² = 0.48 with no deletions.</li>
+    <li><strong>The levels specification is rejected by the data.</strong> Box-Cox λ̂ = −0.92, 95% CI [−1.18, −0.69]. The log model out-forecasts it threefold.</li>
+    <li><strong>Summer 2022 was a fuel-cost event, not a scarcity event, and the models capture it correctly.</strong></li>
+    <li><strong>The monthly mean conflates two economically distinct objects; separating them nearly doubles explanatory power.</strong> Median-hour price: R² = 0.856 with two regressors on the full sample.</li>
+    <li><strong>ERCOT experienced a post-Uri level shift, not a change in price formation.</strong> Dummy +0.335 (p = 0.0004); interactions insignificant.</li>
+    <li><strong>Negative Day-Ahead price hours have emerged.</strong> Zero in 2019–2023, six in 2024, 63 in the first half of 2026.</li>
+  </ol>
+</section>
+
+<!-- ===================== NOT CLAIMABLE ===================== -->
+<section id="nodefend">
+  <h2><span class="num">Section 14</span>Findings we should not claim</h2>
+  <ol>
+    <li><strong>That adding capacity causes lower prices.</strong> Total capacity is 97% explained by a time trend; adding a trend renders its coefficient insignificant (p = 0.227, VIF 31). Known competing drifts exist — the offer cap fell from $9,000 to $5,000/MWh in January 2022, and 17 GW of batteries arrived.</li>
+    <li><strong>Any sign for the renewable-penetration effect.</strong> The coefficient is −2.88, −0.77, +4.32 or +1.70 depending on the conditioning set, with a VIF of 83 against a trend.</li>
+    <li><strong>The storage result.</strong> −5.36 per percentage point (p = 0.007) is suggestive and consistent with external evidence, but storage share correlates 0.90 with time.</li>
+    <li><strong>The first-difference technology coefficients.</strong> <code>d_coal_mw</code> is three events with the wrong sign; <code>d_gas_mw</code> implies an impossible $24.3/MWh impact; the renewable deltas are jointly zero (p = 0.773).</li>
+    <li><strong>Any coefficient as causal.</strong> No exogenous variation, no instrument, n = 90, and an obvious simultaneity channel.</li>
+    <li><strong>That seasonality is statistically established.</strong> August is visibly the scarcity month, but month-of-year F-tests do not reject (p = 0.61 on price, 0.26 on log price) with 7–8 observations per month.</li>
+    <li><strong>That these relationships are structurally stable.</strong> OLS-CUSUM rejects stability for both preferred models; the gas elasticity has drifted from ~1.3 to ~0.4 in rolling windows.</li>
+    <li><strong>The scarcity-dummy model (R² = 0.757) as a result.</strong> The flag is derived from the price outcome being explained. It is a decomposition, not a prediction.</li>
+    <li><strong>That the log is the correct transformation.</strong> Far better than levels, but Box-Cox prefers something more concave still.</li>
+  </ol>
+</section>
+
+<!-- ===================== LIMITATIONS ===================== -->
+<section id="limits">
+  <h2><span class="num">Section 15</span>Limitations, ranked by materiality</h2>
+  <div class="tbl breakout"><table>
+    <thead><tr><th>Limitation</th><th class="n">Materiality</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Monthly aggregation</td><td class="n"><span class="chip drop">Severe</span></td><td>The binding constraint. The monthly mean conflates ordinary pricing with scarcity rent, and 55.7% of the sample's total scarcity rent sits in one month. Everything below is second-order.</td></tr>
+      <tr class="hl"><td>Installed capacity ≠ generation</td><td class="n"><span class="chip drop">Severe</span></td><td>Nameplate grew 61% while dispatchable capacity grew 2.7%. Treating 1 MW of solar as 1 MW of gas is what makes the tightness ratio <i>fall</i> over a period when ERCOT visibly tightened.</td></tr>
+      <tr><td>Henry Hub ≠ Texas gas</td><td class="n"><span class="chip warn">High</span></td><td>Waha traded below zero on 42% of 2024 trading days. Attenuates the gas elasticity toward zero, so 0.77–0.87 is a lower bound. Overturns nothing.</td></tr>
+      <tr><td>No weather</td><td class="n"><span class="chip warn">High</span></td><td>Directly explains the 84% of scarcity-premium variation left unexplained. The single largest omitted variable.</td></tr>
+      <tr><td>No generator outages</td><td class="n"><span class="chip warn">High</span></td><td>The difference between "tight and lucky" (Aug 2024, $34.79) and "tight and unlucky" (Aug 2023, $263.45) at nearly identical headroom.</td></tr>
+      <tr><td>DAM average ≠ hourly distribution</td><td class="n"><span class="chip warn">High</span></td><td>Partially addressed in Section 7 by recomputing the hourly distribution — which is why that section is the most informative in the report.</td></tr>
+      <tr><td>Capacity provenance undocumented</td><td class="n"><span class="chip warn">High</span></td><td>Not a statistical issue but a reproducibility failure. The supply side cannot currently be regenerated from the repository.</td></tr>
+      <tr><td>No reserve margin / ORDC adder</td><td class="n"><span class="chip note">Moderate</span></td><td><code>firm_slack_mw</code> is a crude proxy for a quantity ERCOT publishes properly.</td></tr>
+      <tr><td>No congestion; single hub</td><td class="n"><span class="chip note">Moderate</span></td><td>HB_NORTH is one hub in a market with material West-Texas congestion.</td></tr>
+      <tr><td>No curtailment or actual VRE output</td><td class="n"><span class="chip note">Moderate</span></td><td>The reason renewable penetration is unidentified: the merit-order effect operates through output, not capacity.</td></tr>
+      <tr><td>Administrative pricing in Feb 2021</td><td class="n"><span class="chip note">Moderate</span></td><td>A meaningful part of that month's mean was a PUCT order. A reason to model it as a regime, not to expect fundamentals to explain it.</td></tr>
+      <tr><td>Offer cap change, Jan 2022</td><td class="n"><span class="chip note">Moderate</span></td><td>An unobserved structural break sitting inside the sample.</td></tr>
+      <tr><td>n = 90</td><td class="n"><span class="chip note">Moderate</span></td><td>Enough for 2–4 regressors, not for the 7-regressor technology models, and it gives ADF, KPSS and Chow tests low power.</td></tr>
+      <tr><td>Simultaneity / endogeneity</td><td class="n"><span class="chip note">Moderate</span></td><td>High prices induce entry; entry lowers prices. Direction of bias unknown. The reason no causal claim is made.</td></tr>
+      <tr><td>Non-normal residuals</td><td class="n"><span class="chip keep">Low</span></td><td>Does not bias coefficients; handled with robust errors.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ===================== RECOMMENDED ===================== -->
+<section id="models">
+  <h2><span class="num">Section 16</span>Recommended models</h2>
+
+  <h3><span class="chip keep">Primary</span> ln(price) ~ peak load ÷ capacity + ln(Henry Hub)</h3>
+  <div class="tbl"><table>
+    <caption>Full 90-month sample, no exclusions, HC3 standard errors. R² = 0.485, adjusted 0.473, max VIF 1.00, BP p = 0.064, BG(2) p = 0.252, RESET p = 0.172, out-of-sample MAE $22.22.</caption>
+    <thead><tr><th>Term</th><th class="n">Coefficient</th><th class="n">HC3 SE</th><th class="n">p</th></tr></thead>
+    <tbody>
+      <tr><td>Intercept</td><td class="n">0.763</td><td class="n">0.453</td><td class="n">0.096</td></tr>
+      <tr><td>Peak load ÷ capacity</td><td class="n">3.607</td><td class="n">0.842</td><td class="n">4.7e−5</td></tr>
+      <tr><td>ln(Henry Hub)</td><td class="n">0.868</td><td class="n">0.138</td><td class="n">1.2e−8</td></tr>
+    </tbody>
+  </table></div>
+  <p>It uses every observation, has two regressors and no multicollinearity, both variables have unambiguous economic meaning, and it has the best out-of-sample accuracy of anything tested. <em>Its weakness, stated plainly:</em> the denominator is nameplate capacity, so it inherits the nameplate problem, and its coefficient is a blend across a strongly convex relationship.</p>
+
+  <h3><span class="chip keep">Secondary</span> ln(price) ~ firm headroom + ln(Henry Hub)</h3>
+  <div class="tbl"><table>
+    <caption>Firm headroom = (coal + gas + nuclear) − peak load, in GW. R² = 0.429, max VIF 1.03, BP p = 0.323, RESET p = 0.651 — the cleanest functional-form evidence of any model.</caption>
+    <thead><tr><th>Term</th><th class="n">Coefficient</th><th class="n">HC3 SE</th><th class="n">p</th></tr></thead>
+    <tbody>
+      <tr><td>Intercept</td><td class="n">3.092</td><td class="n">0.207</td><td class="n">9.2e−26</td></tr>
+      <tr class="hl"><td>Firm headroom (GW)</td><td class="n">−0.0238</td><td class="n">0.0052</td><td class="n">1.5e−5</td></tr>
+      <tr><td>ln(Henry Hub)</td><td class="n">0.773</td><td class="n">0.142</td><td class="n">4.5e−7</td></tr>
+    </tbody>
+  </table></div>
+  <p>Best diagnostics, most stable coefficient, smallest sensitivity to February 2021, and — decisively for the larger project — the only capacity measure here that is not collinear with time. Its coefficient is directly interpretable in the units Stage 2 will produce.</p>
+
+  <h3><span class="chip keep">Scarcity treatment</span> Do not delete. Do not winsorise. Decompose.</h3>
+  <p>Report three regressions on the full sample: the median-hour price (the ordinary market, R² = 0.856, with Newey-West errors); the scarcity premium (R² = 0.109 — report the low R² prominently, because it <em>is</em> the finding); and the negative-binomial count of hours above $500/MWh, which is the Stage 2 dependent variable. Report the monthly mean-price model alongside, with February 2021 flagged in every table as a partly administrative price rather than silently dropped.</p>
+
+  <h3><span class="chip drop">Retire</span></h3>
+  <ul>
+    <li>The full-sample <strong>levels</strong> model (R² = 0.062) — rejected by Box-Cox, superseded by the log form.</li>
+    <li>The <strong>price ≤ 200</strong> levels model — threshold not economically motivated, coefficients move 3× across thresholds, heteroskedastic and serially correlated, out-forecast threefold.</li>
+    <li>The <strong>technology-levels</strong> and <strong>capacity-share</strong> models — structurally unidentifiable, VIF up to 184, condition index 63. No respecification within these variables fixes it.</li>
+    <li>The <strong>first-difference technology terms</strong> — keep only <code>d_load</code> and <code>d_henry_hub</code> if the framework is retained at all.</li>
+  </ul>
+</section>
+
+<!-- ===================== STAGE 2 ===================== -->
+<section id="stage2">
+  <h2><span class="num">Section 17</span>Implications for the queue-risk stage</h2>
+  <p class="sec-intro">Forward-looking context. No queue variable was used in any estimate in this report.</p>
+  <ol>
+    <li><strong>The dependent variable should change.</strong> Stage 1 establishes that the monthly mean price is dominated by gas cost, and gas cost has nothing to do with capacity adequacy. If queue attrition affects ERCOT, it does so through the frequency and severity of tight hours. Stage 2's dependent variables should be scarcity-hour counts, tail prices and price volatility.</li>
+    <li><strong>The capacity variable should change.</strong> Queue outcomes arrive as megawatts of a specific technology at a specific location. Adding those to a nameplate total produces a variable indistinguishable from calendar time. Convert queue-derived capacity to a dependable-capacity or ELCC basis first; ERCOT publishes peak-average capacity contribution factors for wind and solar.</li>
+    <li><strong>The identification problem is inherited.</strong> Queue-driven additions are as monotone in time as installed capacity. Stage 2 needs a source of variation that is not the calendar: cross-zone variation (which the current single-hub design throws away), attrition <em>rates</em> rather than levels, interconnection-study timing shocks, or a difference-in-differences design around a specific queue-process reform.</li>
+    <li><strong>There is a quantifiable target.</strong> Each gigawatt of dispatchable headroom is associated with ~10% fewer hours above $500/MWh. If Stage 2 can estimate how many gigawatts of firm capacity attrition removes from ERCOT's expected fleet, that coefficient converts it into a scarcity-hour impact.</li>
+    <li><strong>Expect the effect to be tail-concentrated.</strong> The tightness elasticity triples between the 10th and 90th percentiles. A linear model of the mean will understate queue risk in exactly the states of the world where it matters. Quantile or explicit tail methods belong in the design from the outset, not as a robustness check.</li>
+    <li><strong>Attrition is large enough to matter.</strong> Berkeley Lab reports 75% withdrawal for capacity entering US queues 2000–2020, with ERCOT's active queue at 408 GW. Against a dispatchable fleet that grew 2.3 GW in seven and a half years, small changes in the realised completion rate of firm projects are material to the variable Stage 1 identifies as the one that matters.</li>
+  </ol>
+</section>
+
+<!-- ===================== NEXT DATA ===================== -->
+<section id="next">
+  <h2><span class="num">Section 18</span>The five most valuable next data additions</h2>
+  <p class="sec-intro">Ranked by expected analytical value per unit of acquisition effort.</p>
+
+  <div class="tbl breakout"><table>
+    <thead><tr><th class="n">#</th><th>Addition</th><th>Why it ranks here</th><th class="n">Effort</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td class="n">1</td><td><b>Hourly ERCOT prices, already in this repository, aggregated differently</b><br>Median, 95th percentile, hours above $100 / $500 / $1,000, hours below zero, standard deviation</td><td>Resolves the single most severe limitation in the study. The raw workbooks already contain every hour from 2019 to September 2026. Section 7 demonstrates it works: R² = 0.856 on the median price, a clean separation of the gas and scarcity channels, and a ready-made Stage 2 dependent variable.</td><td class="n"><span class="chip keep">Zero</span></td></tr>
+      <tr><td class="n">2</td><td><b>ERCOT hourly generation by fuel type</b></td><td>Converts the entire supply side from proxy to measurement. Enables the merit-order effect that is currently unidentified, actual wind and solar output at the net peak, a real net-load series, and output-based rather than nameplate-based tightness. Available from ERCOT's Fuel Mix Report and the EIA API using the existing key.</td><td class="n"><span class="chip keep">Low</span></td></tr>
+      <tr><td class="n">3</td><td><b>Weather — population-weighted temperature, HDD/CDD</b></td><td>The largest single source of unexplained variation (~84% of the scarcity premium). It is also the closest thing available to an exogenous instrument: weather drives load and scarcity but is not caused by prices, which opens a path toward genuine identification.</td><td class="n"><span class="chip warn">Medium</span></td></tr>
+      <tr><td class="n">4</td><td><b>Texas gas prices — Waha and Houston Ship Channel</b></td><td>Fixes a known measurement error in the best-estimated coefficient in the study. The Waha–Henry Hub basis is itself informative: it should predict when West Texas wind is being curtailed.</td><td class="n"><span class="chip warn">Medium</span></td></tr>
+      <tr><td class="n">5</td><td><b>ERCOT reserve margin, generator outages, ORDC adder</b></td><td>Replaces the hand-built <code>firm_slack_mw</code> proxy with the quantity ERCOT publishes properly, and distinguishes "the fleet was small" from "the fleet was out" — the difference between Aug 2023 at $263/MWh and Aug 2024 at $35/MWh at nearly identical headroom.</td><td class="n"><span class="chip drop">Higher</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">Also worth doing at essentially no cost: extend the panel to include July and August 2026, and document the capacity data's provenance.</p>
+</section>
+
+<!-- ===================== CONCLUSION ===================== -->
+<section id="end">
+  <h2><span class="num">Section 19</span>Conclusion</h2>
+  <p class="lede">The prior Stage 1 analysis reached a defensible conclusion from an indefensible specification. Its central finding — that gas price, demand and capacity all matter, but only after removing extreme months — turns out to be half right in a way that matters.</p>
+
+  <p>Gas price does matter, and it matters more than anything else. That result is the most robust thing in the dataset: an elasticity of 0.77–0.87 that cannot be distinguished from one-for-one pass-through, that survives every alternative estimator, that is flat across the price distribution, and that is corroborated by a median implied heat rate of 10.0 MMBtu/MWh.</p>
+
+  <p>Demand tightness matters, and it matters convexly — barely in a slack month, enormously in a tight one.</p>
+
+  <p>Capacity, as measured in this dataset, does not identify anything. Total nameplate capacity is 97% a time trend. So is the wind-plus-solar share. So is storage. The negative capacity coefficient in the prior model is a downward drift in ERCOT prices over 2019–2026 wearing a capacity costume, and there are at least two better-documented candidates for that drift.</p>
+
+  <p>But there is a capacity variable in here that works, and it is the one that matters: <strong>ERCOT's dispatchable fleet grew 2.7% — 2.3 GW — while its peak load grew about 21%, roughly 12.7 GW on an annual-average basis.</strong> The gap between them is the only supply-side measure in the dataset that is not collinear with time, and it carries a stable, robust, well-diagnosed coefficient of roughly 2.4% of price per gigawatt — of which three-quarters operates through the scarcity tail rather than through everyday prices.</p>
+
+  <p>And the extreme months were never a data problem. February 2021's <em>median</em> hour cleared at $25.19/MWh. What made that month extreme was 158 hours of capped scarcity pricing, most of it under a PUCT order, spread across an otherwise unremarkable month. Deleting it did not remove noise — it removed the phenomenon. Taking logs, which the Box-Cox test demands anyway, keeps every observation, improves out-of-sample accuracy threefold, and reduces that month from a singularity to a large residual.</p>
+
+  <div class="callout">
+    <p>For the larger project, the most useful thing Stage 1 can say is a negative result with a positive corollary. <strong>The monthly average price is the wrong dependent variable for a study about interconnection-queue risk</strong>, because gas cost dominates it and gas cost has no relationship to capacity adequacy. <strong>The right dependent variable is the scarcity tail</strong> — hours above a threshold, the mean-to-median ratio, tail prices — where capacity headroom does the explaining, gas does none, and 85% of the variation is still waiting for weather, outage and actual-generation data to explain it.</p>
+    <p>Stage 1 has done its job. It has shown which relationships are strong enough to build on and, just as usefully, which are illusions of the calendar.</p>
+  </div>
+
+  <figure class="breakout">
+    {{FIG:fig06_firm_headroom_bars.png}}
+    <figcaption><b>Figure 15</b>Firm headroom by month. The variable Stage 2 should be trying to move.</figcaption>
+  </figure>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Reproducibility.</strong> All estimates produced from <code>Stage 1/CSV/stage1_merged_dataset.csv</code> and, where stated, recomputed directly from the raw ERCOT DAM workbooks in <code>Stage 1/RawData/Prices</code>. Code in <code>Stage 1/analysis/</code>, run <code>00_setup.R</code> through <code>10_model_table.R</code> in order. 75 models, 20 figures and 28 tables are written to <code>analysis/output/</code>. R 4.4.3 with <code>car</code>, <code>lmtest</code>, <code>sandwich</code>, <code>tseries</code>, <code>urca</code>, <code>quantreg</code>, <code>MASS</code>, <code>strucchange</code>, <code>nortest</code>, <code>zoo</code>, <code>ggplot2</code>, <code>readxl</code>.</p>
+  <p style="margin-top:16px"><strong>External sources</strong> — used to interpret estimates, never to generate them.</p>
+  <div class="srcs">
+    <a href="https://www.eia.gov/todayinenergy/detail.php?id=47876">EIA — Texas electricity prices, February 2021</a>
+    <a href="https://www.reedsmith.com/en/perspectives/2024/06/supreme-court-texas-affirms-pucs-pricing-orders-during-winter-storm-uri">Reed Smith — Texas Supreme Court on the PUC's Uri pricing orders</a>
+    <a href="https://www.texastribune.org/2023/03/17/puc-appeals-court-uri-prices/">Texas Tribune — PUC set Uri power prices too high, court rules</a>
+    <a href="https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/120221-texas-regulators-ok-5000mwh-cap-jan-1-replacing-9000mwh">S&amp;P Global — $5,000/MWh cap replaces $9,000/MWh</a>
+    <a href="https://www.projectfinance.law/publications/2019/october/ercot-price-spikes">Norton Rose Fulbright — ERCOT price spikes, 2019</a>
+    <a href="https://www.icf.com/insights/energy/ercot-summer-forecast-scarcity">ICF — What price spikes in ERCOT mean for market design</a>
+    <a href="https://www.potomaceconomics.com/wp-content/uploads/2020/06/2019-State-of-the-Market-Report.pdf">Potomac Economics — 2019 ERCOT State of the Market</a>
+    <a href="https://www.potomaceconomics.com/wp-content/uploads/2025/06/2024-State-of-the-Market-Report.pdf">Potomac Economics — 2024 ERCOT State of the Market</a>
+    <a href="https://www.ercot.com/static-assets/data/news/content/a-peak-demand/all-time-records.htm">ERCOT — All-time peak demand records</a>
+    <a href="https://www.ercot.com/news/release/2023-08-25-ercot-expects-tight">ERCOT — Tight grid conditions, August 2023</a>
+    <a href="https://www.eia.gov/todayinenergy/detail.php?id=64445">EIA — Waha hub natural gas prices</a>
+    <a href="https://www.vaneck.com/us/en/blogs/natural-resources/waha-no-longer-just-giving-natural-gas-away/">VanEck — Waha basis</a>
+    <a href="https://eta-publications.lbl.gov/sites/default/files/net_value_final_report.pdf">LBNL — Grid value and cost of utility-scale wind and solar</a>
+    <a href="https://modoenergy.com/research/ercot-ancillary-services-saturation-battery-energy-storage-clearing-prices-all-time-low-offer-price-comparison-june-july-2024">Modo Energy — ERCOT ancillary services and battery saturation</a>
+    <a href="https://emp.lbl.gov/queues">LBNL — Queued Up: interconnection queue characteristics</a>
+  </div>
+</footer>
+
+</div>

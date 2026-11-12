@@ -1,0 +1,10 @@
+"region","hybrid_requests","with_mw2","pct_with_mw2","hybrid_mw1_gw","observed_mw2_gw"
+"ERCOT",532,0,0,115,0
+"ISO-NE",147,0,0,3.2,0
+"MISO",466,0,0,85.5,0
+"NYISO",100,0,0,15.5,0
+"PJM",486,0,0,37.8,0
+"SPP",180,0,0,39.1,0
+"Southeast",301,0,0,45,0
+"West",1612,317,19.7,454.4,98.6
+"CAISO",526,525,99.8,197.6,105

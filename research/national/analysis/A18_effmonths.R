@@ -1,0 +1,5 @@
+suppressPackageStartupMessages({library(dplyr);library(tidyr)}); options(width=160)
+d <- read.csv("reports/exhibits/E02_filing_concentration.csv")
+print(d %>% group_by(region) %>% summarise(min_eff=min(eff_months), max_eff=max(eff_months)) %>% as.data.frame())
+cat("\nERCOT by year:\n"); print(d %>% filter(region=="ERCOT") %>% as.data.frame())
+cat("\nfull table:\n"); print(d %>% select(region,yr,eff_months) %>% pivot_wider(names_from=yr, values_from=eff_months) %>% as.data.frame())

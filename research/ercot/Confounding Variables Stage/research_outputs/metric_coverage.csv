@@ -1,0 +1,50 @@
+"queue_technology","core_metric_parameter","years_present"
+"Battery","Fixed O&M",7
+"Battery","CAPEX",6
+"Battery","CF",4
+"Battery","OCC",3
+"Battery","CFC",2
+"Battery","GCC",2
+"Battery","Calculated Interest Rate Real",1
+"Battery","Calculated Rate of Return on Equity Real",1
+"Battery","Variable O&M",1
+"Gas","CAPEX",7
+"Gas","Calculated Interest Rate Real",7
+"Gas","Calculated Rate of Return on Equity Real",7
+"Gas","Debt Fraction",7
+"Gas","Fixed O&M",7
+"Gas","Variable O&M",7
+"Gas","WACC Nominal",7
+"Gas","WACC Real",7
+"Gas","CFC",3
+"Gas","OCC",3
+"Gas","CF",2
+"Gas","Fuel",2
+"Gas","GCC",2
+"Gas","LCOE",2
+"Solar","CAPEX",7
+"Solar","CF",7
+"Solar","Calculated Interest Rate Real",7
+"Solar","Calculated Rate of Return on Equity Real",7
+"Solar","Debt Fraction",7
+"Solar","Fixed O&M",7
+"Solar","LCOE",7
+"Solar","WACC Nominal",7
+"Solar","WACC Real",7
+"Solar","CFC",3
+"Solar","OCC",3
+"Solar","GCC",2
+"Solar","Variable O&M",1
+"Wind","CAPEX",7
+"Wind","CF",7
+"Wind","Calculated Interest Rate Real",7
+"Wind","Calculated Rate of Return on Equity Real",7
+"Wind","Debt Fraction",7
+"Wind","Fixed O&M",7
+"Wind","LCOE",7
+"Wind","WACC Nominal",7
+"Wind","WACC Real",7
+"Wind","CFC",3
+"Wind","OCC",3
+"Wind","GCC",2
+"Wind","Variable O&M",1

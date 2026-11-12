@@ -1,0 +1,104 @@
+################ 1. UNIQUENESS OF IDENTIFIERS ################
+rows                      : 38201 
+distinct q_id             : 30299 
+distinct q_id+entity      : 38066 
+distinct q_id+entity+q_date+type_clean+mw_1: 38069 
+q_id+entity keys with >1 row: 135  affecting rows: 270 
+
+-- example duplicated q_id+entity --
+  q_id entity    q_status     q_date type_clean mw_1  county state project_type
+1    1   Duke operational 1997-04-01        Gas  567    Polk    FL   Generation
+2    0    TVA operational 1997-12-01      Other  480 Choctaw    MS   Generation
+3    1    TVA operational 1997-12-01      Other  860  Panola    MS   Generation
+4    1   Duke operational 1997-04-01        Gas  567    <NA>  <NA>   Generation
+5    0    TVA operational 1997-12-01      Other  480    <NA>  <NA>   Generation
+6    1    TVA operational 1997-12-01      Other  860    <NA>  <NA>   Generation
+
+################ 2. 2019-2025 RESEARCH SAMPLE ################
+records 2019-2025: 19794 
+distinct q_id+entity: 19794 
+regions: 9  entities: 55 
+date range: 2019-01-02 to 2025-12-24 
+
+-- LBNL published annual totals vs our count --
+  request_year lbnl_n lbnl_gw our_n our_gw_mw1 our_gw_all n_diff gw_diff_mw1
+1         2019   2329 364.250  2329   340.8407   364.2650      0      -23.41
+2         2020   2569 380.010  2569   353.5402   380.0103      0      -26.47
+3         2021   3135 577.744  3135   512.1591   577.7442      0      -65.58
+4         2022   3435 681.899  3435   649.3510   681.9525      0      -32.55
+5         2023   3400 860.936  3400   799.8475   861.0113      0      -61.09
+6         2024   2603 536.732  2603   530.0945   536.7323      0       -6.64
+7         2025   2323 549.988  2323   542.2069   549.9881      0       -7.78
+
+TOTAL lbnl: 19794  ours: 19794 
+
+################ 3. EXCLUDED RECORDS ################
+NA q_date rows (all years): 665 
+     region   n
+1 Southeast 330
+2     ERCOT 149
+3      West 106
+4       PJM  48
+5       SPP  26
+6      MISO   6
+
+NA q_date by q_status:
+     q_status   n
+1      active  75
+2 operational 236
+3   suspended  15
+4     unknown   1
+5   withdrawn 338
+
+################ 4. MW QUALITY IN RESEARCH SAMPLE ################
+mw_1 NA: 0   mw_1<0: 3   mw_1==0: 1 
+negative mw_1 rows:
+     region type_clean project_type n
+1     ERCOT      Solar   Generation 1
+2     ERCOT       Wind   Generation 1
+3 Southeast    Battery   Generation 1
+
+project_type distribution:
+  project_type     n
+1   Generation 19180
+2         <NA>   475
+3      Surplus    99
+4  Replacement    21
+5      Upgrade    19
+
+################ 5. HYBRID COMPONENT MW COVERAGE (2019-2025) ################
+hybrid rows (type_2 populated): 4350 
+of which mw_2 present: 842  (19.4%)
+mw_1 GW for hybrids: 992.9  mw_2 GW observed: 203.6  mw_3 GW observed: 20 
+
+mw_2 coverage by year:
+  request_year hybrids mw2_present  pct mw1_gw mw2_gw
+1         2019     337          86 25.5   74.8   23.0
+2         2020     525          99 18.9   91.7   24.5
+3         2021     728         187 25.7  161.6   60.6
+4         2022     933          70  7.5  185.7   23.4
+5         2023     933         362 38.8  283.1   59.2
+6         2024     452          18  4.0   94.1    6.3
+7         2025     442          20  4.5  101.8    6.5
+
+mw_2 coverage by region:
+     region hybrids mw2_present  pct
+1      West    1612         317 19.7
+2     ERCOT     532           0  0.0
+3     CAISO     526         525 99.8
+4       PJM     486           0  0.0
+5      MISO     466           0  0.0
+6 Southeast     301           0  0.0
+7       SPP     180           0  0.0
+8    ISO-NE     147           0  0.0
+9     NYISO     100           0  0.0
+
+################ 6. COMPARE TO PIPELINE OUTPUTS ################
+LBNL_national_clean rows: 19794  (ours: 19794 )
+LBNL_region_monthly rows: 2167  sum count: 19794 
+National_queue_outcomes rows: 2167  cols: region,technology_group,month,new_project_count,new_mw,invalid_mw_records 
+  sum new_project_count: 19794 
+National_model_foundation rows: 2167 
+  cols: region,technology_group,month,new_project_count,new_mw,invalid_mw_records,atb_vintage,publication_date,CAPEX,LCOE,CF,representative_configuration,capex_comparability,data_version_verified,atb_information_status,observation_status,reporting_coverage_verified,application_window_verified,atb_source_version_validated,model_ready 
+  distinct region-tech-month: 2167 
+  sum new_project_count: 19794 

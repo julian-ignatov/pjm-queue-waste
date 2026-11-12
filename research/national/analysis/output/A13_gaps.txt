@@ -1,0 +1,80 @@
+######## ATB 2023: is Battery CAPEX available under ANY case/crp? ########
+   core_metric_parameter     N
+                  <char> <int>
+1:             Fixed O&M    12
+2:                   OCC    12
+    core_metric_parameter     scenario core_metric_case crpyears     val
+                   <char>       <char>           <char>    <int>   <num>
+ 1:                   OCC     Advanced           Market       20  905.74
+ 2:                   OCC     Advanced           Market       30  905.74
+ 3:                   OCC     Advanced              R&D       20  905.74
+ 4:                   OCC     Advanced              R&D       30  905.74
+ 5:                   OCC Conservative           Market       20 1492.91
+ 6:                   OCC Conservative           Market       30 1492.91
+ 7:                   OCC Conservative              R&D       20 1492.91
+ 8:                   OCC Conservative              R&D       30 1492.91
+ 9:                   OCC     Moderate           Market       20 1203.85
+10:                   OCC     Moderate           Market       30 1203.85
+11:                   OCC     Moderate              R&D       20 1203.85
+12:                   OCC     Moderate              R&D       30 1203.85
+
+-- does ANY 2023 technology have CAPEX? --
+        technology     N
+            <char> <int>
+1: DistributedWind 14400
+2:      Hydropower  6480
+3:    OffShoreWind  5040
+4:   NaturalGas_FE  4164
+5:          CommPV  3600
+6:   LandbasedWind  3600
+7:           ResPV  3600
+8:       UtilityPV  3600
+         used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 390910 20.9    1293456  69.1   946889  50.6
+Vcells 975521  7.5   16546778 126.3 19207375 146.6
+
+
+######## ATB 2019 ('Mid' scenario) verification ########
+technologies: AEO | Battery | Biopower | Coal | CommPV | CSP | Geothermal | Hydropower | LandbasedWind | NaturalGas | Nuclear | OffShoreWind | ResPV | UtilityPV 
+
+-- UtilityPV --
+Key: <techdetail>
+   techdetail    CAPEX     CF    LCOE
+       <char>    <num>  <num>   <num>
+1:    Chicago 861.6643 0.1785 33.6201
+2:    Daggett 861.6643 0.2680 22.3998
+3: KansasCity 861.6643 0.1985 30.2320
+4: LosAngeles 861.6643 0.2192 27.3843
+5:    Seattle 861.6643 0.1505 39.8703
+
+-- LandbasedWind --
+Key: <techdetail>
+    techdetail    CAPEX     CF    LCOE
+        <char>    <num>  <num>   <num>
+ 1:      LTRG1 1252.307 0.5411 21.2126
+ 2:     LTRG10 1252.307 0.1324 86.7143
+ 3:      LTRG2 1252.307 0.5188 22.1231
+ 4:      LTRG3 1252.307 0.5068 22.6461
+ 5:      LTRG4 1252.307 0.4920 23.3274
+ 6:      LTRG5 1252.307 0.4627 24.8036
+ 7:      LTRG6 1252.307 0.4155 27.6239
+ 8:      LTRG7 1252.307 0.3514 32.6663
+ 9:      LTRG8 1252.307 0.2815 40.7772
+10:      LTRG9 1252.307 0.2104 54.5512
+
+-- Battery --
+Key: <techdetail>
+   techdetail    CAPEX    CF
+       <char>    <num> <num>
+1:          * 810.3404  0.85
+
+-- NaturalGas --
+Key: <techdetail>
+    techdetail     CAPEX    CF     LCOE
+        <char>     <num> <num>    <num>
+1:     CCAvgCF  852.0494 0.513  41.3432
+2:  CCCCSAvgCF 1986.7624 0.513  69.8913
+3: CCCCSHighCF 1986.7624 0.870  56.8003
+4:    CCHighCF  852.0494 0.870  36.0813
+5:     CTAvgCF  851.8667 0.067 145.2234
+6:    CTHighCF  851.8667 0.300  66.7708

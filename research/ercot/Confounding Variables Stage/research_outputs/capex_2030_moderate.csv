@@ -1,0 +1,363 @@
+"queue_technology","atb_year","technology","techdetail","techdetail2","resourcedetail","display_name","core_metric_case","units","value_num"
+"Gas",2020,"NaturalGas","CCAvgCF",NA,NA,NA,"Market","$/kW",983.235176817214
+"Gas",2020,"NaturalGas","CCAvgCF",NA,NA,NA,"R&D","$/kW",983.235176817214
+"Gas",2020,"NaturalGas","CCCCSAvgCF",NA,NA,NA,"Market","$/kW",2348.4708877251
+"Gas",2020,"NaturalGas","CCCCSAvgCF",NA,NA,NA,"R&D","$/kW",2348.4708877251
+"Gas",2020,"NaturalGas","CCCCSHighCF",NA,NA,NA,"Market","$/kW",2348.4708877251
+"Gas",2020,"NaturalGas","CCCCSHighCF",NA,NA,NA,"R&D","$/kW",2348.4708877251
+"Gas",2020,"NaturalGas","CCHighCF",NA,NA,NA,"Market","$/kW",983.235176817214
+"Gas",2020,"NaturalGas","CCHighCF",NA,NA,NA,"R&D","$/kW",983.235176817214
+"Gas",2020,"NaturalGas","CTAvgCF",NA,NA,NA,"Market","$/kW",897.990410333651
+"Gas",2020,"NaturalGas","CTAvgCF",NA,NA,NA,"R&D","$/kW",897.990410333651
+"Gas",2020,"NaturalGas","CTHighCF",NA,NA,NA,"Market","$/kW",897.990410333651
+"Gas",2020,"NaturalGas","CTHighCF",NA,NA,NA,"R&D","$/kW",897.990410333651
+"Gas",2021,"NaturalGas_FE","CCAvgCF",NA,NA,"Natural Gas FE CC Avg CF","Market","$/kW",998.874644199823
+"Gas",2021,"NaturalGas_FE","CCAvgCF",NA,NA,"Natural Gas FE CC Avg CF","R&D","$/kW",998.874644199823
+"Gas",2021,"NaturalGas_FE","CCCCSAvgCF",NA,NA,"Natural Gas FE CCCCS Avg CF","Market","$/kW",2166.6040581107
+"Gas",2021,"NaturalGas_FE","CCCCSAvgCF",NA,NA,"Natural Gas FE CCCCS Avg CF","R&D","$/kW",2166.6040581107
+"Gas",2021,"NaturalGas_FE","CCCCSHighCF",NA,NA,"Natural Gas FE CCCCS High CF","Market","$/kW",2166.6040581107
+"Gas",2021,"NaturalGas_FE","CCCCSHighCF",NA,NA,"Natural Gas FE CCCCS High CF","R&D","$/kW",2166.6040581107
+"Gas",2021,"NaturalGas_FE","CCHighCF",NA,NA,"Natural Gas FE CC High CF","Market","$/kW",998.874644199823
+"Gas",2021,"NaturalGas_FE","CCHighCF",NA,NA,"Natural Gas FE CC High CF","R&D","$/kW",998.874644199823
+"Gas",2021,"NaturalGas_FE","CTAvgCF",NA,NA,"Natural Gas FE CT Avg CF","Market","$/kW",846.466767642441
+"Gas",2021,"NaturalGas_FE","CTAvgCF",NA,NA,"Natural Gas FE CT Avg CF","R&D","$/kW",846.466767642441
+"Gas",2021,"NaturalGas_FE","CTHighCF",NA,NA,"Natural Gas FE CT High CF","Market","$/kW",846.466767642441
+"Gas",2021,"NaturalGas_FE","CTHighCF",NA,NA,"Natural Gas FE CT High CF","R&D","$/kW",846.466767642441
+"Gas",2022,"NaturalGas_FE","CCAvgCF",NA,NA,"NG F-Frame CC","Market","$/kW",988.511649866072
+"Gas",2022,"NaturalGas_FE","CCAvgCF",NA,NA,"NG F-Frame CC","R&D","$/kW",988.511649866072
+"Gas",2022,"NaturalGas_FE","CCCCSAvgCF2ndGen",NA,NA,"NG combined cycle 95% CCS (F-frame basis -> 2nd Gen Tech)","Market","$/kW",1878.23519814961
+"Gas",2022,"NaturalGas_FE","CCCCSAvgCF2ndGen",NA,NA,"NG combined cycle 95% CCS (F-frame basis -> 2nd Gen Tech)","R&D","$/kW",1878.23519814961
+"Gas",2022,"NaturalGas_FE","CCCCSHFrame95%2ndGen",NA,NA,"NG combined cycle 95% CCS (H-frame basis -> 2nd Gen Tech)","Market","$/kW",1804.77240872987
+"Gas",2022,"NaturalGas_FE","CCCCSHFrame95%2ndGen",NA,NA,"NG combined cycle 95% CCS (H-frame basis -> 2nd Gen Tech)","R&D","$/kW",1804.77240872987
+"Gas",2022,"NaturalGas_FE","CCFFrameMaxCCS2ndGen",NA,NA,"NG combined cycle Max CCS (F-frame basis -> 2nd Gen Tech)","Market","$/kW",1908.9360653698
+"Gas",2022,"NaturalGas_FE","CCFFrameMaxCCS2ndGen",NA,NA,"NG combined cycle Max CCS (F-frame basis -> 2nd Gen Tech)","R&D","$/kW",1908.9360653698
+"Gas",2022,"NaturalGas_FE","CCHFrame",NA,NA,"NG H-Frame CC","Market","$/kW",928.701233410813
+"Gas",2022,"NaturalGas_FE","CCHFrame",NA,NA,"NG H-Frame CC","R&D","$/kW",928.701233410813
+"Gas",2022,"NaturalGas_FE","CCHFrameMaxCCS2ndGen",NA,NA,"NG combined cycle Max CCS (H-frame basis -> 2nd Gen Tech)","Market","$/kW",1833.2803568629
+"Gas",2022,"NaturalGas_FE","CCHFrameMaxCCS2ndGen",NA,NA,"NG combined cycle Max CCS (H-frame basis -> 2nd Gen Tech)","R&D","$/kW",1833.2803568629
+"Gas",2022,"NaturalGas_FE","CTAvgCF",NA,NA,"NG F-Frame CT","Market","$/kW",838.439733660095
+"Gas",2022,"NaturalGas_FE","CTAvgCF",NA,NA,"NG F-Frame CT","R&D","$/kW",838.439733660095
+"Gas",2023,"NaturalGas_FE","","F-Frame CC","Natural Gas","NG Combined Cycle (F-Frame)","Market","$/kW",1161.37850456715
+"Gas",2023,"NaturalGas_FE","","F-Frame CC","Natural Gas","NG Combined Cycle (F-Frame)","R&D","$/kW",1161.37850456715
+"Gas",2023,"NaturalGas_FE","","F-Frame CC 95% CCS","Natural Gas","NG Combined Cycle (F-Frame) 95% CCS","Market","$/kW",2255.03879747571
+"Gas",2023,"NaturalGas_FE","","F-Frame CC 95% CCS","Natural Gas","NG Combined Cycle (F-Frame) 95% CCS","R&D","$/kW",2255.03879747571
+"Gas",2023,"NaturalGas_FE","","F-Frame CC 97% CCS","Natural Gas","NG Combined Cycle (F-Frame) 97% CCS","Market","$/kW",2286.21599393238
+"Gas",2023,"NaturalGas_FE","","F-Frame CC 97% CCS","Natural Gas","NG Combined Cycle (F-Frame) 97% CCS","R&D","$/kW",2286.21599393238
+"Gas",2023,"NaturalGas_FE","","F-Frame CT","Natural Gas","NG Combustion Turbine (F-Frame)","Market","$/kW",1049.52053448423
+"Gas",2023,"NaturalGas_FE","","F-Frame CT","Natural Gas","NG Combustion Turbine (F-Frame)","R&D","$/kW",1049.52053448423
+"Gas",2023,"NaturalGas_FE","","H-Frame CC","Natural Gas","NG Combined Cycle (H-Frame)","Market","$/kW",1184.95695780141
+"Gas",2023,"NaturalGas_FE","","H-Frame CC","Natural Gas","NG Combined Cycle (H-Frame)","R&D","$/kW",1184.95695780141
+"Gas",2023,"NaturalGas_FE","","H-Frame CC 95% CCS","Natural Gas","NG Combined Cycle (H-Frame) 95% CCS","Market","$/kW",2169.99992111897
+"Gas",2023,"NaturalGas_FE","","H-Frame CC 95% CCS","Natural Gas","NG Combined Cycle (H-Frame) 95% CCS","R&D","$/kW",2169.99992111897
+"Gas",2023,"NaturalGas_FE","","H-Frame CC 97% CCS","Natural Gas","NG Combined Cycle (H-Frame) 97% CCS","Market","$/kW",2198.38346197917
+"Gas",2023,"NaturalGas_FE","","H-Frame CC 97% CCS","Natural Gas","NG Combined Cycle (H-Frame) 97% CCS","R&D","$/kW",2198.38346197917
+"Gas",2024,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame)","Market","$/kW",1668.85785555826
+"Gas",2024,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame)","R&D","$/kW",1668.85785555826
+"Gas",2024,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS","Market","$/kW",3016.78150812454
+"Gas",2024,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS","R&D","$/kW",3016.78150812454
+"Gas",2024,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS","Market","$/kW",3054.66957375554
+"Gas",2024,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS","R&D","$/kW",3054.66957375554
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame)","F-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame)","Market","$/kW",1403.30708967983
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame)","F-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame)","R&D","$/kW",1403.30708967983
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS","F-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS","Market","$/kW",2619.73686740913
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS","F-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS","R&D","$/kW",2619.73686740913
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS","F-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS","Market","$/kW",2654.50473939993
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS","F-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS","R&D","$/kW",2654.50473939993
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame)","Market","$/kW",1427.71146136568
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame)","R&D","$/kW",1427.71146136568
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS","Market","$/kW",2523.23373553724
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS","R&D","$/kW",2523.23373553724
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS","Market","$/kW",2554.65854291353
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS","R&D","$/kW",2554.65854291353
+"Gas",2024,"NaturalGas_FE","NG Combustion Turbine (F-Frame)","F-Frame CT","Natural Gas","NG Combustion Turbine (F-Frame)","Market","$/kW",1270.47598899704
+"Gas",2024,"NaturalGas_FE","NG Combustion Turbine (F-Frame)","F-Frame CT","Natural Gas","NG Combustion Turbine (F-Frame)","R&D","$/kW",1270.47598899704
+"Gas",2025,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame)","R&D","$/kW",1521.9306238339
+"Gas",2025,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame)","R&D + TC","$/kW",1529.14116927682
+"Gas",2025,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS","R&D","$/kW",2791.56070866488
+"Gas",2025,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS","R&D + TC","$/kW",2804.78645958367
+"Gas",2025,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS","R&D","$/kW",2828.68311079922
+"Gas",2025,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS","R&D + TC","$/kW",2842.08473883312
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame)","F-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame)","R&D","$/kW",1493.92407784498
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame)","F-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame)","R&D + TC","$/kW",1501.00193493182
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS","F-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS","R&D","$/kW",2696.00896352622
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS","F-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS","R&D + TC","$/kW",2708.78201299483
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS","F-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS","R&D","$/kW",2733.02153606844
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS","F-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS","R&D + TC","$/kW",2745.96994230568
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame)","R&D","$/kW",1323.24889170075
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame)","R&D + TC","$/kW",1329.5181303352
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS","R&D","$/kW",2523.7961630924
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS","R&D + TC","$/kW",2535.75330925771
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS","R&D","$/kW",2559.60061012137
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS","R&D + TC","$/kW",2571.72738924387
+"Gas",2025,"NaturalGas_FE","NG Combustion Turbine (F-Frame)","F-Frame CT","Natural Gas","NG Combustion Turbine (F-Frame)","R&D","$/kW",1290.95899161941
+"Gas",2025,"NaturalGas_FE","NG Combustion Turbine (F-Frame)","F-Frame CT","Natural Gas","NG Combustion Turbine (F-Frame)","R&D + TC","$/kW",1297.07524838449
+"Solar",2020,"UtilityPV","Chicago",NA,NA,NA,"Market","$/kW",836.384278464047
+"Solar",2020,"UtilityPV","Chicago",NA,NA,NA,"R&D","$/kW",836.384278464047
+"Solar",2020,"UtilityPV","Daggett",NA,NA,NA,"Market","$/kW",836.384278464047
+"Solar",2020,"UtilityPV","Daggett",NA,NA,NA,"R&D","$/kW",836.384278464047
+"Solar",2020,"UtilityPV","KansasCity",NA,NA,NA,"Market","$/kW",836.384278464047
+"Solar",2020,"UtilityPV","KansasCity",NA,NA,NA,"R&D","$/kW",836.384278464047
+"Solar",2020,"UtilityPV","LosAngeles",NA,NA,NA,"Market","$/kW",836.384278464047
+"Solar",2020,"UtilityPV","LosAngeles",NA,NA,NA,"R&D","$/kW",836.384278464047
+"Solar",2020,"UtilityPV","Seattle",NA,NA,NA,"Market","$/kW",836.384278464047
+"Solar",2020,"UtilityPV","Seattle",NA,NA,NA,"R&D","$/kW",836.384278464047
+"Solar",2021,"UtilityPV","Class1",NA,NA,"Utility PV Class 1","Market","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class1",NA,NA,"Utility PV Class 1","R&D","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class10",NA,NA,"Utility PV Class 10","Market","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class10",NA,NA,"Utility PV Class 10","R&D","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class2",NA,NA,"Utility PV Class 2","Market","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class2",NA,NA,"Utility PV Class 2","R&D","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class3",NA,NA,"Utility PV Class 3","Market","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class3",NA,NA,"Utility PV Class 3","R&D","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class4",NA,NA,"Utility PV Class 4","Market","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class4",NA,NA,"Utility PV Class 4","R&D","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class5",NA,NA,"Utility PV Class 5","Market","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class5",NA,NA,"Utility PV Class 5","R&D","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class6",NA,NA,"Utility PV Class 6","Market","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class6",NA,NA,"Utility PV Class 6","R&D","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class7",NA,NA,"Utility PV Class 7","Market","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class7",NA,NA,"Utility PV Class 7","R&D","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class8",NA,NA,"Utility PV Class 8","Market","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class8",NA,NA,"Utility PV Class 8","R&D","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class9",NA,NA,"Utility PV Class 9","Market","$/kW",775.910612935358
+"Solar",2021,"UtilityPV","Class9",NA,NA,"Utility PV Class 9","R&D","$/kW",775.910612935358
+"Solar",2022,"UtilityPV","Class1",NA,NA,"Utility PV - Class 1","Market","$/kW",754.39660710637
+"Solar",2022,"UtilityPV","Class1",NA,NA,"Utility PV - Class 1","R&D","$/kW",751.551359855168
+"Solar",2022,"UtilityPV","Class10",NA,NA,"Utility PV - Class 10","Market","$/kW",754.39660710637
+"Solar",2022,"UtilityPV","Class10",NA,NA,"Utility PV - Class 10","R&D","$/kW",751.551359855168
+"Solar",2022,"UtilityPV","Class2",NA,NA,"Utility PV - Class 2","Market","$/kW",754.39660710637
+"Solar",2022,"UtilityPV","Class2",NA,NA,"Utility PV - Class 2","R&D","$/kW",751.551359855168
+"Solar",2022,"UtilityPV","Class3",NA,NA,"Utility PV - Class 3","Market","$/kW",754.39660710637
+"Solar",2022,"UtilityPV","Class3",NA,NA,"Utility PV - Class 3","R&D","$/kW",751.551359855168
+"Solar",2022,"UtilityPV","Class4",NA,NA,"Utility PV - Class 4","Market","$/kW",754.39660710637
+"Solar",2022,"UtilityPV","Class4",NA,NA,"Utility PV - Class 4","R&D","$/kW",751.551359855168
+"Solar",2022,"UtilityPV","Class5",NA,NA,"Utility PV - Class 5","Market","$/kW",754.39660710637
+"Solar",2022,"UtilityPV","Class5",NA,NA,"Utility PV - Class 5","R&D","$/kW",751.551359855168
+"Solar",2022,"UtilityPV","Class6",NA,NA,"Utility PV - Class 6","Market","$/kW",754.39660710637
+"Solar",2022,"UtilityPV","Class6",NA,NA,"Utility PV - Class 6","R&D","$/kW",751.551359855168
+"Solar",2022,"UtilityPV","Class7",NA,NA,"Utility PV - Class 7","Market","$/kW",754.39660710637
+"Solar",2022,"UtilityPV","Class7",NA,NA,"Utility PV - Class 7","R&D","$/kW",751.551359855168
+"Solar",2022,"UtilityPV","Class8",NA,NA,"Utility PV - Class 8","Market","$/kW",754.39660710637
+"Solar",2022,"UtilityPV","Class8",NA,NA,"Utility PV - Class 8","R&D","$/kW",751.551359855168
+"Solar",2022,"UtilityPV","Class9",NA,NA,"Utility PV - Class 9","Market","$/kW",754.39660710637
+"Solar",2022,"UtilityPV","Class9",NA,NA,"Utility PV - Class 9","R&D","$/kW",751.551359855168
+"Solar",2023,"UtilityPV","Class1","Tracking PV","Class1","Utility PV - Class 1","Market","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class1","Tracking PV","Class1","Utility PV - Class 1","R&D","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class10","Tracking PV","Class10","Utility PV - Class 10","Market","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class10","Tracking PV","Class10","Utility PV - Class 10","R&D","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class2","Tracking PV","Class2","Utility PV - Class 2","Market","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class2","Tracking PV","Class2","Utility PV - Class 2","R&D","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class3","Tracking PV","Class3","Utility PV - Class 3","Market","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class3","Tracking PV","Class3","Utility PV - Class 3","R&D","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class4","Tracking PV","Class4","Utility PV - Class 4","Market","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class4","Tracking PV","Class4","Utility PV - Class 4","R&D","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class5","Tracking PV","Class5","Utility PV - Class 5","Market","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class5","Tracking PV","Class5","Utility PV - Class 5","R&D","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class6","Tracking PV","Class6","Utility PV - Class 6","Market","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class6","Tracking PV","Class6","Utility PV - Class 6","R&D","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class7","Tracking PV","Class7","Utility PV - Class 7","Market","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class7","Tracking PV","Class7","Utility PV - Class 7","R&D","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class8","Tracking PV","Class8","Utility PV - Class 8","Market","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class8","Tracking PV","Class8","Utility PV - Class 8","R&D","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class9","Tracking PV","Class9","Utility PV - Class 9","Market","$/kW",1038.4351943818
+"Solar",2023,"UtilityPV","Class9","Tracking PV","Class9","Utility PV - Class 9","R&D","$/kW",1038.4351943818
+"Solar",2024,"UtilityPV","Class1","Tracking PV","Class1","Utility PV - Class 1","Market","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class1","Tracking PV","Class1","Utility PV - Class 1","R&D","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class10","Tracking PV","Class10","Utility PV - Class 10","Market","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class10","Tracking PV","Class10","Utility PV - Class 10","R&D","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class2","Tracking PV","Class2","Utility PV - Class 2","Market","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class2","Tracking PV","Class2","Utility PV - Class 2","R&D","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class3","Tracking PV","Class3","Utility PV - Class 3","Market","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class3","Tracking PV","Class3","Utility PV - Class 3","R&D","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class4","Tracking PV","Class4","Utility PV - Class 4","Market","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class4","Tracking PV","Class4","Utility PV - Class 4","R&D","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class5","Tracking PV","Class5","Utility PV - Class 5","Market","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class5","Tracking PV","Class5","Utility PV - Class 5","R&D","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class6","Tracking PV","Class6","Utility PV - Class 6","Market","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class6","Tracking PV","Class6","Utility PV - Class 6","R&D","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class7","Tracking PV","Class7","Utility PV - Class 7","Market","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class7","Tracking PV","Class7","Utility PV - Class 7","R&D","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class8","Tracking PV","Class8","Utility PV - Class 8","Market","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class8","Tracking PV","Class8","Utility PV - Class 8","R&D","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class9","Tracking PV","Class9","Utility PV - Class 9","Market","$/kW",1193.48094397705
+"Solar",2024,"UtilityPV","Class9","Tracking PV","Class9","Utility PV - Class 9","R&D","$/kW",1193.48094397705
+"Solar",2025,"UtilityPV","Class1","Tracking PV","Class1","Utility PV - Class 1","Exp","$/kW",1210.08392373129
+"Solar",2025,"UtilityPV","Class1","Tracking PV","Class1","Utility PV - Class 1","Exp + TC","$/kW",1208.71815288246
+"Solar",2025,"UtilityPV","Class1","Tracking PV","Class1","Utility PV - Class 1","R&D","$/kW",1164.22414259941
+"Solar",2025,"UtilityPV","Class1","Tracking PV","Class1","Utility PV - Class 1","R&D + TC","$/kW",1162.91013175745
+"Solar",2025,"UtilityPV","Class10","Tracking PV","Class10","Utility PV - Class 10","Exp","$/kW",1210.08392373129
+"Solar",2025,"UtilityPV","Class10","Tracking PV","Class10","Utility PV - Class 10","Exp + TC","$/kW",1208.71815288246
+"Solar",2025,"UtilityPV","Class10","Tracking PV","Class10","Utility PV - Class 10","R&D","$/kW",1164.22414259941
+"Solar",2025,"UtilityPV","Class10","Tracking PV","Class10","Utility PV - Class 10","R&D + TC","$/kW",1162.91013175745
+"Solar",2025,"UtilityPV","Class2","Tracking PV","Class2","Utility PV - Class 2","Exp","$/kW",1210.08392373129
+"Solar",2025,"UtilityPV","Class2","Tracking PV","Class2","Utility PV - Class 2","Exp + TC","$/kW",1208.71815288246
+"Solar",2025,"UtilityPV","Class2","Tracking PV","Class2","Utility PV - Class 2","R&D","$/kW",1164.22414259941
+"Solar",2025,"UtilityPV","Class2","Tracking PV","Class2","Utility PV - Class 2","R&D + TC","$/kW",1162.91013175745
+"Solar",2025,"UtilityPV","Class3","Tracking PV","Class3","Utility PV - Class 3","Exp","$/kW",1210.08392373129
+"Solar",2025,"UtilityPV","Class3","Tracking PV","Class3","Utility PV - Class 3","Exp + TC","$/kW",1208.71815288246
+"Solar",2025,"UtilityPV","Class3","Tracking PV","Class3","Utility PV - Class 3","R&D","$/kW",1164.22414259941
+"Solar",2025,"UtilityPV","Class3","Tracking PV","Class3","Utility PV - Class 3","R&D + TC","$/kW",1162.91013175745
+"Solar",2025,"UtilityPV","Class4","Tracking PV","Class4","Utility PV - Class 4","Exp","$/kW",1210.08392373129
+"Solar",2025,"UtilityPV","Class4","Tracking PV","Class4","Utility PV - Class 4","Exp + TC","$/kW",1208.71815288246
+"Solar",2025,"UtilityPV","Class4","Tracking PV","Class4","Utility PV - Class 4","R&D","$/kW",1164.22414259941
+"Solar",2025,"UtilityPV","Class4","Tracking PV","Class4","Utility PV - Class 4","R&D + TC","$/kW",1162.91013175745
+"Solar",2025,"UtilityPV","Class5","Tracking PV","Class5","Utility PV - Class 5","Exp","$/kW",1210.08392373129
+"Solar",2025,"UtilityPV","Class5","Tracking PV","Class5","Utility PV - Class 5","Exp + TC","$/kW",1208.71815288246
+"Solar",2025,"UtilityPV","Class5","Tracking PV","Class5","Utility PV - Class 5","R&D","$/kW",1164.22414259941
+"Solar",2025,"UtilityPV","Class5","Tracking PV","Class5","Utility PV - Class 5","R&D + TC","$/kW",1162.91013175745
+"Solar",2025,"UtilityPV","Class6","Tracking PV","Class6","Utility PV - Class 6","Exp","$/kW",1210.08392373129
+"Solar",2025,"UtilityPV","Class6","Tracking PV","Class6","Utility PV - Class 6","Exp + TC","$/kW",1208.71815288246
+"Solar",2025,"UtilityPV","Class6","Tracking PV","Class6","Utility PV - Class 6","R&D","$/kW",1164.22414259941
+"Solar",2025,"UtilityPV","Class6","Tracking PV","Class6","Utility PV - Class 6","R&D + TC","$/kW",1162.91013175745
+"Solar",2025,"UtilityPV","Class7","Tracking PV","Class7","Utility PV - Class 7","Exp","$/kW",1210.08392373129
+"Solar",2025,"UtilityPV","Class7","Tracking PV","Class7","Utility PV - Class 7","Exp + TC","$/kW",1208.71815288246
+"Solar",2025,"UtilityPV","Class7","Tracking PV","Class7","Utility PV - Class 7","R&D","$/kW",1164.22414259941
+"Solar",2025,"UtilityPV","Class7","Tracking PV","Class7","Utility PV - Class 7","R&D + TC","$/kW",1162.91013175745
+"Solar",2025,"UtilityPV","Class8","Tracking PV","Class8","Utility PV - Class 8","Exp","$/kW",1210.08392373129
+"Solar",2025,"UtilityPV","Class8","Tracking PV","Class8","Utility PV - Class 8","Exp + TC","$/kW",1208.71815288246
+"Solar",2025,"UtilityPV","Class8","Tracking PV","Class8","Utility PV - Class 8","R&D","$/kW",1164.22414259941
+"Solar",2025,"UtilityPV","Class8","Tracking PV","Class8","Utility PV - Class 8","R&D + TC","$/kW",1162.91013175745
+"Solar",2025,"UtilityPV","Class9","Tracking PV","Class9","Utility PV - Class 9","Exp","$/kW",1210.08392373129
+"Solar",2025,"UtilityPV","Class9","Tracking PV","Class9","Utility PV - Class 9","Exp + TC","$/kW",1208.71815288246
+"Solar",2025,"UtilityPV","Class9","Tracking PV","Class9","Utility PV - Class 9","R&D","$/kW",1164.22414259941
+"Solar",2025,"UtilityPV","Class9","Tracking PV","Class9","Utility PV - Class 9","R&D + TC","$/kW",1162.91013175745
+"Wind",2020,"LandbasedWind","LTRG1",NA,NA,NA,"Market","$/kW",1297.96475758054
+"Wind",2020,"LandbasedWind","LTRG1",NA,NA,NA,"R&D","$/kW",1297.96475758054
+"Wind",2020,"LandbasedWind","LTRG10",NA,NA,NA,"Market","$/kW",2056.52877412004
+"Wind",2020,"LandbasedWind","LTRG10",NA,NA,NA,"R&D","$/kW",2056.52877412004
+"Wind",2020,"LandbasedWind","LTRG2",NA,NA,NA,"Market","$/kW",1226.71771038609
+"Wind",2020,"LandbasedWind","LTRG2",NA,NA,NA,"R&D","$/kW",1226.71771038609
+"Wind",2020,"LandbasedWind","LTRG3",NA,NA,NA,"Market","$/kW",1226.71771038609
+"Wind",2020,"LandbasedWind","LTRG3",NA,NA,NA,"R&D","$/kW",1226.71771038609
+"Wind",2020,"LandbasedWind","LTRG4",NA,NA,NA,"Market","$/kW",1226.71771038609
+"Wind",2020,"LandbasedWind","LTRG4",NA,NA,NA,"R&D","$/kW",1226.71771038609
+"Wind",2020,"LandbasedWind","LTRG5",NA,NA,NA,"Market","$/kW",1226.71771038609
+"Wind",2020,"LandbasedWind","LTRG5",NA,NA,NA,"R&D","$/kW",1226.71771038609
+"Wind",2020,"LandbasedWind","LTRG6",NA,NA,NA,"Market","$/kW",1473.53113074548
+"Wind",2020,"LandbasedWind","LTRG6",NA,NA,NA,"R&D","$/kW",1473.53113074548
+"Wind",2020,"LandbasedWind","LTRG7",NA,NA,NA,"Market","$/kW",1473.53113074548
+"Wind",2020,"LandbasedWind","LTRG7",NA,NA,NA,"R&D","$/kW",1473.53113074548
+"Wind",2020,"LandbasedWind","LTRG8",NA,NA,NA,"Market","$/kW",1879.14422222423
+"Wind",2020,"LandbasedWind","LTRG8",NA,NA,NA,"R&D","$/kW",1879.14422222423
+"Wind",2020,"LandbasedWind","LTRG9",NA,NA,NA,"Market","$/kW",1879.14422222423
+"Wind",2020,"LandbasedWind","LTRG9",NA,NA,NA,"R&D","$/kW",1879.14422222423
+"Wind",2021,"LandbasedWind","Class1",NA,NA,"Land-based Wind Speed Class 1","Market","$/kW",950
+"Wind",2021,"LandbasedWind","Class1",NA,NA,"Land-based Wind Speed Class 1","R&D","$/kW",950
+"Wind",2021,"LandbasedWind","Class10",NA,NA,"Land-based Wind Speed Class 10","Market","$/kW",950
+"Wind",2021,"LandbasedWind","Class10",NA,NA,"Land-based Wind Speed Class 10","R&D","$/kW",950
+"Wind",2021,"LandbasedWind","Class2",NA,NA,"Land-based Wind Speed Class 2","Market","$/kW",950
+"Wind",2021,"LandbasedWind","Class2",NA,NA,"Land-based Wind Speed Class 2","R&D","$/kW",950
+"Wind",2021,"LandbasedWind","Class3",NA,NA,"Land-based Wind Speed Class 3","Market","$/kW",950
+"Wind",2021,"LandbasedWind","Class3",NA,NA,"Land-based Wind Speed Class 3","R&D","$/kW",950
+"Wind",2021,"LandbasedWind","Class4",NA,NA,"Land-based Wind Speed Class 4","Market","$/kW",950
+"Wind",2021,"LandbasedWind","Class4",NA,NA,"Land-based Wind Speed Class 4","R&D","$/kW",950
+"Wind",2021,"LandbasedWind","Class5",NA,NA,"Land-based Wind Speed Class 5","Market","$/kW",950
+"Wind",2021,"LandbasedWind","Class5",NA,NA,"Land-based Wind Speed Class 5","R&D","$/kW",950
+"Wind",2021,"LandbasedWind","Class6",NA,NA,"Land-based Wind Speed Class 6","Market","$/kW",950
+"Wind",2021,"LandbasedWind","Class6",NA,NA,"Land-based Wind Speed Class 6","R&D","$/kW",950
+"Wind",2021,"LandbasedWind","Class7",NA,NA,"Land-based Wind Speed Class 7","Market","$/kW",950
+"Wind",2021,"LandbasedWind","Class7",NA,NA,"Land-based Wind Speed Class 7","R&D","$/kW",950
+"Wind",2021,"LandbasedWind","Class8",NA,NA,"Land-based Wind Speed Class 8","Market","$/kW",950
+"Wind",2021,"LandbasedWind","Class8",NA,NA,"Land-based Wind Speed Class 8","R&D","$/kW",950
+"Wind",2021,"LandbasedWind","Class9",NA,NA,"Land-based Wind Speed Class 9","Market","$/kW",950
+"Wind",2021,"LandbasedWind","Class9",NA,NA,"Land-based Wind Speed Class 9","R&D","$/kW",950
+"Wind",2022,"LandbasedWind","Class1",NA,NA,"Land-Based Wind - Class 1","Market","$/kW",955.919273041439
+"Wind",2022,"LandbasedWind","Class1",NA,NA,"Land-Based Wind - Class 1","R&D","$/kW",950
+"Wind",2022,"LandbasedWind","Class10",NA,NA,"Land-Based Wind - Class 10","Market","$/kW",955.919273041439
+"Wind",2022,"LandbasedWind","Class10",NA,NA,"Land-Based Wind - Class 10","R&D","$/kW",950
+"Wind",2022,"LandbasedWind","Class2",NA,NA,"Land-Based Wind - Class 2","Market","$/kW",955.919273041439
+"Wind",2022,"LandbasedWind","Class2",NA,NA,"Land-Based Wind - Class 2","R&D","$/kW",950
+"Wind",2022,"LandbasedWind","Class3",NA,NA,"Land-Based Wind - Class 3","Market","$/kW",955.919273041439
+"Wind",2022,"LandbasedWind","Class3",NA,NA,"Land-Based Wind - Class 3","R&D","$/kW",950
+"Wind",2022,"LandbasedWind","Class4",NA,NA,"Land-Based Wind - Class 4","Market","$/kW",955.919273041439
+"Wind",2022,"LandbasedWind","Class4",NA,NA,"Land-Based Wind - Class 4","R&D","$/kW",950
+"Wind",2022,"LandbasedWind","Class5",NA,NA,"Land-Based Wind - Class 5","Market","$/kW",955.919273041439
+"Wind",2022,"LandbasedWind","Class5",NA,NA,"Land-Based Wind - Class 5","R&D","$/kW",950
+"Wind",2022,"LandbasedWind","Class6",NA,NA,"Land-Based Wind - Class 6","Market","$/kW",955.919273041439
+"Wind",2022,"LandbasedWind","Class6",NA,NA,"Land-Based Wind - Class 6","R&D","$/kW",950
+"Wind",2022,"LandbasedWind","Class7",NA,NA,"Land-Based Wind - Class 7","Market","$/kW",955.919273041439
+"Wind",2022,"LandbasedWind","Class7",NA,NA,"Land-Based Wind - Class 7","R&D","$/kW",950
+"Wind",2022,"LandbasedWind","Class8",NA,NA,"Land-Based Wind - Class 8","Market","$/kW",955.919273041439
+"Wind",2022,"LandbasedWind","Class8",NA,NA,"Land-Based Wind - Class 8","R&D","$/kW",950
+"Wind",2022,"LandbasedWind","Class9",NA,NA,"Land-Based Wind - Class 9","Market","$/kW",955.919273041439
+"Wind",2022,"LandbasedWind","Class9",NA,NA,"Land-Based Wind - Class 9","R&D","$/kW",950
+"Wind",2023,"LandbasedWind","Class1","Wind Turbine Technology 1","Class1","Land-Based Wind - Class 1 - Technology 1","Market","$/kW",1150
+"Wind",2023,"LandbasedWind","Class1","Wind Turbine Technology 1","Class1","Land-Based Wind - Class 1 - Technology 1","R&D","$/kW",1150
+"Wind",2023,"LandbasedWind","Class10","Wind Turbine Technology 4","Class10","Land-Based Wind - Class 10 - Technology 4","Market","$/kW",1536
+"Wind",2023,"LandbasedWind","Class10","Wind Turbine Technology 4","Class10","Land-Based Wind - Class 10 - Technology 4","R&D","$/kW",1536
+"Wind",2023,"LandbasedWind","Class2","Wind Turbine Technology 1","Class2","Land-Based Wind - Class 2 - Technology 1","Market","$/kW",1150
+"Wind",2023,"LandbasedWind","Class2","Wind Turbine Technology 1","Class2","Land-Based Wind - Class 2 - Technology 1","R&D","$/kW",1150
+"Wind",2023,"LandbasedWind","Class3","Wind Turbine Technology 1","Class3","Land-Based Wind - Class 3 - Technology 1","Market","$/kW",1150
+"Wind",2023,"LandbasedWind","Class3","Wind Turbine Technology 1","Class3","Land-Based Wind - Class 3 - Technology 1","R&D","$/kW",1150
+"Wind",2023,"LandbasedWind","Class4","Wind Turbine Technology 1","Class4","Land-Based Wind - Class 4 - Technology 1","Market","$/kW",1150
+"Wind",2023,"LandbasedWind","Class4","Wind Turbine Technology 1","Class4","Land-Based Wind - Class 4 - Technology 1","R&D","$/kW",1150
+"Wind",2023,"LandbasedWind","Class5","Wind Turbine Technology 1","Class5","Land-Based Wind - Class 5 - Technology 1","Market","$/kW",1150
+"Wind",2023,"LandbasedWind","Class5","Wind Turbine Technology 1","Class5","Land-Based Wind - Class 5 - Technology 1","R&D","$/kW",1150
+"Wind",2023,"LandbasedWind","Class6","Wind Turbine Technology 1","Class6","Land-Based Wind - Class 6 - Technology 1","Market","$/kW",1150
+"Wind",2023,"LandbasedWind","Class6","Wind Turbine Technology 1","Class6","Land-Based Wind - Class 6 - Technology 1","R&D","$/kW",1150
+"Wind",2023,"LandbasedWind","Class7","Wind Turbine Technology 1","Class7","Land-Based Wind - Class 7 - Technology 1","Market","$/kW",1150
+"Wind",2023,"LandbasedWind","Class7","Wind Turbine Technology 1","Class7","Land-Based Wind - Class 7 - Technology 1","R&D","$/kW",1150
+"Wind",2023,"LandbasedWind","Class8","Wind Turbine Technology 2","Class8","Land-Based Wind - Class 8 - Technology 2","Market","$/kW",1204
+"Wind",2023,"LandbasedWind","Class8","Wind Turbine Technology 2","Class8","Land-Based Wind - Class 8 - Technology 2","R&D","$/kW",1204
+"Wind",2023,"LandbasedWind","Class9","Wind Turbine Technology 3","Class9","Land-Based Wind - Class 9 - Technology 3","Market","$/kW",1262.99999999999
+"Wind",2023,"LandbasedWind","Class9","Wind Turbine Technology 3","Class9","Land-Based Wind - Class 9 - Technology 3","R&D","$/kW",1262.99999999999
+"Wind",2024,"LandbasedWind","Class1","Wind Turbine Technology 1","Class1","Land-Based Wind - Class 1 - Technology 1","Market","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class1","Wind Turbine Technology 1","Class1","Land-Based Wind - Class 1 - Technology 1","R&D","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class10","Wind Turbine Technology 4","Class10","Land-Based Wind - Class 10 - Technology 4","Market","$/kW",1844.26863956846
+"Wind",2024,"LandbasedWind","Class10","Wind Turbine Technology 4","Class10","Land-Based Wind - Class 10 - Technology 4","R&D","$/kW",1844.26863956846
+"Wind",2024,"LandbasedWind","Class2","Wind Turbine Technology 1","Class2","Land-Based Wind - Class 2 - Technology 1","Market","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class2","Wind Turbine Technology 1","Class2","Land-Based Wind - Class 2 - Technology 1","R&D","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class3","Wind Turbine Technology 1","Class3","Land-Based Wind - Class 3 - Technology 1","Market","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class3","Wind Turbine Technology 1","Class3","Land-Based Wind - Class 3 - Technology 1","R&D","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class4","Wind Turbine Technology 1","Class4","Land-Based Wind - Class 4 - Technology 1","Market","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class4","Wind Turbine Technology 1","Class4","Land-Based Wind - Class 4 - Technology 1","R&D","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class5","Wind Turbine Technology 1","Class5","Land-Based Wind - Class 5 - Technology 1","Market","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class5","Wind Turbine Technology 1","Class5","Land-Based Wind - Class 5 - Technology 1","R&D","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class6","Wind Turbine Technology 1","Class6","Land-Based Wind - Class 6 - Technology 1","Market","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class6","Wind Turbine Technology 1","Class6","Land-Based Wind - Class 6 - Technology 1","R&D","$/kW",1407.95322358678
+"Wind",2024,"LandbasedWind","Class7","Wind Turbine Technology 1","Class7","Land-Based Wind - Class 7 - Technology 1","Market","$/kW",1472.85139758863
+"Wind",2024,"LandbasedWind","Class7","Wind Turbine Technology 1","Class7","Land-Based Wind - Class 7 - Technology 1","R&D","$/kW",1472.85139758863
+"Wind",2024,"LandbasedWind","Class8","Wind Turbine Technology 2","Class8","Land-Based Wind - Class 8 - Technology 2","Market","$/kW",1536.7511381443
+"Wind",2024,"LandbasedWind","Class8","Wind Turbine Technology 2","Class8","Land-Based Wind - Class 8 - Technology 2","R&D","$/kW",1536.7511381443
+"Wind",2024,"LandbasedWind","Class9","Wind Turbine Technology 3","Class9","Land-Based Wind - Class 9 - Technology 3","Market","$/kW",1535.75270469811
+"Wind",2024,"LandbasedWind","Class9","Wind Turbine Technology 3","Class9","Land-Based Wind - Class 9 - Technology 3","R&D","$/kW",1535.75270469811
+"Wind",2025,"LandbasedWind","Class1","Wind Turbine Technology 1","Class1","Land-Based Wind - Class 1 - Technology 1","Exp","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class1","Wind Turbine Technology 1","Class1","Land-Based Wind - Class 1 - Technology 1","Exp + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class1","Wind Turbine Technology 1","Class1","Land-Based Wind - Class 1 - Technology 1","R&D","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class1","Wind Turbine Technology 1","Class1","Land-Based Wind - Class 1 - Technology 1","R&D + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class10","Wind Turbine Technology 4","Class10","Land-Based Wind - Class 10 - Technology 4","Exp","$/kW",1882.31604346512
+"Wind",2025,"LandbasedWind","Class10","Wind Turbine Technology 4","Class10","Land-Based Wind - Class 10 - Technology 4","Exp + TC","$/kW",1878.82471370956
+"Wind",2025,"LandbasedWind","Class10","Wind Turbine Technology 4","Class10","Land-Based Wind - Class 10 - Technology 4","R&D","$/kW",1882.31604346512
+"Wind",2025,"LandbasedWind","Class10","Wind Turbine Technology 4","Class10","Land-Based Wind - Class 10 - Technology 4","R&D + TC","$/kW",1878.82471370956
+"Wind",2025,"LandbasedWind","Class2","Wind Turbine Technology 1","Class2","Land-Based Wind - Class 2 - Technology 1","Exp","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class2","Wind Turbine Technology 1","Class2","Land-Based Wind - Class 2 - Technology 1","Exp + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class2","Wind Turbine Technology 1","Class2","Land-Based Wind - Class 2 - Technology 1","R&D","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class2","Wind Turbine Technology 1","Class2","Land-Based Wind - Class 2 - Technology 1","R&D + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class3","Wind Turbine Technology 1","Class3","Land-Based Wind - Class 3 - Technology 1","Exp","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class3","Wind Turbine Technology 1","Class3","Land-Based Wind - Class 3 - Technology 1","Exp + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class3","Wind Turbine Technology 1","Class3","Land-Based Wind - Class 3 - Technology 1","R&D","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class3","Wind Turbine Technology 1","Class3","Land-Based Wind - Class 3 - Technology 1","R&D + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class4","Wind Turbine Technology 1","Class4","Land-Based Wind - Class 4 - Technology 1","Exp","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class4","Wind Turbine Technology 1","Class4","Land-Based Wind - Class 4 - Technology 1","Exp + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class4","Wind Turbine Technology 1","Class4","Land-Based Wind - Class 4 - Technology 1","R&D","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class4","Wind Turbine Technology 1","Class4","Land-Based Wind - Class 4 - Technology 1","R&D + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class5","Wind Turbine Technology 1","Class5","Land-Based Wind - Class 5 - Technology 1","Exp","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class5","Wind Turbine Technology 1","Class5","Land-Based Wind - Class 5 - Technology 1","Exp + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class5","Wind Turbine Technology 1","Class5","Land-Based Wind - Class 5 - Technology 1","R&D","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class5","Wind Turbine Technology 1","Class5","Land-Based Wind - Class 5 - Technology 1","R&D + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class6","Wind Turbine Technology 1","Class6","Land-Based Wind - Class 6 - Technology 1","Exp","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class6","Wind Turbine Technology 1","Class6","Land-Based Wind - Class 6 - Technology 1","Exp + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class6","Wind Turbine Technology 1","Class6","Land-Based Wind - Class 6 - Technology 1","R&D","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class6","Wind Turbine Technology 1","Class6","Land-Based Wind - Class 6 - Technology 1","R&D + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class7","Wind Turbine Technology 1","Class7","Land-Based Wind - Class 7 - Technology 1","Exp","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class7","Wind Turbine Technology 1","Class7","Land-Based Wind - Class 7 - Technology 1","Exp + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class7","Wind Turbine Technology 1","Class7","Land-Based Wind - Class 7 - Technology 1","R&D","$/kW",1630.89055521372
+"Wind",2025,"LandbasedWind","Class7","Wind Turbine Technology 1","Class7","Land-Based Wind - Class 7 - Technology 1","R&D + TC","$/kW",1627.8655707839
+"Wind",2025,"LandbasedWind","Class8","Wind Turbine Technology 2","Class8","Land-Based Wind - Class 8 - Technology 2","Exp","$/kW",1704.97648794673
+"Wind",2025,"LandbasedWind","Class8","Wind Turbine Technology 2","Class8","Land-Based Wind - Class 8 - Technology 2","Exp + TC","$/kW",1701.81408853694
+"Wind",2025,"LandbasedWind","Class8","Wind Turbine Technology 2","Class8","Land-Based Wind - Class 8 - Technology 2","R&D","$/kW",1704.97648794673
+"Wind",2025,"LandbasedWind","Class8","Wind Turbine Technology 2","Class8","Land-Based Wind - Class 8 - Technology 2","R&D + TC","$/kW",1701.81408853694
+"Wind",2025,"LandbasedWind","Class9","Wind Turbine Technology 3","Class9","Land-Based Wind - Class 9 - Technology 3","Exp","$/kW",1704.97648794673
+"Wind",2025,"LandbasedWind","Class9","Wind Turbine Technology 3","Class9","Land-Based Wind - Class 9 - Technology 3","Exp + TC","$/kW",1701.81408853694
+"Wind",2025,"LandbasedWind","Class9","Wind Turbine Technology 3","Class9","Land-Based Wind - Class 9 - Technology 3","R&D","$/kW",1704.97648794673
+"Wind",2025,"LandbasedWind","Class9","Wind Turbine Technology 3","Class9","Land-Based Wind - Class 9 - Technology 3","R&D + TC","$/kW",1701.81408853694

@@ -1,0 +1,4 @@
+as_of_date,large_load_requests_gw,composition,source,used_as_regressor
+2023-01-31,38.1,mostly cryptocurrency mining (large flexible loads),Baker Botts memo citing ERCOT (April 2023),no
+2024-12-31,63,data centers and crypto,ERCOT filing cited by Latitude Media (2025-12-03) and Utility Dive (2026-01-06),no
+2025-11-18,233,>70% data centers,ERCOT (Utility Dive 2026-01-06); Latitude Media reports 226 GW (Nov 2025),no

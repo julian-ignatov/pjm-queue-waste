@@ -1,0 +1,72 @@
+"id","model","sample","term","vif"
+"A_FULL","A baseline levels","FULL","avg_load_mw",1.45363139823247
+"A_FULL","A baseline levels","FULL","total_capacity_mw",1.44889220215391
+"A_FULL","A baseline levels","FULL","henry_hub_price",1.01580573895895
+"A_NORMAL","A baseline levels","NORMAL","avg_load_mw",1.48345863106185
+"A_NORMAL","A baseline levels","NORMAL","total_capacity_mw",1.4724435059307
+"A_NORMAL","A baseline levels","NORMAL","henry_hub_price",1.0232343248078
+"A_trend_NORMAL","A + linear trend","NORMAL","avg_load_mw",1.49138025700711
+"A_trend_NORMAL","A + linear trend","NORMAL","total_capacity_mw",31.2418057185178
+"A_trend_NORMAL","A + linear trend","NORMAL","henry_hub_price",1.02833392363146
+"A_trend_NORMAL","A + linear trend","NORMAL","t",31.4241761579107
+"B_NORMAL","B peak load levels","NORMAL","peak_load_mw",1.32750395354372
+"B_NORMAL","B peak load levels","NORMAL","total_capacity_mw",1.31102287516936
+"B_NORMAL","B peak load levels","NORMAL","henry_hub_price",1.02858503681125
+"C_NORMAL","C avg + peak load","NORMAL","avg_load_mw",7.5442614395586
+"C_NORMAL","C avg + peak load","NORMAL","peak_load_mw",6.75113998993878
+"C_NORMAL","C avg + peak load","NORMAL","total_capacity_mw",1.49188095679737
+"C_NORMAL","C avg + peak load","NORMAL","henry_hub_price",1.02929731533078
+"D_NORMAL","D technology levels","NORMAL","avg_load_mw",1.58750697225965
+"D_NORMAL","D technology levels","NORMAL","gas_mw",29.3447745811069
+"D_NORMAL","D technology levels","NORMAL","coal_mw",5.18225291924269
+"D_NORMAL","D technology levels","NORMAL","wind_mw",29.5933562456217
+"D_NORMAL","D technology levels","NORMAL","solar_mw",184.141227160418
+"D_NORMAL","D technology levels","NORMAL","storage_mw",70.9028355657153
+"D_NORMAL","D technology levels","NORMAL","henry_hub_price",2.07199367420773
+"D_share_NORMAL","D technology shares","NORMAL","avg_load_mw",1.56592829758812
+"D_share_NORMAL","D technology shares","NORMAL","total_capacity_mw",1650.97410658357
+"D_share_NORMAL","D technology shares","NORMAL","gas_share",9512.75768925993
+"D_share_NORMAL","D technology shares","NORMAL","coal_share",1029.87364941834
+"D_share_NORMAL","D technology shares","NORMAL","vre_share",6613.76226881391
+"D_share_NORMAL","D technology shares","NORMAL","storage_share",1319.74222720789
+"D_share_NORMAL","D technology shares","NORMAL","henry_hub_price",1.96847736055587
+"F_FULL","F log-log baseline","FULL","ln_load",1.50137623648744
+"F_FULL","F log-log baseline","FULL","ln_cap",1.51714748101553
+"F_FULL","F log-log baseline","FULL","ln_hh",1.02980634208841
+"F_trend_FULL","F log-log + trend","FULL","ln_load",1.50844280495255
+"F_trend_FULL","F log-log + trend","FULL","ln_cap",63.0475780781405
+"F_trend_FULL","F log-log + trend","FULL","ln_hh",1.03331297305463
+"F_trend_FULL","F log-log + trend","FULL","t",63.1474210833148
+"H1_NORMAL","H1 + VRE share","NORMAL","ln_load",1.49446685165107
+"H1_NORMAL","H1 + VRE share","NORMAL","ln_hh",1.06966364082725
+"H1_NORMAL","H1 + VRE share","NORMAL","vre_share",1.5595859222727
+"H2_NORMAL","H2 + VRE and storage shares","NORMAL","ln_load",1.50815639482459
+"H2_NORMAL","H2 + VRE and storage shares","NORMAL","ln_hh",1.13163916066479
+"H2_NORMAL","H2 + VRE and storage shares","NORMAL","vre_share",4.31513042524725
+"H2_NORMAL","H2 + VRE and storage shares","NORMAL","storage_share",3.83482090790274
+"H3_NORMAL","H3 VRE share + trend (identification test)","NORMAL","ln_load",1.52595333387638
+"H3_NORMAL","H3 VRE share + trend (identification test)","NORMAL","ln_hh",1.67009508356814
+"H3_NORMAL","H3 VRE share + trend (identification test)","NORMAL","vre_share",83.1234118028702
+"H3_NORMAL","H3 VRE share + trend (identification test)","NORMAL","t",81.4278525750508
+"G1L_FULL","G1L log price ~ util_peak + ln HH","FULL","util_peak",1.00000774507529
+"G1L_FULL","G1L log price ~ util_peak + ln HH","FULL","ln_hh",1.00000774507529
+"G4L_FULL","G4L log price ~ firm headroom + ln HH","FULL","I(firm_slack_mw/1000)",1.02763642433678
+"G4L_FULL","G4L log price ~ firm headroom + ln HH","FULL","ln_hh",1.02763642433678
+"J5_FULL","J5 dynamic: lags of price and gas + tightness","FULL","util_peak",1.1885687777415
+"J5_FULL","J5 dynamic: lags of price and gas + tightness","FULL","ln_hh",4.54820841326443
+"J5_FULL","J5 dynamic: lags of price and gas + tightness","FULL","ln_hh_l1",5.9011955328175
+"J5_FULL","J5 dynamic: lags of price and gas + tightness","FULL","ln_price_l1",1.6265869354943
+"E_prior","E prior-work first difference","DIFF-NORMAL","d_load",1.12303361865901
+"E_prior","E prior-work first difference","DIFF-NORMAL","d_gas_mw",1.09622909739182
+"E_prior","E prior-work first difference","DIFF-NORMAL","d_wind_mw",1.10355527684641
+"E_prior","E prior-work first difference","DIFF-NORMAL","d_solar_mw",1.33093869336937
+"E_prior","E prior-work first difference","DIFF-NORMAL","d_storage_mw",1.32662691019165
+"E_prior","E prior-work first difference","DIFF-NORMAL","d_coal_mw",1.01867616442573
+"E_prior","E prior-work first difference","DIFF-NORMAL","d_hh",1.12223594733526
+"E_log","E log first difference","DIFF-NORMAL","d_ln_load",1.13476582948265
+"E_log","E log first difference","DIFF-NORMAL","d_ln_hh",1.14499227648247
+"E_log","E log first difference","DIFF-NORMAL","d_gas_mw",1.09608773905151
+"E_log","E log first difference","DIFF-NORMAL","d_wind_mw",1.11157185971327
+"E_log","E log first difference","DIFF-NORMAL","d_solar_mw",1.32767503797839
+"E_log","E log first difference","DIFF-NORMAL","d_storage_mw",1.32436796071077
+"E_log","E log first difference","DIFF-NORMAL","d_coal_mw",1.02287450126054

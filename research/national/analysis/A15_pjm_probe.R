@@ -1,0 +1,13 @@
+suppressPackageStartupMessages({library(dplyr); library(lubridate); library(tidyr)}); options(width=200)
+fix <- readRDS("analysis/output/LBNL_raw_fixed.rds")
+p <- fix %>% mutate(request_date=as.Date(q_date), yr=year(request_date), mo=floor_date(request_date,"month")) %>%
+  filter(region=="PJM", !is.na(request_date), request_date>=as.Date("2019-01-01"))
+p <- p %>% mutate(prefix = sub("-.*$","", q_id))
+cat("PJM q_id prefix x request year:\n")
+print(p %>% count(prefix, yr) %>% pivot_wider(names_from=yr, values_from=n, values_fill=0) %>% arrange(prefix) %>% as.data.frame())
+cat("\nPJM prefix x cluster field:\n")
+print(p %>% count(prefix, cluster) %>% arrange(prefix) %>% head(30) %>% as.data.frame())
+cat("\nPJM 2025 IA_phase_clean / q_status:\n")
+print(p %>% filter(yr==2025) %>% count(IA_phase_clean, q_status) %>% as.data.frame())
+cat("\nPJM 2023 IA_phase_clean:\n"); print(p %>% filter(yr==2023) %>% count(IA_phase_clean) %>% as.data.frame())
+cat("\nPJM 2025 prop_year distribution:\n"); print(p %>% filter(yr==2025) %>% count(prop_year) %>% as.data.frame())

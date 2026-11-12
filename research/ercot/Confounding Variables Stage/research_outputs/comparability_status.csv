@@ -1,0 +1,8 @@
+"technology","years","configuration","status","notes"
+"Gas","2019-2025","F-Frame Combined Cycle","Comparable with documented crosswalk","CCAvgCF -> F-Frame CC -> NG 2-on-1 Combined Cycle (F-Frame)"
+"Solar","2021-2025","Class 5 Utility PV","Comparable","NREL default resource class from 2021 onward"
+"Solar","2019-2020","Location-based Utility PV","Structural break - old resource system","Do not force location-to-Class5 mapping without evidence"
+"Wind","2021-2025","Class 4 Land-Based Wind","Comparable","NREL default resource class from 2021 onward"
+"Wind","2019-2020","LTRG resource groups","Structural break - old resource system","Do not assume LTRG4 equals Class4"
+"Battery","2019-2025","4-Hour Battery Storage","Comparable configuration","Use 4-hour duration consistently"
+"Battery","2023","4-Hour Battery Storage","CAPEX unavailable","OCC exists but should not be relabeled CAPEX"

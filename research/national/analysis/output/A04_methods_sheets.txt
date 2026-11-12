@@ -1,0 +1,65 @@
+
+
+############ SHEET: 00. Background + Methods ############
+  1: RETURN TO CONTENTS |  |  |  |  | 
+  2: What are interconnection queues?
+Utilities and regional grid operators (a.k.a., ISOs or RTOs) require proposed power plants seeking to connect to the transmission grid to undergo a series of studies before they can be built. This process establishes what new grid system upgrades may be needed befor
+ 13: Data Collection Methods: |  |  |  |  | 
+ 14:  | Data collection led by Interconnection.fyi |  |  |  | 
+ 15:  | Data collected from interconnection queues for 
+7 ISOs / RTOs and 50 non-ISO balancing areas (including utilities and Power Marketing Administrations), which collectively represent ~98% of currently installed U.S. electric generating capacity |  |  |  | 
+ 16:  | Includes projects that connect to the bulk-power system, not distribution-connected or behind-the-meter |  |  |  | 
+ 17:  | Includes requests submitted to queues through the end of 2025 |  |  |  | 
+ 18:  | Does not include load interconnection; may include generators co-located with load if the generator is transmission-connected |  |  |  | 
+ 19:  | Includes “fast track” interconnection services (e.g., surplus, generator replacement, and resource adequacy fast tracks) |  |  |  | 
+ 20:  | Substantial data cleaning, standardization, and QA/QC conducted by LBNL and Interconnection.fyi teams (see Queued Up report for details) |  |  |  | 
+ 22:  | Notes:
+(1) There are different processes for transmission- and distribution-system interconnection. This report only covers transmission interconnection. 
+(2) The full data sample can vary somewhat year-over-year – particularly as missing records or data fields are filled in over time. |  |  | 
+(rows total: 22 )
+
+
+############ SHEET: 02. Data Sample by Region ############
+  1: RETURN TO CONTENTS |  |  |  |  |  | 
+  2: Summary of data sample by region and status (as of the end of 2025) |  |  |  |  |  | 
+  3:  | Active Requests |  | Operational Plants |  | Withdrawn Requests | 
+  4: Region | n | Capacity (GW) | n | Capacity (GW) | n | Capacity (GW)
+  5: CAISO | 432 | 191.5 | 235 | 37.799999999999997 | 2200 | 631.20000000000005
+  6: ERCOT | 1527 | 408 | 613 | 95.3 | 1158 | 262
+  7: ISO-NE | 72 | 14.8 | 228 | 16.5 | 982 | 118.1
+  8: MISO | 1646 | 382.2 | 515 | 73.3 | 3263 | 622.9
+  9: NYISO | 190 | 29.2 | 215 | 24.8 | 1531 | 324.10000000000002
+ 10: PJM | 1134 | 144.30000000000001 | 1192 | 97.6 | 5226 | 638.1
+ 11: SPP | 683 | 171.2 | 299 | 45.1 | 1846 | 382.9
+ 12: Southeast (non-ISO) | 957 | 152.9 | 529 | 112.4 | 2738 | 603.29999999999995
+ 13: West (non-ISO) | 1603 | 567.4 | 963 | 64.3 | 5277 | 949.7
+ 15: Notes: |  |  |  |  |  | 
+ 16: (1) The number of operational and withdrawn projects with available data may be fewer than the total number of operational or withdrawn projects for each entity. |  |  |  |  |  | 
+ 17: (2) Data were sought from 7 ISOs and 50 non-ISO BAs; operational and withdrawn project data may be delayed or unavailable. |  |  |  |  |  | 
+ 18: (3) Capacity (GW) shown in these tables does not include estimates for missing hybrid storage capacity. |  |  |  |  |  | 
+ 19: (4) Withdrawn includes CAISO cluster 15 requests that were not resubmitted in 2024 (as required by CAISO to continue). |  |  |  |  |  | 
+(rows total: 19 )
+
+
+############ SHEET: 01. Balancing Areas ############
+  1: RETURN TO CONTENTS |  |  |  | Map of balancing areas included in data
+  2: ISO/RTOs | Southeast (non-ISO) |  |  | 
+  3: CAISO | Associated Electric Coop. | LG&E & KU Energy |  | 
+  4: ERCOT | Dominion | Orlando Utilities Commission |  | 
+  5: ISO-NE | Duke Carolinas | Santee Cooper |  | 
+  6: MISO | Duke Florida | Seminole Electric Coop. |  | 
+  7: NYISO | Duke Progress | Southern Company |  | 
+  8: PJM | Florida Power & Light | Tampa Electric Co. |  | 
+  9: SPP | Georgia Transmission Corp. | Tennessee Valley Authority |  | 
+ 10:  | Jacksonville Electric Authority |  |  | 
+ 11: West (non-ISO) |  |  |  | 
+ 12: Arizona Public Service | Idaho Power | Portland General Electric |  | 
+ 13: Avista | Imperial Irrigation District | Public Service Co. of CO / Public Service Co. of NM |  | 
+ 14: Black Hills / Black Hills Colorado | L.A. Dept. Water & Power | Puget Sound Energy |  | 
+ 15: Bonneville Power Admin. | Minnkota Power Cooperative | Sacramento Municipal Utility District |  | 
+ 16: Chelan PUD | Navajo-Crystal | Salt River Projects (5 entities) |  | 
+ 17: Cheyenne Light Fuel & Power | NorthWestern | Tacoma Public Utilities |  | 
+ 18: Colorado Springs Utilities | NV Energy | Tri-State G&T |  | 
+ 19: El Paso Electric | PacifiCorp | Tucson Electric Power |  | 
+ 20: Grant PUD | Platte River Power Authority | WAPA (5 entities) |  | 
+(rows total: 20 )

@@ -1,0 +1,12 @@
+"effect","model","pct_change","dollars_at_median_price"
+"+1,000 MW average load (log-log elasticity 2.01)","F_FULL",4.15,1.23
+"+1,000 MW nameplate capacity (log-log elasticity -1.69)","F_FULL",-1.23,-0.37
+"+$1/MMBtu Henry Hub, from the mean of $3.35","F_FULL",25.21,7.5
+"+1,000 MW peak load, holding capacity fixed","G1L_FULL",2.69,0.8
+"+1,000 MW nameplate capacity, holding peak load fixed","G1L_FULL",-3.13,-0.93
+"+1,000 MW dispatchable (firm) capacity","G4L_FULL",-2.35,-0.7
+"+1,000 MW peak load (firm headroom falls 1 GW)","G4L_FULL",2.41,0.72
+"+$1/MMBtu Henry Hub, from the mean of $3.35","G4L_FULL",22.39,6.66
+"+1,000 MW dispatchable capacity -- MEDIAN-hour price","MED2",-0.59,-0.15
+"+$1/MMBtu Henry Hub -- MEDIAN-hour price","MED2",22.13,5.74
+"+1,000 MW dispatchable capacity -- SCARCITY PREMIUM","RENT2",-1.78,NA

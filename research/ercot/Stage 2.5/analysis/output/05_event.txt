@@ -1,0 +1,45 @@
+############ (A) 2021 EPISODE HORSE RACE (monthly) ############
+                              spec   term    coef se_hac     p_hac   p_ols adjR2  n stars
+         battery share: price only lpr_l3  0.1065 0.0241 0.0000331 0.00240 0.209 81    **
+     battery share: Uri dummy only  D_uri  0.1440 0.0567 0.0132104 0.02329 0.211 84    **
+ battery share: both -> price coef lpr_l3  0.0961 0.0264 0.0005077 0.00627 0.225 81    **
+   battery share: both -> Uri coef  D_uri  0.0990 0.0646 0.1295454 0.11284 0.225 81      
+           solar share: price only lpr_l3 -0.0603 0.0206 0.0045449 0.01938 0.590 81    **
+       solar share: Uri dummy only  D_uri -0.0295 0.0327 0.3698669 0.54172 0.562 84      
+   solar share: both -> price coef lpr_l3 -0.0592 0.0222 0.0094550 0.02497 0.585 81    **
+     solar share: both -> Uri coef  D_uri -0.0106 0.0388 0.7858514 0.82137 0.585 81      
+
+############ (B) price variation WITHOUT the Uri spike: does the mix still move? ############
+sd(log price) full = 0.662  excl Feb-2021 = 0.519 
+                            spec    term    coef se_hac  p_hac  p_ols adjR2  n
+ battery share excl Feb-2021 obs lpr_l3b  0.0896 0.0472 0.0618 0.0749 0.136 80
+   solar share excl Feb-2021 obs lpr_l3b -0.0420 0.0390 0.2851 0.2547 0.562 80
+
+############ (C) annual picture: prices vs mix ############
+    yr avg_dam_price henry_hub_price firm_headroom_gw sh_gas sh_solar sh_battery sh_wind new_major_queue_mw new_gas_mw new_battery_mw
+1 2019        37.669           2.566           22.037  0.080    0.704      0.055   0.160           2903.467    270.442        128.808
+2 2020        21.995           2.033           22.429  0.117    0.608      0.239   0.037           2790.668    285.090        743.058
+3 2021       156.267           3.908           22.358  0.062    0.472      0.424   0.042           3456.545    248.925       1439.198
+4 2022        64.371           6.418           16.051  0.069    0.396      0.480   0.056           4371.286    290.617       2145.224
+5 2023        55.140           2.536           16.223  0.060    0.257      0.544   0.139           5816.418    362.885       3065.031
+6 2024        26.960           2.193           15.469  0.160    0.213      0.502   0.125           7049.568   1167.623       3397.570
+7 2025        32.936           3.527           11.504  0.317    0.232      0.286   0.165           6671.724   1908.812       2060.923
+
+############ (D) GAS SHARE STRUCTURAL BREAK (2024-25 surge) ############
+                             spec   term     coef   se_hac  p_hac    p_ols adjR2  n stars
+                gas share ~ trend      t  0.00239 0.000956 0.0146 0.000535 0.116 84    **
+          gas share ~ 2024+ dummy D_2024  0.16026 0.061818 0.0114 0.004465 0.194 84    **
+ gas share ~ 2024+ dummy w/ macro D_2024  0.13994 0.063390 0.0305 0.032217 0.206 81    **
+                   ... price coef lpr_l3 -0.01335 0.026272 0.6128 0.681345 0.206 81      
+               ... henry hub coef  hh_l3  0.00357 0.010342 0.7309 0.770248 0.206 81      
+                ... headroom coef  hr_l3 -0.00196 0.003182 0.5396 0.545042 0.206 81      
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+
+figures written to research/ercot/Stage 2.5/analysis/output/figures 

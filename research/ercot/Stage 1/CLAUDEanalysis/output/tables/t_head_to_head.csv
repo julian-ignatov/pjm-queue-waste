@@ -1,0 +1,11 @@
+"id","spec","sample","n","adj_r2","uses_all_90","max_cook","bp_p","bg2_p","reset_p","max_vif"
+"A_NORMAL","A baseline levels","NORMAL",88,0.631,FALSE,0.77,0.004,0.028,0.207,1.5
+"F_FULL","F log-log baseline","FULL",90,0.464,TRUE,0.62,0.371,0.533,0.074,1.5
+"G1L_FULL","G1L log price ~ util_peak + ln HH","FULL",90,0.473,TRUE,0.67,0.064,0.252,0.172,1
+"G4L_FULL","G4L log price ~ firm headroom + ln HH","FULL",90,0.416,TRUE,0.49,0.323,0.127,0.651,1
+"J5_FULL","J5 dynamic: lags of price and gas + tightness","FULL",89,0.531,FALSE,1.12,0.026,0.542,0.015,5.9
+"MED1","Median hourly price ~ tightness + ln HH","FULL",90,0.852,TRUE,0.55,0.003,0,0.016,1
+"MED2","Median hourly price ~ firm headroom + ln HH","FULL",90,0.847,TRUE,0.61,0.001,0,0.062,1
+"SCAR1","ln mean price ~ tightness + ln HH + scarcity dummy","FULL",90,0.748,TRUE,2.45,0,0.648,0.129,1.1
+"E_prior","E prior-work first difference","DIFF-NORMAL",85,0.404,FALSE,1.44,0.99,0.024,0.128,1.3
+"E_log","E log first difference","DIFF-NORMAL",85,0.503,FALSE,0.99,0.998,0.06,0.014,1.3

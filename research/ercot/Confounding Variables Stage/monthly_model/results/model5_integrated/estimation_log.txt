@@ -1,0 +1,158 @@
+                                          model     n     k logLik    AIC
+                                         <char> <int> <int>  <num>  <num>
+1:                          M5-0 trend baseline   336     8 -784.4 1586.9
+2:                M5-1 + Wind IRA (level+slope)   336    10 -775.4 1572.7
+3:                    M5-2 + Gas x LTLF growth5   336    11 -772.7 1569.3
+4:           M5-3 + Battery x installed storage   336    12 -741.2 1508.3
+5: M5-4 = M5-primary (+ Battery July-2025 step)   336    13 -736.2 1500.4
+6:             M5-primary on CAPEX sample (248)   248    13 -540.4 1108.7
+7:                  M5-5 + log real CAPEX (248)   248    14 -540.2 1110.3
+      BIC alpha    LR     LR_p lb_batt lb_gas
+    <num> <num> <num>    <num>   <num>  <num>
+1: 1621.2 0.268    NA       NA   0.000  0.519
+2: 1614.7 0.254  18.1 1.16e-04   0.000  0.519
+3: 1615.1 0.250   5.4 1.99e-02   0.000  0.343
+4: 1557.9 0.147  63.0 2.08e-15   0.581  0.348
+5: 1553.9 0.131   9.9 1.65e-03   0.837  0.348
+6: 1157.9 0.127    NA       NA   0.502  0.593
+7: 1163.0 0.125   0.4 5.35e-01   0.485  0.601
+                        model    AIC    BIC
+                       <char>  <num>  <num>
+1:           single: Wind IRA 1572.7 1614.7
+2:           single: Gas LTLF 1583.5 1621.7
+3:    single: Battery storage 1528.9 1567.1
+4: single: Battery OBBBA step 1544.2 1582.4
+                           model           term   coef   irr se_dk se_cr2  p_dk
+                          <char>         <char>  <num> <num> <num>  <num> <num>
+ 1:                   M5-primary wind_ira_level  1.704 5.496 0.353  0.549 0.000
+ 2:                   M5-primary wind_ira_slope  0.046 1.047 0.013  0.020 0.001
+ 3:                   M5-primary       gas_ltlf  0.139 1.149 0.049  0.026 0.004
+ 4:                   M5-primary   batt_storage -0.241 0.786 0.051  0.065 0.000
+ 5:                   M5-primary     batt_obbba -1.071 0.343 0.291  0.392 0.000
+ 6:              single Wind IRA wind_ira_level  1.687 5.405 0.347  0.535 0.000
+ 7:              single Wind IRA wind_ira_slope  0.045 1.046 0.013  0.020 0.001
+ 8:              single Gas LTLF       gas_ltlf  0.139 1.150 0.048  0.026 0.004
+ 9:       single Battery storage   batt_storage -0.328 0.721 0.051  0.024 0.000
+10:         single Battery OBBBA     batt_obbba -2.171 0.114 0.210  0.267 0.000
+11: M5-3 (storage without OBBBA)   batt_storage -0.327 0.721 0.052  0.024 0.000
+12:              M5-5 with CAPEX wind_ira_level  1.864 6.452 0.469  1.352 0.000
+13:              M5-5 with CAPEX wind_ira_slope  0.112 1.119 0.051  0.131 0.029
+14:              M5-5 with CAPEX       gas_ltlf  0.125 1.133 0.053  0.023 0.018
+15:              M5-5 with CAPEX   batt_storage -0.239 0.788 0.062  0.070 0.000
+16:              M5-5 with CAPEX     batt_obbba -1.235 0.291 0.315  0.389 0.000
+17:              M5-5 with CAPEX           lcap -0.399 0.671 0.489  0.583 0.414
+18:   M5-primary on CAPEX sample wind_ira_level  1.880 6.554 0.467  1.347 0.000
+19:   M5-primary on CAPEX sample wind_ira_slope  0.108 1.114 0.051  0.131 0.036
+20:   M5-primary on CAPEX sample       gas_ltlf  0.119 1.126 0.053  0.023 0.024
+21:   M5-primary on CAPEX sample   batt_storage -0.263 0.769 0.054  0.054 0.000
+22:   M5-primary on CAPEX sample     batt_obbba -1.085 0.338 0.254  0.323 0.000
+                           model           term   coef   irr se_dk se_cr2  p_dk
+    p_cr2
+    <num>
+ 1: 0.066
+ 2: 0.092
+ 3: 0.013
+ 4: 0.030
+ 5: 0.159
+ 6: 0.064
+ 7: 0.093
+ 8: 0.012
+ 9: 0.001
+10: 0.075
+11: 0.001
+12: 0.366
+13: 0.500
+14: 0.014
+15: 0.028
+16: 0.077
+17: 0.520
+18: 0.362
+19: 0.515
+20: 0.017
+21: 0.009
+22: 0.123
+    p_cr2
+              t_c ira_regime ltlf_growth5 storage_l1 obbba
+t_c          1.00       0.87         0.70       0.88  0.45
+ira_regime   0.87       1.00         0.55       0.73  0.28
+ltlf_growth5 0.70       0.55         1.00       0.87  0.48
+storage_l1   0.88       0.73         0.87       1.00  0.68
+obbba        0.45       0.28         0.48       0.68  1.00
+   technology                  pair         r
+       <char>                <char>     <num>
+1:       Wind       t_c ~ ira_level 0.8658413
+2:       Wind       t_c ~ ira_slope 0.8845240
+3:       Wind ira_level ~ ira_slope 0.7706638
+4:        Gas    t_c ~ ltlf_growth5 0.7009541
+5:    Battery         t_c ~ storage 0.8773149
+6:    Battery       storage ~ obbba 0.6834485
+7:    Battery           t_c ~ obbba 0.4461029
+wind_ira_level wind_ira_slope       gas_ltlf   batt_storage     batt_obbba 
+          14.4           10.8            5.1           12.7            1.8 
+condition number of weighted design: 249.5 
+   technology episode observed trend plus_wind_policy plus_gas_loadgrowth
+       <char>  <char>    <num> <num>            <num>               <num>
+1:       Wind  2023H1       18  12.1             14.8                14.8
+2:    Battery  2023H1      115  67.3             67.3                67.3
+3:        Gas  2024H2       22  13.7             13.7                18.0
+4:        Gas  2025H1       10  14.8             14.9                18.1
+5:        Gas  2025H2       25  16.1             16.1                18.0
+6:    Battery  2025H2       23 144.4            143.7               143.5
+7:       Wind  2022H1        3  10.7              3.2                 3.2
+8:    Battery  2025H1      101 124.0            123.5               123.3
+   plus_battery_saturation final_integrated resid_trend resid_final
+                     <num>            <num>       <num>       <num>
+1:                    14.8             14.8         5.9         3.2
+2:                   104.0             98.6        47.7        16.4
+3:                    18.0             18.0         8.3         4.0
+4:                    18.1             18.1        -4.8        -8.1
+5:                    18.0             18.0         8.9         7.0
+6:                    42.3             23.2      -121.4        -0.2
+7:                     3.1              3.1        -7.7        -0.1
+8:                    64.8             88.0       -23.0        13.0
+   pct_explained_final pct_explained_before_obbba
+                 <num>                      <num>
+1:                45.5                       45.5
+2:                65.5                       77.0
+3:                51.4                       51.4
+4:               -67.1                      -67.1
+5:                22.2                       22.2
+6:                99.8                       84.1
+7:                98.4                       98.3
+8:                43.4                      -57.5
+Key: <model>
+                           model     2023      2024     2025
+                          <char>    <num>     <num>    <num>
+1:              final integrated 2.908045 18.413892 3.068525
+2: integrated without OBBBA step 2.908045 18.413892 3.068525
+3:        single Battery storage 2.803385  3.558798 3.025117
+4:               single Gas LTLF 4.190089 21.441075 8.338657
+5:               single Wind IRA 4.265065  6.576755 8.234935
+6:                         trend 4.187568  6.658507 8.305758
+Key: <model>
+                           model   Battery      Gas    Solar     Wind
+                          <char>     <num>    <num>    <num>    <num>
+1:              final integrated  6.324898 1.805612 2.395981 1.747607
+2: integrated without OBBBA step  6.324898 1.805612 2.395981 1.747607
+3:        single Battery storage  6.330477 1.586208 2.395957 1.787825
+4:               single Gas LTLF 27.363908 1.806048 2.395914 1.788759
+5:               single Wind IRA 27.210537 1.585652 2.395924 1.747625
+6:                         trend 27.452866 1.585364 2.395908 1.788894
+             term   coef    irr se_dk  p_dk
+           <char>  <num>  <num> <num> <num>
+1: wind_ira_level  2.384 10.846 0.416 0.000
+2: wind_ira_slope  0.060  1.061 0.015 0.000
+3:       gas_ltlf  0.140  1.150 0.074 0.059
+4:   batt_storage -0.233  0.792 0.048 0.000
+5:     batt_obbba -0.461  0.630 0.310 0.136
+   technology   half mean_pearson   obs       fit
+       <fctr> <char>        <num> <int>     <num>
+1:       Wind 2020H2   -0.5273034     3  6.527944
+2:       Wind 2021H2    0.6117740     7  3.994522
+3:    Battery 2019H2   -0.5599567     8 13.256757
+4:    Battery 2020H1   -0.5789061    12 18.856944
+5:    Battery 2020H2    0.7172942    38 26.772483
+6:        Gas 2025H1   -0.6555428    10 18.081706
+7:        Gas 2025H2    0.5675721    25 18.043703
+
+Done.

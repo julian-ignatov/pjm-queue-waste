@@ -1,0 +1,120 @@
+
+
+############ SHEET: 05. Annual Requests ############
+  1: RETURN TO CONTENTS |  | 
+  2: Number and capacity of interconnection requests submitted annually, 2000-2025 |  | 
+ 19: Notes: |  | 
+ 20: (1) This total annual volume includes projects with a current queue status of "active", "suspended", "withdrawn", or "operational". |  | 
+ 21: (2) All values – especially for earlier years – should be considered approximate. |  | 
+ 23: Request Year | n | Capacity (GW)
+ 24: 2000 | 304 | 127.6
+ 25: 2001 | 528 | 167.1
+ 26: 2002 | 276 | 59.98
+ 27: 2003 | 326 | 61.27
+ 28: 2004 | 318 | 59.18
+ 29: 2005 | 516 | 90.2
+ 30: 2006 | 760 | 161.4
+ 31: 2007 | 1125 | 274.1
+ 32: 2008 | 1228 | 264.2
+ 33: 2009 | 857 | 108.8
+ 34: 2010 | 1266 | 120
+ 35: 2011 | 1000 | 125.5
+ 36: 2012 | 592 | 90.31
+ 37: 2013 | 687 | 84.71
+ 38: 2014 | 943 | 126.9
+ 39: 2015 | 1145 | 148.6
+ 40: 2016 | 1669 | 213.3
+(rows total: 49 )
+
+
+############ SHEET: 14. Hybrid Capacity ############
+  1: RETURN TO CONTENTS |  |  |  |  |  |  | 
+  2: Share of active capacity in standalone vs. hybrid configurations by type |  |  |  |  |  |  | Active hybrid capacity in queues by type, 2020-2025
+ 19: Notes:
+(1) Some hybrids shown may represent storage capacity added to existing generation; only the net increase in capacity is shown
+(2) *Hybrid storage capacity is estimated for some projects. 
+(3) Capacity for hybrid plants (e.g., Wind+Solar+Storage) is included separately in each resource category (i.e., the sol
+ 25: Type | Configuration | Capacity (GW) |  |  | Year | Type | Capacity (GW)
+ 26: Gas | Hybrid | 12.81 |  |  | 2025 | Hybrid Solar | 376
+ 27: Gas | Standalone | 240 |  |  | 2025 | Hybrid Storage* | 357.9
+ 28: Other | Hybrid | 11.47 |  |  | 2025 | Hybrid Wind | 18.56
+ 29: Other | Standalone | 41.3 |  |  | 2025 | Hybrid Gas | 12.81
+ 30: Solar | Hybrid | 376 |  |  | 2024 | Hybrid Solar | 451.5
+ 31: Solar | Standalone | 396.6 |  |  | 2024 | Hybrid Storage* | 424
+ 32: Storage* | Hybrid | 357.9 |  |  | 2024 | Hybrid Wind | 22.8
+ 33: Storage* | Standalone | 391.5 |  |  | 2024 | Hybrid Gas | 12.87
+ 34: Wind | Hybrid | 18.56 |  |  | 2023 | Hybrid Solar | 571
+ 35: Wind | Standalone | 201.2 |  |  | 2023 | Hybrid Storage* | 525
+ 36:  |  |  |  |  | 2023 | Hybrid Wind | 48.933
+ 37:  |  |  |  |  | 2023 | Hybrid Gas | 4.193
+ 38:  |  |  |  |  | 2022 | Hybrid Solar | 456.6
+ 39:  |  |  |  |  | 2022 | Hybrid Storage* | 357.8
+ 40:  |  |  |  |  | 2022 | Hybrid Wind | 24.37
+(rows total: 49 )
+
+
+############ SHEET: 20. ERAS and RRI Requests ############
+  1: RETURN TO CONTENTS |  |  |  | 
+  2: Capacity in fast-track ERAS/RRI interconnection processes by type |  |  |  | 
+ 22: Notes:
+(1) ERAS and RRI projects were identified using publicly available sources from the ISOs (in PJM and MISO) or from ”ERAS” in the queue ID (in SPP). 
+(2) ERAS and RRI requests that are broken out on this chart are also included as requests throughout this report. |  |  |  | 
+ 28: Region | Type | GW | Configuration | Status
+ 29: MISO (ERAS) | Gas | 21.67 | Standalone | Active
+ 30: MISO (ERAS) | Solar | 1.432 | Standalone | Active
+ 31: MISO (ERAS) | Storage | 3.959 | Standalone | Active
+ 32: MISO (ERAS) | Wind | 0.9788 | Standalone | Active
+ 33: MISO (ERAS) | Storage | 0.53 | Hybrid | Active
+ 34: MISO (ERAS) | Gas | 0.53 | Hybrid | Active
+ 35: PJM (RRI) | Gas | 4.958 | Standalone | Active
+ 36: PJM (RRI) | Nuclear | 1.508 | Standalone | Active
+ 37: PJM (RRI) | Storage | 1.575 | Standalone | Active
+ 38: SPP (ERAS) | Gas | 8.984 | Standalone | Active
+ 39: SPP (ERAS) | Other | 0.6 | Standalone | Active
+ 40: SPP (ERAS) | Solar | 0.639 | Standalone | Active
+(rows total: 48 )
+ 40: 2016 | 1669 | 213.25246071735501
+ 41: 2017 | 1866 | 244.123642263677
+ 42: 2018 | 2044 | 319.132272244474
+ 43: 2019 | 2329 | 364.25002305761001
+ 44: 2020 | 2569 | 380.01032951016299
+ 45: 2021 | 3135 | 577.74424787642397
+ 46: 2022 | 3435 | 681.89916992089104
+ 47: 2023 | 3400 | 860.93633666621497
+ 48: 2024 | 2603 | 536.73226007954599
+ 49: 2025 | 2323 | 549.98812889977296
+
+
+### 21. Operational Volume Trend ###
+  1: RETURN TO CONTENTS |  | 
+  2: Annual capacity of new power plants coming online, queue data vs. EIA data |  | 
+ 19: Notes:
+(1) Valid in-service year only available for 74% of the “operational” project sample; these values therefore only include a subset of total data. 
+(2) The discrepancy between queue capacity and EIA capacity is primarily due to missing in-ser
+ 26: Online Year | Capacity Online (Queue Data) (GW) | Capacity Online (EIA) (GW)
+ 27: 2000 | 2.5788000000000002 | 24.401499999999999
+ 28: 2001 | 2.7034999999999898 | 35.454999999999998
+ 29: 2002 | 10.948399999999999 | 54.142899999999997
+ 30: 2003 | 13.78815 | 39.395899999999997
+ 31: 2004 | 8.5901499999999995 | 18.816400000000002
+ 32: 2005 | 9.3554469999999892 | 15.5421
+ 33: 2006 | 9.1587699992489799 | 6.5862999999999996
+ 34: 2007 | 10.299069999999899 | 9.7033000000000005
+ 35: 2008 | 9.6688899999999798 | 12.4886
+ 36: 2009 | 10.115469000381401 | 18.132200000000001
+ 37: 2010 | 9.8720559938964794 | 14.147
+ 38: 2011 | 7.72860399999999 | 16.5288
+ 39: 2012 | 12.443010999999901 | 20.1798
+ 40: 2013 | 8.4650899999999893 | 12.9229
+ 41: 2014 | 13.8518519999999 | 15.900600000000001
+ 42: 2015 | 15.400882999999901 | 15.6996
+ 43: 2016 | 24.069968999999901 | 22.518699999999999
+ 44: 2017 | 21.580492249999899 | 18.685600000000001
+ 45: 2018 | 27.756782000000001 | 27.8171
+ 46: 2019 | 22.582709999999899 | 19.592500000000001
+ 47: 2020 | 20.488630000000001 | 25.8034
+ 48: 2021 | 28.6646099999999 | 31.560300000000002
+ 49: 2022 | 24.6380319999999 | 28.081
+ 50: 2023 | 29.360619999999901 | 33.717700000000001
+ 51: 2024 | 33.968117999999897 | 38.820700000000002
+ 52: 2025 | 19.742059999999999 | 41.265799999999999

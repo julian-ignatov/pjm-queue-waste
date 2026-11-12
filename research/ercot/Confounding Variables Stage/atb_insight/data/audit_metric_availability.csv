@@ -1,0 +1,342 @@
+technology,metric,atb_vintage,n,cases,tcc,crps,fy_min,fy_max
+Battery,CAPEX,2019,594,Market|R&D,none,15|20|30,2018,2050
+Battery,CAPEX,2020,594,Market|R&D,none,15|20|30,2018,2050
+Battery,CAPEX,2021,384,Market|R&D,none,20|30,2019,2050
+Battery,CAPEX,2022,372,Market|R&D,none,20|30,2020,2050
+Battery,CAPEX,2024,348,Market|R&D,none,20|30,2022,2050
+Battery,CAPEX,2025,912,Exp|Exp + TC|R&D|R&D + TC,none,20|30,2023,2060
+Battery,CF,2019,594,Market|R&D,none,15|20|30,2018,2050
+Battery,CF,2020,594,Market|R&D,none,15|20|30,2018,2050
+Battery,CF,2021,384,Market|R&D,none,20|30,2019,2050
+Battery,CF,2022,372,Market|R&D,none,20|30,2020,2050
+Battery,CFC,2024,348,Market|R&D,none,20|30,2022,2050
+Battery,CFC,2025,912,Exp|Exp + TC|R&D|R&D + TC,none,20|30,2023,2060
+Battery,Calculated Interest Rate Real,2025,912,Exp|Exp + TC|R&D|R&D + TC,none,20|30,2023,2060
+Battery,Calculated Rate of Return on Equity Real,2025,912,Exp|Exp + TC|R&D|R&D + TC,none,20|30,2023,2060
+Battery,Fixed O&M,2019,612,Market|R&D,none,15|20|30,2017,2050
+Battery,Fixed O&M,2020,594,Market|R&D,none,15|20|30,2018,2050
+Battery,Fixed O&M,2021,384,Market|R&D,none,20|30,2019,2050
+Battery,Fixed O&M,2022,372,Market|R&D,none,20|30,2020,2050
+Battery,Fixed O&M,2023,360,Market|R&D,none,20|30,2021,2050
+Battery,Fixed O&M,2024,348,Market|R&D,none,20|30,2022,2050
+Battery,Fixed O&M,2025,912,Exp|Exp + TC|R&D|R&D + TC,none,20|30,2023,2060
+Battery,GCC,2024,348,Market|R&D,none,20|30,2022,2050
+Battery,GCC,2025,912,Exp|Exp + TC|R&D|R&D + TC,none,20|30,2023,2060
+Battery,Inflation Rate,2025,304,Exp|Exp + TC|R&D|R&D + TC,none,20|30,2023,2060
+Battery,Interest Rate Nominal,2025,912,Exp|Exp + TC|R&D|R&D + TC,none,20|30,2023,2060
+Battery,OCC,2023,360,Market|R&D,none,20|30,2021,2050
+Battery,OCC,2024,348,Market|R&D,none,20|30,2022,2050
+Battery,OCC,2025,912,Exp|Exp + TC|R&D|R&D + TC,none,20|30,2023,2060
+Battery,Rate of Return on Equity Nominal,2025,912,Exp|Exp + TC|R&D|R&D + TC,none,20|30,2023,2060
+Battery,Tax Rate (Federal and State),2025,304,Exp|Exp + TC|R&D|R&D + TC,none,20|30,2023,2060
+Battery,Variable O&M,2019,612,Market|R&D,none,15|20|30,2017,2050
+Gas,CAPEX,2019,612,Market|R&D,none,20|30|55,2017,2050
+Gas,CAPEX,2020,594,Market|R&D,none,20|30|55,2018,2050
+Gas,CAPEX,2021,576,Market|R&D,none,20|30|55,2019,2050
+Gas,CAPEX,2022,558,Market|R&D,none,20|30|55,2020,2050
+Gas,CAPEX,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,CAPEX,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,CAPEX,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,CF,2019,612,Market|R&D,none,20|30|55,2017,2050
+Gas,CF,2020,594,Market|R&D,none,20|30|55,2018,2050
+Gas,CFC,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,CFC,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,CFC,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,CRF,2021,192,Market|R&D,none,*,2019,2050
+Gas,CRF,2024,174,Market|R&D,none,20|30|55,2022,2050
+Gas,Calculated Interest Rate Real,2019,1224,Market|R&D,none,20|30|55,2017,2050
+Gas,Calculated Interest Rate Real,2020,1044,Market|R&D,none,20|30|55,2018,2050
+Gas,Calculated Interest Rate Real,2021,192,Market|R&D,none,*,2019,2050
+Gas,Calculated Interest Rate Real,2022,186,Market|R&D,none,*,2020,2050
+Gas,Calculated Interest Rate Real,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,Calculated Interest Rate Real,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,Calculated Interest Rate Real,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,Calculated Rate of Return on Equity Real,2019,1224,Market|R&D,none,20|30|55,2017,2050
+Gas,Calculated Rate of Return on Equity Real,2020,594,Market|R&D,none,20|30|55,2018,2050
+Gas,Calculated Rate of Return on Equity Real,2021,192,Market|R&D,none,*,2019,2050
+Gas,Calculated Rate of Return on Equity Real,2022,186,Market|R&D,none,*,2020,2050
+Gas,Calculated Rate of Return on Equity Real,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,Calculated Rate of Return on Equity Real,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,Calculated Rate of Return on Equity Real,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,Debt Fraction,2019,612,Market|R&D,none,20|30|55,2017,2050
+Gas,Debt Fraction,2020,1044,Market|R&D,none,20|30|55,2018,2050
+Gas,Debt Fraction,2021,192,Market|R&D,none,*,2019,2050
+Gas,Debt Fraction,2022,186,Market|R&D,none,*,2020,2050
+Gas,Debt Fraction,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,Debt Fraction,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,Debt Fraction,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,FCR,2019,612,Market|R&D,none,20|30|55,2017,2050
+Gas,FCR,2020,594,Market|R&D,none,20|30|55,2018,2050
+Gas,FCR,2024,348,Market|R&D,none,20|30|55,2022,2050
+Gas,Fixed O&M,2019,612,Market|R&D,none,20|30|55,2017,2050
+Gas,Fixed O&M,2020,594,Market|R&D,none,20|30|55,2018,2050
+Gas,Fixed O&M,2021,576,Market|R&D,none,20|30|55,2019,2050
+Gas,Fixed O&M,2022,558,Market|R&D,none,20|30|55,2020,2050
+Gas,Fixed O&M,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,Fixed O&M,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,Fixed O&M,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,Fuel,2019,612,Market|R&D,none,20|30|55,2017,2050
+Gas,Fuel,2020,594,Market|R&D,none,20|30|55,2018,2050
+Gas,GCC,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,GCC,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,Heat Rate,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,Heat Rate,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,Heat Rate,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,Inflation Rate,2019,204,Market|R&D,none,20|30|55,2017,2050
+Gas,Inflation Rate,2020,198,Market|R&D,none,20|30|55,2018,2050
+Gas,Inflation Rate,2021,64,Market|R&D,none,*,2019,2050
+Gas,Inflation Rate,2022,62,Market|R&D,none,*,2020,2050
+Gas,Inflation Rate,2023,180,Market|R&D,none,20|30|55,2021,2050
+Gas,Inflation Rate,2024,174,Market|R&D,none,20|30|55,2022,2050
+Gas,Inflation Rate,2025,228,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,Interest Rate Nominal,2019,1224,Market|R&D,none,20|30|55,2017,2050
+Gas,Interest Rate Nominal,2020,1044,Market|R&D,none,20|30|55,2018,2050
+Gas,Interest Rate Nominal,2021,192,Market|R&D,none,*,2019,2050
+Gas,Interest Rate Nominal,2022,186,Market|R&D,none,*,2020,2050
+Gas,Interest Rate Nominal,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,Interest Rate Nominal,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,Interest Rate Nominal,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,LCOE,2019,612,Market|R&D,none,20|30|55,2017,2050
+Gas,LCOE,2020,594,Market|R&D,none,20|30|55,2018,2050
+Gas,OCC,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,OCC,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,OCC,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,Rate of Return on Equity Nominal,2019,1224,Market|R&D,none,20|30|55,2017,2050
+Gas,Rate of Return on Equity Nominal,2020,594,Market|R&D,none,20|30|55,2018,2050
+Gas,Rate of Return on Equity Nominal,2021,192,Market|R&D,none,*,2019,2050
+Gas,Rate of Return on Equity Nominal,2022,186,Market|R&D,none,*,2020,2050
+Gas,Rate of Return on Equity Nominal,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,Rate of Return on Equity Nominal,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,Rate of Return on Equity Nominal,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,Tax Rate (Federal and State),2019,210,Market|R&D,none,20|30|55,2017,2050
+Gas,Tax Rate (Federal and State),2020,198,Market|R&D,none,20|30|55,2018,2050
+Gas,Tax Rate (Federal and State),2021,64,Market|R&D,none,*,2019,2050
+Gas,Tax Rate (Federal and State),2022,62,Market|R&D,none,*,2020,2050
+Gas,Tax Rate (Federal and State),2023,180,Market|R&D,none,20|30|55,2021,2050
+Gas,Tax Rate (Federal and State),2024,174,Market|R&D,none,20|30|55,2022,2050
+Gas,Tax Rate (Federal and State),2025,228,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,Variable O&M,2019,612,Market|R&D,none,20|30|55,2017,2050
+Gas,Variable O&M,2020,594,Market|R&D,none,20|30|55,2018,2050
+Gas,Variable O&M,2021,576,Market|R&D,none,20|30|55,2019,2050
+Gas,Variable O&M,2022,558,Market|R&D,none,20|30|55,2020,2050
+Gas,Variable O&M,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,Variable O&M,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,Variable O&M,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,WACC Nominal,2019,1224,Market|R&D,none,20|30|55,2017,2050
+Gas,WACC Nominal,2020,1044,Market|R&D,none,20|30|55,2018,2050
+Gas,WACC Nominal,2021,192,Market|R&D,none,*,2019,2050
+Gas,WACC Nominal,2022,186,Market|R&D,none,*,2020,2050
+Gas,WACC Nominal,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,WACC Nominal,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,WACC Nominal,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Gas,WACC Real,2019,1224,Market|R&D,none,20|30|55,2017,2050
+Gas,WACC Real,2020,1044,Market|R&D,none,20|30|55,2018,2050
+Gas,WACC Real,2021,192,Market|R&D,none,*,2019,2050
+Gas,WACC Real,2022,186,Market|R&D,none,*,2020,2050
+Gas,WACC Real,2023,540,Market|R&D,none,20|30|55,2021,2050
+Gas,WACC Real,2024,522,Market|R&D,none,20|30|55,2022,2050
+Gas,WACC Real,2025,684,R&D|R&D + TC,none,20|30|55,2023,2060
+Solar,CAPEX,2021,384,Market|R&D,none,20|30,2019,2050
+Solar,CAPEX,2022,372,Market|R&D,none,20|30,2020,2050
+Solar,CAPEX,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,CAPEX,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,CAPEX,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,CF,2021,384,Market|R&D,none,20|30,2019,2050
+Solar,CF,2022,372,Market|R&D,none,20|30,2020,2050
+Solar,CF,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,CF,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,CF,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,CFC,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,CFC,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,CFC,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,CRF,2021,192,Market|R&D,none,*,2019,2050
+Solar,CRF,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,CRF,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,CRF,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,Calculated Interest Rate Real,2019,816,Market|R&D,none,20|30,2017,2050
+Solar,Calculated Interest Rate Real,2020,696,Market|R&D,none,20|30,2018,2050
+Solar,Calculated Interest Rate Real,2021,192,Market|R&D,none,*,2019,2050
+Solar,Calculated Interest Rate Real,2022,186,Market|R&D,none,*,2020,2050
+Solar,Calculated Interest Rate Real,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,Calculated Interest Rate Real,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,Calculated Interest Rate Real,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,Calculated Rate of Return on Equity Real,2019,816,Market|R&D,none,20|30,2017,2050
+Solar,Calculated Rate of Return on Equity Real,2020,396,Market|R&D,none,20|30,2018,2050
+Solar,Calculated Rate of Return on Equity Real,2021,192,Market|R&D,none,*,2019,2050
+Solar,Calculated Rate of Return on Equity Real,2022,186,Market|R&D,none,*,2020,2050
+Solar,Calculated Rate of Return on Equity Real,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,Calculated Rate of Return on Equity Real,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,Calculated Rate of Return on Equity Real,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,Debt Fraction,2019,492,Market|R&D,none,20|30,2017,2050
+Solar,Debt Fraction,2020,792,Market|R&D,none,20|30,2018,2050
+Solar,Debt Fraction,2021,192,Market|R&D,none,*,2019,2050
+Solar,Debt Fraction,2022,186,Market|R&D,none,*,2020,2050
+Solar,Debt Fraction,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,Debt Fraction,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,Debt Fraction,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,FCR,2019,408,Market|R&D,none,20|30,2017,2050
+Solar,FCR,2020,396,Market|R&D,none,20|30,2018,2050
+Solar,FCR,2021,384,Market|R&D,none,20|30,2019,2050
+Solar,FCR,2022,372,Market|R&D,none,20|30,2020,2050
+Solar,FCR,2023,720,Market|R&D,none,20|30,2021,2050
+Solar,FCR,2024,696,Market|R&D,none|PTC,20|30,2022,2050
+Solar,FCR,2025,1824,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,Fixed O&M,2021,384,Market|R&D,none,20|30,2019,2050
+Solar,Fixed O&M,2022,372,Market|R&D,none,20|30,2020,2050
+Solar,Fixed O&M,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,Fixed O&M,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,Fixed O&M,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,GCC,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,GCC,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,Inflation Rate,2019,136,Market|R&D,none,20|30,2017,2050
+Solar,Inflation Rate,2020,132,Market|R&D,none,20|30,2018,2050
+Solar,Inflation Rate,2021,64,Market|R&D,none,*,2019,2050
+Solar,Inflation Rate,2022,62,Market|R&D,none,*,2020,2050
+Solar,Inflation Rate,2023,120,Market|R&D,none,20|30,2021,2050
+Solar,Inflation Rate,2024,116,Market|R&D,none|PTC,20|30,2022,2050
+Solar,Inflation Rate,2025,304,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,Interest Rate Nominal,2019,816,Market|R&D,none,20|30,2017,2050
+Solar,Interest Rate Nominal,2020,696,Market|R&D,none,20|30,2018,2050
+Solar,Interest Rate Nominal,2021,192,Market|R&D,none,*,2019,2050
+Solar,Interest Rate Nominal,2022,186,Market|R&D,none,*,2020,2050
+Solar,Interest Rate Nominal,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,Interest Rate Nominal,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,Interest Rate Nominal,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,LCOE,2021,384,Market|R&D,none,20|30,2019,2050
+Solar,LCOE,2022,372,Market|R&D,none,20|30,2020,2050
+Solar,LCOE,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,LCOE,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,LCOE,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,OCC,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,OCC,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,OCC,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,Rate of Return on Equity Nominal,2019,816,Market|R&D,none,20|30,2017,2050
+Solar,Rate of Return on Equity Nominal,2020,396,Market|R&D,none,20|30,2018,2050
+Solar,Rate of Return on Equity Nominal,2021,192,Market|R&D,none,*,2019,2050
+Solar,Rate of Return on Equity Nominal,2022,186,Market|R&D,none,*,2020,2050
+Solar,Rate of Return on Equity Nominal,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,Rate of Return on Equity Nominal,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,Rate of Return on Equity Nominal,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,Tax Rate (Federal and State),2019,140,Market|R&D,none,20|30,2017,2050
+Solar,Tax Rate (Federal and State),2020,132,Market|R&D,none,20|30,2018,2050
+Solar,Tax Rate (Federal and State),2021,64,Market|R&D,none,*,2019,2050
+Solar,Tax Rate (Federal and State),2022,62,Market|R&D,none,*,2020,2050
+Solar,Tax Rate (Federal and State),2023,120,Market|R&D,none,20|30,2021,2050
+Solar,Tax Rate (Federal and State),2024,116,Market|R&D,none|PTC,20|30,2022,2050
+Solar,Tax Rate (Federal and State),2025,304,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,WACC Nominal,2019,816,Market|R&D,none,20|30,2017,2050
+Solar,WACC Nominal,2020,792,Market|R&D,none,20|30,2018,2050
+Solar,WACC Nominal,2021,192,Market|R&D,none,*,2019,2050
+Solar,WACC Nominal,2022,186,Market|R&D,none,*,2020,2050
+Solar,WACC Nominal,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,WACC Nominal,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,WACC Nominal,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Solar,WACC Real,2019,816,Market|R&D,none,20|30,2017,2050
+Solar,WACC Real,2020,792,Market|R&D,none,20|30,2018,2050
+Solar,WACC Real,2021,192,Market|R&D,none,*,2019,2050
+Solar,WACC Real,2022,186,Market|R&D,none,*,2020,2050
+Solar,WACC Real,2023,360,Market|R&D,none,20|30,2021,2050
+Solar,WACC Real,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Solar,WACC Real,2025,912,Exp|Exp + TC|R&D|R&D + TC,ITC|none,20|30,2023,2060
+Wind,CAPEX,2021,384,Market|R&D,none,20|30,2019,2050
+Wind,CAPEX,2022,372,Market|R&D,none,20|30,2020,2050
+Wind,CAPEX,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,CAPEX,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,CAPEX,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,CF,2021,384,Market|R&D,none,20|30,2019,2050
+Wind,CF,2022,372,Market|R&D,none,20|30,2020,2050
+Wind,CF,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,CF,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,CF,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,CFC,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,CFC,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,CFC,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,CRF,2021,192,Market|R&D,none,*,2019,2050
+Wind,CRF,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,CRF,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,CRF,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,Calculated Interest Rate Real,2019,816,Market|R&D,none,20|30,2017,2050
+Wind,Calculated Interest Rate Real,2020,696,Market|R&D,none,20|30,2018,2050
+Wind,Calculated Interest Rate Real,2021,192,Market|R&D,none,*,2019,2050
+Wind,Calculated Interest Rate Real,2022,186,Market|R&D,none,*,2020,2050
+Wind,Calculated Interest Rate Real,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,Calculated Interest Rate Real,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,Calculated Interest Rate Real,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,Calculated Rate of Return on Equity Real,2019,816,Market|R&D,none,20|30,2017,2050
+Wind,Calculated Rate of Return on Equity Real,2020,396,Market|R&D,none,20|30,2018,2050
+Wind,Calculated Rate of Return on Equity Real,2021,192,Market|R&D,none,*,2019,2050
+Wind,Calculated Rate of Return on Equity Real,2022,186,Market|R&D,none,*,2020,2050
+Wind,Calculated Rate of Return on Equity Real,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,Calculated Rate of Return on Equity Real,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,Calculated Rate of Return on Equity Real,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,Debt Fraction,2019,480,Market|R&D,none,20|30,2017,2050
+Wind,Debt Fraction,2020,780,Market|R&D,none,20|30,2018,2050
+Wind,Debt Fraction,2021,192,Market|R&D,none,*,2019,2050
+Wind,Debt Fraction,2022,186,Market|R&D,none,*,2020,2050
+Wind,Debt Fraction,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,Debt Fraction,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,Debt Fraction,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,FCR,2019,408,Market|R&D,none,20|30,2017,2050
+Wind,FCR,2020,396,Market|R&D,none,20|30,2018,2050
+Wind,FCR,2021,384,Market|R&D,none,20|30,2019,2050
+Wind,FCR,2022,372,Market|R&D,none,20|30,2020,2050
+Wind,FCR,2023,720,Market|R&D,none,20|30,2021,2050
+Wind,FCR,2024,696,Market|R&D,none|PTC,20|30,2022,2050
+Wind,FCR,2025,1824,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,Fixed O&M,2021,384,Market|R&D,none,20|30,2019,2050
+Wind,Fixed O&M,2022,372,Market|R&D,none,20|30,2020,2050
+Wind,Fixed O&M,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,Fixed O&M,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,Fixed O&M,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,GCC,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,GCC,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,Inflation Rate,2019,136,Market|R&D,none,20|30,2017,2050
+Wind,Inflation Rate,2020,132,Market|R&D,none,20|30,2018,2050
+Wind,Inflation Rate,2021,64,Market|R&D,none,*,2019,2050
+Wind,Inflation Rate,2022,62,Market|R&D,none,*,2020,2050
+Wind,Inflation Rate,2023,120,Market|R&D,none,20|30,2021,2050
+Wind,Inflation Rate,2024,116,Market|R&D,none|PTC,20|30,2022,2050
+Wind,Inflation Rate,2025,304,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,Interest Rate Nominal,2019,816,Market|R&D,none,20|30,2017,2050
+Wind,Interest Rate Nominal,2020,696,Market|R&D,none,20|30,2018,2050
+Wind,Interest Rate Nominal,2021,192,Market|R&D,none,*,2019,2050
+Wind,Interest Rate Nominal,2022,186,Market|R&D,none,*,2020,2050
+Wind,Interest Rate Nominal,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,Interest Rate Nominal,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,Interest Rate Nominal,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,LCOE,2021,384,Market|R&D,none,20|30,2019,2050
+Wind,LCOE,2022,372,Market|R&D,none,20|30,2020,2050
+Wind,LCOE,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,LCOE,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,LCOE,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,OCC,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,OCC,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,OCC,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,Rate of Return on Equity Nominal,2019,816,Market|R&D,none,20|30,2017,2050
+Wind,Rate of Return on Equity Nominal,2020,396,Market|R&D,none,20|30,2018,2050
+Wind,Rate of Return on Equity Nominal,2021,192,Market|R&D,none,*,2019,2050
+Wind,Rate of Return on Equity Nominal,2022,186,Market|R&D,none,*,2020,2050
+Wind,Rate of Return on Equity Nominal,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,Rate of Return on Equity Nominal,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,Rate of Return on Equity Nominal,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,Tax Rate (Federal and State),2019,140,Market|R&D,none,20|30,2017,2050
+Wind,Tax Rate (Federal and State),2020,132,Market|R&D,none,20|30,2018,2050
+Wind,Tax Rate (Federal and State),2021,64,Market|R&D,none,*,2019,2050
+Wind,Tax Rate (Federal and State),2022,62,Market|R&D,none,*,2020,2050
+Wind,Tax Rate (Federal and State),2023,120,Market|R&D,none,20|30,2021,2050
+Wind,Tax Rate (Federal and State),2024,116,Market|R&D,none|PTC,20|30,2022,2050
+Wind,Tax Rate (Federal and State),2025,304,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,WACC Nominal,2019,816,Market|R&D,none,20|30,2017,2050
+Wind,WACC Nominal,2020,780,Market|R&D,none,20|30,2018,2050
+Wind,WACC Nominal,2021,192,Market|R&D,none,*,2019,2050
+Wind,WACC Nominal,2022,186,Market|R&D,none,*,2020,2050
+Wind,WACC Nominal,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,WACC Nominal,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,WACC Nominal,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060
+Wind,WACC Real,2019,816,Market|R&D,none,20|30,2017,2050
+Wind,WACC Real,2020,780,Market|R&D,none,20|30,2018,2050
+Wind,WACC Real,2021,192,Market|R&D,none,*,2019,2050
+Wind,WACC Real,2022,186,Market|R&D,none,*,2020,2050
+Wind,WACC Real,2023,360,Market|R&D,none,20|30,2021,2050
+Wind,WACC Real,2024,348,Market|R&D,none|PTC,20|30,2022,2050
+Wind,WACC Real,2025,912,Exp|Exp + TC|R&D|R&D + TC,none|PTC,20|30,2023,2060

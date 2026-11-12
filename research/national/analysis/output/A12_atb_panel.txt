@@ -1,0 +1,120 @@
+--- vintage 2019 scenario used: Moderate ---
+--- vintage 2020 scenario used: Moderate ---
+--- vintage 2021 scenario used: Moderate ---
+--- vintage 2022 scenario used: Moderate ---
+--- vintage 2023 scenario used: Moderate ---
+--- vintage 2024 scenario used: Moderate ---
+--- vintage 2025 scenario used: Moderate ---
+
+################ INDEPENDENTLY RE-EXTRACTED ATB PANEL (2030, Mid/Moderate, R&D, CRP30) ################
+Key: <tech, param>
+       tech  param  2019        2020       2021       2022        2023        2024        2025
+     <char> <char> <num>       <num>      <num>      <num>       <num>       <num>       <num>
+ 1: Battery  CAPEX    NA  817.232934 784.093822 894.692117          NA 1451.315621 1228.609975
+ 2: Battery     CF    NA    0.850000   0.167000   0.167000          NA          NA          NA
+ 3: Battery   LCOE    NA          NA         NA         NA          NA          NA          NA
+ 4:     Gas  CAPEX    NA  983.235177 998.874644 988.511650 1161.378505 1403.307090 1493.924078
+ 5:     Gas     CF    NA    0.550000         NA         NA          NA          NA          NA
+ 6:     Gas   LCOE    NA   39.074414         NA         NA          NA          NA          NA
+ 7:   Solar  CAPEX    NA  836.384278 775.910613 751.551360 1038.435194 1193.480944 1164.224143
+ 8:   Solar     CF    NA    0.292785   0.282347   0.269705    0.275787    0.275787    0.271671
+ 9:   Solar   LCOE    NA   18.295883  20.682992  20.593099   32.196237   35.426651   34.933781
+10:    Wind  CAPEX    NA 1226.717710 950.000000 950.000000 1150.000000 1407.953224 1630.890555
+11:    Wind     CF    NA    0.470608   0.470608   0.470608    0.475434    0.475434    0.458866
+12:    Wind   LCOE    NA   24.074811  20.771376  20.771376   23.264024   26.764620   30.887314
+
+################ COMPARISON TO PIPELINE PANEL ################
+    vintage    tech  param       value     pipeline       match
+      <int>  <char> <char>       <num>        <num>      <char>
+ 1:    2019 Battery  CAPEX          NA  810.3404394 ONE MISSING
+ 2:    2020 Battery  CAPEX  817.232934  817.2329342       match
+ 3:    2021 Battery  CAPEX  784.093822  784.0938217       match
+ 4:    2022 Battery  CAPEX  894.692117  894.6921166       match
+ 5:    2023 Battery  CAPEX          NA           NA     both NA
+ 6:    2024 Battery  CAPEX 1451.315621 1451.3156212       match
+ 7:    2025 Battery  CAPEX 1228.609975 1228.6099749       match
+ 8:    2019     Gas  CAPEX          NA  852.0494119 ONE MISSING
+ 9:    2020     Gas  CAPEX  983.235177  983.2351768       match
+10:    2021     Gas  CAPEX  998.874644  998.8746442       match
+11:    2022     Gas  CAPEX  988.511650  988.5116499       match
+12:    2023     Gas  CAPEX 1161.378505 1161.3785046       match
+13:    2024     Gas  CAPEX 1403.307090 1403.3070897       match
+14:    2025     Gas  CAPEX 1493.924078 1493.9240778       match
+15:    2019   Solar  CAPEX          NA  861.6642928 ONE MISSING
+16:    2020   Solar  CAPEX  836.384278  836.3842785       match
+17:    2021   Solar  CAPEX  775.910613  775.9106129       match
+18:    2022   Solar  CAPEX  751.551360  751.5513599       match
+19:    2023   Solar  CAPEX 1038.435194 1038.4351944       match
+20:    2024   Solar  CAPEX 1193.480944 1193.4809440       match
+21:    2025   Solar  CAPEX 1164.224143 1164.2241426       match
+22:    2019    Wind  CAPEX          NA 1252.3066891 ONE MISSING
+23:    2020    Wind  CAPEX 1226.717710           NA ONE MISSING
+24:    2021    Wind  CAPEX  950.000000  950.0000000       match
+25:    2022    Wind  CAPEX  950.000000  950.0000000       match
+26:    2023    Wind  CAPEX 1150.000000 1150.0000000       match
+27:    2024    Wind  CAPEX 1407.953224 1407.9532236       match
+28:    2025    Wind  CAPEX 1630.890555 1630.8905552       match
+29:    2019 Battery     CF          NA    0.8500000 ONE MISSING
+30:    2020 Battery     CF    0.850000    0.8500000       match
+31:    2021 Battery     CF    0.167000    0.1670000       match
+32:    2022 Battery     CF    0.167000    0.1670000       match
+33:    2023 Battery     CF          NA           NA     both NA
+34:    2024 Battery     CF          NA           NA     both NA
+35:    2025 Battery     CF          NA           NA     both NA
+36:    2019     Gas     CF          NA    0.5130000 ONE MISSING
+37:    2020     Gas     CF    0.550000    0.5500000       match
+38:    2021     Gas     CF          NA           NA     both NA
+39:    2022     Gas     CF          NA           NA     both NA
+40:    2023     Gas     CF          NA           NA     both NA
+41:    2024     Gas     CF          NA           NA     both NA
+42:    2025     Gas     CF          NA           NA     both NA
+43:    2019   Solar     CF          NA           NA     both NA
+44:    2020   Solar     CF    0.292785           NA ONE MISSING
+45:    2021   Solar     CF    0.282347    0.2823475       match
+46:    2022   Solar     CF    0.269705    0.2697051       match
+47:    2023   Solar     CF    0.275787    0.2757871       match
+48:    2024   Solar     CF    0.275787    0.2757871       match
+49:    2025   Solar     CF    0.271671    0.2716709       match
+50:    2019    Wind     CF          NA           NA     both NA
+51:    2020    Wind     CF    0.470608           NA ONE MISSING
+52:    2021    Wind     CF    0.470608    0.4706080       match
+53:    2022    Wind     CF    0.470608    0.4706080       match
+54:    2023    Wind     CF    0.475434    0.4754340       match
+55:    2024    Wind     CF    0.475434    0.4754340       match
+56:    2025    Wind     CF    0.458866    0.4588662       match
+57:    2019 Battery   LCOE          NA           NA     both NA
+58:    2020 Battery   LCOE          NA           NA     both NA
+59:    2021 Battery   LCOE          NA           NA     both NA
+60:    2022 Battery   LCOE          NA           NA     both NA
+61:    2023 Battery   LCOE          NA           NA     both NA
+62:    2024 Battery   LCOE          NA           NA     both NA
+63:    2025 Battery   LCOE          NA           NA     both NA
+64:    2019     Gas   LCOE          NA   41.3432493 ONE MISSING
+65:    2020     Gas   LCOE   39.074414   39.0744139       match
+66:    2021     Gas   LCOE          NA           NA     both NA
+67:    2022     Gas   LCOE          NA           NA     both NA
+68:    2023     Gas   LCOE          NA           NA     both NA
+69:    2024     Gas   LCOE          NA           NA     both NA
+70:    2025     Gas   LCOE          NA           NA     both NA
+71:    2019   Solar   LCOE          NA           NA     both NA
+72:    2020   Solar   LCOE   18.295883           NA ONE MISSING
+73:    2021   Solar   LCOE   20.682992   20.6829922       match
+74:    2022   Solar   LCOE   20.593099   20.5930990       match
+75:    2023   Solar   LCOE   32.196237   32.1962368       match
+76:    2024   Solar   LCOE   35.426651   35.4266508       match
+77:    2025   Solar   LCOE   34.933781   34.9337811       match
+78:    2019    Wind   LCOE          NA           NA     both NA
+79:    2020    Wind   LCOE   24.074811           NA ONE MISSING
+80:    2021    Wind   LCOE   20.771376   20.7713760       match
+81:    2022    Wind   LCOE   20.771376   20.7713760       match
+82:    2023    Wind   LCOE   23.264024   23.2640241       match
+83:    2024    Wind   LCOE   26.764620   26.7646200       match
+84:    2025    Wind   LCOE   30.887314   30.8873142       match
+    vintage    tech  param       value     pipeline       match
+
+Summary:
+         match     N
+        <char> <int>
+1: ONE MISSING    12
+2:     both NA    25
+3:       match    47

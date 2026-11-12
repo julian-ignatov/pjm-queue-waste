@@ -1,0 +1,13 @@
+term,vif
+technologyWind,14.999294765569
+technologyBattery,3.95076369024112
+technologyGas,3.39364623261379
+wind_ira_level,14.3918350912381
+wind_ira_slope,10.7594129900182
+gas_ltlf,5.08629803134297
+batt_storage,12.6954490936324
+batt_obbba,1.78076303845394
+technologySolar:t_c,1.00118285396298
+technologyWind:t_c,14.6164887595383
+technologyBattery:t_c,6.10018217125039
+technologyGas:t_c,2.65567460315879

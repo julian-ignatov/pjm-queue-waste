@@ -1,0 +1,117 @@
+############ STATIONARITY (ADF, informal; short samples) ############
+monthly firm_headroom_gw   ADF p=0.010
+monthly lprice             ADF p=0.035
+monthly henry_hub_price    ADF p=0.317
+monthly y_gas              ADF p=0.010
+monthly y_solar            ADF p=0.010
+monthly y_battery          ADF p=0.782
+monthly sh_battery         ADF p=0.910
+monthly sh_solar           ADF p=0.506
+
+############ Q3: THRESHOLD / BUCKET ANALYSIS ############
+
+-- Quarterly outcome means by tercile of lagged log price (lpr_l1) --
+   bkt new_gas_mw new_solar_mw new_battery_mw new_wind_mw new_major_queue_mw sh_gas sh_solar sh_battery sh_wind
+1  low   1404.286     4703.534       3869.911    1744.007           11721.74  0.118    0.484      0.268    0.13
+2  mid   3647.783     5323.243       7090.863    2234.621           18296.51  0.172    0.324      0.394    0.11
+3 high    800.567     4804.278       6317.537    1121.156           13043.54  0.055    0.402      0.463    0.08
+n per bucket: 9 9 9 
+mean DAM price by bucket: 22.9 31.2 118 
+
+-- Quarterly outcome means by tercile of lagged headroom (hr_l1) --
+   bkt2 new_gas_mw new_battery_mw new_major_queue_mw sh_gas sh_battery
+1 tight   3699.039       6910.091           17614.22  0.183      0.400
+2   mid   1151.090       6074.158           13028.77  0.087      0.444
+3 loose   1002.507       4294.062           12418.79  0.075      0.282
+mean headroom GW by bucket: 8.5 19.1 26.5 
+
+-- Indicator specs (quarterly, with trend+seas) --
+                             spec    coef se_hac   p_hac  p_ols adjR2  n
+      gas MW ~ low-headroom dummy  1.2375 1.0276 0.24188 0.1948 0.392 27
+        gas MW ~ high-price dummy -0.9463 0.4738 0.05889 0.0784 0.432 27
+   gas share ~ low-headroom dummy  0.0652 0.0428 0.14228 0.4093 0.278 27
+ battery share ~ high-price dummy  0.1636 0.0549 0.00715 0.0449 0.251 27
+   solar share ~ high-price dummy -0.0830 0.0285 0.00835 0.0949 0.758 27
+      total MW ~ high-price dummy -0.0227 0.0771 0.77140 0.8406 0.695 27
+
+-- Piecewise / nonlinearity test on the battery-share result (monthly) --
+linear adjR2 0.209 | +knee adjR2 0.198 knee p= 0.984 | +quadratic adjR2 0.199 sq p= 0.706 
+
+############ CANDIDATE ROBUSTNESS: battery / solar share ~ lagged log DAM price ############
+
+-- (a) LAG PROFILE incl. leads (monthly, trend+seas, HAC L=4) --
+              spec     coef se_hac     p_hac   p_ols    adjR2  n stars
+ sh_battery lag -3  0.06140 0.0412 0.1402267 0.06564  0.30132 81      
+ sh_battery lag -6  0.08418 0.0282 0.0038868 0.00474  0.45589 78    **
+  sh_battery lag 0  0.02824 0.0408 0.4908459 0.43240  0.16238 84      
+  sh_battery lag 1  0.04666 0.0396 0.2418785 0.19484  0.15809 83      
+ sh_battery lag 12  0.03982 0.0357 0.2690405 0.25921 -0.01561 72      
+  sh_battery lag 2  0.02900 0.0473 0.5416381 0.42228  0.12659 82      
+  sh_battery lag 3  0.10646 0.0241 0.0000331 0.00240  0.20855 81    **
+  sh_battery lag 4  0.05240 0.0216 0.0178956 0.14375  0.11865 80    **
+  sh_battery lag 6  0.04908 0.0219 0.0278116 0.16955  0.09444 78    **
+  sh_battery lag 9  0.02565 0.0582 0.6607210 0.46929 -0.00304 75      
+   sh_solar lag -3  0.00923 0.0183 0.6146927 0.72729  0.58681 81      
+   sh_solar lag -6 -0.05116 0.0240 0.0364345 0.04817  0.62713 78    **
+    sh_solar lag 0 -0.01212 0.0229 0.5980989 0.65381  0.56080 84      
+    sh_solar lag 1 -0.01272 0.0165 0.4432516 0.63056  0.58457 83      
+   sh_solar lag 12 -0.02615 0.0380 0.4937924 0.34300  0.44513 72      
+    sh_solar lag 2  0.02036 0.0157 0.1977781 0.44410  0.57547 82      
+    sh_solar lag 3 -0.06033 0.0206 0.0045449 0.01938  0.58987 81    **
+    sh_solar lag 4 -0.00582 0.0170 0.7337860 0.82620  0.55744 80      
+    sh_solar lag 6 -0.03921 0.0169 0.0232204 0.14064  0.54498 78    **
+    sh_solar lag 9  0.00780 0.0291 0.7890460 0.77582  0.50017 75      
+
+-- (b) OUTLIER / SUBSAMPLE SENSITIVITY (monthly battery share ~ lpr_l3 + t + seas) --
+                           spec      coef    se_hac         p_hac    p_ols adjR2  n stars
+                    full sample  0.106461 0.0240807 0.00003312374 0.002405 0.209 81    **
+                  drop Feb-2021  0.105812 0.0235463 0.00002573867 0.002622 0.204 80    **
+                drop 2021 (all)  0.097874 0.0529966 0.06955006657 0.045140 0.221 69     *
+ drop Feb-2021 + 3mo lag window  0.091775 0.0472581 0.05616256807 0.062229 0.156 77     *
+                      drop 2025  0.087654 0.0238211 0.00049088770 0.002195 0.513 69    **
+           drop top-5 abs resid  0.104707 0.0236779 0.00003554815 0.000638 0.361 76    **
+    winsorized log price (95th)  0.133454 0.0534008 0.01466930756 0.009973 0.180 81    **
+          level price (not log)  0.000364 0.0000555 0.00000000644 0.008918 0.183 81    **
+             full month dummies  0.105171 0.0267851 0.00020611300 0.004937 0.144 81    **
+                quadratic trend  0.041693 0.0331349 0.21229391596 0.112620 0.579 81      
+             year fixed effects  0.067085 0.0255964 0.01078016094 0.034940 0.492 81    **
+             first half 2019-22  0.064587 0.0367225 0.08817424881 0.053942 0.629 39     *
+            second half 2022-25 -0.020104 0.0634152 0.75311636283 0.721488 0.325 42      
+
+-- (c) same battery of checks for SOLAR share --
+                           spec    coef se_hac   p_hac  p_ols adjR2  n stars
+                    full sample -0.0603 0.0206 0.00454 0.0194 0.590 81    **
+                  drop Feb-2021 -0.0601 0.0203 0.00415 0.0206 0.586 80    **
+                drop 2021 (all) -0.0439 0.0409 0.28712 0.2413 0.591 69      
+ drop Feb-2021 + 3mo lag window -0.0431 0.0389 0.27177 0.2366 0.580 77      
+                      drop 2025 -0.0533 0.0218 0.01719 0.0367 0.618 69    **
+           drop top-5 abs resid -0.0609 0.0218 0.00678 0.0167 0.619 76    **
+           winsorized log price -0.0588 0.0404 0.14927 0.1233 0.572 81      
+             year fixed effects -0.0565 0.0228 0.01580 0.0559 0.589 81    **
+
+############ Q4: MONTHLY VS QUARTERLY DIAGNOSTICS ############
+                          model  n adjR2     BG_p Shapiro_p maxCookD cook_thresh
+        M: gas MW ~ headroom_l3 81 0.229 0.672473  0.000628   0.1195      0.0494
+        Q: gas MW ~ headroom_l1 27 0.345 0.362735  0.013228   0.2920      0.1481
+        M: gas MW ~ logprice_l3 81 0.235 0.664895  0.000157   0.1077      0.0494
+        Q: gas MW ~ logprice_l1 27 0.431 0.171342  0.006267   0.2567      0.1481
+ M: battery share ~ logprice_l3 81 0.209 0.000019  0.046048   0.0879      0.0494
+ Q: battery share ~ logprice_l1 27 0.208 0.008400  0.034887   0.2377      0.1481
+   M: solar share ~ logprice_l3 81 0.590 0.929959  0.913102   0.0968      0.0494
+   Q: solar share ~ logprice_l1 27 0.736 0.139177  0.600796   0.1968      0.1481
+
+-- coefficient stability: leave-one-out range of focal coef --
+                          full     min     max     sd
+M battery~lpr_l3        0.1065  0.0956  0.1154 0.0029
+Q battery~lpr_l1        0.0826  0.0705  0.1160 0.0087
+M gas~lpr_l3           -0.3905 -0.5693 -0.3175 0.0437
+Q gas~lpr_l1           -0.5542 -0.8854 -0.4364 0.0792
+Q gas~hr_l1 (no trend) -0.0543 -0.0652 -0.0383 0.0053
+
+-- expanding-window 1-step-ahead pseudo-out-of-sample RMSE --
+                rmse_base rmse_with n_fc pct_improve
+M battery share    0.2565    0.2416   41         5.8
+M solar share      0.1622    0.1574   41         3.0
+M gas log MW       2.5498    2.5705   41        -0.8
+Q battery share    0.2415    0.2281   14         5.5
+Q gas log MW       1.5010    1.4288   14         4.8

@@ -1,0 +1,110 @@
+== 1. PRODUCTION SPEC (ridge, no period effects): odds ratio when MW and count ahead shrink to 0.58x  [>1 = moving up raises the odds]
+profile           battery, 16q  gas, 22q  new solar entrant  small solar, 17q in studies
+variant                                                                                 
+base/early                2.20      1.46               4.60                         2.13
+base/lag                  1.44      1.18               2.07                         1.41
+base/late                 1.38      1.17               1.84                         1.36
+base/mid                  1.47      1.20               2.12                         1.45
+base/observed             0.83      0.87               0.76                         0.83
+redated/early             2.21      1.46               4.62                         2.13
+redated/lag               1.44      1.18               2.08                         1.42
+redated/late              1.38      1.17               1.86                         1.37
+redated/mid               1.48      1.20               2.13                         1.45
+redated/observed          0.84      0.87               0.77                         0.84
+
+withdraw:
+profile           battery, 16q  gas, 22q  new solar entrant  small solar, 17q in studies
+variant                                                                                 
+base/early                1.04      1.01               1.10                         1.04
+base/lag                  1.01      0.95               1.13                         1.00
+base/late                 0.99      0.92               1.11                         0.98
+base/mid                  1.00      0.96               1.07                         1.00
+base/observed             1.00      0.98               1.05                         1.00
+redated/early             1.06      1.02               1.14                         1.06
+redated/lag               1.02      0.95               1.17                         1.02
+redated/late              1.00      0.93               1.15                         1.00
+redated/mid               1.01      0.97               1.11                         1.01
+redated/observed          1.02      0.98               1.09                         1.02
+
+production studies-stage position coefficients (scaled units) withdraw / ia:
+  base/observed      log1p_gw_ahead: +0.083 / +0.146 | count_ahead_100: -0.046 / +0.081
+  base/lag           log1p_gw_ahead: +0.186 / +0.072 | count_ahead_100: -0.111 / -0.346
+  base/mid           log1p_gw_ahead: +0.114 / +0.038 | count_ahead_100: -0.068 / -0.344
+  base/early         log1p_gw_ahead: +0.028 / +0.062 | count_ahead_100: -0.054 / -0.709
+  base/late          log1p_gw_ahead: +0.243 / +0.014 | count_ahead_100: -0.116 / -0.277
+  redated/observed   log1p_gw_ahead: +0.086 / +0.147 | count_ahead_100: -0.061 / +0.077
+  redated/lag        log1p_gw_ahead: +0.190 / +0.073 | count_ahead_100: -0.127 / -0.355
+  redated/mid        log1p_gw_ahead: +0.118 / +0.039 | count_ahead_100: -0.085 / -0.353
+  redated/early      log1p_gw_ahead: +0.033 / +0.063 | count_ahead_100: -0.071 / -0.723
+  redated/late       log1p_gw_ahead: +0.248 / +0.014 | count_ahead_100: -0.133 / -0.284
+
+== 2. SAME POSITION VARIABLES WITH PERIOD CONTROLS (unpenalized MNL, quarter FE 2020+, year FE before; 2011-25)
+
+-- no period effects: IA odds ratio when queue ahead shrinks to 0.58x
+profile           battery, 16q  gas, 22q  new solar entrant  small solar, 17q in studies
+variant                                                                                 
+base/early                3.11      1.50              11.68                         2.93
+base/lag                  2.92      1.47              10.05                         2.76
+base/late                 2.79      1.50               8.58                         2.65
+base/mid                  2.83      1.37              10.58                         2.67
+base/observed             2.10      1.03               7.60                         1.98
+redated/early             3.31      1.65              11.62                         3.12
+redated/lag               3.10      1.58              10.53                         2.94
+redated/late              2.94      1.57               9.15                         2.80
+redated/mid               3.05      1.49              11.15                         2.88
+redated/observed          2.29      1.13               8.30                         2.16
+-- no period effects: withdrawal odds ratio
+profile           battery, 16q  gas, 22q  new solar entrant  small solar, 17q in studies
+variant                                                                                 
+base/early                1.00      0.77               1.60                         0.97
+base/lag                  0.91      0.69               1.53                         0.89
+base/late                 0.78      0.57               1.36                         0.76
+base/mid                  0.92      0.72               1.46                         0.91
+base/observed             1.00      0.83               1.42                         0.99
+redated/early             0.85      0.65               1.41                         0.84
+redated/lag               0.79      0.59               1.37                         0.77
+redated/late              0.67      0.48               1.23                         0.65
+redated/mid               0.80      0.61               1.32                         0.78
+redated/observed          0.90      0.73               1.31                         0.88
+
+-- period effects: IA odds ratio when queue ahead shrinks to 0.58x
+profile           battery, 16q  gas, 22q  new solar entrant  small solar, 17q in studies
+variant                                                                                 
+base/early                4.74      2.03              21.77                         4.42
+base/lag                  3.99      1.80              16.79                         3.74
+base/late                 3.61      1.77              13.07                         3.41
+base/mid                  3.74      1.63              16.71                         3.49
+base/observed             3.05      1.35              13.32                         2.85
+redated/early             4.95      2.16              22.03                         4.63
+redated/lag               4.16      1.90              17.17                         3.90
+redated/late              3.92      1.93              14.07                         3.70
+redated/mid               3.96      1.74              17.56                         3.70
+redated/observed          3.25      1.44              14.10                         3.04
+-- period effects: withdrawal odds ratio
+profile           battery, 16q  gas, 22q  new solar entrant  small solar, 17q in studies
+variant                                                                                 
+base/early                1.00      0.87               1.28                         0.99
+base/lag                  0.99      0.83               1.36                         0.97
+base/late                 0.79      0.66               1.10                         0.78
+base/mid                  0.97      0.85               1.23                         0.96
+base/observed             1.05      0.96               1.26                         1.05
+redated/early             0.98      0.85               1.27                         0.97
+redated/lag               1.00      0.83               1.38                         0.98
+redated/late              0.85      0.70               1.20                         0.83
+redated/mid               0.98      0.85               1.27                         0.97
+redated/observed          1.07      0.96               1.32                         1.06
+
+== 3. FORECAST IMPACT: production-style forecasts using each variant's coefficients, scored on the SAME observed-date panel
+active projects at 2025Q4 start: 1259
+                  IA 2022-24 one-step pred  actual (observed)  active queue: exp IAs next 8q  exp withdrawals next 8q  exp CODs next 8q
+variant                                                                                                                                
+base/observed                        470.7              307.0                           99.7                    609.4              76.6
+base/lag                             413.2              307.0                          105.2                    593.3              82.3
+base/mid                             401.4              307.0                           96.0                    632.8              88.4
+base/early                           329.5              307.0                           84.9                    631.0              66.3
+base/late                            411.8              307.0                          108.7                    537.5              62.2
+redated/observed                     469.6              307.0                           99.6                    609.6              76.6
+redated/lag                          412.8              307.0                          104.9                    594.0              82.3
+redated/mid                          401.0              307.0                           95.8                    633.2              88.4
+redated/early                        329.4              307.0                           84.7                    631.5              66.2
+redated/late                         411.5              307.0                          108.4                    538.4              62.2

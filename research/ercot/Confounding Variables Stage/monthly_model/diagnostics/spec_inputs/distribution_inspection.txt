@@ -1,0 +1,131 @@
+== A. Count distribution by technology ==
+   technology  mean   var disp_index zero_share   p50   p90   max
+       <char> <num> <num>      <num>      <num> <num> <num> <int>
+1:    Battery 10.21 68.87       6.74      0.083   8.5  20.7    36
+2:        Gas  1.69  2.82       1.67      0.214   1.0   3.7     9
+3:      Solar  7.46 13.75       1.84      0.000   7.0  13.0    16
+4:       Wind  1.90  3.24       1.70      0.262   1.0   4.7     7
+
+== B. MW distribution by technology ==
+   technology  mean    sd    cv  skew zero_share   p10   p50   p90   max sd_log1p skew_log1p_pos
+       <char> <num> <num> <num> <num>      <num> <num> <num> <num> <num>    <num>          <num>
+1:    Battery  1854  1571  0.85  0.87      0.083    53  1579  3975  7584     2.28          -1.13
+2:        Gas   648   968  1.49  2.59      0.214     0   297  1897  5749     2.77          -0.49
+3:      Solar  1663   967  0.58  0.63      0.000   559  1468  3005  4123     0.77          -1.40
+4:       Wind   557   707  1.27  1.94      0.262     0   302  1427  3939     2.89          -0.85
+
+== C. MW per project (conditional on entry) ==
+   technology mean_avg sd_avg cv_mw_given_count cor_count_mw
+       <char>    <num>  <num>             <num>        <num>
+1:    Battery      177     75              0.42         0.92
+2:        Gas      354    329              0.93         0.70
+3:      Solar      221     70              0.32         0.87
+4:       Wind      272    163              0.60         0.79
+
+== D. Autocorrelation of counts / MW / shares (lags 1,2,3,6,12) ==
+   technology series    l1    l2    l3    l6   l12
+       <char> <char> <num> <num> <num> <num> <num>
+1:    Battery  count  0.46  0.51  0.50  0.40  0.29
+2:        Gas  count  0.34  0.01  0.18 -0.01  0.23
+3:      Solar  count  0.09  0.07 -0.12  0.04 -0.01
+4:       Wind  count  0.13  0.16  0.16  0.20  0.04
+   technology series    l1    l2    l3    l6   l12
+       <char> <char> <num> <num> <num> <num> <num>
+1:    Battery     mw  0.35  0.50  0.49  0.36  0.29
+2:        Gas     mw  0.59  0.23  0.23  0.13  0.16
+3:      Solar     mw -0.05 -0.13 -0.07  0.01  0.01
+4:       Wind     mw  0.22  0.25  0.17  0.36  0.10
+   technology   series    l1    l2    l3    l6   l12
+       <char>   <char> <num> <num> <num> <num> <num>
+1:    Battery share_mw  0.60  0.57  0.54  0.41  0.30
+2:        Gas share_mw  0.38  0.22  0.23  0.11  0.08
+3:      Solar share_mw  0.61  0.58  0.62  0.50  0.42
+4:       Wind share_mw  0.08  0.28  0.11  0.22 -0.01
+
+== Ljung-Box (lag 12) on raw counts and on detrended (residual from tech-specific linear trend) ==
+   technology lb_count_p lb_mw_p lb_count_detr_p
+       <char>      <num>   <num>           <num>
+1:    Battery     0.0000   0.000          0.0003
+2:        Gas     0.0258   0.000          0.2661
+3:      Solar     0.7112   0.762          0.3348
+4:       Wind     0.0229   0.000          0.8641
+
+== E. Seasonality: mean count by calendar month (ratio to tech mean) ==
+Key: <technology>
+   technology     1     2     3     4     5     6     7     8     9    10    11    12
+       <char> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num>
+1:    Battery  0.87  1.37  1.23  0.66  0.97  1.20  0.84  0.83  1.05  0.99  1.02  0.98
+2:        Gas  0.51  0.51  0.85  0.93  0.68  0.93  2.03  1.61  0.85  1.10  1.27  0.76
+3:      Solar  1.11  1.13  1.07  0.77  0.92  1.13  1.13  0.80  0.96  1.19  0.71  1.09
+4:       Wind  1.20  0.60  1.20  0.98  0.83  1.20  1.50  0.68  1.50  0.68  0.52  1.12
+
+== F. Cross-technology dependence within month: correlations of counts and of log1p(MW) across techs ==
+        Battery   Gas Solar Wind
+Battery    1.00 -0.02 -0.02 0.28
+Gas       -0.02  1.00  0.02 0.27
+Solar     -0.02  0.02  1.00 0.09
+Wind       0.28  0.27  0.09 1.00
+        Battery   Gas Solar Wind
+Battery    1.00  0.15  0.02 0.02
+Gas        0.15  1.00 -0.02 0.26
+Solar      0.02 -0.02  1.00 0.23
+Wind       0.02  0.26  0.23 1.00
+
+== G. Total four-tech entries per month: trend & ACF ==
+ACF total projects: 0.19 0.35 0.17 0.23 0.18  total MW: 0.27 0.25 0.25 0.27 0.25 
+
+== H. ATB variable correlations across the true vintage blocks (Solar & Wind, 2021-25) ==
+    technology atb_vintage_available capex_2030_real capex_2030_nominal lcoe_2030_rd lcoe_2030_policy fom_2030   fcr_2030 real_wacc_2030 tax_credit_wedge_pct capacity_factor_2030
+        <char>                 <int>           <num>              <num>        <num>            <num>    <num>      <num>          <num>                <num>                <num>
+ 1:      Solar                  2019              NA                 NA           NA               NA       NA 0.04929789     0.03298368                   NA                   NA
+ 2:      Solar                  2020              NA                 NA           NA               NA       NA 0.04439356     0.02132760                   NA                   NA
+ 3:      Solar                  2021        924.7606           775.9106     20.68299         20.72448 16.64095 0.04448401     0.01707555          0.002005788            0.2823475
+ 4:      Solar                  2022        884.8125           751.5514     20.59310         20.68890 15.22157 0.04448401     0.01707555          0.004651910            0.2697051
+ 5:      Solar                  2023       1167.7059          1038.4352     32.19624         18.85218 17.98216 0.05758720     0.03553073         -0.414460085            0.2757871
+ 6:      Solar                  2024       1242.6100          1193.4809     35.42665         21.26262 17.99068 0.05663802     0.03427745         -0.399812993            0.2757871
+ 7:      Solar                  2025       1164.2241          1164.2241     34.93378         34.29099 20.40556 0.05388237     0.03057356         -0.018400213            0.2716709
+ 8:       Wind                  2019              NA                 NA           NA               NA       NA 0.04928915     0.03298368                   NA                   NA
+ 9:       Wind                  2020              NA                 NA           NA               NA       NA 0.04915478     0.02676900                   NA                   NA
+10:       Wind                  2021       1132.2471           950.0000     20.77138         21.69576 38.95000 0.04913741     0.02394281          0.044502980            0.4706080
+11:       Wind                  2022       1118.4490           950.0000     20.77138         21.77208 38.95000 0.04913741     0.02394281          0.048176929            0.4706080
+12:       Wind                  2023       1293.1590          1150.0000     23.26402          9.30730 27.00000 0.06077396     0.03966058         -0.599927321            0.4754340
+13:       Wind                  2024       1465.9109          1407.9532     26.76462         12.10580 29.26377 0.05838657     0.03657772         -0.547693908            0.4754340
+14:       Wind                  2025       1630.8906          1630.8906     30.88731         30.35307 35.08100 0.05461785     0.03157199         -0.017296545            0.4588662
+                     capex_2030_real capex_2030_nominal lcoe_2030_rd lcoe_2030_policy fom_2030 fcr_2030 real_wacc_2030 tax_credit_wedge_pct
+capex_2030_real                 1.00               0.98         0.47             0.02     0.48     0.72           0.73                -0.40
+capex_2030_nominal              0.98               1.00         0.59             0.15     0.36     0.70           0.71                -0.36
+lcoe_2030_rd                    0.47               0.59         1.00             0.42    -0.30     0.60           0.61                -0.32
+lcoe_2030_policy                0.02               0.15         0.42             1.00     0.02    -0.32          -0.30                 0.71
+fom_2030                        0.48               0.36        -0.30             0.02     1.00     0.08           0.09                 0.21
+fcr_2030                        0.72               0.70         0.60            -0.32     0.08     1.00           0.90                -0.84
+real_wacc_2030                  0.73               0.71         0.61            -0.30     0.09     0.90           1.00                -0.83
+tax_credit_wedge_pct           -0.40              -0.36        -0.32             0.71     0.21    -0.84          -0.83                 1.00
+
+== I. Market variables: monthly ACF and correlations ==
+ACF DAM: -0.02 -0.02 -0.03 -0.02 -0.02  HH: 0.89 0.78 0.71 0.38 0.01  headroom: 0.58 0.2 -0.03 -0.27 0.68 
+                 avg_dam_price henry_hub_price firm_headroom_gw peak_load_mw
+avg_dam_price             1.00            0.21            -0.14         0.12
+henry_hub_price           0.21            1.00            -0.16         0.14
+firm_headroom_gw         -0.14           -0.16             1.00        -1.00
+peak_load_mw              0.12            0.14            -1.00         1.00
+
+== J. Gas/Battery contrast: monthly counts and log ratio ==
+       yr mean_lr_count mean_lr_mw sd_lr_mw
+   <char>         <num>      <num>    <num>
+1:   2019          0.04       0.11     4.04
+2:   2020         -0.90      -1.67     3.64
+3:   2021         -1.78      -3.57     3.13
+4:   2022         -2.09      -3.25     2.12
+5:   2023         -2.40      -3.74     2.58
+6:   2024         -1.94      -2.12     2.39
+7:   2025         -0.84       0.60     2.49
+ACF lr_mw: 0.35 0.11 0.09 0.35 0.14  months Battery count==0: 7  Gas count==0: 18 
+
+== K. Wind share of Wind+Solar (monthly) ==
+months Wind+Solar==0: 0  share summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+ 0.0000  0.0000  0.1538  0.2101  0.3770  0.9367 
+ACF: 0.24 0.41 0.32 0.38 0.11 
+
+== L. Variance-mean relationship for MW (tech-year cells) ==
+log var ~ log mean slope (Taylor power): 1.27 

@@ -1,0 +1,7 @@
+test_year,model,usable_policy_terms,MAE,RMSE,poisson_dev
+2023,M1 baseline,,4.18756775458123,7.36563871301116,178.740516649931
+2023,M2 policy (terms known at training end),"post_ira_solar,post_ira_wind,post_ira_batt,post_ira_gas,slope_ira_solar,slope_ira_wind,slope_ira_batt,slope_ira_gas",4.63439641685999,6.47565209647041,387.812507186037
+2024,M1 baseline,,6.65850675328043,10.8626378258017,269.937160452311
+2024,M2 policy (terms known at training end),"post_ira_solar,post_ira_wind,post_ira_batt,post_ira_gas,slope_ira_solar,slope_ira_wind,slope_ira_batt,slope_ira_gas,tef_law_gas",3.2077973457052,4.71382359855664,114.874222082533
+2025,M1 baseline,,8.30575796401321,15.2025812337342,508.661455785233
+2025,M2 policy (terms known at training end),"post_ira_solar,post_ira_wind,post_ira_batt,post_ira_gas,slope_ira_solar,slope_ira_wind,slope_ira_batt,slope_ira_gas,tef_law_gas,tef_window_gas,tef_post_gas",4.12571463370276,6.56824331381289,205.025277870222

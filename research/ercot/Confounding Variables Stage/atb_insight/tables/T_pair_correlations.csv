@@ -1,0 +1,13 @@
+predictor,outcome,n,pearson,spearman
+lcoe_ratio_rd,wind_share_pair_t,5,0.82,0.6
+lcoe_ratio_policy,wind_share_pair_t,5,0.71,0.6
+capex_ratio,wind_share_pair_t,5,0.06,-0.1
+capex_mwh_ratio,wind_share_pair_t,5,0.09,0
+lcoe_ratio_rd,wind_share_pair_t1,4,0.56,0
+lcoe_ratio_policy,wind_share_pair_t1,4,0.54,0
+capex_ratio,wind_share_pair_t1,4,0.27,0
+capex_mwh_ratio,wind_share_pair_t1,4,0.54,0.4
+lcoe_ratio_rd,wind_share_pair_rel,5,0.54,0
+lcoe_ratio_policy,wind_share_pair_rel,5,0.48,0
+capex_ratio,wind_share_pair_rel,5,0.03,-0.1
+capex_mwh_ratio,wind_share_pair_rel,5,0.17,0.2

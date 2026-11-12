@@ -1,0 +1,46 @@
+predictor,predictor_label,outcome,outcome_label,n,techs,pearson,spearman,expected_sign_ok
+z_CAPEX,CAPEX level (within-tech z-score),d_share_t1,"Share change, calendar t+1 vs t",19,4,-0.12,0.04,Ambiguous (|rho| < 0.2)
+z_CAPEX,CAPEX level (within-tech z-score),d_share_rel_window,"Share change, release window vs prior window",23,4,-0.01,0.05,Ambiguous (|rho| < 0.2)
+revpct_CAPEX,CAPEX revision (%),d_share_t1,"Share change, calendar t+1 vs t",15,4,-0.46,-0.26,Sign consistent with cost hypothesis
+revpct_CAPEX,CAPEX revision (%),d_share_rel_window,"Share change, release window vs prior window",19,4,-0.01,-0.09,Ambiguous (|rho| < 0.2)
+revpct_CAPEX_2023usd,"CAPEX revision, 2023$ (%)",d_share_t1,"Share change, calendar t+1 vs t",15,4,-0.46,-0.35,Sign consistent with cost hypothesis
+revpct_CAPEX_2023usd,"CAPEX revision, 2023$ (%)",d_share_rel_window,"Share change, release window vs prior window",19,4,0.02,-0.13,Ambiguous (|rho| < 0.2)
+revpct_OCC,OCC revision (%),d_share_rel_window,"Share change, release window vs prior window",8,4,0.54,0.33,Sign inconsistent
+revpct_LCOE,R&D LCOE revision (%),d_share_t1,"Share change, calendar t+1 vs t",7,3,-0.03,0.36,Sign inconsistent
+revpct_LCOE,R&D LCOE revision (%),d_share_rel_window,"Share change, release window vs prior window",9,3,-0.12,-0.17,Ambiguous (|rho| < 0.2)
+revpct_LCOE_policy,Policy LCOE revision (%),d_share_t1,"Share change, calendar t+1 vs t",7,3,0.27,0.57,Sign inconsistent
+revpct_LCOE_policy,Policy LCOE revision (%),d_share_rel_window,"Share change, release window vs prior window",9,3,0.09,0.25,Sign inconsistent
+capex_rel_gas,CAPEX relative to Gas,d_share_t1,"Share change, calendar t+1 vs t",19,4,0.07,-0.03,Ambiguous (|rho| < 0.2)
+capex_rel_gas,CAPEX relative to Gas,d_share_rel_window,"Share change, release window vs prior window",23,4,0.13,0.09,Ambiguous (|rho| < 0.2)
+rev_capex_rel_gas,Change in CAPEX / Gas,d_share_t1,"Share change, calendar t+1 vs t",14,4,-0.34,-0.26,Sign consistent with cost hypothesis
+rev_capex_rel_gas,Change in CAPEX / Gas,d_share_rel_window,"Share change, release window vs prior window",18,4,0.12,-0.12,Ambiguous (|rho| < 0.2)
+rev_capex_rel_median,Change in CAPEX / cross-tech median,d_share_t1,"Share change, calendar t+1 vs t",14,4,-0.19,-0.26,Sign consistent with cost hypothesis
+rev_capex_rel_median,Change in CAPEX / cross-tech median,d_share_rel_window,"Share change, release window vs prior window",18,4,0.21,0.14,Ambiguous (|rho| < 0.2)
+capex_rank,CAPEX rank in vintage,d_share_t1,"Share change, calendar t+1 vs t",19,4,-0.19,-0.09,Ambiguous (|rho| < 0.2)
+capex_rank,CAPEX rank in vintage,d_share_rel_window,"Share change, release window vs prior window",23,4,0.02,0.01,Ambiguous (|rho| < 0.2)
+lcoe_rel_solar_wind,LCOE relative to Solar-Wind mean,d_share_t1,"Share change, calendar t+1 vs t",8,2,-0.03,0.14,Ambiguous (|rho| < 0.2)
+lcoe_rel_solar_wind,LCOE relative to Solar-Wind mean,d_share_rel_window,"Share change, release window vs prior window",10,2,-0.07,0.26,Sign inconsistent
+rev_lcoe_rel_solar_wind,Change in relative LCOE,d_share_t1,"Share change, calendar t+1 vs t",6,2,0.01,0.09,Ambiguous (|rho| < 0.2)
+rev_lcoe_rel_solar_wind,Change in relative LCOE,d_share_rel_window,"Share change, release window vs prior window",8,2,-0.05,0.21,Sign inconsistent
+tc_wedge_pct,Tax-credit wedge (% of R&D LCOE),d_share_t1,"Share change, calendar t+1 vs t",10,3,-0.09,0.12,Ambiguous (|rho| < 0.2)
+tc_wedge_pct,Tax-credit wedge (% of R&D LCOE),d_share_rel_window,"Share change, release window vs prior window",12,3,0,-0.01,Ambiguous (|rho| < 0.2)
+rev_tc_wedge_pct,Change in tax-credit wedge,d_share_t1,"Share change, calendar t+1 vs t",7,3,0.2,0.54,Sign inconsistent
+rev_tc_wedge_pct,Change in tax-credit wedge,d_share_rel_window,"Share change, release window vs prior window",9,3,0.18,0.27,Sign inconsistent
+rev_WACC_real,Real WACC revision (R&D),d_share_t1,"Share change, calendar t+1 vs t",15,3,0.23,0.17,Ambiguous (|rho| < 0.2)
+rev_WACC_real,Real WACC revision (R&D),d_share_rel_window,"Share change, release window vs prior window",18,3,0.03,0.02,Ambiguous (|rho| < 0.2)
+rev_WACC_policy,Real WACC revision (policy),d_share_t1,"Share change, calendar t+1 vs t",15,3,0.15,-0.02,Ambiguous (|rho| < 0.2)
+rev_WACC_policy,Real WACC revision (policy),d_share_rel_window,"Share change, release window vs prior window",18,3,-0.05,-0.18,Ambiguous (|rho| < 0.2)
+rev_FCR,FCR revision,d_share_t1,"Share change, calendar t+1 vs t",11,3,0.05,-0.15,Ambiguous (|rho| < 0.2)
+rev_FCR,FCR revision,d_share_rel_window,"Share change, release window vs prior window",13,3,0.14,0.14,Ambiguous (|rho| < 0.2)
+revpct_CF,Capacity-factor revision (%),d_share_t1,"Share change, calendar t+1 vs t",7,3,0.23,-0.19,Ambiguous (|rho| < 0.2)
+revpct_CF,Capacity-factor revision (%),d_share_rel_window,"Share change, release window vs prior window",9,3,0.34,0.22,Sign inconsistent
+revpct_FOM,Fixed O&M revision (%),d_share_t1,"Share change, calendar t+1 vs t",16,4,-0.19,-0.3,Sign consistent with cost hypothesis
+revpct_FOM,Fixed O&M revision (%),d_share_rel_window,"Share change, release window vs prior window",20,4,-0.36,-0.32,Sign consistent with cost hypothesis
+revpct_capex_per_mwh_yr,CAPEX per expected MWh revision (%),d_share_t1,"Share change, calendar t+1 vs t",7,3,0,0,Ambiguous (|rho| < 0.2)
+revpct_capex_per_mwh_yr,CAPEX per expected MWh revision (%),d_share_rel_window,"Share change, release window vs prior window",9,3,-0.19,-0.25,Sign consistent with cost hypothesis
+capex_slope_pct,Expected 2030->2040 CAPEX decline,d_share_t1,"Share change, calendar t+1 vs t",19,4,0.01,-0.15,Ambiguous (|rho| < 0.2)
+capex_slope_pct,Expected 2030->2040 CAPEX decline,d_share_rel_window,"Share change, release window vs prior window",23,4,0.14,0.03,Ambiguous (|rho| < 0.2)
+lcoe_slope_pct,Expected 2030->2040 LCOE decline,d_share_t1,"Share change, calendar t+1 vs t",10,3,0,0.13,Ambiguous (|rho| < 0.2)
+lcoe_slope_pct,Expected 2030->2040 LCOE decline,d_share_rel_window,"Share change, release window vs prior window",12,3,0,0.08,Ambiguous (|rho| < 0.2)
+revpct_CAPEX_2040,2040 CAPEX revision (%),d_share_t1,"Share change, calendar t+1 vs t",15,4,-0.44,-0.11,Ambiguous (|rho| < 0.2)
+revpct_CAPEX_2040,2040 CAPEX revision (%),d_share_rel_window,"Share change, release window vs prior window",19,4,0.09,0.03,Ambiguous (|rho| < 0.2)

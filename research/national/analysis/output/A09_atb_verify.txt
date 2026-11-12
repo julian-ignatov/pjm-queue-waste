@@ -1,0 +1,176 @@
+
+#### ATB vintage 2019  rows: 290256  atb_year values: 2019 
+  scenarios: * | Advanced | Conservative | Constant | High | Low | Mid | Moderate 
+  cases: Market | R&D 
+  crpyears: 100 | 15 | 20 | 30 | 45 | 55 | 60 | 75 
+  params: Calculated Interest Rate Real | Calculated Rate of Return on Equity Real | CAPEX | CF | Debt Fraction | FCR | Fixed O&M | Fuel | Inflation Rate | Interest During Construction  - Nominal | Interest Rate Nominal | LCOE | Rate of Return on Equity Nominal | Tax Rate (Federal and State) | Variable O&M | WACC Nominal | WACC Real 
+  -- land-based wind techdetails:  
+Key: <techdetail>
+Empty data.table (0 rows and 1 cols): techdetail
+  -- utility PV techdetails:  
+Key: <techdetail>
+Empty data.table (0 rows and 1 cols): techdetail
+  -- battery technologies:  
+  -- battery techdetails:  
+Key: <technology, techdetail>
+Empty data.table (0 rows and 2 cols): technology,techdetail
+  -- gas techdetails:  
+Key: <technology, techdetail>
+Empty data.table (0 rows and 2 cols): technology,techdetail
+
+#### ATB vintage 2020  rows: 271260  atb_year values: 2020 
+  scenarios: * | Advanced | Conservative | Moderate 
+  cases: Market | R&D 
+  crpyears: 100 | 15 | 20 | 30 | 45 | 55 | 60 | 75 
+  params: Calculated Interest Rate Real | Calculated Rate of Return on Equity Real | CAPEX | CF | Debt Fraction | FCR | Fixed O&M | Fuel | Inflation Rate | Interest During Construction  - Nominal | Interest Rate Nominal | LCOE | Rate of Return on Equity Nominal | Tax Rate (Federal and State) | Variable O&M | WACC Nominal | WACC Real 
+  -- land-based wind techdetails: LTRG1 | LTRG10 | LTRG2 | LTRG3 | LTRG4 | LTRG5 | LTRG6 | LTRG7 | LTRG8 | LTRG9 
+Key: <techdetail>
+   techdetail    CAPEX     CF    LCOE
+       <char>    <num>  <num>   <num>
+1:      LTRG1 1297.965 0.5423 21.6281
+2:      LTRG4 1226.718 0.4706 24.0748
+  -- utility PV techdetails: Chicago | Daggett | KansasCity | LosAngeles | Seattle 
+Key: <techdetail>
+   techdetail    CAPEX     CF    LCOE
+       <char>    <num>  <num>   <num>
+1: KansasCity 836.3843 0.2928 18.2959
+  -- battery technologies: Battery 
+  -- battery techdetails: 2Hr Battery Storage | 4Hr Battery Storage 
+Key: <technology, techdetail>
+   technology          techdetail    CAPEX    CF
+       <char>              <char>    <num> <num>
+1:    Battery 4Hr Battery Storage 817.2329  0.85
+  -- gas techdetails: CCAvgCF | CCCCSAvgCF | CCCCSHighCF | CCHighCF | CTAvgCF | CTHighCF 
+Key: <technology, techdetail>
+   technology techdetail    CAPEX    CF    LCOE
+       <char>     <char>    <num> <num>   <num>
+1: NaturalGas    CCAvgCF 983.2352  0.55 39.0744
+
+#### ATB vintage 2021  rows: 254208  atb_year values: 2021 
+  scenarios: * | Advanced | Conservative | Moderate 
+  cases: Market | R&D 
+  crpyears: * | 100 | 20 | 30 | 45 | 55 | 60 | 75 
+  params: Calculated Interest Rate Real | Calculated Rate of Return on Equity Real | CAPEX | CF | CRF | Debt Fraction | FCR | Fixed O&M | Fuel | Inflation Rate | Interest During Construction  - Nominal | Interest Rate Nominal | LCOE | Rate of Return on Equity Nominal | Tax Rate (Federal and State) | Variable O&M | WACC Nominal | WACC Real 
+  -- land-based wind techdetails: Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <techdetail>
+   techdetail CAPEX     CF    LCOE
+       <char> <num>  <num>   <num>
+1:     Class4   950 0.4706 20.7714
+  -- utility PV techdetails: Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <techdetail>
+   techdetail    CAPEX     CF   LCOE
+       <char>    <num>  <num>  <num>
+1:     Class5 904.9745 0.2881 23.668
+  -- battery technologies: Utility-Scale Battery Storage | Utility-Scale PV-Plus-Battery 
+  -- battery techdetails: 10Hr Battery Storage | 2Hr Battery Storage | 4Hr Battery Storage | 6Hr Battery Storage | 8Hr Battery Storage | Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <technology, techdetail>
+                      technology          techdetail    CAPEX    CF
+                          <char>              <char>    <num> <num>
+1: Utility-Scale Battery Storage 4Hr Battery Storage 784.0938 0.167
+  -- gas techdetails: CCAvgCF | CCCCSAvgCF | CCCCSHighCF | CCHighCF | CTAvgCF | CTHighCF 
+Key: <technology, techdetail>
+      technology techdetail    CAPEX
+          <char>     <char>    <num>
+1: NaturalGas_FE    CCAvgCF 998.8746
+
+#### ATB vintage 2022  rows: 286998  atb_year values: 2022 
+  scenarios: * | Advanced | Conservative | Moderate 
+  cases: Market | R&D 
+  crpyears: * | 100 | 20 | 30 | 45 | 55 | 60 | 75 
+  params: Calculated Interest Rate Real | Calculated Rate of Return on Equity Real | CAPEX | CF | Debt Fraction | FCR | Fixed O&M | Fuel | Inflation Rate | Interest During Construction  - Nominal | Interest Rate Nominal | LCOE | Rate of Return on Equity Nominal | Tax Rate (Federal and State) | Variable O&M | WACC Nominal | WACC Real 
+  -- land-based wind techdetails: Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <techdetail>
+   techdetail CAPEX     CF    LCOE
+       <char> <num>  <num>   <num>
+1:     Class4   950 0.4706 20.7714
+  -- utility PV techdetails: Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <techdetail>
+   techdetail    CAPEX     CF    LCOE
+       <char>    <num>  <num>   <num>
+1:     Class5 908.7592 0.2755 27.7339
+  -- battery technologies: Utility-Scale Battery Storage | Utility-Scale PV-Plus-Battery 
+  -- battery techdetails: 10Hr Battery Storage | 2Hr Battery Storage | 4Hr Battery Storage | 6Hr Battery Storage | 8Hr Battery Storage | Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <technology, techdetail>
+                      technology          techdetail    CAPEX    CF
+                          <char>              <char>    <num> <num>
+1: Utility-Scale Battery Storage 4Hr Battery Storage 894.6921 0.167
+  -- gas techdetails: CCAvgCF | CCCCSAvgCF2ndGen | CCCCSHFrame95%2ndGen | CCFFrameMaxCCS2ndGen | CCHFrame | CCHFrameMaxCCS2ndGen | CTAvgCF 
+Key: <technology, techdetail>
+      technology techdetail    CAPEX
+          <char>     <char>    <num>
+1: NaturalGas_FE    CCAvgCF 988.5116
+
+#### ATB vintage 2023  rows: 500544  atb_year values: 2023 
+  scenarios: * | Advanced | Conservative | Moderate 
+  cases: Market | R&D 
+  crpyears: 100 | 20 | 30 | 45 | 55 | 60 | 75 
+  params: Additional OCC | Calculated Interest Rate Real | Calculated Rate of Return on Equity Real | CAPEX | CF | CFC | CRF | Debt Fraction | FCR | Fixed O&M | Fuel | GCC | Heat Rate | Heat Rate Penalty | Inflation Rate | Interest During Construction - Nominal | Interest Rate Nominal | LCOE | Net Output Penalty | OCC | Rate of Return on Equity Nominal | Tax Rate (Federal and State) | Variable O&M | WACC Nominal | WACC Real 
+  -- land-based wind techdetails: Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <techdetail>
+   techdetail CAPEX     CF   LCOE      OCC
+       <char> <num>  <num>  <num>    <num>
+1:     Class4  1150 0.4754 23.264 1083.247
+  -- utility PV techdetails: Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <techdetail>
+   techdetail   CAPEX     CF    LCOE      OCC
+       <char>   <num>  <num>   <num>    <num>
+1:     Class5 1343.66 0.2827 48.5635 1296.826
+  -- battery technologies: Utility-Scale Battery Storage | Utility-Scale PV-Plus-Battery 
+  -- battery techdetails: 10Hr Battery Storage | 2Hr Battery Storage | 4Hr Battery Storage | 6Hr Battery Storage | 8Hr Battery Storage | Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <technology, techdetail>
+                      technology          techdetail      OCC
+                          <char>              <char>    <num>
+1: Utility-Scale Battery Storage 4Hr Battery Storage 1203.845
+  -- gas techdetails:  
+Key: <technology, techdetail>
+Empty data.table (0 rows and 2 cols): technology,techdetail
+
+#### ATB vintage 2024  rows: 585630  atb_year values: 2024 
+  scenarios: * | Advanced | Conservative | Moderate 
+  cases: Market | R&D 
+  crpyears: 100 | 20 | 30 | 45 | 55 | 60 | 75 
+  params: Additional OCC | Calculated Interest Rate Real | Calculated Rate of Return on Equity Real | CAPEX | CF | CFC | CRF | Debt Fraction | FCR | Fixed O&M | Fuel | GCC | Heat Rate | Heat Rate Penalty | Inflation Rate | Interest During Construction - Nominal | Interest Rate Nominal | LCOE | Net Output Penalty | OCC | Rate of Return on Equity Nominal | Tax Rate (Federal and State) | Variable O&M | WACC Nominal | WACC Real 
+  -- land-based wind techdetails: Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <techdetail>
+   techdetail    CAPEX     CF    LCOE      OCC
+       <char>    <num>  <num>   <num>    <num>
+1:     Class4 1407.953 0.4754 26.7646 1228.308
+  -- utility PV techdetails: Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <techdetail>
+   techdetail    CAPEX     CF    LCOE     OCC
+       <char>    <num>  <num>   <num>   <num>
+1:     Class5 1524.581 0.2827 52.5656 1363.35
+  -- battery technologies: Utility-Scale Battery Storage | Utility-Scale PV-Plus-Battery 
+  -- battery techdetails: 10Hr Battery Storage | 2Hr Battery Storage | 4Hr Battery Storage | 6Hr Battery Storage | 8Hr Battery Storage | Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <technology, techdetail>
+                      technology          techdetail    CAPEX      OCC
+                          <char>              <char>    <num>    <num>
+1: Utility-Scale Battery Storage 4Hr Battery Storage 1451.316 1300.153
+  -- gas techdetails: NG 1-on-1 Combined Cycle (H-Frame) | NG 1-on-1 Combined Cycle (H-Frame) 95% CCS | NG 1-on-1 Combined Cycle (H-Frame) 97% CCS | NG 2-on-1 Combined Cycle (F-Frame) | NG 2-on-1 Combined Cycle (F-Frame) 95% CCS | NG 2-on-1 Combined Cycle (F-Frame) 97% CCS | NG 2-on-1 Combined Cycle (H-Frame) | NG 2-on-1 Combined Cycle (H-Frame) 95% CCS | NG 2-on-1 Combined Cycle (H-Frame) 97% CCS | NG Combustion Turbine (F-Frame) 
+Key: <technology, techdetail>
+Empty data.table (0 rows and 2 cols): technology,techdetail
+
+#### ATB vintage 2025  rows: 1161588  atb_year values: 2025 
+  scenarios: * | Advanced | Conservative | Moderate 
+  cases: Exp | Exp + TC | R&D | R&D + TC 
+  crpyears: 100 | 20 | 30 | 45 | 55 | 60 | 75 
+  params: Additional OCC | Calculated Interest Rate Real | Calculated Rate of Return on Equity Real | CAPEX | CF | CFC | CRF | Debt Fraction | Debt Fraction, ITC only | Debt Fraction, ITC+PTC | FCR | Fixed O&M | Fuel | GCC | Heat Rate | Heat Rate Penalty | Inflation Rate | Interest During Construction - Nominal | Interest Rate Nominal | LCOE | Net Output Penalty | OCC | Rate of Return on Equity Nominal | Round-Trip Efficiency | Tax Rate (Federal and State) | Variable O&M | WACC Nominal | WACC Real 
+  -- land-based wind techdetails: Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <techdetail>
+   techdetail    CAPEX     CF    LCOE      OCC
+       <char>    <num>  <num>   <num>    <num>
+1:     Class4 1630.891 0.4589 30.8873 1441.694
+  -- utility PV techdetails: Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <techdetail>
+   techdetail    CAPEX     CF   LCOE      OCC
+       <char>    <num>  <num>  <num>    <num>
+1:     Class5 1435.411 0.2786 48.269 1240.049
+  -- battery technologies: Utility-Scale Battery Storage | Utility-Scale PV-Plus-Battery 
+  -- battery techdetails: 10Hr Battery Storage | 2Hr Battery Storage | 4Hr Battery Storage | 6Hr Battery Storage | 8Hr Battery Storage | Class1 | Class10 | Class2 | Class3 | Class4 | Class5 | Class6 | Class7 | Class8 | Class9 
+Key: <technology, techdetail>
+                      technology          techdetail   CAPEX      OCC
+                          <char>              <char>   <num>    <num>
+1: Utility-Scale Battery Storage 4Hr Battery Storage 1228.61 1084.219
+  -- gas techdetails: NG 1-on-1 Combined Cycle (H-Frame) | NG 1-on-1 Combined Cycle (H-Frame) 95% CCS | NG 1-on-1 Combined Cycle (H-Frame) 97% CCS | NG 2-on-1 Combined Cycle (F-Frame) | NG 2-on-1 Combined Cycle (F-Frame) 95% CCS | NG 2-on-1 Combined Cycle (F-Frame) 97% CCS | NG 2-on-1 Combined Cycle (H-Frame) | NG 2-on-1 Combined Cycle (H-Frame) 95% CCS | NG 2-on-1 Combined Cycle (H-Frame) 97% CCS | NG Combustion Turbine (F-Frame) 
+Key: <technology, techdetail>
+Empty data.table (0 rows and 2 cols): technology,techdetail

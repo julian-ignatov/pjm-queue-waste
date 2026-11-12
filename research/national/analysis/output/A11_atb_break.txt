@@ -1,0 +1,45 @@
+################ SOLAR (Utility PV, Class5/KansasCity, 2030, Moderate, CRP30) ################
+Key: <param, case, tc>
+     param     case     tc    2020    2021    2022     2023     2024     2025
+    <char>   <char> <char>   <num>   <num>   <num>    <num>    <num>    <num>
+ 1:  CAPEX      Exp             NA      NA      NA       NA       NA 1210.084
+ 2:  CAPEX Exp + TC    ITC      NA      NA      NA       NA       NA 1208.718
+ 3:  CAPEX   Market        836.384 775.911 754.397 1038.435       NA       NA
+ 4:  CAPEX   Market    PTC      NA      NA      NA       NA 1193.481       NA
+ 5:  CAPEX      R&D        836.384 775.911 751.551 1038.435 1193.481 1164.224
+ 6:  CAPEX R&D + TC    ITC      NA      NA      NA       NA       NA 1162.910
+ 7:     CF      Exp             NA      NA      NA       NA       NA    0.272
+ 8:     CF Exp + TC    ITC      NA      NA      NA       NA       NA    0.272
+ 9:     CF   Market          0.293   0.282   0.270    0.276       NA       NA
+10:     CF   Market    PTC      NA      NA      NA       NA    0.276       NA
+11:     CF      R&D          0.293   0.282   0.270    0.276    0.276    0.272
+12:     CF R&D + TC    ITC      NA      NA      NA       NA       NA    0.272
+13:   LCOE      Exp             NA      NA      NA       NA       NA   36.109
+14:   LCOE Exp + TC    ITC      NA      NA      NA       NA       NA   35.441
+15:   LCOE   Market         18.369  20.724  20.689   18.852       NA       NA
+16:   LCOE   Market    PTC      NA      NA      NA       NA   21.263       NA
+17:   LCOE      R&D         18.296  20.683  20.593   32.196   35.427   34.934
+18:   LCOE R&D + TC    ITC      NA      NA      NA       NA       NA   34.291
+
+################ WIND (Land-based, Class4/LTRG4, 2030, Moderate, CRP30) ################
+Key: <param, case, tc>
+     param     case     tc     2020    2021    2022     2023     2024     2025
+    <char>   <char> <char>    <num>   <num>   <num>    <num>    <num>    <num>
+ 1:  CAPEX      Exp              NA      NA      NA       NA       NA 1630.891
+ 2:  CAPEX Exp + TC    PTC       NA      NA      NA       NA       NA 1627.866
+ 3:  CAPEX   Market        1226.718 950.000 955.919 1150.000       NA       NA
+ 4:  CAPEX   Market    PTC       NA      NA      NA       NA 1407.953       NA
+ 5:  CAPEX      R&D        1226.718 950.000 950.000 1150.000 1407.953 1630.891
+ 6:  CAPEX R&D + TC    PTC       NA      NA      NA       NA       NA 1627.866
+ 7:     CF      Exp              NA      NA      NA       NA       NA    0.459
+ 8:     CF Exp + TC    PTC       NA      NA      NA       NA       NA    0.459
+ 9:     CF   Market           0.471   0.471   0.471    0.475       NA       NA
+10:     CF   Market    PTC       NA      NA      NA       NA    0.475       NA
+11:     CF      R&D           0.471   0.471   0.471    0.475    0.475    0.459
+12:     CF R&D + TC    PTC       NA      NA      NA       NA       NA    0.459
+13:   LCOE      Exp              NA      NA      NA       NA       NA   30.887
+14:   LCOE Exp + TC    PTC       NA      NA      NA       NA       NA   30.353
+15:   LCOE   Market          25.263  21.696  21.772    9.307       NA       NA
+16:   LCOE   Market    PTC       NA      NA      NA       NA   12.106       NA
+17:   LCOE      R&D          24.075  20.771  20.771   23.264   26.765   30.887
+18:   LCOE R&D + TC    PTC       NA      NA      NA       NA       NA   30.353

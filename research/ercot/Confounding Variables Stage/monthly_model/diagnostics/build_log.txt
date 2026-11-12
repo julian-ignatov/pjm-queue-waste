@@ -1,0 +1,20 @@
+LBNL rows total: 38201; ERCOT rows: 3757
+ERCOT rows with missing q_date (undatable, excluded): 149
+Duplicate q_id among dated ERCOT rows: 0
+q_id missing / 'not assigned': 0
+Exact duplicate records (q_id, q_date, type_clean, mw_1): 0
+Same project_name + type with >1 q_id (possible re-filings, 2019+): 7 groups, 7 extra rows
+Same poi_name + type + mw_1 with >1 q_id (2019+): 46 groups (44 with span <= 730 days)
+Dated ERCOT rows 2019-2025: 2535; of which four-tech standalone: 1787; hybrids Solar+Battery: 516, Wind+Battery: 16; other types: 216
+Panel written: 336 rows x 61 cols; 84 months x 4 technologies
+Monthly vs existing monthly file: max |diff| = 0.000000 MW over 336 technology-months
+Quarterly reconciliation: max |diff| = 0.000000 MW over 112 technology-quarters
+Annual reconciliation: max |diff MW| = 0.000000, max |diff share| = 0.00000000
+Check shares: 2019 Solar = 70.8%, 2023 Battery = 52.7%, 2025 Gas = 28.6%
+Share bounds ok (0..1): TRUE
+Monthly MW shares sum to 1 (max |dev| = 2.22e-16); project shares (max |dev| = 1.11e-16); months with four-tech MW = 0: 0
+ATB vintage availability by year_month (first month of each vintage): 2019@2019-08, 2020@2020-08, 2021@2021-08, 2022@2022-06, 2023@2023-07, 2024@2024-07, 2025@2025-08
+Solar/Wind months with no comparable ATB (pre-2021 vintages): 62 of 168
+Battery months carrying vintage 2023 (CAPEX must be NA, OCC present): capex NA = TRUE, occ present = TRUE
+Gas LCOE non-missing only for vintages 2019-2020: TRUE
+Battery LCOE all NA: TRUE; Battery CF all NA: TRUE

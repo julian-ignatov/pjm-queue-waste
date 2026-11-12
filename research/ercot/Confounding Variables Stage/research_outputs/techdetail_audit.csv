@@ -1,0 +1,254 @@
+"queue_technology","atb_year","technology","techdetail","techdetail2","resourcedetail","display_name"
+"Battery",2019,"Battery","*",NA,NA,NA
+"Battery",2019,"Battery","2Hr Battery Storage",NA,NA,NA
+"Battery",2019,"Battery","4Hr Battery Storage",NA,NA,NA
+"Battery",2020,"Battery","2Hr Battery Storage",NA,NA,NA
+"Battery",2020,"Battery","4Hr Battery Storage",NA,NA,NA
+"Battery",2021,"Utility-Scale Battery Storage","10Hr Battery Storage",NA,NA,"Utility-Scale Battery Storage 10Hr"
+"Battery",2021,"Utility-Scale Battery Storage","2Hr Battery Storage",NA,NA,"Utility-Scale Battery Storage 2Hr"
+"Battery",2021,"Utility-Scale Battery Storage","4Hr Battery Storage",NA,NA,"Utility-Scale Battery Storage 4Hr"
+"Battery",2021,"Utility-Scale Battery Storage","6Hr Battery Storage",NA,NA,"Utility-Scale Battery Storage 6Hr"
+"Battery",2021,"Utility-Scale Battery Storage","8Hr Battery Storage",NA,NA,"Utility-Scale Battery Storage 8Hr"
+"Battery",2022,"Utility-Scale Battery Storage","10Hr Battery Storage",NA,NA,"Utility-Scale Battery Storage - 10Hr"
+"Battery",2022,"Utility-Scale Battery Storage","2Hr Battery Storage",NA,NA,"Utility-Scale Battery Storage - 2Hr"
+"Battery",2022,"Utility-Scale Battery Storage","4Hr Battery Storage",NA,NA,"Utility-Scale Battery Storage - 4Hr"
+"Battery",2022,"Utility-Scale Battery Storage","6Hr Battery Storage",NA,NA,"Utility-Scale Battery Storage - 6Hr"
+"Battery",2022,"Utility-Scale Battery Storage","8Hr Battery Storage",NA,NA,"Utility-Scale Battery Storage - 8Hr"
+"Battery",2023,"Utility-Scale Battery Storage","10Hr Battery Storage","Lithium Ion - 10 Hr","","Utility-Scale Battery Storage - 10Hr"
+"Battery",2023,"Utility-Scale Battery Storage","2Hr Battery Storage","Lithium Ion - 2 Hr","","Utility-Scale Battery Storage - 2Hr"
+"Battery",2023,"Utility-Scale Battery Storage","4Hr Battery Storage","Lithium Ion - 4 Hr","","Utility-Scale Battery Storage - 4Hr"
+"Battery",2023,"Utility-Scale Battery Storage","6Hr Battery Storage","Lithium Ion - 6 Hr","","Utility-Scale Battery Storage - 6Hr"
+"Battery",2023,"Utility-Scale Battery Storage","8Hr Battery Storage","Lithium Ion - 8 Hr","","Utility-Scale Battery Storage - 8Hr"
+"Battery",2024,"Utility-Scale Battery Storage","10Hr Battery Storage","Lithium Ion - 10 Hr","","Utility-Scale Battery Storage - 10Hr"
+"Battery",2024,"Utility-Scale Battery Storage","2Hr Battery Storage","Lithium Ion - 2 Hr","","Utility-Scale Battery Storage - 2Hr"
+"Battery",2024,"Utility-Scale Battery Storage","4Hr Battery Storage","Lithium Ion - 4 Hr","","Utility-Scale Battery Storage - 4Hr"
+"Battery",2024,"Utility-Scale Battery Storage","6Hr Battery Storage","Lithium Ion - 6 Hr","","Utility-Scale Battery Storage - 6Hr"
+"Battery",2024,"Utility-Scale Battery Storage","8Hr Battery Storage","Lithium Ion - 8 Hr","","Utility-Scale Battery Storage - 8Hr"
+"Battery",2025,"Utility-Scale Battery Storage","*","","","*"
+"Battery",2025,"Utility-Scale Battery Storage","*","","","Utility-Scale Battery Storage - 2Hr"
+"Battery",2025,"Utility-Scale Battery Storage","*","","","Utility-Scale Battery Storage - 4Hr"
+"Battery",2025,"Utility-Scale Battery Storage","*","","","Utility-Scale Battery Storage - 6Hr"
+"Battery",2025,"Utility-Scale Battery Storage","*","","","Utility-Scale Battery Storage - 8Hr"
+"Battery",2025,"Utility-Scale Battery Storage","*","","","Utility-Scale Battery Storage - 10Hr"
+"Battery",2025,"Utility-Scale Battery Storage","10Hr Battery Storage","Lithium Ion - 10 Hr","","Utility-Scale Battery Storage - 10Hr"
+"Battery",2025,"Utility-Scale Battery Storage","2Hr Battery Storage","Lithium Ion - 2 Hr","","Utility-Scale Battery Storage - 2Hr"
+"Battery",2025,"Utility-Scale Battery Storage","4Hr Battery Storage","Lithium Ion - 4 Hr","","Utility-Scale Battery Storage - 4Hr"
+"Battery",2025,"Utility-Scale Battery Storage","6Hr Battery Storage","Lithium Ion - 6 Hr","","Utility-Scale Battery Storage - 6Hr"
+"Battery",2025,"Utility-Scale Battery Storage","8Hr Battery Storage","Lithium Ion - 8 Hr","","Utility-Scale Battery Storage - 8Hr"
+"Gas",2019,"NaturalGas","*",NA,NA,NA
+"Gas",2019,"NaturalGas","CCAvgCF",NA,NA,NA
+"Gas",2019,"NaturalGas","CCCCSAvgCF",NA,NA,NA
+"Gas",2019,"NaturalGas","CCCCSHighCF",NA,NA,NA
+"Gas",2019,"NaturalGas","CCHighCF",NA,NA,NA
+"Gas",2019,"NaturalGas","CTAvgCF",NA,NA,NA
+"Gas",2019,"NaturalGas","CTHighCF",NA,NA,NA
+"Gas",2020,"NaturalGas","*",NA,NA,NA
+"Gas",2020,"NaturalGas","CCAvgCF",NA,NA,NA
+"Gas",2020,"NaturalGas","CCCCSAvgCF",NA,NA,NA
+"Gas",2020,"NaturalGas","CCCCSHighCF",NA,NA,NA
+"Gas",2020,"NaturalGas","CCHighCF",NA,NA,NA
+"Gas",2020,"NaturalGas","CTAvgCF",NA,NA,NA
+"Gas",2020,"NaturalGas","CTHighCF",NA,NA,NA
+"Gas",2021,"NaturalGas_FE","*",NA,NA,"Natural Gas"
+"Gas",2021,"NaturalGas_FE","CCAvgCF",NA,NA,"Natural Gas FE CC Avg CF"
+"Gas",2021,"NaturalGas_FE","CCCCSAvgCF",NA,NA,"Natural Gas FE CCCCS Avg CF"
+"Gas",2021,"NaturalGas_FE","CCCCSHighCF",NA,NA,"Natural Gas FE CCCCS High CF"
+"Gas",2021,"NaturalGas_FE","CCHighCF",NA,NA,"Natural Gas FE CC High CF"
+"Gas",2021,"NaturalGas_FE","CTAvgCF",NA,NA,"Natural Gas FE CT Avg CF"
+"Gas",2021,"NaturalGas_FE","CTHighCF",NA,NA,"Natural Gas FE CT High CF"
+"Gas",2022,"NaturalGas_FE","*",NA,NA,"Natural Gas"
+"Gas",2022,"NaturalGas_FE","CCAvgCF",NA,NA,"NG F-Frame CC"
+"Gas",2022,"NaturalGas_FE","CCCCSAvgCF",NA,NA,"NG Combined Cycle (F-Frame) 95% CCS"
+"Gas",2022,"NaturalGas_FE","CCCCSAvgCF2ndGen",NA,NA,"NG combined cycle 95% CCS (F-frame basis -> 2nd Gen Tech)"
+"Gas",2022,"NaturalGas_FE","CCCCSAvgCFTransTech",NA,NA,"NG combined cycle 95% CCS (F-frame basis -> Transformational Tech)"
+"Gas",2022,"NaturalGas_FE","CCCCSHFrame95%",NA,NA,"NG Combined Cycle (H-Frame) 95% CCS"
+"Gas",2022,"NaturalGas_FE","CCCCSHFrame95%2ndGen",NA,NA,"NG combined cycle 95% CCS (H-frame basis -> 2nd Gen Tech)"
+"Gas",2022,"NaturalGas_FE","CCCCSHFrame95%TransTech",NA,NA,"NG combined cycle 95% CCS (H-frame basis -> Transformational Tech)"
+"Gas",2022,"NaturalGas_FE","CCFFrameMaxCCS",NA,NA,"NG Combined Cycle (F-Frame) Max CCS"
+"Gas",2022,"NaturalGas_FE","CCFFrameMaxCCS2ndGen",NA,NA,"NG combined cycle Max CCS (F-frame basis -> 2nd Gen Tech)"
+"Gas",2022,"NaturalGas_FE","CCFFrameMaxCCSTransTech",NA,NA,"NG combined cycle Max CCS (F-frame basis -> Transformational Tech)"
+"Gas",2022,"NaturalGas_FE","CCHFrame",NA,NA,"NG H-Frame CC"
+"Gas",2022,"NaturalGas_FE","CCHFrameMaxCCS",NA,NA,"NG Combined Cycle (H-Frame) Max CCS"
+"Gas",2022,"NaturalGas_FE","CCHFrameMaxCCS2ndGen",NA,NA,"NG combined cycle Max CCS (H-frame basis -> 2nd Gen Tech)"
+"Gas",2022,"NaturalGas_FE","CCHFrameMaxCCSTransTech",NA,NA,"NG combined cycle Max CCS (H-frame basis -> Transformational Tech)"
+"Gas",2022,"NaturalGas_FE","CTAvgCF",NA,NA,"NG F-Frame CT"
+"Gas",2023,"NaturalGas_FE","","F-Frame CC","Natural Gas","NG Combined Cycle (F-Frame)"
+"Gas",2023,"NaturalGas_FE","","F-Frame CC 95% CCS","Natural Gas","NG Combined Cycle (F-Frame) 95% CCS"
+"Gas",2023,"NaturalGas_FE","","F-Frame CC 97% CCS","Natural Gas","NG Combined Cycle (F-Frame) 97% CCS"
+"Gas",2023,"NaturalGas_FE","","F-Frame CT","Natural Gas","NG Combustion Turbine (F-Frame)"
+"Gas",2023,"NaturalGas_FE","","Fuel Cell","Natural Gas","NG Fuel Cell"
+"Gas",2023,"NaturalGas_FE","","Fuel Cell - 98% CCS","Natural Gas","NG Fuel Cell 98% CCS"
+"Gas",2023,"NaturalGas_FE","","H-Frame CC","Natural Gas","NG Combined Cycle (H-Frame)"
+"Gas",2023,"NaturalGas_FE","","H-Frame CC 95% CCS","Natural Gas","NG Combined Cycle (H-Frame) 95% CCS"
+"Gas",2023,"NaturalGas_FE","","H-Frame CC 97% CCS","Natural Gas","NG Combined Cycle (H-Frame) 97% CCS"
+"Gas",2023,"NaturalGas_FE","*","","","*"
+"Gas",2024,"NaturalGas_FE","*","","","*"
+"Gas",2024,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame)"
+"Gas",2024,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS"
+"Gas",2024,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS"
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame)","F-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame)"
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS","F-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS"
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS","F-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS"
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame)"
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS"
+"Gas",2024,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS"
+"Gas",2024,"NaturalGas_FE","NG Combustion Turbine (F-Frame)","F-Frame CT","Natural Gas","NG Combustion Turbine (F-Frame)"
+"Gas",2024,"NaturalGas_FE","NG Fuel Cell","Fuel Cell","Natural Gas","NG Fuel Cell"
+"Gas",2024,"NaturalGas_FE","NG Fuel Cell 98% CCS","Fuel Cell - 98% CCS","Natural Gas","NG Fuel Cell 98% CCS"
+"Gas",2025,"NaturalGas_FE","*","","","*"
+"Gas",2025,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame)"
+"Gas",2025,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 95% CCS"
+"Gas",2025,"NaturalGas_FE","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 1-on-1 Combined Cycle (H-Frame) 97% CCS"
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame)","F-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame)"
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS","F-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 95% CCS"
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS","F-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (F-Frame) 97% CCS"
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame)","H-Frame CC","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame)"
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS","H-Frame CC 95% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 95% CCS"
+"Gas",2025,"NaturalGas_FE","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS","H-Frame CC 97% CCS","Natural Gas","NG 2-on-1 Combined Cycle (H-Frame) 97% CCS"
+"Gas",2025,"NaturalGas_FE","NG Combustion Turbine (F-Frame)","F-Frame CT","Natural Gas","NG Combustion Turbine (F-Frame)"
+"Gas",2025,"NaturalGas_FE","NG Fuel Cell","Fuel Cell","Natural Gas","NG Fuel Cell"
+"Gas",2025,"NaturalGas_FE","NG Fuel Cell 98% CCS","Fuel Cell - 98% CCS","Natural Gas","NG Fuel Cell 98% CCS"
+"Solar",2019,"UtilityPV","*",NA,NA,NA
+"Solar",2019,"UtilityPV","Chicago",NA,NA,NA
+"Solar",2019,"UtilityPV","Daggett",NA,NA,NA
+"Solar",2019,"UtilityPV","KansasCity",NA,NA,NA
+"Solar",2019,"UtilityPV","LosAngeles",NA,NA,NA
+"Solar",2019,"UtilityPV","Seattle",NA,NA,NA
+"Solar",2020,"UtilityPV","*",NA,NA,NA
+"Solar",2020,"UtilityPV","Chicago",NA,NA,NA
+"Solar",2020,"UtilityPV","Daggett",NA,NA,NA
+"Solar",2020,"UtilityPV","KansasCity",NA,NA,NA
+"Solar",2020,"UtilityPV","LosAngeles",NA,NA,NA
+"Solar",2020,"UtilityPV","Seattle",NA,NA,NA
+"Solar",2021,"UtilityPV","*",NA,NA,"Utility PV"
+"Solar",2021,"UtilityPV","Class1",NA,NA,"Utility PV Class 1"
+"Solar",2021,"UtilityPV","Class10",NA,NA,"Utility PV Class 10"
+"Solar",2021,"UtilityPV","Class2",NA,NA,"Utility PV Class 2"
+"Solar",2021,"UtilityPV","Class3",NA,NA,"Utility PV Class 3"
+"Solar",2021,"UtilityPV","Class4",NA,NA,"Utility PV Class 4"
+"Solar",2021,"UtilityPV","Class5",NA,NA,"Utility PV Class 5"
+"Solar",2021,"UtilityPV","Class6",NA,NA,"Utility PV Class 6"
+"Solar",2021,"UtilityPV","Class7",NA,NA,"Utility PV Class 7"
+"Solar",2021,"UtilityPV","Class8",NA,NA,"Utility PV Class 8"
+"Solar",2021,"UtilityPV","Class9",NA,NA,"Utility PV Class 9"
+"Solar",2022,"UtilityPV","*",NA,NA,"Utility PV"
+"Solar",2022,"UtilityPV","Class1",NA,NA,"Utility PV - Class 1"
+"Solar",2022,"UtilityPV","Class10",NA,NA,"Utility PV - Class 10"
+"Solar",2022,"UtilityPV","Class2",NA,NA,"Utility PV - Class 2"
+"Solar",2022,"UtilityPV","Class3",NA,NA,"Utility PV - Class 3"
+"Solar",2022,"UtilityPV","Class4",NA,NA,"Utility PV - Class 4"
+"Solar",2022,"UtilityPV","Class5",NA,NA,"Utility PV - Class 5"
+"Solar",2022,"UtilityPV","Class6",NA,NA,"Utility PV - Class 6"
+"Solar",2022,"UtilityPV","Class7",NA,NA,"Utility PV - Class 7"
+"Solar",2022,"UtilityPV","Class8",NA,NA,"Utility PV - Class 8"
+"Solar",2022,"UtilityPV","Class9",NA,NA,"Utility PV - Class 9"
+"Solar",2023,"UtilityPV","*","","","*"
+"Solar",2023,"UtilityPV","Class1","Tracking PV","Class1","Utility PV - Class 1"
+"Solar",2023,"UtilityPV","Class10","Tracking PV","Class10","Utility PV - Class 10"
+"Solar",2023,"UtilityPV","Class2","Tracking PV","Class2","Utility PV - Class 2"
+"Solar",2023,"UtilityPV","Class3","Tracking PV","Class3","Utility PV - Class 3"
+"Solar",2023,"UtilityPV","Class4","Tracking PV","Class4","Utility PV - Class 4"
+"Solar",2023,"UtilityPV","Class5","Tracking PV","Class5","Utility PV - Class 5"
+"Solar",2023,"UtilityPV","Class6","Tracking PV","Class6","Utility PV - Class 6"
+"Solar",2023,"UtilityPV","Class7","Tracking PV","Class7","Utility PV - Class 7"
+"Solar",2023,"UtilityPV","Class8","Tracking PV","Class8","Utility PV - Class 8"
+"Solar",2023,"UtilityPV","Class9","Tracking PV","Class9","Utility PV - Class 9"
+"Solar",2024,"UtilityPV","*","","","*"
+"Solar",2024,"UtilityPV","Class1","Tracking PV","Class1","Utility PV - Class 1"
+"Solar",2024,"UtilityPV","Class10","Tracking PV","Class10","Utility PV - Class 10"
+"Solar",2024,"UtilityPV","Class2","Tracking PV","Class2","Utility PV - Class 2"
+"Solar",2024,"UtilityPV","Class3","Tracking PV","Class3","Utility PV - Class 3"
+"Solar",2024,"UtilityPV","Class4","Tracking PV","Class4","Utility PV - Class 4"
+"Solar",2024,"UtilityPV","Class5","Tracking PV","Class5","Utility PV - Class 5"
+"Solar",2024,"UtilityPV","Class6","Tracking PV","Class6","Utility PV - Class 6"
+"Solar",2024,"UtilityPV","Class7","Tracking PV","Class7","Utility PV - Class 7"
+"Solar",2024,"UtilityPV","Class8","Tracking PV","Class8","Utility PV - Class 8"
+"Solar",2024,"UtilityPV","Class9","Tracking PV","Class9","Utility PV - Class 9"
+"Solar",2025,"UtilityPV","*","","","*"
+"Solar",2025,"UtilityPV","Class1","Tracking PV","Class1","Utility PV - Class 1"
+"Solar",2025,"UtilityPV","Class10","Tracking PV","Class10","Utility PV - Class 10"
+"Solar",2025,"UtilityPV","Class2","Tracking PV","Class2","Utility PV - Class 2"
+"Solar",2025,"UtilityPV","Class3","Tracking PV","Class3","Utility PV - Class 3"
+"Solar",2025,"UtilityPV","Class4","Tracking PV","Class4","Utility PV - Class 4"
+"Solar",2025,"UtilityPV","Class5","Tracking PV","Class5","Utility PV - Class 5"
+"Solar",2025,"UtilityPV","Class6","Tracking PV","Class6","Utility PV - Class 6"
+"Solar",2025,"UtilityPV","Class7","Tracking PV","Class7","Utility PV - Class 7"
+"Solar",2025,"UtilityPV","Class8","Tracking PV","Class8","Utility PV - Class 8"
+"Solar",2025,"UtilityPV","Class9","Tracking PV","Class9","Utility PV - Class 9"
+"Wind",2019,"LandbasedWind","*",NA,NA,NA
+"Wind",2019,"LandbasedWind","LTRG1",NA,NA,NA
+"Wind",2019,"LandbasedWind","LTRG10",NA,NA,NA
+"Wind",2019,"LandbasedWind","LTRG2",NA,NA,NA
+"Wind",2019,"LandbasedWind","LTRG3",NA,NA,NA
+"Wind",2019,"LandbasedWind","LTRG4",NA,NA,NA
+"Wind",2019,"LandbasedWind","LTRG5",NA,NA,NA
+"Wind",2019,"LandbasedWind","LTRG6",NA,NA,NA
+"Wind",2019,"LandbasedWind","LTRG7",NA,NA,NA
+"Wind",2019,"LandbasedWind","LTRG8",NA,NA,NA
+"Wind",2019,"LandbasedWind","LTRG9",NA,NA,NA
+"Wind",2020,"LandbasedWind","*",NA,NA,NA
+"Wind",2020,"LandbasedWind","LTRG1",NA,NA,NA
+"Wind",2020,"LandbasedWind","LTRG10",NA,NA,NA
+"Wind",2020,"LandbasedWind","LTRG2",NA,NA,NA
+"Wind",2020,"LandbasedWind","LTRG3",NA,NA,NA
+"Wind",2020,"LandbasedWind","LTRG4",NA,NA,NA
+"Wind",2020,"LandbasedWind","LTRG5",NA,NA,NA
+"Wind",2020,"LandbasedWind","LTRG6",NA,NA,NA
+"Wind",2020,"LandbasedWind","LTRG7",NA,NA,NA
+"Wind",2020,"LandbasedWind","LTRG8",NA,NA,NA
+"Wind",2020,"LandbasedWind","LTRG9",NA,NA,NA
+"Wind",2021,"LandbasedWind","*",NA,NA,"Land-Based Wind"
+"Wind",2021,"LandbasedWind","Class1",NA,NA,"Land-based Wind Speed Class 1"
+"Wind",2021,"LandbasedWind","Class10",NA,NA,"Land-based Wind Speed Class 10"
+"Wind",2021,"LandbasedWind","Class2",NA,NA,"Land-based Wind Speed Class 2"
+"Wind",2021,"LandbasedWind","Class3",NA,NA,"Land-based Wind Speed Class 3"
+"Wind",2021,"LandbasedWind","Class4",NA,NA,"Land-based Wind Speed Class 4"
+"Wind",2021,"LandbasedWind","Class5",NA,NA,"Land-based Wind Speed Class 5"
+"Wind",2021,"LandbasedWind","Class6",NA,NA,"Land-based Wind Speed Class 6"
+"Wind",2021,"LandbasedWind","Class7",NA,NA,"Land-based Wind Speed Class 7"
+"Wind",2021,"LandbasedWind","Class8",NA,NA,"Land-based Wind Speed Class 8"
+"Wind",2021,"LandbasedWind","Class9",NA,NA,"Land-based Wind Speed Class 9"
+"Wind",2022,"LandbasedWind","*",NA,NA,"Land-Based Wind"
+"Wind",2022,"LandbasedWind","Class1",NA,NA,"Land-Based Wind - Class 1"
+"Wind",2022,"LandbasedWind","Class10",NA,NA,"Land-Based Wind - Class 10"
+"Wind",2022,"LandbasedWind","Class2",NA,NA,"Land-Based Wind - Class 2"
+"Wind",2022,"LandbasedWind","Class3",NA,NA,"Land-Based Wind - Class 3"
+"Wind",2022,"LandbasedWind","Class4",NA,NA,"Land-Based Wind - Class 4"
+"Wind",2022,"LandbasedWind","Class5",NA,NA,"Land-Based Wind - Class 5"
+"Wind",2022,"LandbasedWind","Class6",NA,NA,"Land-Based Wind - Class 6"
+"Wind",2022,"LandbasedWind","Class7",NA,NA,"Land-Based Wind - Class 7"
+"Wind",2022,"LandbasedWind","Class8",NA,NA,"Land-Based Wind - Class 8"
+"Wind",2022,"LandbasedWind","Class9",NA,NA,"Land-Based Wind - Class 9"
+"Wind",2023,"LandbasedWind","*","","","*"
+"Wind",2023,"LandbasedWind","Class1","Wind Turbine Technology 1","Class1","Land-Based Wind - Class 1 - Technology 1"
+"Wind",2023,"LandbasedWind","Class10","Wind Turbine Technology 4","Class10","Land-Based Wind - Class 10 - Technology 4"
+"Wind",2023,"LandbasedWind","Class2","Wind Turbine Technology 1","Class2","Land-Based Wind - Class 2 - Technology 1"
+"Wind",2023,"LandbasedWind","Class3","Wind Turbine Technology 1","Class3","Land-Based Wind - Class 3 - Technology 1"
+"Wind",2023,"LandbasedWind","Class4","Wind Turbine Technology 1","Class4","Land-Based Wind - Class 4 - Technology 1"
+"Wind",2023,"LandbasedWind","Class5","Wind Turbine Technology 1","Class5","Land-Based Wind - Class 5 - Technology 1"
+"Wind",2023,"LandbasedWind","Class6","Wind Turbine Technology 1","Class6","Land-Based Wind - Class 6 - Technology 1"
+"Wind",2023,"LandbasedWind","Class7","Wind Turbine Technology 1","Class7","Land-Based Wind - Class 7 - Technology 1"
+"Wind",2023,"LandbasedWind","Class8","Wind Turbine Technology 2","Class8","Land-Based Wind - Class 8 - Technology 2"
+"Wind",2023,"LandbasedWind","Class9","Wind Turbine Technology 3","Class9","Land-Based Wind - Class 9 - Technology 3"
+"Wind",2024,"LandbasedWind","*","","","*"
+"Wind",2024,"LandbasedWind","Class1","Wind Turbine Technology 1","Class1","Land-Based Wind - Class 1 - Technology 1"
+"Wind",2024,"LandbasedWind","Class10","Wind Turbine Technology 4","Class10","Land-Based Wind - Class 10 - Technology 4"
+"Wind",2024,"LandbasedWind","Class2","Wind Turbine Technology 1","Class2","Land-Based Wind - Class 2 - Technology 1"
+"Wind",2024,"LandbasedWind","Class3","Wind Turbine Technology 1","Class3","Land-Based Wind - Class 3 - Technology 1"
+"Wind",2024,"LandbasedWind","Class4","Wind Turbine Technology 1","Class4","Land-Based Wind - Class 4 - Technology 1"
+"Wind",2024,"LandbasedWind","Class5","Wind Turbine Technology 1","Class5","Land-Based Wind - Class 5 - Technology 1"
+"Wind",2024,"LandbasedWind","Class6","Wind Turbine Technology 1","Class6","Land-Based Wind - Class 6 - Technology 1"
+"Wind",2024,"LandbasedWind","Class7","Wind Turbine Technology 1","Class7","Land-Based Wind - Class 7 - Technology 1"
+"Wind",2024,"LandbasedWind","Class8","Wind Turbine Technology 2","Class8","Land-Based Wind - Class 8 - Technology 2"
+"Wind",2024,"LandbasedWind","Class9","Wind Turbine Technology 3","Class9","Land-Based Wind - Class 9 - Technology 3"
+"Wind",2025,"LandbasedWind","*","","","*"
+"Wind",2025,"LandbasedWind","Class1","Wind Turbine Technology 1","Class1","Land-Based Wind - Class 1 - Technology 1"
+"Wind",2025,"LandbasedWind","Class10","Wind Turbine Technology 4","Class10","Land-Based Wind - Class 10 - Technology 4"
+"Wind",2025,"LandbasedWind","Class2","Wind Turbine Technology 1","Class2","Land-Based Wind - Class 2 - Technology 1"
+"Wind",2025,"LandbasedWind","Class3","Wind Turbine Technology 1","Class3","Land-Based Wind - Class 3 - Technology 1"
+"Wind",2025,"LandbasedWind","Class4","Wind Turbine Technology 1","Class4","Land-Based Wind - Class 4 - Technology 1"
+"Wind",2025,"LandbasedWind","Class5","Wind Turbine Technology 1","Class5","Land-Based Wind - Class 5 - Technology 1"
+"Wind",2025,"LandbasedWind","Class6","Wind Turbine Technology 1","Class6","Land-Based Wind - Class 6 - Technology 1"
+"Wind",2025,"LandbasedWind","Class7","Wind Turbine Technology 1","Class7","Land-Based Wind - Class 7 - Technology 1"
+"Wind",2025,"LandbasedWind","Class8","Wind Turbine Technology 2","Class8","Land-Based Wind - Class 8 - Technology 2"
+"Wind",2025,"LandbasedWind","Class9","Wind Turbine Technology 3","Class9","Land-Based Wind - Class 9 - Technology 3"

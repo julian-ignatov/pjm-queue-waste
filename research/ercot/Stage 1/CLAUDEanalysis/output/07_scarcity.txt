@@ -1,0 +1,334 @@
+
+
+########## 1. DECOMPOSITION OF THE MONTHLY MEAN PRICE ##########
+   month avg_dam_price med_price scarcity_rent rent_ratio hrs_gt500 hrs_gt1000 share_top1pct_of_sum rent_share_of_mean
+ 2021-02       1485.49     25.18       1460.31     58.983       163        158              0.06308             0.9830
+ 2023-08        263.45     30.25        233.20      8.710        88         54              0.13816             0.8852
+ 2019-08        126.52     20.02        106.51      6.321        39         25              0.22798             0.8418
+ 2019-09         79.92     21.03         58.89      3.800        16         10              0.43194             0.7369
+ 2022-07        122.41     64.80         57.61      1.889        26          6              0.12001             0.4707
+ 2026-01         80.27     26.14         54.12      3.070        19         14              0.18885             0.6743
+ 2023-06         70.64     23.13         47.51      3.054        17          8              0.27289             0.6726
+ 2023-09         68.84     23.55         45.29      2.923        13          9              0.27838             0.6579
+ 2023-07         56.31     26.17         30.14      2.152         2          1              0.08820             0.5352
+ 2022-12         64.22     37.11         27.11      1.730        15          4              0.21415             0.4221
+ 2024-05         42.73     18.20         24.53      2.347         9          4              0.28105             0.5740
+ 2024-01         44.72     20.81         23.91      2.149         7          4              0.25672             0.5346
+ 2022-08        100.77     78.37         22.40      1.286         5          0              0.05396             0.2223
+ 2022-05         80.51     60.33         20.19      1.335         9          2              0.09343             0.2508
+ 2020-08         39.18     19.77         19.41      1.982         8          2              0.24295             0.4955
+
+Across the 90 months the median hour accounts for a median of 81.9 % of the monthly mean.
+Scarcity rent (mean - median) is >50% of the mean in 10 months;
+it is >90% of the mean in 1 months.
+Sum of scarcity rent over the sample: 2622 $/MWh-months, of which Feb-2021 alone is 55.7 %
+
+
+########## 2. WHAT EXPLAINS THE MEDIAN (ORDINARY) PRICE? ##########
+
+-- m_med --
+
+Call:
+lm(formula = ln_med ~ util_peak + ln_hh, data = dh)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.60047 -0.07255 -0.00472  0.08774  0.26861 
+
+Coefficients:
+            Estimate Std. Error t value  Pr(>|t|)    
+(Intercept)  1.89202    0.10388  18.214   < 2e-16 ***
+util_peak    0.81871    0.18960   4.318 0.0000416 ***
+ln_hh        0.78871    0.03535  22.312   < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.138 on 87 degrees of freedom
+Multiple R-squared:  0.8557,	Adjusted R-squared:  0.8524 
+F-statistic:   258 on 2 and 87 DF,  p-value: < 2.2e-16
+
+
+-- m_med2 --
+
+Call:
+lm(formula = ln_med ~ ln_load + ln_cap + ln_hh, data = dh)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.58359 -0.05219 -0.01008  0.08199  0.23589 
+
+Coefficients:
+            Estimate Std. Error t value      Pr(>|t|)    
+(Intercept)  1.23267    1.10444   1.116         0.267    
+ln_load      0.66361    0.09682   6.854 0.00000000103 ***
+ln_cap      -0.51526    0.10968  -4.698 0.00000989335 ***
+ln_hh        0.78393    0.03186  24.606       < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.1225 on 86 degrees of freedom
+Multiple R-squared:  0.8875,	Adjusted R-squared:  0.8836 
+F-statistic: 226.1 on 3 and 86 DF,  p-value: < 2.2e-16
+
+
+-- m_med3 --
+
+Call:
+lm(formula = ln_med ~ I(firm_slack_mw/1000) + ln_hh, data = dh)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.67179 -0.04312  0.00304  0.07969  0.30005 
+
+Coefficients:
+                       Estimate Std. Error t value Pr(>|t|)    
+(Intercept)            2.431290   0.054429  44.669  < 2e-16 ***
+I(firm_slack_mw/1000) -0.005885   0.001532  -3.842 0.000231 ***
+ln_hh                  0.765275   0.036510  20.960  < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.1406 on 87 degrees of freedom
+Multiple R-squared:  0.8502,	Adjusted R-squared:  0.8468 
+F-statistic: 246.9 on 2 and 87 DF,  p-value: < 2.2e-16
+
+
+-- m_med4 --
+
+Call:
+lm(formula = ln_med ~ util_peak + ln_hh + vre_share, data = dh)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.61597 -0.06579  0.00429  0.08963  0.26590 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  1.65675    0.16426  10.086 3.04e-16 ***
+util_peak    0.99236    0.20970   4.732 8.64e-06 ***
+ln_hh        0.77130    0.03615  21.337  < 2e-16 ***
+vre_share    0.51306    0.27991   1.833   0.0703 .  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.1361 on 86 degrees of freedom
+Multiple R-squared:  0.8611,	Adjusted R-squared:  0.8563 
+F-statistic: 177.8 on 3 and 86 DF,  p-value: < 2.2e-16
+
+
+Diagnostics for the median-price models:
+                         model max_vif     bp_p       bg2_p dw_stat          dw_p      ljung12_p reset_p jb_p  shapiro_p max_cook
+     median ~ util_peak + lnHH    1.00 0.003020 0.000006234   1.019 0.00000014092 0.000000003406  0.0157    0 0.00003017    0.549
+    median ~ lnload+lncap+lnHH    1.52 0.012720 0.000046129   1.135 0.00000202825 0.000291086701  0.0335    0 0.00000569    0.627
+ median ~ firm headroom + lnHH    1.03 0.000681 0.000000905   0.933 0.00000000749 0.000000000307  0.0621    0 0.00000145    0.610
+   median ~ util_peak+lnHH+VRE    1.33 0.004102 0.000031835   1.108 0.00000104093 0.000000338946  0.0252    0 0.00000810    0.472
+
+HC3 inference, preferred median-price model:
+        term   coef  se_ols     p_ols  se_hc3     p_hc3   se_nw      p_nw
+ (Intercept) 1.8920 0.10388 1.968e-31 0.10987 9.101e-30 0.13107 8.193e-25
+   util_peak 0.8187 0.18960 4.155e-05 0.19076 4.583e-05 0.22778 5.385e-04
+       ln_hh 0.7887 0.03535 9.290e-38 0.05642 5.838e-24 0.06911 5.623e-19
+
+
+########## 3. WHAT EXPLAINS THE SCARCITY COMPONENT? ##########
+
+Modelled as log(mean/median): the multiplicative scarcity premium. This is a
+pure tail object -- it is 1.0 in a month with no scarcity hours.
+
+-- m_r1 --
+
+Call:
+lm(formula = ln_rent_ratio ~ util_peak + ln_hh, data = dh)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-0.5207 -0.2399 -0.0755  0.0832  3.4345 
+
+Coefficients:
+            Estimate Std. Error t value  Pr(>|t|)    
+(Intercept) -1.12903    0.37324  -3.025   0.00327 ** 
+util_peak    2.78807    0.68125   4.093 0.0000951 ***
+ln_hh        0.07934    0.12701   0.625   0.53383    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.4957 on 87 degrees of freedom
+Multiple R-squared:  0.1645,	Adjusted R-squared:  0.1453 
+F-statistic: 8.563 on 2 and 87 DF,  p-value: 0.0004031
+
+
+-- m_r2 --
+
+Call:
+lm(formula = ln_rent_ratio ~ I(firm_slack_mw/1000) + ln_hh, data = dh)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-0.4944 -0.2241 -0.0911  0.0523  3.6540 
+
+Coefficients:
+                       Estimate Std. Error t value Pr(>|t|)   
+(Intercept)            0.660765   0.198185   3.334  0.00126 **
+I(firm_slack_mw/1000) -0.017915   0.005577  -3.212  0.00185 **
+ln_hh                  0.007862   0.132939   0.059  0.95298   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.5118 on 87 degrees of freedom
+Multiple R-squared:  0.1093,	Adjusted R-squared:  0.08878 
+F-statistic: 5.336 on 2 and 87 DF,  p-value: 0.006519
+
+
+-- m_r3 --
+
+Call:
+lm(formula = ln_rent_ratio ~ util_peak + ln_hh + vre_share + 
+    storage_share, data = dh)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-0.5114 -0.2265 -0.1002  0.0910  3.4795 
+
+Coefficients:
+              Estimate Std. Error t value  Pr(>|t|)    
+(Intercept)    -1.7019     0.6730  -2.529    0.0133 *  
+util_peak       3.1971     0.7734   4.134 0.0000834 ***
+ln_hh           0.0367     0.1352   0.272    0.7867    
+vre_share       1.2827     1.7885   0.717    0.4752    
+storage_share  -0.1566     3.7538  -0.042    0.9668    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.4973 on 85 degrees of freedom
+Multiple R-squared:  0.1783,	Adjusted R-squared:  0.1396 
+F-statistic:  4.61 on 4 and 85 DF,  p-value: 0.002038
+
+
+-- m_r4 --
+
+Call:
+lm(formula = ln_rent_ratio ~ util_peak + I(firm_slack_mw/1000) + 
+    ln_hh, data = dh)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-0.5067 -0.2603 -0.0923  0.0863  3.4714 
+
+Coefficients:
+                       Estimate Std. Error t value Pr(>|t|)  
+(Intercept)           -0.720716   0.569286  -1.266   0.2089  
+util_peak              2.262600   0.877723   2.578   0.0116 *
+I(firm_slack_mw/1000) -0.006613   0.006959  -0.950   0.3446  
+ln_hh                  0.053216   0.130021   0.409   0.6833  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.496 on 86 degrees of freedom
+Multiple R-squared:  0.1731,	Adjusted R-squared:  0.1443 
+F-statistic: 6.003 on 3 and 86 DF,  p-value: 0.0009192
+
+
+HC3 inference on the preferred scarcity model:
+                  term      coef   se_ols    p_ols   se_hc3     p_hc3   se_nw     p_nw
+           (Intercept)  0.660765 0.198185 0.001259 0.203166 0.0016298 0.24597 0.008651
+ I(firm_slack_mw/1000) -0.017915 0.005577 0.001847 0.004613 0.0002001 0.00577 0.002569
+                 ln_hh  0.007862 0.132939 0.952977 0.161154 0.9612027 0.16837 0.962865
+
+
+########## 4. COUNT MODEL FOR SCARCITY HOURS ##########
+
+Number of hours above $500/MWh per month, negative binomial. This is the
+variable a queue-attrition study ultimately cares about: how often does the
+market run out of headroom?
+
+Call:
+MASS::glm.nb(formula = hrs_gt500 ~ I(firm_slack_mw/1000) + ln_hh + 
+    util_peak, data = dh, control = glm.control(maxit = 200), 
+    init.theta = 0.2101183065, link = log)
+
+Coefficients:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)           -9.41380    3.05540  -3.081 0.002063 ** 
+I(firm_slack_mw/1000) -0.10089    0.03931  -2.567 0.010263 *  
+ln_hh                  1.76370    0.66804   2.640 0.008288 ** 
+util_peak             17.82180    4.75683   3.747 0.000179 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for Negative Binomial(0.2101) family taken to be 1)
+
+    Null deviance: 111.504  on 89  degrees of freedom
+Residual deviance:  55.915  on 86  degrees of freedom
+AIC: 265.92
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  0.2101 
+          Std. Err.:  0.0578 
+
+ 2 x log-likelihood:  -255.9200 
+
+Incidence-rate ratios (exp(coef)):
+          (Intercept) I(firm_slack_mw/1000)                 ln_hh             util_peak 
+               0.0001                0.9040                5.8340         54942779.8539 
+
+Interpretation: exp(coef on firm headroom) is the multiplicative change
+ in expected scarcity hours per +1 GW of dispatchable headroom.
+
+Same for hours above $100/MWh:
+
+Call:
+MASS::glm.nb(formula = hrs_gt100 ~ I(firm_slack_mw/1000) + ln_hh + 
+    util_peak, data = dh, control = glm.control(maxit = 200), 
+    init.theta = 0.7885668229, link = log)
+
+Coefficients:
+                      Estimate Std. Error z value  Pr(>|z|)    
+(Intercept)           -0.33508    1.33144  -0.252   0.80130    
+I(firm_slack_mw/1000) -0.04812    0.01633  -2.946   0.00321 ** 
+ln_hh                  1.31697    0.30354   4.339 0.0000143 ***
+util_peak              4.98616    2.05187   2.430   0.01510 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for Negative Binomial(0.7886) family taken to be 1)
+
+    Null deviance: 185.36  on 89  degrees of freedom
+Residual deviance: 107.56  on 86  degrees of freedom
+AIC: 697.83
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  0.789 
+          Std. Err.:  0.133 
+
+ 2 x log-likelihood:  -687.827 
+          (Intercept) I(firm_slack_mw/1000)                 ln_hh             util_peak 
+               0.7153                0.9530                3.7321              146.3732 
+
+
+########## 5. SIDE-BY-SIDE: WHICH COMPONENT DRIVES WHICH RESULT? ##########
+         dependent  n util_peak       p_util   ln_hh      p_hh     r2
+   log(mean price) 90    3.6068 0.0000003007 0.86805 2.346e-10 0.4852
+ log(median price) 90    0.8187 0.0000415534 0.78871 9.290e-38 0.8557
+  log(mean/median) 90    2.7881 0.0000951090 0.07934 5.338e-01 0.1645
+
+Same for the firm-headroom specification:
+         dependent firm_slack_per_GW          p    ln_hh     r2
+   log(mean price)         -0.023801 0.00003191 0.773136 0.4291
+ log(median price)         -0.005885 0.00023098 0.765275 0.8502
+  log(mean/median)         -0.017915 0.00184671 0.007862 0.1093
+
+
+########## 6. PRICE VOLATILITY AND NEGATIVE HOURS OVER TIME ##########
+ year hrs_neg hrs_gt100 hrs_gt500 hrs_gt1000 months mean_median_price mean_mean_price vre_share storage_share
+ 2019       0       223        60         35     12             20.53           37.67    0.2319     0.0009521
+ 2020       0        64         8          2     12             17.70           22.00    0.2610     0.0014381
+ 2021       0       363       167        161     12             28.52          156.27    0.2970     0.0034205
+ 2022       0       950        57         12     12             49.04           64.37    0.3350     0.0104109
+ 2023       0       537       123         72     12             21.88           55.14    0.3489     0.0196329
+ 2024       6       173        22          8     12             18.24           26.96    0.3750     0.0361720
+ 2025       0       160         4          0     12             26.82           32.94    0.3999     0.0635259
+ 2026      63       118        19         14      6             23.38           35.12    0.4081     0.0889193

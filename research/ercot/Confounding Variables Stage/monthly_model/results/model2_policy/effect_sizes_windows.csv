@@ -1,0 +1,19 @@
+event,technology,months,obs_mean,fit_M1_mean,fit_M2pol_mean,fit_M2es_mean
+IRA: 12 months before,Wind,12,0.75,1.75,0.57,0.74
+IRA: 12 months after,Wind,12,2.67,1.98,2.47,2.6
+IRA: months 13-24 after,Wind,12,2.25,2.24,2.57,2.86
+IRA: 12 months before,Battery,12,11.25,7.88,11.95,10.61
+IRA: 12 months after,Battery,12,16.67,10.7,16.29,15.87
+IRA: months 13-24 after,Battery,12,16.5,14.51,16.79,15.75
+IRA: 12 months before,Solar,12,7.92,7.62,7.5,7.81
+IRA: 12 months after,Solar,12,7.17,7.05,7.15,7
+TEF: 12 months before window,Gas,12,1.67,1.95,1.65,1.63
+TEF window 2024-04..07,Gas,4,3.25,2.17,3.22,2.91
+TEF: post-window to 2025-06,Gas,11,2.09,2.39,2.49,2.91
+Gas 2025-H2,Gas,6,4.17,2.68,3.43,2.91
+OBBBA: 12 months before,Battery,12,17,19.2,17.26,13.12
+OBBBA: after (6 months),Battery,6,3.83,24.07,3.83,17.76
+OBBBA: 12 months before,Solar,12,5.42,6.08,5.73,5.91
+OBBBA: after (6 months),Solar,6,6.5,5.73,6.51,5.56
+OBBBA: 12 months before,Wind,12,3,2.51,2.67,2.82
+OBBBA: after (6 months),Wind,6,3,2.76,3,2.17

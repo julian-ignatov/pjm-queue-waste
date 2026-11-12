@@ -1,0 +1,364 @@
+##### 1. ENVIRONMENT COMPARISON (central data, production training window): pooled over origins
+env                                 A production anchor  B recent, abnormal excluded  C baseline 2015-19  Cz trained intercepts
+outcome   horizon regime                                                                                                       
+IA        1y      2020+ origins                  0.0539                       0.0535              0.0537                 0.0534
+                  pre-2020 origins               0.0905                       0.0909              0.0833                 0.0909
+          2y      2020+ origins                  0.0883                       0.0878              0.0878                 0.0873
+                  pre-2020 origins               0.1418                       0.1423              0.1529                 0.1419
+          3y      2020+ origins                  0.1289                       0.1279              0.1277                 0.1266
+                  pre-2020 origins               0.1770                       0.1776              0.1993                 0.1767
+          5y      2020+ origins                  0.2439                       0.2416              0.2446                 0.2413
+                  pre-2020 origins               0.2180                       0.2194              0.2756                 0.2183
+operation 1y      2020+ origins                  0.0208                       0.0207              0.0205                 0.0205
+                  pre-2020 origins               0.0707                       0.0709              0.0601                 0.0711
+          2y      2020+ origins                  0.0377                       0.0368              0.0360                 0.0361
+                  pre-2020 origins               0.1168                       0.1169              0.0801                 0.1169
+          3y      2020+ origins                  0.0564                       0.0539              0.0531                 0.0531
+                  pre-2020 origins               0.1499                       0.1497              0.0958                 0.1491
+          5y      2020+ origins                  0.1216                       0.1117              0.1096                 0.1116
+                  pre-2020 origins               0.2034                       0.2028              0.1612                 0.2013
+withdraw  1y      2020+ origins                  0.1433                       0.1502              0.1460                 0.1466
+                  pre-2020 origins               0.1760                       0.1771              0.1476                 0.1787
+          2y      2020+ origins                  0.2663                       0.2722              0.2621                 0.2645
+                  pre-2020 origins               0.2406                       0.2439              0.2249                 0.2466
+          3y      2020+ origins                  0.3538                       0.3420              0.3186                 0.3242
+                  pre-2020 origins               0.2751                       0.2795              0.2920                 0.2820
+          5y      2020+ origins                  0.2631                       0.2560              0.2584                 0.2566
+                  pre-2020 origins               0.2953                       0.2984              0.3369                 0.2980
+
+calibration-in-the-large (mean predicted - observed):
+env                                 A production anchor  B recent, abnormal excluded  C baseline 2015-19  Cz trained intercepts
+outcome   horizon regime                                                                                                       
+IA        1y      2020+ origins                   0.007                        0.009              -0.011                  0.004
+                  pre-2020 origins                0.001                       -0.002              -0.025                 -0.004
+          2y      2020+ origins                   0.024                        0.023              -0.014                  0.012
+                  pre-2020 origins               -0.011                       -0.016              -0.077                 -0.019
+          3y      2020+ origins                   0.030                        0.029              -0.026                  0.008
+                  pre-2020 origins               -0.034                       -0.041              -0.125                 -0.044
+          5y      2020+ origins                   0.010                       -0.031              -0.090                 -0.055
+                  pre-2020 origins               -0.075                       -0.084              -0.223                 -0.088
+operation 1y      2020+ origins                   0.002                        0.001               0.001                  0.002
+                  pre-2020 origins               -0.009                       -0.007              -0.031                 -0.001
+          2y      2020+ origins                   0.002                        0.001              -0.000                  0.003
+                  pre-2020 origins               -0.015                       -0.011              -0.035                 -0.002
+          3y      2020+ origins                   0.002                        0.003              -0.003                  0.004
+                  pre-2020 origins               -0.021                       -0.017              -0.037                 -0.005
+          5y      2020+ origins                   0.098                        0.043               0.013                  0.035
+                  pre-2020 origins               -0.046                       -0.041              -0.098                 -0.025
+withdraw  1y      2020+ origins                  -0.050                       -0.067              -0.029                 -0.041
+                  pre-2020 origins                0.030                        0.034               0.096                  0.034
+          2y      2020+ origins                  -0.161                       -0.155              -0.100                 -0.120
+                  pre-2020 origins                0.059                        0.063               0.204                  0.060
+          3y      2020+ origins                  -0.249                       -0.216              -0.142                 -0.168
+                  pre-2020 origins                0.077                        0.080               0.275                  0.074
+          5y      2020+ origins                  -0.088                       -0.017               0.046                  0.018
+                  pre-2020 origins                0.083                        0.084               0.286                  0.072
+
+best environment by Brier:
+  outcome horizon           regime                         env
+       IA      1y    2020+ origins       Cz trained intercepts
+       IA      1y pre-2020 origins          C baseline 2015-19
+       IA      2y    2020+ origins       Cz trained intercepts
+       IA      2y pre-2020 origins         A production anchor
+       IA      3y    2020+ origins       Cz trained intercepts
+       IA      3y pre-2020 origins       Cz trained intercepts
+       IA      5y    2020+ origins       Cz trained intercepts
+       IA      5y pre-2020 origins         A production anchor
+operation      1y    2020+ origins          C baseline 2015-19
+operation      1y pre-2020 origins          C baseline 2015-19
+operation      2y    2020+ origins          C baseline 2015-19
+operation      2y pre-2020 origins          C baseline 2015-19
+operation      3y    2020+ origins          C baseline 2015-19
+operation      3y pre-2020 origins          C baseline 2015-19
+operation      5y    2020+ origins          C baseline 2015-19
+operation      5y pre-2020 origins          C baseline 2015-19
+ withdraw      1y    2020+ origins         A production anchor
+ withdraw      1y pre-2020 origins          C baseline 2015-19
+ withdraw      2y    2020+ origins          C baseline 2015-19
+ withdraw      2y pre-2020 origins          C baseline 2015-19
+ withdraw      3y    2020+ origins          C baseline 2015-19
+ withdraw      3y pre-2020 origins         A production anchor
+ withdraw      5y    2020+ origins B recent, abnormal excluded
+ withdraw      5y pre-2020 origins         A production anchor
+
+##### 2. SCORES, env = B recent, abnormal excluded, central data: pooled all origins with sufficient follow-up
+     outcome horizon     n  events  mean_pred   obs   AUC  Brier    BSS  logloss
+    withdraw      1y 17270    3364      0.167 0.195 0.570  0.161 -0.024    0.520
+    withdraw      2y 15745    5351      0.277 0.340 0.470  0.260 -0.160    0.764
+    withdraw      3y 13341    6044      0.385 0.453 0.427  0.311 -0.254    0.858
+    withdraw      5y  8435    4525      0.599 0.536 0.482  0.290 -0.164    0.799
+          IA      1y 14244    1106      0.082 0.078 0.757  0.067  0.058    0.241
+          IA      2y 13082    1785      0.144 0.136 0.728  0.110  0.067    0.357
+          IA      3y 11074    2199      0.194 0.199 0.673  0.152  0.046    0.470
+          IA      5y  6865    2139      0.240 0.312 0.564  0.224 -0.046    0.654
+   operation      1y 17270     767      0.043 0.044 0.846  0.040  0.054    0.148
+   operation      2y 15745    1335      0.081 0.085 0.838  0.071  0.088    0.234
+   operation      3y 13341    1725      0.122 0.129 0.810  0.102  0.095    0.323
+   operation      5y  8435    2041      0.219 0.242 0.671  0.184 -0.002    0.562
+  unresolved      1y 17270   13139      0.791 0.761 0.600  0.183 -0.005    0.569
+  unresolved      2y 15745    9059      0.642 0.575 0.540  0.274 -0.122    0.790
+  unresolved      3y 13341    5572      0.492 0.418 0.521  0.296 -0.217    0.821
+  unresolved      5y  8435    1869      0.182 0.222 0.594  0.175 -0.014    0.538
+wd before IA      1y 14244    2884      0.173 0.202 0.554  0.167 -0.037    0.541
+wd before IA      2y 13082    4489      0.277 0.343 0.434  0.270 -0.198    0.795
+wd before IA      3y 11074    4923      0.379 0.445 0.386  0.317 -0.285    0.876
+wd before IA      5y  6865    3300      0.588 0.481 0.468  0.287 -0.149    0.776
+
+##### 2. SCORES, env = A production anchor, central data: pooled all origins with sufficient follow-up
+     outcome horizon     n  events  mean_pred   obs   AUC  Brier    BSS  logloss
+    withdraw      1y 17270    3364      0.176 0.195 0.604  0.156  0.006    0.501
+    withdraw      2y 15745    5351      0.272 0.340 0.492  0.255 -0.138    0.755
+    withdraw      3y 13341    6044      0.367 0.453 0.431  0.314 -0.269    0.881
+    withdraw      5y  8435    4525      0.584 0.536 0.485  0.289 -0.161    0.796
+          IA      1y 14244    1106      0.082 0.078 0.753  0.068  0.057    0.241
+          IA      2y 13082    1785      0.146 0.136 0.729  0.110  0.066    0.357
+          IA      3y 11074    2199      0.198 0.199 0.675  0.152  0.045    0.469
+          IA      5y  6865    2139      0.255 0.312 0.569  0.224 -0.043    0.651
+   operation      1y 17270     767      0.042 0.044 0.847  0.040  0.054    0.148
+   operation      2y 15745    1335      0.080 0.085 0.834  0.071  0.082    0.236
+   operation      3y 13341    1725      0.120 0.129 0.802  0.103  0.083    0.327
+   operation      5y  8435    2041      0.226 0.242 0.655  0.186 -0.016    0.570
+  unresolved      1y 17270   13139      0.782 0.761 0.625  0.178  0.020    0.551
+  unresolved      2y 15745    9059      0.648 0.575 0.553  0.270 -0.105    0.782
+  unresolved      3y 13341    5572      0.513 0.418 0.524  0.302 -0.242    0.849
+  unresolved      5y  8435    1869      0.190 0.222 0.611  0.173 -0.001    0.532
+wd before IA      1y 14244    2884      0.183 0.202 0.592  0.162 -0.004    0.519
+wd before IA      2y 13082    4489      0.269 0.343 0.458  0.264 -0.173    0.784
+wd before IA      3y 11074    4923      0.357 0.445 0.394  0.321 -0.301    0.903
+wd before IA      5y  6865    3300      0.567 0.481 0.475  0.284 -0.139    0.771
+
+##### 3. CALIBRATION TABLES, env B, central data (pooled origins)
+
+-- withdraw within 1y (n=17270, events=3364)
+           n  mean_pred  observed
+bin                              
+0-10    5952      0.059     0.172
+10-20   5709      0.146     0.159
+20-40   4749      0.275     0.246
+40-60    857      0.451     0.310
+60-80      3      0.647     0.333
+80-100     0        NaN       NaN
+
+-- withdraw within 3y (n=13341, events=6044)
+           n  mean_pred  observed
+bin                              
+0-10     818      0.073     0.488
+10-20   1567      0.147     0.646
+20-40   4868      0.295     0.454
+40-60   3843      0.490     0.383
+60-80   2138      0.675     0.429
+80-100   107      0.826     0.346
+
+-- withdraw within 5y (n=8435, events=4525)
+           n  mean_pred  observed
+bin                              
+0-10     207      0.054     0.353
+10-20    267      0.149     0.393
+20-40    753      0.325     0.596
+40-60   2674      0.529     0.584
+60-80   3413      0.702     0.509
+80-100  1121      0.848     0.535
+
+-- IA within 1y (n=14244, events=1106)
+           n  mean_pred  observed
+bin                              
+0-10    9377      0.039     0.038
+10-20   3797      0.140     0.133
+20-40   1025      0.252     0.222
+40-60     43      0.449     0.349
+60-80      2      0.629     0.000
+80-100     0        NaN       NaN
+
+-- IA within 3y (n=11074, events=2199)
+           n  mean_pred  observed
+bin                              
+0-10    3240      0.054     0.074
+10-20   2996      0.151     0.199
+20-40   4054      0.286     0.265
+40-60    755      0.460     0.370
+60-80     28      0.657     0.357
+80-100     1      0.800     0.000
+
+-- IA within 5y (n=6865, events=2139)
+           n  mean_pred  observed
+bin                              
+0-10     942      0.077     0.224
+10-20   1939      0.151     0.256
+20-40   3213      0.284     0.358
+40-60    737      0.470     0.357
+60-80     34      0.656     0.529
+80-100     0        NaN       NaN
+
+-- operation within 1y (n=17270, events=767)
+            n  mean_pred  observed
+bin                               
+0-10    14866      0.018     0.027
+10-20    1580      0.137     0.137
+20-40     708      0.271     0.175
+40-60     110      0.473     0.218
+60-80       6      0.634     0.833
+80-100      0        NaN       NaN
+
+-- operation within 3y (n=13341, events=1725)
+           n  mean_pred  observed
+bin                              
+0-10    8661      0.034     0.042
+10-20   1904      0.147     0.230
+20-40   1781      0.275     0.321
+40-60    626      0.494     0.324
+60-80    309      0.682     0.388
+80-100    60      0.856     0.483
+
+-- operation within 5y (n=8435, events=2041)
+           n  mean_pred  observed
+bin                              
+0-10    3048      0.055     0.137
+10-20   2130      0.142     0.202
+20-40   1922      0.285     0.343
+40-60    687      0.493     0.316
+60-80    442      0.696     0.482
+80-100   206      0.870     0.490
+
+-- unresolved within 1y (n=17270, events=13139)
+           n  mean_pred  observed
+bin                              
+0-10       0        NaN       NaN
+10-20      0        NaN       NaN
+20-40     44      0.356     0.500
+40-60   1579      0.543     0.648
+60-80   6779      0.713     0.713
+80-100  8868      0.896     0.818
+
+-- unresolved within 3y (n=13341, events=5572)
+           n  mean_pred  observed
+bin                              
+0-10     121      0.069     0.198
+10-20    707      0.160     0.286
+20-40   4771      0.303     0.385
+40-60   3302      0.489     0.533
+60-80   2871      0.700     0.453
+80-100  1569      0.879     0.287
+
+-- unresolved within 5y (n=8435, events=1869)
+           n  mean_pred  observed
+bin                              
+0-10    1650      0.062     0.123
+10-20   3789      0.146     0.218
+20-40   2615      0.272     0.289
+40-60    381      0.452     0.220
+60-80      0        NaN       NaN
+80-100     0        NaN       NaN
+
+##### 4. BREAKDOWNS, env B, central data: 3-year horizon (2-year where noted)
+
+-- by tech
+     group   outcome horizon    n  events  mean_pred   obs   AUC    BSS
+Gas/fossil  withdraw      1y 1797     315      0.209 0.175 0.573 -0.033
+Gas/fossil  withdraw      3y 1732     611      0.423 0.353 0.547 -0.106
+Gas/fossil        IA      1y 1475     125      0.078 0.085 0.562 -0.004
+Gas/fossil        IA      3y 1420     229      0.157 0.161 0.521 -0.034
+Gas/fossil operation      1y 1797     265      0.110 0.147 0.656  0.001
+Gas/fossil operation      3y 1732     598      0.248 0.345 0.671 -0.008
+    Hybrid  withdraw      1y 1417     300      0.114 0.212 0.601 -0.052
+    Hybrid  withdraw      3y  868     505      0.258 0.582 0.392 -0.689
+    Hybrid        IA      1y 1258      48      0.073 0.038 0.891  0.077
+    Hybrid        IA      3y  759      83      0.225 0.109 0.807 -0.058
+    Hybrid operation      3y  868      11      0.066 0.013 0.860 -0.690
+     Other  withdraw      1y  563     144      0.177 0.256 0.611 -0.011
+     Other  withdraw      3y  530     272      0.355 0.513 0.598 -0.100
+     Other        IA      1y  471      33      0.089 0.070 0.702  0.024
+     Other        IA      3y  445      43      0.183 0.097 0.696 -0.049
+     Other operation      1y  563      72      0.134 0.128 0.682 -0.029
+     Other operation      3y  530     141      0.306 0.266 0.673 -0.062
+     Solar  withdraw      1y 9587    1783      0.178 0.186 0.557 -0.027
+     Solar  withdraw      3y 7274    3135      0.411 0.431 0.398 -0.264
+     Solar        IA      1y 7547     734      0.105 0.097 0.768  0.069
+     Solar        IA      3y 5817    1489      0.245 0.256 0.652  0.052
+     Solar operation      1y 9587     334      0.032 0.035 0.847  0.046
+     Solar operation      3y 7274     765      0.095 0.105 0.799  0.069
+   Storage  withdraw      1y 2367     488      0.124 0.206 0.613 -0.016
+   Storage  withdraw      3y 1584     872      0.299 0.551 0.435 -0.465
+   Storage        IA      1y 2211      91      0.034 0.041 0.852  0.014
+   Storage        IA      3y 1485     163      0.093 0.110 0.740 -0.030
+   Storage operation      1y 2367      34      0.025 0.014 0.909 -0.106
+   Storage operation      3y 1584      74      0.081 0.047 0.884 -0.127
+      Wind  withdraw      1y 1539     334      0.163 0.217 0.598 -0.008
+      Wind  withdraw      3y 1353     649      0.391 0.480 0.529 -0.113
+      Wind        IA      1y 1282      75      0.042 0.059 0.612 -0.002
+      Wind        IA      3y 1148     192      0.100 0.167 0.572 -0.022
+      Wind operation      1y 1539      56      0.046 0.036 0.835  0.041
+      Wind operation      3y 1353     136      0.122 0.101 0.755  0.024
+
+-- by stage_grp
+              group   outcome horizon     n  events  mean_pred   obs   AUC    BSS
+          IA signed  withdraw      1y  3026     444      0.125 0.147 0.625  0.021
+          IA signed  withdraw      3y  2267     862      0.292 0.380 0.573 -0.059
+          IA signed operation      1y  3026     386      0.140 0.128 0.588 -0.026
+          IA signed operation      3y  2267     762      0.351 0.336 0.542 -0.103
+studies, new (<=4q)  withdraw      1y  2936     599      0.286 0.204 0.675  0.011
+studies, new (<=4q)  withdraw      3y  2914    1327      0.519 0.455 0.471 -0.255
+studies, new (<=4q)        IA      1y  2936     196      0.094 0.067 0.781  0.048
+studies, new (<=4q)        IA      3y  2914     411      0.193 0.141 0.685 -0.001
+studies, new (<=4q) operation      1y  2936      69      0.012 0.024 0.834  0.014
+studies, new (<=4q) operation      3y  2914     190      0.053 0.065 0.793  0.035
+     studies, older  withdraw      1y 11308    2321      0.147 0.205 0.529 -0.047
+     studies, older  withdraw      3y  8160    3855      0.363 0.472 0.358 -0.314
+     studies, older        IA      1y 11308     910      0.079 0.080 0.756  0.060
+     studies, older        IA      3y  8160    1788      0.195 0.219 0.671  0.049
+     studies, older operation      1y 11308     312      0.024 0.028 0.893  0.073
+     studies, older operation      3y  8160     773      0.084 0.095 0.817  0.100
+
+-- by regime
+           group   outcome horizon     n  events  mean_pred   obs   AUC    BSS
+   2020+ origins  withdraw      1y 10587    1885      0.111 0.178 0.536 -0.026
+   2020+ origins  withdraw      3y  6658    3238      0.270 0.486 0.330 -0.369
+   2020+ origins        IA      1y  8916     550      0.070 0.062 0.818  0.076
+   2020+ origins        IA      3y  5746     976      0.199 0.170 0.748  0.093
+   2020+ origins operation      1y 10587     241      0.024 0.023 0.910  0.068
+   2020+ origins operation      3y  6658     457      0.072 0.069 0.891  0.157
+pre-2020 origins  withdraw      1y  6683    1479      0.255 0.221 0.567 -0.027
+pre-2020 origins  withdraw      3y  6683    2806      0.500 0.420 0.504 -0.147
+pre-2020 origins        IA      1y  5328     556      0.103 0.104 0.654  0.027
+pre-2020 origins        IA      3y  5328    1223      0.189 0.230 0.598 -0.004
+pre-2020 origins operation      1y  6683     526      0.072 0.079 0.745  0.022
+pre-2020 origins operation      3y  6683    1268      0.173 0.190 0.724  0.026
+
+##### 5. TIMING: share of realized IAs (within 5y, origins <=2020Q4) inside the predicted p10-p90 range
+B recent, abnormal excluded  n=2139 inside 0.84 | earlier than p10 0.02 | later than p90 0.14
+                             operation n=2041 inside 0.86 | earlier 0.05 | later 0.10
+A production anchor          n=2139 inside 0.84 | earlier than p10 0.02 | later than p90 0.14
+                             operation n=2041 inside 0.86 | earlier 0.05 | later 0.10
+Cz trained intercepts        n=2139 inside 0.82 | earlier than p10 0.02 | later than p90 0.16
+                             operation n=2041 inside 0.86 | earlier 0.05 | later 0.10
+
+##### 6. IA-DATA SENSITIVITY (env B): metric by data variant (truth and training from the same variant)
+                       BSS                                         mean_pred                                              obs                                        
+variant           base/lag base/mid base/observed redated/observed  base/lag base/mid base/observed redated/observed base/lag base/mid base/observed redated/observed
+outcome   horizon                                                                                                                                                    
+IA        1y         0.129    0.145         0.058            0.065     0.115    0.116         0.082            0.075    0.125    0.134         0.078            0.070
+          3y         0.149    0.128         0.046            0.062     0.272    0.258         0.194            0.182    0.329    0.348         0.199            0.185
+          5y        -0.126   -0.233        -0.046           -0.046     0.353    0.322         0.240            0.240    0.536    0.559         0.312            0.309
+operation 1y         0.061    0.053         0.054            0.058     0.045    0.051         0.043            0.039    0.044    0.044         0.044            0.041
+          3y         0.097    0.092         0.095            0.103     0.127    0.150         0.122            0.116    0.129    0.129         0.129            0.122
+          5y         0.000    0.009        -0.002           -0.001     0.209    0.228         0.219            0.218    0.242    0.242         0.242            0.241
+withdraw  1y        -0.008   -0.021        -0.024           -0.018     0.175    0.179         0.167            0.155    0.195    0.195         0.195            0.187
+          3y        -0.245   -0.264        -0.254           -0.261     0.419    0.431         0.385            0.364    0.453    0.453         0.453            0.438
+          5y        -0.179   -0.205        -0.164           -0.164     0.638    0.660         0.599            0.598    0.536    0.536         0.536            0.534
+
+##### 7. QUEUE POSITION: as-is vs neutralized (env B, central data)
+withdraw 1y: AUC as-is 0.570 neutral 0.563 | BSS -0.024 vs -0.018 | share |dP|>5pp 0.19, share relative change >25% 0.24
+withdraw 3y: AUC as-is 0.427 neutral 0.436 | BSS -0.254 vs -0.218 | share |dP|>5pp 0.29, share relative change >25% 0.13
+IA       1y: AUC as-is 0.757 neutral 0.734 | BSS 0.058 vs 0.048 | share |dP|>5pp 0.09, share relative change >25% 0.37
+IA       3y: AUC as-is 0.673 neutral 0.644 | BSS 0.046 vs 0.033 | share |dP|>5pp 0.28, share relative change >25% 0.33
+train from 2005Q1: IA 3y AUC as-is 0.673 neutral 0.644; mean |dP| 0.038
+train from 2011Q1: IA 3y AUC as-is 0.662 neutral 0.601; mean |dP| 0.034
+
+##### 8. DELAY VALIDATION: does the B/C ratio anticipate the realized slowdown? (studies projects, IA within 3y)
+origin 2019Q4: predicted ratio B/C 1.05 | realized/C 1.86 | realized IA rate 0.270, B 0.152, C 0.145
+origin 2020Q4: predicted ratio B/C 1.22 | realized/C 1.16 | realized IA rate 0.242, B 0.255, C 0.209
+origin 2021Q4: predicted ratio B/C 1.50 | realized/C 1.11 | realized IA rate 0.155, B 0.209, C 0.139
+origin 2022Q4: predicted ratio B/C 1.47 | realized/C 1.30 | realized IA rate 0.134, B 0.151, C 0.103
+  [base/lag] origin 2020Q4: predicted B/C 1.19 | realized/C 1.55
+  [base/lag] origin 2022Q4: predicted B/C 1.34 | realized/C 0.97
+  [base/mid] origin 2020Q4: predicted B/C 1.20 | realized/C 1.69
+  [base/mid] origin 2022Q4: predicted B/C 1.41 | realized/C 1.11

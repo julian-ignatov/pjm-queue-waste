@@ -1,0 +1,33 @@
+=== CODEBOOK ===
+  1: RETURN TO CONTENTS
+  2: Field Name | Description | Notes
+  3: q_id | queue position / ID number | Combine with "entity" to form a unique identifier across the full dataset
+  4: q_status | current queue status | One of: active, withdrawn, suspended, or operational
+  5: q_date | interconnection request date (date project entered queue)
+  6: prop_date | proposed online date from interconnection application | Proposed date can be revised during the interconnection process
+  7: on_date | date project became operational (if applicable)
+  8: wd_date | date project withdrawn from queue (if applicable)
+  9: ia_date | date of signed interconnection agreement (if applicable)
+ 10: IA_phase_raw | non-standardized interconnection study phase / status from queue
+ 11: IA_phase_clean | standardized interconnection study phase / status | We impute "IA Executed" if q_status is "operational". One of: IA Executed, Withdrawn, System Impact Study, Feasibility Study, Facility Study, In Progress (unknown study), Cluster Study, IA Pending, Not Started, Construction, Suspended
+ 12: county | county where project is located | For requests spanning multiple counties, only the first listed county is included
+ 13: state | state where project is located
+ 14: fips_code | 5-digit FIPS code | Unique, standardized numeric codes to identify counties
+ 15: poi_name | point of interconnection name | May be a substation name or transmission line tap
+ 16: region | standardized region where project is located | One of: the 7 ISOs; and West (non-ISO) or Southeast (non-ISO)
+ 17: project_name | project name | Not available for most requests
+ 18: utility | utility name | Same as "entity" in non-ISO/RTO balancing areas
+ 19: entity | transmission provider entity name (ISO or utility) | One of the 57 regions listed on the 01. Balancing Areas sheet
+ 20: developer | non-standardized project developer name | Not available for most requests
+ 21: cluster | queue cluster (if applicable)
+ 22: service | interconnection service type | One of: NRIS, ERIS, NRIS/ERIS, or Other
+ 23: project_type | type of project or interconnection request | One of: Generation, Surplus, Upgrade, or Replacement. Not all upgrades / uprates are identified
+ 24: type_1 | resource type 1 | One of: Solar, Wind, Battery, Gas, Hydro, Coal, Offshore Wind, Nuclear, Geothermal, Diesel, Oil, Hydrogen, Other Storage, Other
+ 25: type_2 | resource type 2 | If populated, indicates hybrid / co-located project
+ 26: type_3 | resource type 3 | If populated, indicates hybrid / co-located project
+ 27: type_clean | resource type - standardized | Combined resource types if hybrid/co-located (e.g., "Solar+Battery")
+ 28: mw_1 | capacity of type 1 (MW) | Rated electric capacity of the generation or storage plant
+ 29: mw_2 | capacity of type 2 (MW) | The full report includes imputed storage capacity for hybrid and co-located generators where mw_2 and mw_3 values are missing. Those imputed values are excluded from the data reported here.
+ 30: mw_3 | capacity of type 3 (MW) | The full report includes imputed storage capacity for hybrid and co-located generators where mw_2 and mw_3 values are missing. Those imputed values are excluded from the data reported here.
+ 31: q_year | year project entered queue | Derived from q_date
+ 32: prop_year | proposed online year from interconnection application | Derived from prop_date

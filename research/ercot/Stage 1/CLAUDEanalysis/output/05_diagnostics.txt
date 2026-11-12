@@ -1,0 +1,523 @@
+
+
+########## 1. DIAGNOSTIC BATTERY ##########
+                                      model max_vif     bp_p    bg2_p dw_stat      dw_p ljung12_p     reset_p     jb_p shapiro_p max_cook         id
+                             A levels, full    1.45 0.413156 0.997088    1.99 0.3665406    1.0000 0.135659473 0.00e+00  1.53e-19    0.899     A_FULL
+     A levels, price<=200 (prior preferred)    1.48 0.004162 0.028078    1.45 0.0017481    0.6348 0.207223628 0.00e+00  4.90e-10    0.772   A_NORMAL
+                            F log-log, full    1.52 0.371059 0.532779    1.78 0.0892797    0.9963 0.073906052 0.00e+00  6.24e-14    0.621     F_FULL
+                      F log-log, price<=200    1.53 0.000674 0.032312    1.45 0.0017642    0.2218 0.267637080 5.77e-15  8.35e-06    0.459   F_NORMAL
+           G1L log ~ util_peak + lnHH, full    1.00 0.063653 0.252210    1.66 0.0351963    0.9749 0.171989611 0.00e+00  2.67e-12    0.668   G1L_FULL
+       G4L log ~ firm headroom + lnHH, full    1.03 0.323212 0.127094    1.59 0.0173057    0.8920 0.650677165 0.00e+00  1.30e-13    0.485   G4L_FULL
+ G4L log ~ firm headroom + lnHH, price<=200    1.03 0.051922 0.000993    1.20 0.0000219    0.0241 0.190208173 0.00e+00  1.48e-07    0.247 G4L_NORMAL
+ H2 log ~ load + gas + VRE + storage shares    4.32 0.001505 0.048255    1.51 0.0029869    0.2639 0.368380224 0.00e+00  3.25e-06    0.533  H2_NORMAL
+                           J5 dynamic, full    5.90 0.025735 0.541878    1.89 0.2368230    0.9956 0.015202935 0.00e+00  8.40e-12    1.115    J5_FULL
+                   E prior first difference    1.33 0.989898 0.023654    2.36 0.9468870    0.5952 0.127765057 0.00e+00  2.83e-09    1.436    E_prior
+                     E log first difference    1.33 0.998043 0.060184    2.30 0.9050334    0.2649 0.014402933 1.11e-16  7.52e-04    0.995      E_log
+         E log first difference, all months    1.08 0.656679 0.002504    2.66 0.9991859    0.4698 0.000000011 0.00e+00  4.23e-08    1.237 E_log_full
+
+Legend: bp_p Breusch-Pagan (H0 homoskedastic); bg2_p Breusch-Godfrey order 2
+(H0 no serial correlation); dw Durbin-Watson; ljung12_p Ljung-Box(12) on
+residuals; reset_p Ramsey RESET powers 2-3 (H0 correct functional form);
+jb_p Jarque-Bera and shapiro_p (H0 normal residuals); max_cook Cook's D.
+
+
+########## 2. FUNCTIONAL FORM: RESET IS THE DECIDING TEST ##########
+
+-- A levels, full --
+
+	RESET test
+
+data:  REG[[id]]$m
+RESET = 2.0459, df1 = 2, df2 = 84, p-value = 0.1357
+
+
+-- A levels, price<=200 (prior preferred) --
+
+	RESET test
+
+data:  REG[[id]]$m
+RESET = 1.6046, df1 = 2, df2 = 82, p-value = 0.2072
+
+
+-- F log-log, full --
+
+	RESET test
+
+data:  REG[[id]]$m
+RESET = 2.6874, df1 = 2, df2 = 84, p-value = 0.07391
+
+
+-- F log-log, price<=200 --
+
+	RESET test
+
+data:  REG[[id]]$m
+RESET = 1.3395, df1 = 2, df2 = 82, p-value = 0.2676
+
+
+-- G1L log ~ util_peak + lnHH, full --
+
+	RESET test
+
+data:  REG[[id]]$m
+RESET = 1.7973, df1 = 2, df2 = 85, p-value = 0.172
+
+
+-- G4L log ~ firm headroom + lnHH, full --
+
+	RESET test
+
+data:  REG[[id]]$m
+RESET = 0.43192, df1 = 2, df2 = 85, p-value = 0.6507
+
+
+
+########## 3. MULTICOLLINEARITY TABLE ##########
+             id                                         model      sample                  term      vif
+         A_FULL                             A baseline levels        FULL           avg_load_mw    1.454
+         A_FULL                             A baseline levels        FULL     total_capacity_mw    1.449
+         A_FULL                             A baseline levels        FULL       henry_hub_price    1.016
+       A_NORMAL                             A baseline levels      NORMAL           avg_load_mw    1.483
+       A_NORMAL                             A baseline levels      NORMAL     total_capacity_mw    1.472
+       A_NORMAL                             A baseline levels      NORMAL       henry_hub_price    1.023
+ A_trend_NORMAL                              A + linear trend      NORMAL           avg_load_mw    1.491
+ A_trend_NORMAL                              A + linear trend      NORMAL     total_capacity_mw   31.242
+ A_trend_NORMAL                              A + linear trend      NORMAL       henry_hub_price    1.028
+ A_trend_NORMAL                              A + linear trend      NORMAL                     t   31.424
+       B_NORMAL                            B peak load levels      NORMAL          peak_load_mw    1.328
+       B_NORMAL                            B peak load levels      NORMAL     total_capacity_mw    1.311
+       B_NORMAL                            B peak load levels      NORMAL       henry_hub_price    1.029
+       C_NORMAL                             C avg + peak load      NORMAL           avg_load_mw    7.544
+       C_NORMAL                             C avg + peak load      NORMAL          peak_load_mw    6.751
+       C_NORMAL                             C avg + peak load      NORMAL     total_capacity_mw    1.492
+       C_NORMAL                             C avg + peak load      NORMAL       henry_hub_price    1.029
+       D_NORMAL                           D technology levels      NORMAL           avg_load_mw    1.588
+       D_NORMAL                           D technology levels      NORMAL                gas_mw   29.345
+       D_NORMAL                           D technology levels      NORMAL               coal_mw    5.182
+       D_NORMAL                           D technology levels      NORMAL               wind_mw   29.593
+       D_NORMAL                           D technology levels      NORMAL              solar_mw  184.141
+       D_NORMAL                           D technology levels      NORMAL            storage_mw   70.903
+       D_NORMAL                           D technology levels      NORMAL       henry_hub_price    2.072
+ D_share_NORMAL                           D technology shares      NORMAL           avg_load_mw    1.566
+ D_share_NORMAL                           D technology shares      NORMAL     total_capacity_mw 1650.974
+ D_share_NORMAL                           D technology shares      NORMAL             gas_share 9512.758
+ D_share_NORMAL                           D technology shares      NORMAL            coal_share 1029.874
+ D_share_NORMAL                           D technology shares      NORMAL             vre_share 6613.762
+ D_share_NORMAL                           D technology shares      NORMAL         storage_share 1319.742
+ D_share_NORMAL                           D technology shares      NORMAL       henry_hub_price    1.968
+         F_FULL                            F log-log baseline        FULL               ln_load    1.501
+         F_FULL                            F log-log baseline        FULL                ln_cap    1.517
+         F_FULL                            F log-log baseline        FULL                 ln_hh    1.030
+   F_trend_FULL                             F log-log + trend        FULL               ln_load    1.508
+   F_trend_FULL                             F log-log + trend        FULL                ln_cap   63.048
+   F_trend_FULL                             F log-log + trend        FULL                 ln_hh    1.033
+   F_trend_FULL                             F log-log + trend        FULL                     t   63.147
+      H1_NORMAL                                H1 + VRE share      NORMAL               ln_load    1.494
+      H1_NORMAL                                H1 + VRE share      NORMAL                 ln_hh    1.070
+      H1_NORMAL                                H1 + VRE share      NORMAL             vre_share    1.560
+      H2_NORMAL                   H2 + VRE and storage shares      NORMAL               ln_load    1.508
+      H2_NORMAL                   H2 + VRE and storage shares      NORMAL                 ln_hh    1.132
+      H2_NORMAL                   H2 + VRE and storage shares      NORMAL             vre_share    4.315
+      H2_NORMAL                   H2 + VRE and storage shares      NORMAL         storage_share    3.835
+      H3_NORMAL    H3 VRE share + trend (identification test)      NORMAL               ln_load    1.526
+      H3_NORMAL    H3 VRE share + trend (identification test)      NORMAL                 ln_hh    1.670
+      H3_NORMAL    H3 VRE share + trend (identification test)      NORMAL             vre_share   83.123
+      H3_NORMAL    H3 VRE share + trend (identification test)      NORMAL                     t   81.428
+       G1L_FULL             G1L log price ~ util_peak + ln HH        FULL             util_peak    1.000
+       G1L_FULL             G1L log price ~ util_peak + ln HH        FULL                 ln_hh    1.000
+       G4L_FULL         G4L log price ~ firm headroom + ln HH        FULL I(firm_slack_mw/1000)    1.028
+       G4L_FULL         G4L log price ~ firm headroom + ln HH        FULL                 ln_hh    1.028
+        J5_FULL J5 dynamic: lags of price and gas + tightness        FULL             util_peak    1.189
+        J5_FULL J5 dynamic: lags of price and gas + tightness        FULL                 ln_hh    4.548
+        J5_FULL J5 dynamic: lags of price and gas + tightness        FULL              ln_hh_l1    5.901
+        J5_FULL J5 dynamic: lags of price and gas + tightness        FULL           ln_price_l1    1.627
+        E_prior                 E prior-work first difference DIFF-NORMAL                d_load    1.123
+        E_prior                 E prior-work first difference DIFF-NORMAL              d_gas_mw    1.096
+        E_prior                 E prior-work first difference DIFF-NORMAL             d_wind_mw    1.104
+        E_prior                 E prior-work first difference DIFF-NORMAL            d_solar_mw    1.331
+        E_prior                 E prior-work first difference DIFF-NORMAL          d_storage_mw    1.327
+        E_prior                 E prior-work first difference DIFF-NORMAL             d_coal_mw    1.019
+        E_prior                 E prior-work first difference DIFF-NORMAL                  d_hh    1.122
+          E_log                        E log first difference DIFF-NORMAL             d_ln_load    1.135
+          E_log                        E log first difference DIFF-NORMAL               d_ln_hh    1.145
+          E_log                        E log first difference DIFF-NORMAL              d_gas_mw    1.096
+          E_log                        E log first difference DIFF-NORMAL             d_wind_mw    1.112
+          E_log                        E log first difference DIFF-NORMAL            d_solar_mw    1.328
+          E_log                        E log first difference DIFF-NORMAL          d_storage_mw    1.324
+          E_log                        E log first difference DIFF-NORMAL             d_coal_mw    1.023
+
+Max VIF per model:
+             id                                         model      sample      vif
+          E_log                        E log first difference DIFF-NORMAL    1.328
+        E_prior                 E prior-work first difference DIFF-NORMAL    1.331
+         A_FULL                             A baseline levels        FULL    1.454
+   F_trend_FULL                             F log-log + trend        FULL   63.147
+         F_FULL                            F log-log baseline        FULL    1.517
+       G1L_FULL             G1L log price ~ util_peak + ln HH        FULL    1.000
+       G4L_FULL         G4L log price ~ firm headroom + ln HH        FULL    1.028
+        J5_FULL J5 dynamic: lags of price and gas + tightness        FULL    5.901
+ A_trend_NORMAL                              A + linear trend      NORMAL   31.424
+       A_NORMAL                             A baseline levels      NORMAL    1.483
+       B_NORMAL                            B peak load levels      NORMAL    1.328
+       C_NORMAL                             C avg + peak load      NORMAL    7.544
+       D_NORMAL                           D technology levels      NORMAL  184.141
+ D_share_NORMAL                           D technology shares      NORMAL 9512.758
+      H1_NORMAL                                H1 + VRE share      NORMAL    1.560
+      H2_NORMAL                   H2 + VRE and storage shares      NORMAL    4.315
+      H3_NORMAL    H3 VRE share + trend (identification test)      NORMAL   83.123
+
+
+########## 4. ROBUST STANDARD ERRORS (HC3 and Newey-West lag 3) ##########
+
+-- A levels, price<=200 (prior preferred) --
+              term      coef      se_ols     p_ols    se_hc3           p_hc3     se_nw      p_nw
+       (Intercept) -6.929777 10.56149630 5.135e-01 8.6994112 0.4279406961496 9.3114292 4.588e-01
+       avg_load_mw  0.001542  0.00021718 3.701e-10 0.0003758 0.0000940030166 0.0003911 1.661e-04
+ total_capacity_mw -0.000438  0.00008537 1.826e-06 0.0001443 0.0031889001237 0.0001433 2.994e-03
+   henry_hub_price  8.237154  0.88329779 1.313e-14 0.9903243 0.0000000000014 0.8448065 1.839e-15
+
+-- F log-log, full --
+        term    coef se_ols           p_ols se_hc3       p_hc3  se_nw        p_nw
+ (Intercept)  0.8411 4.2966 0.8452647955537 4.6292 0.856252662 4.4928 0.851941216
+     ln_load  2.0132 0.3767 0.0000007336657 0.4457 0.000019857 0.4972 0.000112000
+      ln_cap -1.6922 0.4267 0.0001508995998 0.4508 0.000315750 0.4484 0.000294413
+       ln_hh  0.8605 0.1239 0.0000000006883 0.1645 0.000001171 0.1691 0.000002087
+
+-- F log-log, price<=200 --
+        term   coef  se_ols     p_ols  se_hc3     p_hc3   se_nw      p_nw
+ (Intercept) -1.421 2.35656 5.482e-01 2.12042 5.046e-01 2.15256 5.110e-01
+     ln_load  1.765 0.21092 1.106e-12 0.31457 2.523e-07 0.33589 1.104e-06
+      ln_cap -1.267 0.23348 5.411e-07 0.34416 4.073e-04 0.33756 3.190e-04
+       ln_hh  0.740 0.06816 1.147e-17 0.06251 1.370e-19 0.06425 5.752e-19
+
+-- G1L log ~ util_peak + lnHH, full --
+        term  coef se_ols           p_ols se_hc3         p_hc3  se_nw         p_nw
+ (Intercept) 0.763 0.3559 0.0348192412509 0.4530 0.09570166009 0.4618 0.1021035516
+   util_peak 3.607 0.6495 0.0000003006551 0.8418 0.00004710906 0.8947 0.0001185064
+       ln_hh 0.868 0.1211 0.0000000002346 0.1377 0.00000001155 0.1483 0.0000000838
+
+-- G4L log ~ firm headroom + lnHH, full --
+                  term    coef   se_ols     p_ols   se_hc3     p_hc3    se_nw      p_nw
+           (Intercept)  3.0921 0.192719 9.959e-28 0.206836 9.245e-26 0.252723 1.317e-20
+ I(firm_slack_mw/1000) -0.0238 0.005423 3.191e-05 0.005184 1.475e-05 0.006405 3.576e-04
+                 ln_hh  0.7731 0.129273 4.802e-08 0.141658 4.485e-07 0.145722 8.455e-07
+
+-- G4L log ~ firm headroom + lnHH, price<=200 --
+                  term     coef   se_ols     p_ols   se_hc3     p_hc3    se_nw      p_nw
+           (Intercept)  3.04922 0.115733 1.165e-42 0.144146 1.274e-35 0.177355 2.090e-29
+ I(firm_slack_mw/1000) -0.01924 0.003259 7.101e-08 0.003474 3.357e-07 0.004169 1.382e-05
+                 ln_hh  0.68742 0.077126 8.106e-14 0.070264 1.405e-15 0.084575 3.130e-12
+
+-- H2 log ~ load + gas + VRE + storage shares --
+          term     coef  se_ols     p_ols  se_hc3     p_hc3   se_nw      p_nw
+   (Intercept) -15.8342 2.16552 1.497e-10 3.20599 4.010e-06 3.40418 1.232e-05
+       ln_load   1.7510 0.20760 8.852e-13 0.32670 7.342e-07 0.34257 2.016e-06
+         ln_hh   0.7225 0.07032 1.873e-16 0.06841 5.091e-17 0.06776 3.208e-17
+     vre_share  -0.7668 0.94825 4.210e-01 1.42262 5.913e-01 1.37523 5.786e-01
+ storage_share  -5.3572 1.92495 6.666e-03 2.12754 1.372e-02 1.94669 7.273e-03
+
+-- J5 dynamic, full --
+        term    coef  se_ols          p_ols  se_hc3     p_hc3   se_nw      p_nw
+ (Intercept)  0.8371 0.39368 0.036400599161 0.36366 0.0238112 0.35604 0.0210514
+   util_peak  2.6748 0.67080 0.000141926833 0.73025 0.0004353 0.71031 0.0003072
+       ln_hh  1.5944 0.24464 0.000000005032 0.51734 0.0027815 0.46394 0.0009182
+    ln_hh_l1 -0.9759 0.27867 0.000742244286 0.47096 0.0413129 0.40694 0.0186913
+ ln_price_l1  0.1906 0.09297 0.043439874661 0.06195 0.0028210 0.04907 0.0002038
+
+-- E prior first difference --
+         term      coef   se_ols        p_ols   se_hc3      p_hc3     se_nw       p_nw
+  (Intercept)  2.166908 2.756821 0.4342698377 3.198711 0.50016261 2.3897447 0.36736647
+       d_load  0.001952 0.000360 0.0000006554 0.000461 0.00006286 0.0004995 0.00019909
+     d_gas_mw -0.024338 0.012029 0.0465103675 0.009266 0.01040047 0.0096723 0.01394315
+    d_wind_mw -0.004961 0.005768 0.3924217111 0.006542 0.45056045 0.0060619 0.41565241
+   d_solar_mw  0.001110 0.005335 0.8356666208 0.004811 0.81805028 0.0034029 0.74505867
+ d_storage_mw -0.005253 0.007225 0.4693952013 0.005280 0.32296024 0.0043788 0.23397461
+    d_coal_mw  0.025321 0.014533 0.0854455961 0.048666 0.60434708 0.0105114 0.01839167
+         d_hh  9.142411 2.119644 0.0000472032 2.118470 0.00004679 1.9741874 0.00001452
+
+-- E log first difference --
+         term        coef    se_ols         p_ols    se_hc3       p_hc3      se_nw         p_nw
+  (Intercept)  0.05199601 0.0528968 0.32870070361 0.0555092 0.351836379 0.04267852 0.2268229668
+    d_ln_load  2.03724482 0.3461316 0.00000009737 0.4308835 0.000010048 0.42673294 0.0000084290
+      d_ln_hh  1.01683942 0.1791017 0.00000023080 0.1990550 0.000002296 0.17528586 0.0000001385
+     d_gas_mw -0.00049097 0.0002294 0.03550856904 0.0002114 0.022863964 0.00021188 0.0231531088
+    d_wind_mw -0.00005875 0.0001104 0.59621881214 0.0001095 0.593117018 0.00010189 0.5658871293
+   d_solar_mw -0.00001477 0.0001016 0.88485443258 0.0001123 0.895769210 0.00008029 0.8545568796
+ d_storage_mw -0.00012037 0.0001377 0.38469745783 0.0001266 0.344845611 0.00008768 0.1738072653
+    d_coal_mw  0.00049816 0.0002778 0.07681951668 0.0007730 0.521215574 0.00016945 0.0043334483
+
+
+########## 5. ROBUST REGRESSION (MM-estimator) vs OLS ##########
+
+-- A_FULL --
+              term       ols     rlm_MM pct_diff
+       (Intercept) 76.614417 -4.9843721   -106.5
+       avg_load_mw  0.001581  0.0006093    -61.5
+ total_capacity_mw -0.001240 -0.0001431     88.5
+   henry_hub_price 20.649238  8.1036950    -60.8
+months downweighted below 0.5 by the MM estimator: 2019-08, 2019-09, 2021-02, 2022-07, 2022-08, 2022-12, 2023-06, 2023-07, 2023-08, 2023-09, 2024-01, 2024-05, 2026-01 
+
+-- F_FULL --
+        term     ols  rlm_MM pct_diff
+ (Intercept)  0.8411 -1.3576   -261.4
+     ln_load  2.0132  1.0736    -46.7
+      ln_cap -1.6922 -0.6536     61.4
+       ln_hh  0.8605  0.8190     -4.8
+months downweighted below 0.5 by the MM estimator: 2019-08, 2019-09, 2021-02, 2023-06, 2023-07, 2023-08, 2023-09, 2024-05, 2026-02 
+
+-- G1L_FULL --
+        term   ols rlm_MM pct_diff
+ (Intercept) 0.763  1.733    127.1
+   util_peak 3.607  1.477    -59.0
+       ln_hh 0.868  0.848     -2.3
+months downweighted below 0.5 by the MM estimator: 2019-08, 2019-09, 2021-02, 2023-06, 2023-07, 2023-08, 2023-09, 2024-05 
+
+-- G4L_FULL --
+                  term     ols   rlm_MM pct_diff
+           (Intercept)  3.0921  2.75404    -10.9
+ I(firm_slack_mw/1000) -0.0238 -0.01249     47.5
+                 ln_hh  0.7731  0.79489      2.8
+months downweighted below 0.5 by the MM estimator: 2019-08, 2019-09, 2021-02, 2022-07, 2023-06, 2023-07, 2023-08, 2023-09, 2024-05, 2026-02 
+
+
+########## 6. QUANTILE REGRESSION -- does the driver mix change across the price distribution? ##########
+
+Median regression answers a different question from OLS: what moves the TYPICAL
+month, rather than the average month (which scarcity rent dominates).
+
+-- log-log, full sample --
+  tau        term    coef      se         p
+ 0.10 (Intercept) -0.2873 1.35158 8.322e-01
+ 0.10     ln_load  1.2095 0.16514 1.204e-10
+ 0.10      ln_cap -0.8805 0.20869 6.049e-05
+ 0.10       ln_hh  0.7979 0.04931 0.000e+00
+ 0.25 (Intercept) -0.5661 1.72541 7.437e-01
+ 0.25     ln_load  1.2008 0.15742 2.966e-11
+ 0.25      ln_cap -0.8517 0.17950 8.241e-06
+ 0.25       ln_hh  0.8732 0.04968 0.000e+00
+ 0.50 (Intercept) -0.5577 2.47469 8.222e-01
+ 0.50     ln_load  1.2686 0.29317 4.057e-05
+ 0.50      ln_cap -0.9047 0.31494 5.127e-03
+ 0.50       ln_hh  0.8690 0.07583 0.000e+00
+ 0.75 (Intercept) -4.5224 4.20753 2.855e-01
+ 0.75     ln_load  2.0101 0.67724 3.881e-03
+ 0.75      ln_cap -1.2109 0.62998 5.791e-02
+ 0.75       ln_hh  0.6893 0.09136 4.351e-11
+ 0.90 (Intercept) -4.0969 8.29986 6.228e-01
+ 0.90     ln_load  3.2386 0.81226 1.399e-04
+ 0.90      ln_cap -2.3552 0.76030 2.634e-03
+ 0.90       ln_hh  0.7910 0.26630 3.855e-03
+
+-- G1L tightness, full sample --
+  tau        term   coef      se         p
+ 0.10 (Intercept) 1.4065 0.31042 1.860e-05
+ 0.10   util_peak 1.6987 0.56429 3.415e-03
+ 0.10       ln_hh 0.8583 0.06382 0.000e+00
+ 0.25 (Intercept) 1.5433 0.17006 3.153e-14
+ 0.25   util_peak 1.5020 0.32311 1.182e-05
+ 0.25       ln_hh 0.9057 0.05913 0.000e+00
+ 0.50 (Intercept) 1.6269 0.22240 1.193e-10
+ 0.50   util_peak 1.6674 0.45806 4.619e-04
+ 0.50       ln_hh 0.8696 0.07379 0.000e+00
+ 0.75 (Intercept) 1.5192 0.39588 2.350e-04
+ 0.75   util_peak 2.7708 0.92241 3.480e-03
+ 0.75       ln_hh 0.6679 0.10870 2.345e-08
+ 0.90 (Intercept) 0.6604 0.73871 3.738e-01
+ 0.90   util_peak 5.0149 1.49928 1.216e-03
+ 0.90       ln_hh 0.6896 0.26203 1.005e-02
+
+-- levels, full sample --
+  tau              term        coef          se              p
+ 0.10       (Intercept)  -3.3018366  3.22371658 0.308597700767
+ 0.10       avg_load_mw   0.0006449  0.00009941 0.000000005337
+ 0.10 total_capacity_mw  -0.0001936  0.00004609 0.000064626361
+ 0.10   henry_hub_price   7.7068832  0.48766406 0.000000000000
+ 0.25       (Intercept)  -6.5217961  3.75739396 0.086194417646
+ 0.25       avg_load_mw   0.0006360  0.00010054 0.000000010877
+ 0.25 total_capacity_mw  -0.0001645  0.00003912 0.000064071420
+ 0.25   henry_hub_price   8.0798341  0.42462677 0.000000000000
+ 0.50       (Intercept)  -9.4841949  6.11338088 0.124482366121
+ 0.50       avg_load_mw   0.0009194  0.00025027 0.000414649158
+ 0.50 total_capacity_mw  -0.0002219  0.00007788 0.005472973599
+ 0.50   henry_hub_price   8.2973637  0.73481277 0.000000000000
+ 0.75       (Intercept) -20.9840585 12.24832839 0.090275320229
+ 0.75       avg_load_mw   0.0018922  0.00075778 0.014429258693
+ 0.75 total_capacity_mw  -0.0003906  0.00020340 0.058137256023
+ 0.75   henry_hub_price   7.2353846  1.43688193 0.000002594728
+ 0.90       (Intercept) -32.9125808 97.37993902 0.736201069863
+ 0.90       avg_load_mw   0.0035607  0.00225383 0.117813172248
+ 0.90 total_capacity_mw  -0.0008334  0.00087176 0.341746703911
+ 0.90   henry_hub_price   8.5917139 39.24979267 0.827247911108
+
+OLS on the log scale estimates the conditional MEAN of log price, which is
+close to the conditional MEDIAN of price. The quantile results show whether
+the same fundamentals price the calm months and the stressed months.
+
+
+########## 7. NORMALITY OF RESIDUALS ##########
+A_FULL        JB p=0  Shapiro p=1.535e-19  AD p=3.7e-24  skew=8.43  kurt=76.77
+A_NORMAL      JB p=0  Shapiro p=4.9e-10  AD p=1.335e-08  skew=2.72  kurt=15.35
+F_FULL        JB p=0  Shapiro p=6.242e-14  AD p=1.053e-16  skew=4.33  kurt=28.86
+G1L_FULL      JB p=0  Shapiro p=2.672e-12  AD p=3.404e-12  skew=3.49  kurt=20.79
+G4L_FULL      JB p=0  Shapiro p=1.3e-13  AD p=3.643e-19  skew=3.91  kurt=23.87
+E_log         JB p=1.11e-16  Shapiro p=0.0007524  AD p=0.1495  skew=1.00  kurt=6.92
+
+Non-normal residuals do not bias OLS coefficients; they invalidate small-sample
+t and F distributions. With n=90 the CLT gives approximate validity EXCEPT when
+one observation carries most of the residual mass, which is exactly the levels
+model's problem. This is a further argument for the log scale.
+
+
+########## 8. SERIAL CORRELATION AND SEASONALITY IN RESIDUALS ##########
+
+-- A_NORMAL --
+ACF 1-6: 0.266 -0.02 -0.08 -0.011 0.019 0.049 
+
+	Breusch-Godfrey test for serial correlation of order up to 12
+
+data:  z$m
+LM test = 9.0859, df = 12, p-value = 0.6956
+
+residual mean by calendar month:
+     1      2      3      4      5      6      7      8      9     10     11     12 
+-1.653 -3.480  2.912  4.286 -0.669 -6.895 -4.815  6.195  0.456  0.029  3.324  1.482 
+Analysis of Variance Table
+
+Response: r
+    Df Sum Sq Mean Sq F value Pr(>F)
+moy 11   1192  108.36   0.601 0.8223
+
+-- F_FULL --
+ACF 1-6: 0.105 0.056 -0.018 -0.041 -0.048 -0.049 
+
+	Breusch-Godfrey test for serial correlation of order up to 12
+
+data:  z$m
+LM test = 2.6189, df = 12, p-value = 0.9977
+
+residual mean by calendar month:
+     1      2      3      4      5      6      7      8      9     10     11     12 
+-0.128  0.247  0.065  0.133 -0.045 -0.209 -0.229  0.212 -0.074 -0.011  0.081 -0.049 
+Analysis of Variance Table
+
+Response: r
+    Df Sum Sq Mean Sq F value Pr(>F)
+moy 11 1.9411 0.17646  0.7821 0.6568
+
+-- G1L_FULL --
+ACF 1-6: 0.168 0.063 0.014 0 -0.062 -0.055 
+
+	Breusch-Godfrey test for serial correlation of order up to 12
+
+data:  z$m
+LM test = 4.0309, df = 12, p-value = 0.9829
+
+residual mean by calendar month:
+     1      2      3      4      5      6      7      8      9     10     11     12 
+-0.176  0.148  0.058  0.100 -0.097 -0.103 -0.142  0.330 -0.073 -0.118  0.124 -0.042 
+Analysis of Variance Table
+
+Response: r
+    Df Sum Sq Mean Sq F value Pr(>F)
+moy 11 1.8475 0.16795   0.745 0.6924
+
+-- G4L_FULL --
+ACF 1-6: 0.196 0.108 0.059 0.048 -0.006 0.018 
+
+	Breusch-Godfrey test for serial correlation of order up to 12
+
+data:  z$m
+LM test = 5.4921, df = 12, p-value = 0.9395
+
+residual mean by calendar month:
+     1      2      3      4      5      6      7      8      9     10     11     12 
+-0.176  0.149  0.017  0.051 -0.108 -0.105 -0.074  0.396 -0.027 -0.108  0.090 -0.079 
+Analysis of Variance Table
+
+Response: r
+    Df Sum Sq Mean Sq F value Pr(>F)
+moy 11 1.9549 0.17772  0.7075 0.7278
+
+-- E_log --
+ACF 1-6: -0.155 -0.16 -0.058 -0.109 0.023 0.068 
+
+	Breusch-Godfrey test for serial correlation of order up to 12
+
+data:  z$m
+LM test = 15.641, df = 12, p-value = 0.2082
+
+residual mean by calendar month:
+     1      2      3      4      5      6      7      8      9     10     11     12 
+ 0.017 -0.063  0.226  0.035 -0.158 -0.144 -0.022  0.273 -0.164  0.089  0.078 -0.113 
+Analysis of Variance Table
+
+Response: r
+    Df Sum Sq Mean Sq F value  Pr(>F)  
+moy 11 1.5582 0.14165  1.9108 0.05159 .
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+########## 9. HETEROSKEDASTICITY STRUCTURE ##########
+
+-- A_NORMAL --
+
+	studentized Breusch-Pagan test
+
+data:  z$m
+BP = 13.231, df = 3, p-value = 0.004162
+
+White/BP on fitted values: LM = 4.300, df = 2, p = 0.1165
+residual SD by tercile of fitted value: 4.899 / 7.1688 / 20.7362 
+
+-- F_FULL --
+
+	studentized Breusch-Pagan test
+
+data:  z$m
+BP = 3.1365, df = 3, p-value = 0.3711
+
+White/BP on fitted values: LM = 2.388, df = 2, p = 0.303
+residual SD by tercile of fitted value: 0.2105 / 0.2236 / 0.7467 
+
+-- G1L_FULL --
+
+	studentized Breusch-Pagan test
+
+data:  z$m
+BP = 5.5086, df = 2, p-value = 0.06365
+
+White/BP on fitted values: LM = 4.299, df = 2, p = 0.1165
+residual SD by tercile of fitted value: 0.2147 / 0.2614 / 0.7248 
+
+-- G4L_FULL --
+
+	studentized Breusch-Pagan test
+
+data:  z$m
+BP = 2.2589, df = 2, p-value = 0.3232
+
+White/BP on fitted values: LM = 2.298, df = 2, p = 0.317
+residual SD by tercile of fitted value: 0.1689 / 0.4074 / 0.74 
+
+-- E_log --
+
+	studentized Breusch-Pagan test
+
+data:  z$m
+BP = 0.73604, df = 7, p-value = 0.998
+
+White/BP on fitted values: LM = 0.108, df = 2, p = 0.9472
+residual SD by tercile of fitted value: 0.2575 / 0.1945 / 0.3837 
+
+
+########## 10. STATIONARITY OF MODEL RESIDUALS (cointegration-style check) ##########
+
+If price and the regressors are individually non-stationary but the residual is
+stationary, the levels regression is a cointegrating relationship rather than a
+spurious one. n=90 gives these tests low power; read as indicative.
+A_NORMAL      ADF p=0.02026 (H0 unit root)  KPSS p=0.1 (H0 stationary)  DW=1.451
+F_FULL        ADF p=0.01 (H0 unit root)  KPSS p=0.1 (H0 stationary)  DW=1.778
+F_NORMAL      ADF p=0.01974 (H0 unit root)  KPSS p=0.1 (H0 stationary)  DW=1.452
+G1L_FULL      ADF p=0.01 (H0 unit root)  KPSS p=0.1 (H0 stationary)  DW=1.657
+G4L_FULL      ADF p=0.01 (H0 unit root)  KPSS p=0.04049 (H0 stationary)  DW=1.594

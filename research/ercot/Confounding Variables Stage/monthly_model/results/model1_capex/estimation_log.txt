@@ -1,0 +1,249 @@
+Panel rows: 336  base sample: 248  common: 218  lead: 215 
+    technology             sample     n   first    last vintages blocks
+        <fctr>             <char> <int>  <char>  <char>    <int>  <int>
+ 1:      Solar               base    53 2021-08 2025-12        5      5
+ 2:       Wind               base    53 2021-08 2025-12        5      5
+ 3:    Battery               base    65 2019-08 2025-12        6      6
+ 4:        Gas               base    77 2019-08 2025-12        7      7
+ 5:      Solar common(base,d3,d6)    47 2022-02 2025-12        5      5
+ 6:       Wind common(base,d3,d6)    47 2022-02 2025-12        5      5
+ 7:    Battery common(base,d3,d6)    53 2020-02 2025-12        6      6
+ 8:        Gas common(base,d3,d6)    71 2020-02 2025-12        7      7
+ 9:      Solar       lead placebo    48 2021-08 2025-07        4      4
+10:       Wind       lead placebo    48 2021-08 2025-07        4      4
+11:    Battery       lead placebo    47 2019-08 2025-07        4      4
+12:        Gas       lead placebo    72 2019-08 2025-07        6      6
+   technology true_capex_changes n_blocks
+       <fctr>              <int>    <int>
+1:      Solar                  4        5
+2:       Wind                  4        5
+3:    Battery                  5        6
+4:        Gas                  6        7
+               model     n     k    theta    logLik      AIC      BIC deviance
+              <char> <int> <int>    <num>     <num>    <num>    <num>    <num>
+1:       M0A tech FE   248     4 2.603770 -597.0802 1204.160 1221.728 275.3232
+2: M0B + tech trends   248     8 3.526598 -575.9411 1169.882 1201.503 271.4156
+3:     M0C + quarter   248    11 3.550625 -574.5384 1173.077 1215.238 269.4118
+   df_resid pearson_chi2_df LR_vs_previous         LR_p
+      <int>           <num>          <num>        <num>
+1:      244       0.9559712             NA           NA
+2:      240       0.9798295       42.27808 1.460796e-08
+3:      237       0.9635637        2.80545 4.226035e-01
+Quarter seasonality retained (LR p<0.05 AND BIC improves): FALSE 
+         comparison           LR         p       dAIC     dBIC
+             <char>        <num>     <num>      <num>    <num>
+1:        A1 vs M0B 1.5947657201 0.2066466  0.4052343 3.918663
+2:        A2 vs M0C 2.4708659767 0.1159740 -0.4708660 3.042563
+3: B1 vs M0B+yearFE 0.0387595749 0.8439257  1.9612404 5.474669
+4: B2 vs M0C+yearFE 0.0003031975 0.9861075  1.9996968 5.513126
+    model logLik_poisson logLik_nb    theta     alpha   LR_stat   p_boundary
+   <char>          <num>     <num>    <num>     <num>     <num>        <num>
+1:     A1      -654.3101 -575.1438 3.555260 0.2812734 158.33268 1.308939e-36
+2:     B1      -617.3000 -569.2254 4.317313 0.2316255  96.14909 5.327493e-23
+   pearson_chi2_df_poisson pearson_chi2_df_nb AIC_poisson   AIC_nb
+                     <num>              <num>       <num>    <num>
+1:                2.432169           0.970636     1326.62 1170.288
+2:                2.469076           1.176444     1264.60 1170.451
+                    model     n n_blocks       coef        irr     se_dk
+                   <char> <int>    <int>      <num>      <num>     <num>
+1: A-base (common sample)   218       23 -0.5130217 0.59868377 0.7256625
+2:   A-d3 (common sample)   218       23 -1.8561784 0.15626868 0.6852138
+3:   A-d6 (common sample)   218       19 -2.0555053 0.12802813 0.8022084
+4: B-base (common sample)   218       23  0.4135208 1.51213232 0.8536511
+5:   B-d3 (common sample)   218       23 -1.3653535 0.25529040 0.7986095
+6:   B-d6 (common sample)   218       19 -2.9563611 0.05200783 1.3490698
+   se_block_cr2      AIC      BIC
+          <num>    <num>    <num>
+1:    1.1500995 1031.714 1065.559
+2:    0.9905845 1025.172 1059.017
+3:    1.1226058 1022.878 1056.723
+4:    1.4878558 1033.984 1084.752
+5:    1.2115156 1032.072 1082.840
+6:    2.1271147 1029.753 1080.520
+                        model     n        coef       irr     se_dk
+                       <char> <int>       <num>     <num>     <num>
+1: Lead placebo A (lead only)   215  0.15340228 1.1657939 0.6557034
+2: Lead placebo B (lead only)   215  0.61730209 1.8539196 0.6710461
+3:      A base on lead sample   215 -1.10610965 0.3308436 0.7429157
+4:      B base on lead sample   215 -1.44094289 0.2367045 0.8703193
+5:         Joint A: base term   215 -1.10256385 0.3320187 0.7508773
+6:         Joint A: lead term   215  0.09236361 1.0967635 0.6350009
+7:         Joint B: base term   215 -1.38806613 0.2495575 0.8710356
+8:         Joint B: lead term   215  0.43661542 1.5474608 0.6603209
+   se_block_cr2     p_cr2      AIC
+          <num>     <num>    <num>
+1:    0.8080403 0.8603505 953.3088
+2:    0.8222671 0.4950672 957.8788
+3:    1.2546710 0.4307434 950.3824
+4:    1.1413297 0.2543452 955.5025
+5:    1.3526884 0.4673512 952.3679
+6:    0.9971778 0.9312130 952.3679
+7:    1.2544227 0.3144575 957.2665
+8:    1.0190713 0.6886029 957.2665
+Warning message:
+In glm.nb(total ~ lcap + technology + factor(vintage) + technology:mid_t +  :
+  alternation limit reached
+                          model n_blocks        coef       se   se_hc3 df_resid
+                         <char>    <int>       <num>    <num>    <num>    <int>
+1: Block OLS A (log mean count)       23 -0.08090011 1.595449 3.626200       14
+2:   Block OLS B (+ vintage FE)       23  0.13797561 2.411788 5.826545        9
+3:   Block NB A (total, offset)       23 -0.37501975 1.151859       NA       14
+4:    Block NB B (+ vintage FE)       23  0.69884981 1.331791       NA        9
+         irr     ci_lo    ci_hi         p
+       <num>     <num>    <num>     <num>
+1: 0.9222858 -3.207980 3.046179 0.9595592
+2: 1.1479475 -4.589129 4.865081 0.9543788
+3: 0.6872757 -2.632664 1.882625 0.7447439
+4: 2.0114378 -1.911461 3.309161 0.5997610
+             model technology         coef          irr  se_model     se_dk
+            <char>     <char>        <num>        <num>     <num>     <num>
+1: Heterogeneous A      Solar  0.004272908 1.004282e+00 1.1444184 0.5419607
+2: Heterogeneous A       Wind -3.749099967 2.353892e-02 2.5880636 1.9792149
+3: Heterogeneous A    Battery -1.423857074 2.407835e-01 0.7433281 1.1990458
+4: Heterogeneous A        Gas  5.013234210 1.503903e+02 2.5550079 1.9252582
+5: Heterogeneous B      Solar -0.056592691 9.449789e-01 1.1087896 0.7752182
+6: Heterogeneous B       Wind -3.132492586 4.360896e-02 2.5699257 2.0153600
+7: Heterogeneous B    Battery  0.348658157 1.417165e+00 0.8430151 1.5026324
+8: Heterogeneous B        Gas  7.060263044 1.164752e+03 2.5775302 2.0995157
+      se_cr2   df_cr2  ci_lo_dk   ci_hi_dk   ci_lo_cr2 ci_hi_cr2    eff_10pct
+       <num>    <num>     <num>      <num>       <num>     <num>        <num>
+1: 0.5335146 2.106405 -1.057970  1.0665159  -2.1836368  2.192183   0.04073346
+2: 2.3052774 2.980724 -7.628361  0.1301613 -11.1124343  3.614234 -30.04565647
+3: 2.3916972 1.963949 -3.773987  0.9262727 -11.8976565  9.049942 -12.69025246
+4: 1.4475054 2.366786  1.239728  8.7867402  -0.3755344 10.402003  61.25427064
+5: 1.3318216 2.456577 -1.576020  1.4628350  -4.8781470  4.764962  -0.53793388
+6: 2.1536788 3.362792 -7.082598  0.8176130  -9.5865545  3.321569 -25.81130691
+7: 2.9300512 2.798180 -2.596501  3.2938177  -9.3683405 10.065657   3.37889775
+8: 2.3218215 2.951187  2.945212 11.1753138  -0.3984329 14.518959  95.99421160
+                comparison       LR          p      dAIC     dBIC
+                    <char>    <num>      <num>     <num>    <num>
+1: HA vs A1 (common slope) 8.026087 0.04547563 -2.026087 8.514199
+2:                HB vs B1 9.677793 0.02151325 -3.677793 6.862493
+Key: <technology>
+   technology ljung_box_12_p ljung_box_6_p resid_sd    mean_resid
+       <fctr>          <num>         <num>    <num>         <num>
+1:      Solar   0.2472637036  7.534584e-01 0.748162  0.0009133734
+2:       Wind   0.6058086709  8.648129e-01 1.014797 -0.0037138345
+3:    Battery   0.0003649568  2.235953e-05 1.037792 -0.0098087099
+4:        Gas   0.7047660409  4.574238e-01 1.028452  0.0061229139
+Key: <technology>
+   technology ljung_box_12_p ljung_box_6_p  resid_sd   mean_resid
+       <fctr>          <num>         <num>     <num>        <num>
+1:      Solar      0.3925405     0.8531756 0.7819111  0.003212527
+2:       Wind      0.6547735     0.8804298 1.0656552 -0.002026444
+3:    Battery      0.4817538     0.1502578 1.0396743 -0.018105734
+4:        Gas      0.7880946     0.8595091 1.2243562  0.042379871
+    technology   half mean_pearson sum_obs    sum_fit
+        <fctr> <char>        <num>   <int>      <num>
+ 1:       Wind 2022H1   -0.6421632       3   8.371740
+ 2:       Wind 2023H1    0.5936319      18  11.719955
+ 3:    Battery 2019H2   -0.8863102       8  21.491463
+ 4:    Battery 2020H1   -0.8679241      12  29.602007
+ 5:    Battery 2022H2    0.6355785      84  60.575365
+ 6:    Battery 2023H1    1.0241302     115  70.384534
+ 7:    Battery 2025H2   -1.4344644      23 129.366668
+ 8:        Gas 2020H2    0.5892873      10   6.019951
+ 9:        Gas 2022H1   -0.5452674       4   8.622609
+10:        Gas 2023H1   -0.5220721       6  11.191769
+11:        Gas 2024H2    0.7584779      22  13.595391
+12:        Gas 2025H2    0.5868265      25  17.145916
+    technology year_month new_project_count fitted resid_pearson  cooks
+        <fctr>     <char>             <int>  <num>         <num>  <num>
+ 1:        Gas    2019-08                 5   0.82          4.16 0.0826
+ 2:       Wind    2022-09                 7   1.63          3.48 0.0495
+ 3:        Gas    2024-07                 9   2.15          3.69 0.0405
+ 4:        Gas    2025-07                 8   2.75          2.37 0.0326
+ 5:    Battery    2025-10                 1  22.33         -1.67 0.0295
+ 6:    Battery    2025-08                 0  21.24         -1.75 0.0282
+ 7:    Battery    2025-02                33  15.59          1.90 0.0271
+ 8:    Battery    2025-12                 4  23.47         -1.46 0.0255
+ 9:       Wind    2023-06                 7   2.09          2.70 0.0235
+10:    Battery    2023-06                30  12.48          2.34 0.0194
+11:    Battery    2025-11                 6  22.89         -1.29 0.0189
+12:    Battery    2022-03                22   9.40          2.15 0.0188
+13:      Solar    2024-10                14   5.90          2.05 0.0167
+14:       Wind    2025-07                 7   3.37          1.42 0.0155
+15:    Battery    2025-05                 3  16.80         -1.41 0.0154
+   dropped_vintage     n    coef_A1    coef_B1
+             <int> <int>      <num>      <num>
+1:            2019   224  0.5774518  1.1728328
+2:            2020   224 -0.9402475  0.3290754
+3:            2021   208 -0.4417104  0.7631311
+4:            2022   196  0.1911432  1.1099439
+5:            2023   212 -1.0490493  1.0579577
+6:            2024   196 -1.7208708 -0.8539897
+7:            2025   228 -1.7485802 -1.7436707
+                   dropped   coef_A1    coef_B1
+                    <char>     <num>      <num>
+1:                 2021-02 -0.780178  0.1396724
+2: 2024-07,2024-08,2024-09 -1.055269  0.1098231
+3: 2025-07,2025-08,2025-09 -1.060375 -0.3734633
+4: 2025-10,2025-11,2025-12 -1.215195 -0.5567164
+    model technology mean_count capex_min capex_med capex_max
+   <char>     <fctr>      <num>     <num>     <num>     <num>
+1:     A1      Solar       6.77       885      1164      1243
+2:     A1       Wind       2.21      1118      1293      1631
+3:     A1    Battery      10.02       935      1007      1511
+4:     A1        Gas       1.70      1059      1193      1494
+5:     B1      Solar       6.77       885      1164      1243
+6:     B1       Wind       2.21      1118      1293      1631
+7:     B1    Battery      10.02       935      1007      1511
+8:     B1        Gas       1.70      1059      1193      1494
+   pred_at_min_rel_med pred_at_med pred_at_max_rel_med change_min_to_max_pct
+                 <num>       <num>               <num>                 <num>
+1:                8.37        6.77                6.44                 -23.0
+2:                2.47        2.21                1.85                 -25.2
+3:               10.61       10.02                7.33                 -30.9
+4:                1.86        1.70                1.43                 -23.3
+5:                6.50        6.77                6.84                   5.2
+6:                2.16        2.21                2.29                   5.8
+7:                9.90       10.02               10.64                   7.4
+8:                1.67        1.70                1.76                   5.3
+   eff_10pct_counts
+              <num>
+1:           -0.479
+2:           -0.156
+3:           -0.708
+4:           -0.120
+5:            0.097
+6:            0.032
+7:            0.143
+8:            0.024
+                              model     n n_blocks   coef   irr se_dk se_cr2
+                             <char> <int>    <int>  <num> <num> <num>  <num>
+ 1:    M0B (null, tech FE + trends)   248       23     NA    NA    NA     NA
+ 2:            M0B + year FE (null)   248       23     NA    NA    NA     NA
+ 3: A1 base (tech FE + tech trends)   248       23 -0.770 0.463 0.723  1.270
+ 4:               A2 base + quarter   248       23 -0.987 0.373 0.737  1.330
+ 5:             B1 base (+ year FE)   248       23  0.149 1.161 0.890  1.591
+ 6:     B2 base + year FE + quarter   248       23  0.014 1.014 0.932  1.772
+ 7:          A-base (common sample)   218       23 -0.513 0.599 0.726  1.150
+ 8:            A-d3 (common sample)   218       23 -1.856 0.156 0.685  0.991
+ 9:            A-d6 (common sample)   218       19 -2.056 0.128 0.802  1.123
+10:          B-base (common sample)   218       23  0.414 1.512 0.854  1.488
+11:            B-d3 (common sample)   218       23 -1.365 0.255 0.799  1.212
+12:            B-d6 (common sample)   218       19 -2.956 0.052 1.349  2.127
+13:      Lead placebo A (lead only)   215       18  0.153 1.166 0.656  0.808
+14:      Lead placebo B (lead only)   215       18  0.617 1.854 0.671  0.822
+15:           A base on lead sample   215       18 -1.106 0.331 0.743  1.255
+16:           B base on lead sample   215       18 -1.441 0.237 0.870  1.141
+       AIC    BIC alpha
+     <num>  <num> <num>
+ 1: 1169.9 1201.5 0.284
+ 2: 1168.5 1221.2 0.233
+ 3: 1170.3 1205.4 0.281
+ 4: 1172.6 1218.3 0.279
+ 5: 1170.5 1226.7 0.232
+ 6: 1172.3 1239.1 0.227
+ 7: 1031.7 1065.6 0.283
+ 8: 1025.2 1059.0 0.267
+ 9: 1022.9 1056.7 0.254
+10: 1034.0 1084.8 0.245
+11: 1032.1 1082.8 0.251
+12: 1029.8 1080.5 0.245
+13:  953.3  987.0 0.180
+14:  957.9 1011.8 0.158
+15:  950.4  984.1 0.172
+16:  955.5 1009.4 0.158
+
+Done. Results in research/ercot/Confounding Variables Stage/monthly_model/results/model1_capex 

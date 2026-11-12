@@ -1,0 +1,741 @@
+<title>ERCOT Queue Response Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f3f5f7; --surface:#fdfdfe; --surface-2:#eef1f4;
+  --ink:#161a20; --ink-2:#4b525f; --ink-3:#79828f;
+  --rule:#dde2e8; --rule-strong:#c3ccd6;
+  --accent:#2b4a7d; --accent-soft:#e6ecf5;
+  --keep:#1c7358; --keep-bg:#e2f0eb;
+  --watch:#95681a; --watch-bg:#f6eedd;
+  --drop:#a1433a; --drop-bg:#f7e6e4;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  --grid:#e4e8ed; --mark:#2b4a7d;
+  --shadow:0 1px 2px rgba(20,26,35,.06), 0 8px 24px -16px rgba(20,26,35,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#11141a; --surface:#181c23; --surface-2:#1f242c;
+    --ink:#e9edf2; --ink-2:#a9b3c1; --ink-3:#78828f;
+    --rule:#282e38; --rule-strong:#39424e;
+    --accent:#84aae4; --accent-soft:#1d2836;
+    --keep:#5cc4a2; --keep-bg:#15291f;
+    --watch:#d4a548; --watch-bg:#2a2214;
+    --drop:#e08d84; --drop-bg:#2c1a19;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    --grid:#242a33; --mark:#84aae4;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#11141a; --surface:#181c23; --surface-2:#1f242c;
+  --ink:#e9edf2; --ink-2:#a9b3c1; --ink-3:#78828f;
+  --rule:#282e38; --rule-strong:#39424e;
+  --accent:#84aae4; --accent-soft:#1d2836;
+  --keep:#5cc4a2; --keep-bg:#15291f;
+  --watch:#d4a548; --watch-bg:#2a2214;
+  --drop:#e08d84; --drop-bg:#2c1a19;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+  --grid:#242a33; --mark:#84aae4;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Source Serif 4","Iowan Old Style",Georgia,serif;
+  font-size:16.5px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px; margin:0 auto; padding-inline:20px; padding-block:0 72px}
+.col{max-width:70ch}
+
+/* ---------- masthead ---------- */
+header.top{border-bottom:1px solid var(--rule-strong); padding-block:44px 26px; margin-bottom:38px}
+.kicker{
+  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 14px;
+}
+h1{
+  font-family:"IBM Plex Sans",system-ui,sans-serif; font-weight:600; letter-spacing:-.022em;
+  font-size:clamp(30px,5.2vw,44px); line-height:1.1; margin:0 0 14px; text-wrap:balance;
+}
+.standfirst{font-size:18.5px; color:var(--ink-2); margin:0; max-width:64ch; text-wrap:pretty}
+.meta{
+  display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:22px;
+  font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-3);
+}
+.meta b{color:var(--ink-2); font-weight:500}
+
+/* ---------- sections ---------- */
+section{margin-block:52px; scroll-margin-top:20px}
+.sechead{display:flex; align-items:baseline; gap:14px; border-top:1px solid var(--rule); padding-top:16px; margin-bottom:8px}
+.sechead .num{
+  font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; color:var(--accent);
+  letter-spacing:.06em; white-space:nowrap; padding-top:4px;
+}
+h2{
+  font-family:"IBM Plex Sans",system-ui,sans-serif; font-weight:600; letter-spacing:-.015em;
+  font-size:clamp(21px,3vw,26px); line-height:1.2; margin:0; text-wrap:balance;
+}
+h3{
+  font-family:"IBM Plex Sans",system-ui,sans-serif; font-weight:600; font-size:15.5px;
+  letter-spacing:-.005em; margin:32px 0 6px; color:var(--ink);
+}
+h4{
+  font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:11.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:26px 0 8px;
+}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+strong{font-weight:600}
+em{font-style:italic}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.86em}
+.num-t{font-variant-numeric:tabular-nums}
+
+ul{margin:0 0 16px; padding-left:0; list-style:none}
+ul li{position:relative; padding-left:20px; margin-bottom:9px}
+ul li::before{
+  content:""; position:absolute; left:4px; top:.72em; width:5px; height:5px;
+  background:var(--rule-strong); border-radius:1px;
+}
+ol{margin:0 0 16px; padding-left:22px}
+ol li{margin-bottom:9px}
+
+/* ---------- verdict / callout ---------- */
+.verdict{
+  border-left:3px solid var(--accent); background:var(--accent-soft);
+  padding:16px 20px; margin:22px 0; border-radius:0 4px 4px 0;
+}
+.verdict p:last-child{margin-bottom:0}
+.verdict .lab{
+  font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:6px; font-weight:500;
+}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto; margin:20px 0 8px; border:1px solid var(--rule); border-radius:5px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; min-width:600px;
+  font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:13px; font-variant-numeric:tabular-nums}
+caption{
+  caption-side:top; text-align:left; padding:12px 14px 10px; font-family:"IBM Plex Sans",sans-serif;
+  font-size:12.5px; color:var(--ink-2); border-bottom:1px solid var(--rule); background:var(--surface-2);
+}
+caption b{color:var(--ink); font-weight:600}
+th,td{padding:7px 12px; text-align:right; border-bottom:1px solid var(--rule); white-space:nowrap}
+th:first-child,td:first-child{text-align:left; white-space:normal; min-width:170px}
+thead th{
+  font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:500; border-bottom:1px solid var(--rule-strong); vertical-align:bottom;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface-2)}
+td.sig{color:var(--keep); font-weight:600}
+td.dead{color:var(--ink-3)}
+.tnote{font-size:12.5px; color:var(--ink-3); margin:8px 0 0; font-family:"IBM Plex Sans",sans-serif; max-width:70ch}
+
+/* ---------- figures ---------- */
+figure{margin:26px 0; background:var(--surface); border:1px solid var(--rule); border-radius:5px; padding:18px 18px 14px}
+figure h5{
+  font-family:"IBM Plex Sans",sans-serif; font-size:14.5px; font-weight:600; margin:0 0 3px; color:var(--ink);
+}
+figure .sub{font-family:"IBM Plex Sans",sans-serif; font-size:12.5px; color:var(--ink-2); margin:0 0 14px; max-width:72ch}
+figcaption{font-family:"IBM Plex Sans",sans-serif; font-size:12.5px; color:var(--ink-3); margin-top:12px; max-width:74ch; line-height:1.5}
+.chart{width:100%; overflow:visible}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; margin:2px 0 12px;
+  font-family:"IBM Plex Sans",sans-serif; font-size:12px; color:var(--ink-2)}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.swatch{width:11px; height:11px; border-radius:2px; display:inline-block}
+svg text{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums}
+
+.tip{
+  position:fixed; pointer-events:none; opacity:0; transition:opacity .1s;
+  background:var(--ink); color:var(--bg); border-radius:4px; padding:7px 10px;
+  font-family:"IBM Plex Mono",monospace; font-size:11px; line-height:1.5; z-index:50;
+  box-shadow:var(--shadow); white-space:pre;
+}
+
+/* ---------- classification cards ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:22px 0}
+.card{border:1px solid var(--rule); border-radius:5px; padding:15px 16px; background:var(--surface)}
+.card .tag{
+  font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  font-weight:500; padding:3px 8px; border-radius:3px; display:inline-block; margin-bottom:10px;
+}
+.card.a .tag{background:var(--keep-bg); color:var(--keep)}
+.card.b .tag{background:var(--watch-bg); color:var(--watch)}
+.card.c .tag{background:var(--drop-bg); color:var(--drop)}
+.card h6{font-family:"IBM Plex Sans",sans-serif; font-size:14px; font-weight:600; margin:0 0 8px}
+.card ul{margin:0; font-size:14px; font-family:"IBM Plex Sans",sans-serif; line-height:1.5}
+.card ul li{margin-bottom:7px; padding-left:16px}
+.card ul li::before{left:2px; top:.62em; width:4px; height:4px}
+
+.decision{
+  border:1px solid var(--drop); background:var(--drop-bg); border-radius:5px; padding:20px 22px; margin:24px 0;
+}
+.decision .lab{
+  font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--drop); font-weight:600; display:block; margin-bottom:8px;
+}
+.decision h3{margin:0 0 10px; font-size:19px}
+.decision p:last-child{margin-bottom:0}
+
+hr.rule{border:none; border-top:1px solid var(--rule); margin:44px 0}
+footer{border-top:1px solid var(--rule-strong); margin-top:56px; padding-top:18px;
+  font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-3)}
+@media (max-width:640px){
+  body{font-size:16px}
+  .cards{grid-template-columns:1fr}
+  figure{padding:14px 12px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <p class="kicker">Stage 2.5 &middot; exploratory extension &middot; ERCOT dashboard project</p>
+  <h1>Do ERCOT market conditions move the interconnection queue?</h1>
+  <p class="standfirst">An audit of the merged Stage&nbsp;1 &times; LBNL dataset across four technologies, queue volume and queue mix, two frequencies, and a uniform robustness ladder. The short answer is no &mdash; and the most promising new candidate fails in exactly the same way the original gas/headroom result did.</p>
+  <div class="meta">
+    <span><b>Sample</b> 2019-01 &rarr; 2025-12</span>
+    <span><b>Monthly</b> n=84 (81 usable)</span>
+    <span><b>Quarterly</b> n=28 (27 usable)</span>
+    <span><b>Controlled tests</b> 72</span>
+    <span><b>Surviving BH at 10%</b> 0</span>
+  </div>
+</header>
+
+<!-- ============ EXEC SUMMARY ============ -->
+<section id="summary">
+  <div class="sechead"><span class="num">01</span><h2>Executive summary</h2></div>
+  <div class="col">
+    <p>The preliminary work found that lower firm headroom preceded more gas queue capacity, then watched that relationship vanish once a time trend was added. This extension asked whether something stronger lives elsewhere in the merged data: in the other three technologies, in the <em>mix</em> of what developers propose rather than the volume, in threshold behaviour, and at the other frequency.</p>
+    <p>Every candidate was pushed through the same five-rung ladder &mdash; bivariate, plus linear trend, plus trend and seasonality, plus a <em>quadratic</em> trend, and excluding calendar 2021 &mdash; with Newey&ndash;West standard errors and a Benjamini&ndash;Hochberg correction across the full test grid. Five results matter:</p>
+    <ul>
+      <li><strong>Nothing survives.</strong> Across 72 fully-controlled tests (40 on queue volume, 32 on queue mix), five clear <span class="mono">p&lt;0.05</span> on volume and six on mix; after BH correction, zero volume results and four mix results remain, and all four of those die under a quadratic trend or when 2021 is dropped.</li>
+      <li><strong>The headroom variable is a seasonal peak-load index, not a tightness measure.</strong> <span class="mono">firm_headroom_gw</span> correlates <span class="mono">&minus;0.995</span> with monthly peak load; 67% of its variance is calendar month, and its seasonal swing (sd 9.5&nbsp;GW) is nearly three times its structural drift (sd 3.5&nbsp;GW). Split into those two components, neither predicts gas queue entries. The original finding was the summer peak, not scarcity.</li>
+      <li><strong>Mix is more responsive than volume &mdash; but not reliably so.</strong> Lagged log day-ahead price shows the largest and most reproducible association in the whole dataset: <span class="mono">+0.106</span> on battery share monthly (<span class="mono">p&lt;0.001</span>) and <span class="mono">+0.083</span> quarterly, with the mirror-image negative on solar, while total queue MW shows nothing at all. It reproduces at both frequencies, in logit shares, in first differences and with a lagged dependent variable.</li>
+      <li><strong>And it is a shared hump, not a response.</strong> Battery share rose from 5% to 54% and fell back to 29%; log price peaked in 2021. A linear trend cannot absorb a hump, so the price term collects the curvature. Add <span class="mono">t&sup2;</span> and the quarterly coefficient goes from <span class="mono">0.083 (p=0.008)</span> to <span class="mono">0.006 (p=0.73)</span> while model fit jumps from adj.&nbsp;R&sup2;&nbsp;0.21 to 0.82. A six-month price <em>lead</em> is as significant as the three-month lag &mdash; developers cannot respond to prices that have not happened yet.</li>
+      <li><strong>Quarterly aggregation raises correlations without adding evidence.</strong> The same relationships die at the same rung at both frequencies, while the quarterly sample loses two-thirds of its degrees of freedom and becomes far more single-observation sensitive.</li>
+    </ul>
+    <div class="verdict">
+      <span class="lab">Bottom line</span>
+      <p>No merged-data relationship is strong or stable enough to enter the dashboard or the Monte Carlo engine. Stage&nbsp;1 market conditions and queue activity should remain separate model components. <strong>Recommendation: close Stage&nbsp;2.5 and move to Stage&nbsp;3.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATA & METHOD ============ -->
+<section id="method">
+  <div class="sechead"><span class="num">02</span><h2>Data and method</h2></div>
+  <div class="col">
+    <h4>Sample and integrity</h4>
+    <p>84 monthly and 28 quarterly observations, January 2019 through December 2025, with no gaps and no partial quarters. The quarterly file reproduces exactly from the monthly file (largest reconciliation difference 4&times;10<sup>&minus;13</sup> MW), and <span class="mono">new_major_queue_mw</span> is exactly the sum of the four technology columns at both frequencies. The only missing values are lag-induced. Usable samples after lagging are <strong>81 monthly</strong> (3-month lag) and <strong>27 quarterly</strong> (1-quarter lag).</p>
+
+    <h4>Transformations</h4>
+    <ul>
+      <li><span class="mono">log1p</span> on queue MW, as before &mdash; 18 of 84 months have zero gas entries, 22 zero wind, 7 zero battery. At quarterly frequency only one zero remains (battery, 2019-Q3), which is itself an argument that the monthly zeros are filing-timing artefacts rather than economic zeros.</li>
+      <li><strong>Shares</strong> are technology MW over <span class="mono">new_major_queue_mw</span>; the denominator is never zero at either frequency. A logit transform of the share is used as a robustness check and changes nothing.</li>
+      <li><strong>Log price.</strong> February 2021 has a monthly average DAM price of $1,485/MWh against a $30 median. In levels, that single observation dominates every price regression, so log price is the primary specification; level price, a 95th-percentile winsorised log price, and dropping the observation entirely are all reported.</li>
+    </ul>
+
+    <h4>Specifications</h4>
+    <p>Lags of 3, 6 and 12 months and 1, 2 and 4 quarters were computed from scratch rather than taken from the pre-built columns. Focal lags follow the earlier work: 3 months, 1 quarter. Monthly seasonality is carried by annual and semi-annual harmonics (4 df, which preserves degrees of freedom in a short sample); quarterly seasonality by quarter dummies. Full month dummies are a robustness check. Standard errors are Newey&ndash;West (bandwidth 4 monthly, 2 quarterly); both HAC and OLS p-values are reported because HAC is occasionally the <em>smaller</em> of the two here, and the more conservative figure is the one quoted in the text.</p>
+
+    <h4>Limitations worth stating plainly</h4>
+    <ul>
+      <li>No script in the repository builds the <span class="mono">new_*_mw</span> columns from the LBNL workbook, so the queue-entry dating convention could not be re-derived. Everything here assumes MW are keyed to queue-<em>entry</em> date. If they are keyed to a request or agreement date instead, every lag in this report is misaligned.</li>
+      <li>Seven years is one to two development cycles. The effective number of independent episodes is far smaller than n &mdash; which is why the 2021-exclusion test is decisive rather than merely illustrative.</li>
+      <li>Shares are compositional and sum to one, so "battery share up" and "solar share down" are one finding, not two.</li>
+      <li>The 2025 queue vintage may still be revised; results are reported with and without 2025.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Q1 ============ -->
+<section id="q1">
+  <div class="sechead"><span class="num">Q1</span><h2>Technology-specific response</h2></div>
+  <div class="col">
+    <p>The question was whether any Stage&nbsp;1 variable has a robust relationship with subsequent queue entries for solar, battery, wind or gas, after basic time and seasonal controls. The answer is that several relationships look promising at the bivariate stage and none of them are left standing at the end of the ladder.</p>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption><b>The robustness ladder, queue volume.</b> Coefficient and Newey&ndash;West p-value at each level of control. Dependent variable is <span class="mono">log(1&nbsp;+&nbsp;queue&nbsp;MW)</span>. Focal lag: 3 months (M) / 1 quarter (Q).</caption>
+      <thead>
+        <tr><th>Relationship</th><th>raw r</th><th>bivariate</th><th>+ trend</th><th>+ trend &amp; season</th><th>+ quadratic trend</th><th>excl. 2021</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Q &nbsp;gas MW ~ headroom</td><td>&minus;0.325</td><td class="sig">&minus;0.054 <span class="mono">.036</span></td><td class="dead">&minus;0.001 <span class="mono">.96</span></td><td class="dead">+0.034 <span class="mono">.66</span></td><td class="dead">+0.047 <span class="mono">.51</span></td><td class="dead">+0.038 <span class="mono">.65</span></td></tr>
+        <tr><td>M &nbsp;gas MW ~ headroom</td><td>&minus;0.213</td><td class="sig">&minus;0.058 <span class="mono">.034</span></td><td class="dead">&minus;0.006 <span class="mono">.82</span></td><td class="dead">&minus;0.021 <span class="mono">.58</span></td><td class="dead">&minus;0.016 <span class="mono">.67</span></td><td class="dead">&minus;0.001 <span class="mono">.98</span></td></tr>
+        <tr><td>Q &nbsp;gas MW ~ log price</td><td>&minus;0.293</td><td class="sig">&minus;0.571 <span class="mono">.027</span></td><td class="sig">&minus;0.571 <span class="mono">.009</span></td><td class="sig">&minus;0.554 <span class="mono">.015</span></td><td class="dead">&minus;0.422 <span class="mono">.052</span></td><td class="dead">&minus;0.831 <span class="mono">.11</span></td></tr>
+        <tr><td>Q &nbsp;gas MW ~ Henry Hub</td><td>&minus;0.079</td><td class="dead">&minus;0.068 <span class="mono">.54</span></td><td class="dead">&minus;0.114 <span class="mono">.18</span></td><td class="dead">&minus;0.110 <span class="mono">.14</span></td><td class="dead">&minus;0.022 <span class="mono">.81</span></td><td class="dead">&minus;0.095 <span class="mono">.19</span></td></tr>
+        <tr><td>M &nbsp;solar MW ~ log price</td><td>&minus;0.238</td><td class="sig">&minus;0.274 <span class="mono">.038</span></td><td class="sig">&minus;0.264 <span class="mono">.041</span></td><td class="sig">&minus;0.264 <span class="mono">.039</span></td><td class="sig">&minus;0.263 <span class="mono">.036</span></td><td class="dead">&minus;0.314 <span class="mono">.21</span></td></tr>
+        <tr><td>M &nbsp;battery MW ~ log price</td><td>+0.180</td><td class="dead">+0.579 <span class="mono">.084</span></td><td class="sig">+0.490 <span class="mono">.028</span></td><td class="dead">+0.392 <span class="mono">.081</span></td><td class="dead">&minus;0.177 <span class="mono">.43</span></td><td class="dead">+0.525 <span class="mono">.30</span></td></tr>
+        <tr><td>M &nbsp;wind MW ~ log price</td><td>&minus;0.185</td><td class="sig">&minus;0.807 <span class="mono">.023</span></td><td class="sig">&minus;0.889 <span class="mono">.007</span></td><td class="sig">&minus;0.851 <span class="mono">.014</span></td><td class="dead">&minus;0.491 <span class="mono">.18</span></td><td class="dead">&minus;0.917 <span class="mono">.21</span></td></tr>
+        <tr><td>Q &nbsp;wind MW ~ headroom (lag&nbsp;2)</td><td>&minus;0.404</td><td class="sig">&minus;0.062 <span class="mono">.0003</span></td><td class="dead">&minus;0.020 <span class="mono">.15</span></td><td class="sig">&minus;0.088 <span class="mono">.041</span></td><td class="dead">&minus;0.081 <span class="mono">.082</span></td><td class="dead">&minus;0.088 <span class="mono">.087</span></td></tr>
+        <tr><td>Q &nbsp;total MW ~ headroom</td><td>&minus;0.432</td><td class="sig">&minus;0.022 <span class="mono">.007</span></td><td class="dead">&minus;0.000 <span class="mono">.98</span></td><td class="dead">&minus;0.005 <span class="mono">.73</span></td><td class="dead">&minus;0.005 <span class="mono">.69</span></td><td class="dead">&minus;0.003 <span class="mono">.84</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">Green marks <span class="mono">p&lt;0.05</span> on Newey&ndash;West standard errors. No row is green in both of the last two columns. Multiplicity: 40 fully-controlled tests in this grid, 5 nominally significant, 0 surviving Benjamini&ndash;Hochberg at 10% (smallest adjusted p = 0.21).</p>
+
+  <div class="col">
+    <h3>Does any technology behave differently from gas?</h3>
+    <p>Directionally, yes &mdash; and it is worth noting because it is the opposite of the working hypothesis. Where lagged price enters at all, it enters <em>negative</em> for gas, solar and wind volume and <em>positive</em> for battery. Higher past prices are associated with fewer gas, solar and wind MW proposed, not more. That sign pattern is stable enough across specifications to be real as a description of the sample, but it does not survive either the curvature test or the 2021 exclusion, and the point estimates move by 60&ndash;100% between specifications. Solar volume is the single most persistent case: <span class="mono">&minus;0.26</span> on lagged log price, essentially unchanged from bivariate through quadratic trend, and still it fails BH correction (adjusted p = 0.31) and the 2021 exclusion (p = 0.21).</p>
+
+    <h3>Why the headroom result was always going to die</h3>
+    <p>Firm headroom, as constructed, is firm capacity minus <em>monthly peak load</em>. Firm capacity moves slowly; monthly peak load swings 24&nbsp;GW between February and August. The consequence is that the variable is very nearly the negative of seasonal peak load.</p>
+  </div>
+
+  <figure>
+    <h5>Firm headroom is a seasonality variable wearing a scarcity label</h5>
+    <p class="sub">Mean firm headroom by calendar month, 2019&ndash;2025. Correlation with monthly peak load is &minus;0.995; 67% of the variable's variance is explained by month-of-year dummies alone, against 15% by a time trend.</p>
+    <svg id="chart-headroom" class="chart" viewBox="0 0 720 250" role="img" aria-label="Bar chart of mean firm headroom by calendar month, lowest in July and August at 7.2 and 5.5 gigawatts, highest in March and November at 29.3 and 29.1 gigawatts"></svg>
+    <figcaption>Splitting headroom into a 12-month moving average (the structural part, sd 3.5&nbsp;GW) and the deviation from it (the seasonal part, sd 9.5&nbsp;GW) and entering both with a trend: neither predicts gas queue entries (structural p = 0.70, seasonal p = 0.78). There is no scarcity signal hiding underneath the seasonality.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ Q2 ============ -->
+<section id="q2">
+  <div class="sechead"><span class="num">Q2</span><h2>Technology mix</h2></div>
+  <div class="col">
+    <p>This was the most productive part of the investigation, and it produced the report's one genuinely interesting finding &mdash; along with its clearest cautionary tale.</p>
+    <p>The premise holds: <strong>market conditions are far more associated with the composition of new queue capacity than with its volume.</strong> Lagged headroom explains nothing about total queue MW once a trend is present (<span class="mono">&minus;0.0001, p=0.98</span>), and lagged price explains nothing about total volume in a high-price regime (<span class="mono">p=0.77</span>). But the same lagged price variable moves the mix by economically large amounts.</p>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption><b>The robustness ladder, queue mix.</b> Dependent variable is the technology's share of <span class="mono">new_major_queue_mw</span>; coefficients are share points per unit of the regressor.</caption>
+      <thead>
+        <tr><th>Relationship</th><th>raw r</th><th>bivariate</th><th>+ trend</th><th>+ trend &amp; season</th><th>+ quadratic trend</th><th>excl. 2021</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>M &nbsp;battery share ~ log price</td><td>+0.329</td><td class="sig">+0.105 <span class="mono">.0003</span></td><td class="sig">+0.098 <span class="mono">&lt;.0001</span></td><td class="sig">+0.106 <span class="mono">&lt;.0001</span></td><td class="dead">+0.042 <span class="mono">.21</span></td><td class="dead">+0.098 <span class="mono">.070</span></td></tr>
+        <tr><td>Q &nbsp;battery share ~ log price</td><td>+0.314</td><td class="sig">+0.080 <span class="mono">.007</span></td><td class="sig">+0.080 <span class="mono">.0001</span></td><td class="sig">+0.083 <span class="mono">.008</span></td><td class="dead">+0.006 <span class="mono">.73</span></td><td class="dead">+0.120 <span class="mono">.15</span></td></tr>
+        <tr><td>M &nbsp;battery share ~ Henry Hub</td><td>+0.263</td><td class="sig">+0.034 <span class="mono">.016</span></td><td class="sig">+0.031 <span class="mono">.007</span></td><td class="sig">+0.030 <span class="mono">.011</span></td><td class="dead">&minus;0.007 <span class="mono">.48</span></td><td class="dead">+0.023 <span class="mono">.063</span></td></tr>
+        <tr><td>M &nbsp;solar share ~ log price</td><td>&minus;0.180</td><td class="dead">&minus;0.059 <span class="mono">.095</span></td><td class="dead">&minus;0.045 <span class="mono">.081</span></td><td class="sig">&minus;0.060 <span class="mono">.005</span></td><td class="dead">&minus;0.040 <span class="mono">.12</span></td><td class="dead">&minus;0.044 <span class="mono">.29</span></td></tr>
+        <tr><td>Q &nbsp;solar share ~ log price</td><td>&minus;0.076</td><td class="dead">&minus;0.021 <span class="mono">.56</span></td><td class="dead">&minus;0.021 <span class="mono">.12</span></td><td class="sig">&minus;0.030 <span class="mono">.022</span></td><td class="dead">+0.003 <span class="mono">.83</span></td><td class="dead">&minus;0.040 <span class="mono">.33</span></td></tr>
+        <tr><td>Q &nbsp;gas share ~ log price</td><td>&minus;0.215</td><td class="sig">&minus;0.032 <span class="mono">.005</span></td><td class="sig">&minus;0.032 <span class="mono">.012</span></td><td class="dead">&minus;0.034 <span class="mono">.10</span></td><td class="dead">&minus;0.008 <span class="mono">.57</span></td><td class="dead">&minus;0.072 <span class="mono">.18</span></td></tr>
+        <tr><td>Q &nbsp;gas share ~ headroom</td><td>&minus;0.372</td><td class="dead">&minus;0.005 <span class="mono">.13</span></td><td class="dead">&minus;0.002 <span class="mono">.40</span></td><td class="dead">+0.002 <span class="mono">.77</span></td><td class="dead">+0.003 <span class="mono">.38</span></td><td class="dead">+0.003 <span class="mono">.61</span></td></tr>
+        <tr><td>M &nbsp;wind share ~ log price</td><td>&minus;0.165</td><td class="sig">&minus;0.027 <span class="mono">.027</span></td><td class="sig">&minus;0.028 <span class="mono">.014</span></td><td class="dead">&minus;0.021 <span class="mono">.079</span></td><td class="dead">&minus;0.004 <span class="mono">.74</span></td><td class="dead">&minus;0.024 <span class="mono">.33</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">32 fully-controlled tests in this grid; 6 nominally significant; 4 survive BH at 10% (battery share on price, monthly and quarterly; battery share on Henry Hub; solar share on price) &mdash; and all four die in one or both of the final two columns.</p>
+
+  <div class="col">
+    <h3>What the surviving-until-the-end result says</h3>
+    <p>Taken at the "+ trend &amp; season" rung, a 10% higher day-ahead price three months earlier is associated with roughly <strong>+1.0 share point of battery and &minus;0.6 share points of solar</strong> in that month's queue entries, with total MW unchanged. That is a real effect size for a mix variable, it holds at both frequencies, and it holds in logit shares, in first differences, with a lagged dependent variable, with full month dummies, with year fixed effects, with winsorised price, with price in levels, dropping February 2021, and dropping the five largest residuals.</p>
+
+    <h3>Three tests it fails</h3>
+    <ol>
+      <li><strong>Curvature.</strong> Battery share is hump-shaped over the period &mdash; 5% in 2019, 54% in 2023, 29% in 2025 &mdash; and log price is hump-shaped too, peaking in 2021. A linear trend cannot absorb a hump, so the price regressor absorbs it instead. Adding <span class="mono">t&sup2;</span> takes the quarterly coefficient from 0.083 to 0.006 while the model's adj.&nbsp;R&sup2; rises from 0.21 to 0.82; the residual correlation between detrended price and detrended battery share actually turns <em>negative</em> (&minus;0.22) once quadratic trends are removed from both.</li>
+      <li><strong>Leads work as well as lags.</strong> If developers were responding to prices, the association should be concentrated at positive lags. It is not: a six-month price <em>lead</em> gives <span class="mono">+0.084 (p=0.004)</span> against the three-month lag's <span class="mono">+0.106</span>, and the profile between them oscillates in sign rather than decaying.</li>
+      <li><strong>The 2021 episode carries it.</strong> In first differences &mdash; the specification that is immune to common trends &mdash; the effect is <span class="mono">+0.082 (p=0.0002)</span> on the full sample and <span class="mono">+0.033 (p=0.55)</span> once calendar 2021 is removed. The evidence is one storm and its aftermath, not a repeatable relationship. A post-Uri dummy does not fully substitute for the price variable, which is why the finding is worth writing down &mdash; but n = 1 episode is n = 1 episode.</li>
+    </ol>
+  </div>
+
+  <figure>
+    <h5>The mix turned over twice. Prices did not.</h5>
+    <p class="sub">Quarterly shares of new major queue capacity (top) against the quarterly average day-ahead price on a log scale (bottom). Solar gives way to storage through 2020&ndash;2023, then gas takes share through 2024&ndash;2025 &mdash; a two-stage technology story that runs largely independent of the price series below it.</p>
+    <div class="legend" id="legend-mix"></div>
+    <svg id="chart-mix" class="chart" viewBox="0 0 720 340" role="img" aria-label="Stacked area chart of quarterly queue shares by technology above a line chart of quarterly average day-ahead price on a log scale"></svg>
+    <figcaption>The two panels share an x-axis and are drawn on separate scales deliberately: overlaying a price axis on a share axis is the visual version of the regression mistake this section is about. The 2021-Q1 price spike ($509/MWh quarterly average) is real, not a plotting artefact.</figcaption>
+  </figure>
+
+  <figure>
+    <h5>A response profile that runs backwards in time</h5>
+    <p class="sub">Coefficient on battery share from regressing it on log day-ahead price at each lead and lag, with trend and seasonality controls and &plusmn;2 Newey&ndash;West standard errors. Negative values on the x-axis are price <em>leads</em>: future prices explaining today's queue mix.</p>
+    <svg id="chart-leadlag" class="chart" viewBox="0 0 720 270" role="img" aria-label="Coefficient profile across price leads and lags, showing a significant positive coefficient at both a six-month lead and a three-month lag"></svg>
+    <figcaption>A behavioural response should build and decay across positive lags. This is flat and noisy with two isolated peaks on opposite sides of zero &mdash; the signature of two series that share a slow shape, not of developers reacting to price signals.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ Q3 ============ -->
+<section id="q3">
+  <div class="sechead"><span class="num">Q3</span><h2>Nonlinearity and thresholds</h2></div>
+  <div class="col">
+    <p>Scarcity periods might plausibly do something ordinary conditions do not. Two things are true here, and they point in opposite directions.</p>
+    <p><strong>The regime contrast is real and is the cleanest expression of the mix result.</strong> Sorting quarters by the previous quarter's price into terciles, the high-price tercile (mean $118/MWh, driven by 2021-Q1, 2019-Q3, 2022-Q3 and 2023-Q3) has a battery share of 0.46 against 0.27 in the low tercile and a gas share of 0.055 against 0.118 &mdash; while total queue capacity is essentially flat at 13.0 against 11.7&nbsp;GW. Formally, a high-price-quarter indicator gives <span class="mono">+16.4 share points</span> of battery (p = 0.007) and <span class="mono">&minus;8.3</span> of solar (p = 0.008) with trend and seasonal controls, and nothing at all on total volume (p = 0.77).</p>
+    <p><strong>But there is no threshold behaviour to model.</strong> Adding a knee at the 75th percentile of lagged price contributes nothing (knee term p = 0.98, adj. R&sup2; falls); a quadratic in price contributes nothing (p = 0.71). The "threshold effect" is the linear association re-expressed as a dummy, and it inherits every one of that association's problems &mdash; the high-price quarters are concentrated in 2021&ndash;2023, exactly the years in which battery share peaked for reasons of storage cost and tax credit policy.</p>
+    <p>The headroom terciles tell the same story in reverse. Tight quarters average 3.7&nbsp;GW of gas entries against 1.0&nbsp;GW in loose quarters &mdash; a 3.7&times; contrast that looks compelling until you notice that tight quarters are summer quarters and that headroom has fallen steadily since 2022, so the bucket contrast is picking up both seasonality and trend. Neither survives being controlled for.</p>
+    <div class="verdict">
+      <span class="lab">Q3 verdict</span>
+      <p>Regime indicators reproduce the linear result more legibly, but they do not find anything the linear specification missed, and no genuine nonlinearity or threshold is present in the data. Nothing here justifies a piecewise or spline term in a downstream model.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q4 ============ -->
+<section id="q4">
+  <div class="sechead"><span class="num">Q4</span><h2>Monthly versus quarterly</h2></div>
+  <div class="col">
+    <p>Quarterly aggregation raises raw correlations substantially &mdash; gas volume against lagged headroom goes from &minus;0.21 monthly to &minus;0.33 quarterly, total volume from &minus;0.13 to &minus;0.43. That is what smoothing does to a lumpy series, and it is easy to read as a gain in signal. It is not: <strong>every relationship in this report dies at the same rung of the ladder at both frequencies.</strong> The aggregation raised the correlations and left the evidence where it was.</p>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption><b>Frequency comparison</b> on the four models that carry the report's conclusions.</caption>
+      <thead><tr><th>Model</th><th>n</th><th>adj. R&sup2;</th><th>Breusch&ndash;Godfrey p</th><th>Shapiro p</th><th>max Cook's D (&divide; 4/n)</th><th>LOO coefficient range</th></tr></thead>
+      <tbody>
+        <tr><td>M &nbsp;gas MW ~ headroom</td><td>81</td><td>0.229</td><td>0.67</td><td class="dead">0.0006</td><td>2.4&times;</td><td>&mdash;</td></tr>
+        <tr><td>Q &nbsp;gas MW ~ headroom</td><td>27</td><td>0.345</td><td>0.36</td><td class="dead">0.013</td><td>2.0&times;</td><td>&mdash;</td></tr>
+        <tr><td>M &nbsp;gas MW ~ log price</td><td>81</td><td>0.235</td><td>0.66</td><td class="dead">0.0002</td><td>2.2&times;</td><td>&minus;0.57 to &minus;0.32</td></tr>
+        <tr><td>Q &nbsp;gas MW ~ log price</td><td>27</td><td>0.431</td><td>0.17</td><td class="dead">0.006</td><td>1.7&times;</td><td>&minus;0.89 to &minus;0.44</td></tr>
+        <tr><td>M &nbsp;battery share ~ log price</td><td>81</td><td>0.209</td><td class="dead">0.00002</td><td>0.046</td><td>1.8&times;</td><td>+0.096 to +0.115</td></tr>
+        <tr><td>Q &nbsp;battery share ~ log price</td><td>27</td><td>0.208</td><td class="dead">0.008</td><td>0.035</td><td>1.6&times;</td><td>+0.071 to +0.116</td></tr>
+        <tr><td>M &nbsp;solar share ~ log price</td><td>81</td><td>0.590</td><td>0.93</td><td>0.91</td><td>2.0&times;</td><td>&mdash;</td></tr>
+        <tr><td>Q &nbsp;solar share ~ log price</td><td>27</td><td>0.736</td><td>0.14</td><td>0.60</td><td>1.3&times;</td><td>&mdash;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">LOO range is the span of the focal coefficient across all leave-one-out refits. Higher quarterly adj. R&sup2; is expected from smoothing and is not evidence of a better model.</p>
+
+  <div class="col">
+    <h4>What the diagnostics actually say</h4>
+    <ul>
+      <li><strong>Aggregation does not fix lumpiness.</strong> Log-gas residuals fail normality at both frequencies (Shapiro p = 0.0006 monthly, 0.013 quarterly), because quarterly gas entries are still dominated by individual large filings &mdash; 2025-Q4 alone is 11.1&nbsp;GW against a 1.9&nbsp;GW quarterly mean.</li>
+      <li><strong>Outlier sensitivity is worse, not better, at quarterly frequency.</strong> One quarter moves the gas/price coefficient across a &minus;0.89 to &minus;0.44 range, an 80% swing; the monthly equivalent spans 44%. With 27 observations and five or six regressors, a single filing quarter is a meaningful fraction of the sample.</li>
+      <li><strong>Autocorrelation is a specification signal, not a frequency one.</strong> The share models show strong residual autocorrelation at both frequencies (BG p = 0.00002 and 0.008), consistent with a persistent dependent variable that a linear trend does not capture &mdash; the same curvature problem, showing up in the residuals.</li>
+      <li><strong>Out-of-sample gains are negligible either way.</strong> Expanding-window one-step-ahead forecasts improve RMSE by 5.8% monthly and 5.5% quarterly for battery share, and by &minus;0.8% monthly for gas volume &mdash; adding the price variable makes the gas forecast worse.</li>
+    </ul>
+    <div class="verdict">
+      <span class="lab">Q4 verdict</span>
+      <p><strong>Monthly is the more defensible analytical frequency</strong> &mdash; three times the degrees of freedom, identifiable seasonality, and materially more stable coefficients &mdash; with quarterly reserved for presentation and aggregate display. The prior work's move to quarterly did not create the appearance of a stronger result by error; it created it by smoothing, which is exactly what one should expect and exactly why it should not be read as confirmation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q5 ============ -->
+<section id="q5">
+  <div class="sechead"><span class="num">Q5</span><h2>Dashboard value</h2></div>
+  <div class="col">
+    <p>The ladder makes the classification straightforward. The chart below shows what happens to the four most promising relationships as controls are added &mdash; and how alike the two "best" findings look when they die.</p>
+  </div>
+
+  <figure>
+    <h5>Every candidate crosses back over the line</h5>
+    <p class="sub">Newey&ndash;West p-value at each rung of the robustness ladder, log scale. The dashed line is p = 0.05. A relationship worth modelling would stay below it all the way across.</p>
+    <svg id="chart-ladder" class="chart" viewBox="0 0 720 350" role="img" aria-label="Four small multiple panels showing p-values rising above the 0.05 threshold as controls are added"></svg>
+    <figcaption>Solar volume on lagged price (bottom right) is the one panel that clears the quadratic-trend rung &mdash; and it fails the 2021 exclusion and the multiplicity correction. The gas/headroom panel (top left) is the original Stage&nbsp;2.5 finding, reproduced here for comparison.</figcaption>
+  </figure>
+
+  <div class="cards">
+    <div class="card a">
+      <span class="tag">A &middot; incorporate</span>
+      <h6>Nothing</h6>
+      <ul>
+        <li>No relationship between a Stage&nbsp;1 market variable and subsequent queue activity qualifies.</li>
+        <li>Two <em>descriptive</em> facts from the LBNL side alone are worth carrying into Stage&nbsp;2: total queue entries roughly doubled over the period (2.9 &rarr; 6.7&nbsp;GW per month), and the mix moved in two distinct stages (solar &rarr; storage through 2023, storage &rarr; gas through 2024&ndash;25). Neither requires a Stage&nbsp;1 input.</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <span class="tag">B &middot; report only</span>
+      <h6>Interesting, not modellable</h6>
+      <ul>
+        <li>Lagged ERCOT price and queue <em>mix</em>: battery share up, solar share down, volume unchanged. Large, reproducible across frequencies and transformations &mdash; and attributable to one 2021 episode plus a shared hump.</li>
+        <li>The high-price-regime contrast (+16 share points battery, &minus;8 solar, zero on volume) as a descriptive statement about 2021&ndash;2023.</li>
+        <li>The 2024&ndash;25 gas-share regime shift (6% &rarr; 32%), which is real and large but which Stage&nbsp;1 variables do not explain: with a 2024+ indicator in the model, price, Henry Hub and headroom carry p = 0.61, 0.73 and 0.54.</li>
+      </ul>
+    </div>
+    <div class="card c">
+      <span class="tag">C &middot; reject</span>
+      <h6>Spurious or too weak</h6>
+      <ul>
+        <li>Firm headroom &rarr; gas queue MW, at both frequencies and all lags. The variable is a seasonal peak-load index.</li>
+        <li>Firm headroom &rarr; anything else, including total volume and gas share.</li>
+        <li>Henry Hub &rarr; gas queue entries, in any specification tested.</li>
+        <li>Lagged wholesale price &rarr; queue <em>volume</em> for any technology.</li>
+        <li>Any threshold or piecewise formulation of the above.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============ A. KEY FINDINGS ============ -->
+<section id="key">
+  <div class="sechead"><span class="num">A</span><h2>Key findings</h2></div>
+  <div class="col">
+    <ol>
+      <li><strong>Queue composition responds to market conditions more than queue volume does.</strong> This is the report's one substantive contribution and it holds as a descriptive fact: across every specification tried, total queue MW is unrelated to lagged prices, headroom or Henry Hub, while shares move by economically meaningful amounts. If Stage&nbsp;2.5 is ever revisited, mix is the right dependent variable.</li>
+      <li><strong>The strongest single association is lagged log day-ahead price with battery share</strong> (+0.106 monthly, +0.083 quarterly, mirrored negatively in solar), reproducible at both frequencies, in logit shares, in first differences, and with a lagged dependent variable. It is the only finding in the dataset that survives multiplicity correction.</li>
+      <li><strong>It is nevertheless not usable</strong>, because it fails a quadratic trend, fails the 2021 exclusion in first differences, and shows a price lead as significant as the lag.</li>
+      <li><strong>The original gas/headroom finding has a specific diagnosis, not just a null result.</strong> Firm headroom as constructed is 67% calendar month and correlates &minus;0.995 with peak load; decomposed into structural and seasonal parts, neither predicts gas entries. This is worth recording so the variable is not re-tested in a future stage.</li>
+      <li><strong>Monthly data is more defensible than quarterly</strong> for this class of question, despite the lumpiness argument. Quarterly aggregation inflates correlations, does not fix non-normal residuals, and makes coefficients markedly more sensitive to a single observation.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ B. WHAT NOT TO CLAIM ============ -->
+<section id="notclaim">
+  <div class="sechead"><span class="num">B</span><h2>What not to claim</h2></div>
+  <div class="col">
+    <h4>Spurious &mdash; shared shape, not relationship</h4>
+    <ul>
+      <li><strong>"Higher ERCOT prices shift developers toward storage."</strong> Battery share and log price are both hump-shaped over 2019&ndash;2025 with different peaks. A linear trend cannot absorb a hump; the price term collects the curvature. With a quadratic trend the coefficient falls by 93% and the residual correlation flips sign.</li>
+      <li><strong>Any bucket or tercile contrast in this dataset.</strong> High-price quarters are concentrated in 2021&ndash;2023, which are also the peak battery-share years for reasons entirely outside the Stage&nbsp;1 variables.</li>
+    </ul>
+
+    <h4>Disappears with time controls</h4>
+    <ul>
+      <li>Firm headroom &rarr; gas queue MW: <span class="mono">&minus;0.054 (p=0.036)</span> becomes <span class="mono">&minus;0.001 (p=0.96)</span> quarterly and <span class="mono">&minus;0.006 (p=0.82)</span> monthly.</li>
+      <li>Firm headroom &rarr; total queue MW: raw correlation &minus;0.43 becomes a coefficient of &minus;0.0001 with p = 0.98.</li>
+      <li>Battery and solar share on price: significant through three rungs, gone at the fourth.</li>
+      <li>Wind volume on lagged price: p = 0.014 with a linear trend, p = 0.18 with a quadratic one.</li>
+    </ul>
+
+    <h4>Too weak to act on even where it persists</h4>
+    <ul>
+      <li>Solar volume on lagged log price survives the quadratic trend at <span class="mono">&minus;0.26 (p=0.036)</span> but fails BH correction (adjusted p = 0.31) and the 2021 exclusion (p = 0.21). One relationship clearing one hurdle out of a grid of 72 tests is what chance produces.</li>
+      <li>Out-of-sample forecast improvements of 5&ndash;6% RMSE on shares, and &minus;0.8% on gas volume, are not a basis for a model component.</li>
+    </ul>
+
+    <h4>Causal language that the design does not support</h4>
+    <ul>
+      <li>Nothing here identifies a causal effect. The design is an observational time series with 84 monthly observations, no exogenous variation in prices, no instrument, and a dependent variable whose timing convention could not be verified from the repository.</li>
+      <li>The significant six-month price <em>lead</em> alone rules out reading the mix association as a developer response. Write "associated with", never "drives", "causes", "responds to" or "leads to".</li>
+      <li>The 2024&ndash;25 gas-share surge has an obvious candidate explanation (large-load and data-centre driven demand growth) that is not in this dataset. Do not attribute it to the price or headroom series just because they are the variables at hand.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ C. DASHBOARD IMPLICATIONS ============ -->
+<section id="implications">
+  <div class="sechead"><span class="num">C</span><h2>Recommended dashboard implications</h2></div>
+  <div class="col">
+    <p><strong>No merged-data relationship should enter any component of the dashboard.</strong> Specifically:</p>
+    <ul>
+      <li><strong>Deterministic dashboard</strong> &mdash; no. Do not surface a headroom-to-queue or price-to-queue indicator, and do not present the mix association as a forecast relationship. If a queue outlook is wanted, drive it from the queue's own trend and seasonality.</li>
+      <li><strong>Project completion / timing model (Stage&nbsp;2)</strong> &mdash; no macro input. Nothing found here informs whether or when a queued project completes; the analysis is about entry, not completion, and even on entry it is null. The two descriptive facts in category A (entry growth, two-stage mix shift) can calibrate the pipeline's starting composition without any Stage&nbsp;1 linkage.</li>
+      <li><strong>Market model (Stage&nbsp;1)</strong> &mdash; unchanged. There is no feedback term to add. Note only that <span class="mono">firm_headroom_gw</span> at monthly frequency is close to a linear transform of peak load, which matters for interpreting any Stage&nbsp;1 model that already uses both.</li>
+      <li><strong>Technology / capture-price model (Stage&nbsp;3)</strong> &mdash; no. Technology mix assumptions should come from exogenous scenario levers (capital cost, tax credit treatment, large-load demand growth), not from a price-driven feedback estimated on 27 quarters.</li>
+      <li><strong>Monte Carlo engine (Stage&nbsp;6)</strong> &mdash; and this is the important one: <strong>do not impose a correlation between ERCOT price draws and queue volume or mix draws.</strong> The data do not support one, and hard-coding it would inject a 2021-specific dependency into every scenario the engine generates, making all downstream distributions look tighter and more coherent than the evidence warrants. Sample the two blocks independently.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ D. DECISION ============ -->
+<section id="decision">
+  <div class="sechead"><span class="num">D</span><h2>Stage 2.5 decision</h2></div>
+  <div class="decision">
+    <span class="lab">Recommendation 3</span>
+    <h3>Close Stage 2.5 and move to Stage 3</h3>
+    <p>The strongest candidate this extension found fails in precisely the way the original one did &mdash; a common smooth shape that a linear trend cannot absorb &mdash; and the exclusion tests locate its evidence in a single 2021 episode. Across 72 fully-controlled tests, nothing survives multiplicity correction together with the curvature and 2021 checks. That is not a marginal call, and further specification search on these 28 quarters would be fishing rather than testing.</p>
+    <p>The mix question is the one worth remembering, because it is where the signal would be if there were signal. But answering it properly needs different data, not more regressions: project-level queue entries rather than monthly totals, forward curves and heat-rate spreads rather than realised spot prices, and either a longer history or a cross-ISO panel to get more than one scarcity episode. That is a data-collection project to scope on its own merits later &mdash; not a reason to hold Stage&nbsp;3.</p>
+  </div>
+  <div class="col">
+    <h4>Robustness notes carried forward</h4>
+    <ul>
+      <li>Newey&ndash;West standard errors are occasionally <em>smaller</em> than OLS in these share models (monthly battery share: HAC p &lt; 0.0001 against OLS p = 0.0024). Where they disagree, the conservative figure was used; readers of the underlying tables should look at both columns.</li>
+      <li>The four-technology columns sum exactly to <span class="mono">new_major_queue_mw</span>, so the share results are three independent numbers, not four, and the battery/solar mirror image is one finding.</li>
+      <li>All lags were rebuilt from the raw columns rather than taken from the pre-computed <span class="mono">*_lag*</span> fields; the two agree.</li>
+      <li>Results are unchanged by dropping 2025 (potentially revisable vintage), dropping February 2021, dropping the five largest residuals, and substituting full month dummies for harmonic seasonality.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>Stage 2.5 exploratory extension &middot; merged Stage&nbsp;1 &times; LBNL ERCOT queue dataset &middot; source CSVs unmodified &middot; analysis scripts in <span class="mono">Stage 2.5/analysis/</span></p>
+</footer>
+</div>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var SVGNS="http://www.w3.org/2000/svg";
+function el(n,a){var e=document.createElementNS(SVGNS,n);for(var k in a){if(a[k]!==null&&a[k]!==undefined)e.setAttribute(k,a[k]);}return e;}
+function txt(x,y,s,o){o=o||{};var t=el("text",{x:x,y:y,fill:o.fill||"var(--ink-3)","font-size":o.size||10,"text-anchor":o.anchor||"middle","font-weight":o.weight||400});t.textContent=s;return t;}
+var tip=document.getElementById("tip");
+function showTip(e,s){tip.textContent=s;tip.style.opacity="1";var x=e.clientX+14,y=e.clientY+14;
+  if(x>window.innerWidth-190)x=e.clientX-tip.offsetWidth-14; tip.style.left=x+"px";tip.style.top=y+"px";}
+function hideTip(){tip.style.opacity="0";}
+function hoverable(node,label){node.addEventListener("mousemove",function(e){showTip(e,label);});
+  node.addEventListener("mouseleave",hideTip);node.style.cursor="crosshair";}
+
+/* ---------------- 1. headroom by calendar month ---------------- */
+(function(){
+  var svg=document.getElementById("chart-headroom");
+  var mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var hr=[20.8,20.3,29.3,26.1,15.6,10.3,7.2,5.5,9.9,16.7,29.1,25.5];
+  var pk=[63.7,64.3,55.2,58.4,69.1,74.4,77.6,79.3,75.0,68.1,55.7,59.4];
+  var L=44,R=14,T=16,B=42,W=720,H=250,pw=W-L-R,ph=H-T-B;
+  var max=32, y=function(v){return T+ph-(v/max)*ph;};
+  [0,8,16,24,32].forEach(function(v){
+    svg.appendChild(el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--grid)","stroke-width":1}));
+    svg.appendChild(txt(L-8,y(v)+3.5,v,{anchor:"end"}));
+  });
+  svg.appendChild(txt(L-8,T-4,"GW",{anchor:"end",size:9.5}));
+  var bw=pw/12*0.62;
+  hr.forEach(function(v,i){
+    var cx=L+pw/12*(i+0.5), h=ph-(y(v)-T);
+    var r=el("rect",{x:cx-bw/2,y:y(v),width:bw,height:h,rx:3,fill:"var(--s1)"});
+    hoverable(r,mo[i]+"   headroom "+v.toFixed(1)+" GW\nmean peak load  "+pk[i].toFixed(1)+" GW");
+    svg.appendChild(r);
+    svg.appendChild(txt(cx,y(v)-6,v.toFixed(1),{size:9.5,fill:"var(--ink-2)"}));
+    svg.appendChild(txt(cx,H-B+16,mo[i],{size:10}));
+  });
+  svg.appendChild(el("line",{x1:L,x2:W-R,y1:y(0),y2:y(0),stroke:"var(--rule-strong)","stroke-width":1}));
+  svg.appendChild(txt(L+pw/12*7.5,H-B+34,"summer peak: least headroom, most air-conditioning load",{size:10,fill:"var(--ink-3)"}));
+})();
+
+/* ---------------- 2. quarterly mix + price ---------------- */
+(function(){
+  var svg=document.getElementById("chart-mix");
+  var Q=["2019-Q1","2019-Q2","2019-Q3","2019-Q4","2020-Q1","2020-Q2","2020-Q3","2020-Q4","2021-Q1","2021-Q2","2021-Q3","2021-Q4","2022-Q1","2022-Q2","2022-Q3","2022-Q4","2023-Q1","2023-Q2","2023-Q3","2023-Q4","2024-Q1","2024-Q2","2024-Q3","2024-Q4","2025-Q1","2025-Q2","2025-Q3","2025-Q4"];
+  var gas=[.190,.032,.151,.005,.109,.028,.213,.034,.101,.019,.095,.059,.041,.014,.074,.145,.006,.069,.016,.130,.124,.211,.283,.054,.151,.192,.308,.445];
+  var sol=[.682,.694,.670,.795,.808,.691,.406,.580,.585,.427,.410,.409,.403,.424,.381,.334,.240,.186,.389,.237,.271,.171,.153,.270,.143,.244,.281,.284];
+  var bat=[.028,.028,.000,.131,.034,.235,.334,.384,.224,.512,.464,.503,.525,.525,.458,.459,.608,.512,.427,.544,.468,.554,.418,.534,.494,.392,.147,.217];
+  var wnd=[.100,.246,.180,.069,.049,.046,.047,.002,.091,.043,.031,.029,.030,.037,.087,.062,.146,.234,.169,.089,.138,.064,.146,.142,.213,.172,.263,.054];
+  var prc=[24.4,24.1,78.7,23.4,19.2,19.0,27.1,22.7,509.3,32.0,42.7,41.0,37.2,70.7,97.5,52.0,23.2,40.5,129.5,27.3,25.7,31.0,26.6,24.5,31.4,32.8,35.0,32.5];
+  var series=[{k:"gas",d:gas,c:"var(--s1)",n:"Gas"},{k:"sol",d:sol,c:"var(--s2)",n:"Solar"},
+              {k:"bat",d:bat,c:"var(--s3)",n:"Battery"},{k:"wnd",d:wnd,c:"var(--s4)",n:"Wind"}];
+  var lg=document.getElementById("legend-mix");
+  series.forEach(function(s){var sp=document.createElement("span");
+    sp.innerHTML='<i class="swatch" style="background:'+s.c+'"></i>'+s.n; lg.appendChild(sp);});
+  var sp2=document.createElement("span");sp2.innerHTML='<i class="swatch" style="background:var(--mark);height:3px;border-radius:1px"></i>Avg day-ahead price';lg.appendChild(sp2);
+
+  var L=44,R=16,W=720,pw=W-L-R;
+  var T1=14,H1=170, T2=228,H2=74;
+  var x=function(i){return L+(i+0.5)*(pw/28);};
+  var yS=function(v){return T1+H1-v*H1;};
+  [0,.25,.5,.75,1].forEach(function(v){
+    svg.appendChild(el("line",{x1:L,x2:W-R,y1:yS(v),y2:yS(v),stroke:"var(--grid)","stroke-width":1}));
+    svg.appendChild(txt(L-8,yS(v)+3.5,Math.round(v*100)+"%",{anchor:"end"}));
+  });
+  // stacked areas with 2px surface gaps between bands
+  var base=new Array(28).fill(0);
+  series.forEach(function(s){
+    var top=base.map(function(b,i){return b+s.d[i];});
+    var pts=[];
+    for(var i=0;i<28;i++) pts.push(x(i)+","+(yS(top[i])+1));
+    for(var j=27;j>=0;j--) pts.push(x(j)+","+(yS(base[j])-1));
+    svg.appendChild(el("polygon",{points:pts.join(" "),fill:s.c,"fill-opacity":.9,stroke:"none"}));
+    s.top=top.slice(); base=top;
+  });
+  // direct labels inside bands (relief rule for low-contrast hues)
+  function bandLabel(s,i,dy){
+    var lo=(s.top[i]-s.d[i]), mid=(lo+s.top[i])/2;
+    var t=txt(x(i),yS(mid)+3.5,s.n,{size:10.5,fill:"#fff",weight:600}); t.setAttribute("paint-order","stroke");
+    t.setAttribute("stroke","rgba(0,0,0,.28)"); t.setAttribute("stroke-width","2.5"); svg.appendChild(t);
+  }
+  bandLabel(series[1],3); bandLabel(series[2],17); bandLabel(series[0],27); bandLabel(series[3],24);
+  // hover columns
+  for(var i=0;i<28;i++){(function(i){
+    var r=el("rect",{x:x(i)-pw/56,y:T1,width:pw/28,height:H1,fill:"transparent"});
+    hoverable(r,Q[i]+"\ngas     "+(gas[i]*100).toFixed(1)+"%\nsolar   "+(sol[i]*100).toFixed(1)+"%\nbattery "+(bat[i]*100).toFixed(1)+"%\nwind    "+(wnd[i]*100).toFixed(1)+"%");
+    svg.appendChild(r);})(i);}
+  svg.appendChild(txt(L-8,T1-3,"share",{anchor:"end",size:9.5}));
+
+  // price panel, log scale
+  var lo=Math.log(15),hi=Math.log(600);
+  var yP=function(v){return T2+H2-((Math.log(v)-lo)/(hi-lo))*H2;};
+  [20,50,100,500].forEach(function(v){
+    svg.appendChild(el("line",{x1:L,x2:W-R,y1:yP(v),y2:yP(v),stroke:"var(--grid)","stroke-width":1}));
+    svg.appendChild(txt(L-8,yP(v)+3.5,"$"+v,{anchor:"end"}));
+  });
+  var dp=prc.map(function(v,i){return (i?"L":"M")+x(i)+","+yP(v);}).join(" ");
+  svg.appendChild(el("path",{d:dp,fill:"none",stroke:"var(--mark)","stroke-width":2,"stroke-linejoin":"round"}));
+  prc.forEach(function(v,i){
+    var c=el("circle",{cx:x(i),cy:yP(v),r:2.6,fill:"var(--mark)"});
+    hoverable(c,Q[i]+"   $"+v.toFixed(1)+"/MWh"); svg.appendChild(c);
+  });
+  var t1=txt(x(8),yP(509.3)-9,"2021-Q1  $509",{size:10,fill:"var(--ink-2)",anchor:"start"});
+  t1.setAttribute("x",x(8)+7); svg.appendChild(t1);
+  svg.appendChild(txt(L-8,T2-3,"$/MWh",{anchor:"end",size:9.5}));
+  // shared x axis labels
+  svg.appendChild(el("line",{x1:L,x2:W-R,y1:T2+H2,y2:T2+H2,stroke:"var(--rule-strong)","stroke-width":1}));
+  for(var yq=0;yq<7;yq++){ var idx=yq*4;
+    svg.appendChild(txt(x(idx)+ (pw/28)*1.5, T2+H2+16, 2019+yq, {size:10.5}));
+    if(yq>0) svg.appendChild(el("line",{x1:x(idx)-pw/56,x2:x(idx)-pw/56,y1:T1,y2:T2+H2,stroke:"var(--rule)","stroke-width":1,"stroke-dasharray":"2 4"}));
+  }
+})();
+
+/* ---------------- 3. lead/lag profile ---------------- */
+(function(){
+  var svg=document.getElementById("chart-leadlag");
+  var k=[-6,-4,-3,-2,-1,0,1,2,3,4,6,9,12];
+  var b=[.0842,.0531,.0614,.0570,.0564,.0282,.0467,.0290,.1065,.0524,.0491,.0257,.0398];
+  var se=[.0282,.0413,.0412,.0287,.0334,.0408,.0396,.0473,.0241,.0216,.0219,.0582,.0357];
+  var L=52,R=16,T=30,B=48,W=720,H=270,pw=W-L-R,ph=H-T-B;
+  var xmin=-7,xmax=13;
+  var x=function(v){return L+((v-xmin)/(xmax-xmin))*pw;};
+  var ymin=-.10,ymax=.16;
+  var y=function(v){return T+ph-((v-ymin)/(ymax-ymin))*ph;};
+  [-.10,-.05,0,.05,.10,.15].forEach(function(v){
+    svg.appendChild(el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v===0?"var(--rule-strong)":"var(--grid)","stroke-width":1}));
+    svg.appendChild(txt(L-8,y(v)+3.5,v.toFixed(2),{anchor:"end"}));
+  });
+  // lead region
+  svg.appendChild(el("rect",{x:L,y:T,width:x(0)-L,height:ph,fill:"var(--surface-2)","fill-opacity":.85}));
+  svg.appendChild(el("line",{x1:x(0),x2:x(0),y1:T,y2:T+ph,stroke:"var(--rule-strong)","stroke-width":1,"stroke-dasharray":"3 3"}));
+  svg.appendChild(txt((L+x(0))/2,T-10,"PRICE LEADS  (impossible)",{size:9.5,fill:"var(--ink-3)"}));
+  svg.appendChild(txt((x(0)+W-R)/2,T-10,"PRICE LAGS  (plausible response)",{size:9.5,fill:"var(--ink-3)"}));
+  // connect
+  var dp=k.map(function(v,i){return (i?"L":"M")+x(v)+","+y(b[i]);}).join(" ");
+  svg.appendChild(el("path",{d:dp,fill:"none",stroke:"var(--mark)","stroke-width":1.5,"stroke-opacity":.45}));
+  k.forEach(function(v,i){
+    var g=el("g",{});
+    g.appendChild(el("line",{x1:x(v),x2:x(v),y1:y(b[i]-2*se[i]),y2:y(b[i]+2*se[i]),stroke:"var(--mark)","stroke-width":1.5,"stroke-opacity":.55}));
+    var sig=(b[i]-2*se[i])>0;
+    g.appendChild(el("circle",{cx:x(v),cy:y(b[i]),r:sig?5.5:4,fill:sig?"var(--mark)":"var(--surface)",stroke:"var(--mark)","stroke-width":2}));
+    hoverable(g,(v<0?"lead ":"lag ")+Math.abs(v)+" months\ncoef "+b[i].toFixed(4)+"  se "+se[i].toFixed(4));
+    svg.appendChild(g);
+    if(v===3||v===-6){
+      svg.appendChild(txt(x(v),y(b[i]+2*se[i])-9,b[i].toFixed(3),{size:10,fill:"var(--ink-2)",weight:600}));
+    }
+    svg.appendChild(txt(x(v),H-B+16,v,{size:10}));
+  });
+  svg.appendChild(txt(L+pw/2,H-B+36,"months of lag applied to log day-ahead price",{size:10,fill:"var(--ink-3)"}));
+  svg.appendChild(txt(L-8,T-12,"coef",{anchor:"end",size:9.5}));
+})();
+
+/* ---------------- 4. ladder small multiples ---------------- */
+(function(){
+  var svg=document.getElementById("chart-ladder");
+  var stages=["bivar","+trend","+seas","+t²","no 2021"];
+  var panels=[
+    {t:"Q  gas MW ~ headroom",p:[.036,.962,.656,.511,.648]},
+    {t:"M  battery share ~ log price",p:[.0003,.00002,.00003,.212,.070]},
+    {t:"Q  solar share ~ log price",p:[.561,.117,.022,.833,.333]},
+    {t:"M  solar MW ~ log price",p:[.038,.041,.039,.036,.205]}
+  ];
+  var W=720,cw=W/2,ch=165;
+  var lo=Math.log(0.00001),hi=Math.log(1);
+  panels.forEach(function(pn,pi){
+    var ox=(pi%2)*cw, oy=Math.floor(pi/2)*ch;
+    var L=ox+72,R=18,T=oy+30,B=48,pw=cw-72-R,ph=ch-30-48;
+    var y=function(v){return T+ph-((Math.log(Math.max(v,0.00001))-lo)/(hi-lo))*ph;};
+    var x=function(i){return L+(i+0.5)*(pw/5);};
+    var lab=txt(ox+14,oy+18,pn.t,{anchor:"start",size:11,fill:"var(--ink)",weight:600});
+    lab.setAttribute("font-family",'"IBM Plex Sans",sans-serif'); svg.appendChild(lab);
+    [1,0.05,0.001,0.00001].forEach(function(v){
+      svg.appendChild(el("line",{x1:L,x2:ox+cw-R,y1:y(v),y2:y(v),
+        stroke:v===0.05?"var(--drop)":"var(--grid)","stroke-width":1,"stroke-dasharray":v===0.05?"4 3":null}));
+      svg.appendChild(txt(L-8,y(v)+3.5,v===0.00001?"1e-5":(v===1?"1":(v===0.05?".05":".001")),
+        {anchor:"end",size:9,fill:v===0.05?"var(--drop)":"var(--ink-3)"}));
+    });
+    var dp=pn.p.map(function(v,i){return (i?"L":"M")+x(i)+","+y(v);}).join(" ");
+    svg.appendChild(el("path",{d:dp,fill:"none",stroke:"var(--ink-3)","stroke-width":1.5,"stroke-opacity":.5}));
+    pn.p.forEach(function(v,i){
+      var sig=v<0.05;
+      var c=el("circle",{cx:x(i),cy:y(v),r:sig?5.5:4.5,fill:sig?"var(--keep)":"var(--surface)",
+        stroke:sig?"var(--keep)":"var(--drop)","stroke-width":2});
+      hoverable(c,stages[i].replace("²","2")+"\np = "+(v<0.0001?v.toExponential(1):v.toFixed(3)));
+      svg.appendChild(c);
+      var t=txt(x(i),T+ph+16,stages[i],{size:8.5});
+      if(i%1===0) svg.appendChild(t);
+    });
+  });
+  svg.appendChild(txt(W/2,340,"filled = p < 0.05    hollow = not significant",{size:10,fill:"var(--ink-3)"}));
+})();
+})();
+</script>

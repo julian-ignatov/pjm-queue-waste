@@ -1,0 +1,49 @@
+=== SHEETS ===
+ [1] "Introduction"                  "Contents"                      "00. Background + Methods"      "01. Balancing Areas"           "02. Data Sample by Region"     "03. Complete Queue Data"      
+ [7] "04. Data Codebook"             "05. Annual Requests"           "06. Capacity Change YoY"       "07. Active Capacity by Year"   "08. Active Capacity by Type"   "09. Active Cap. Region+Type"  
+[13] "10. Queues vs. Installed"      "11. Active Cap. Maps"          "12. Ix. Request Size Trends"   "13. Other Gen. + Storage"      "14. Hybrid Capacity"           "15. ERIS + NRIS Capacity"     
+[19] "16. Cap. by Prop. Online Year" "17. Cap. by Ix. Phase"         "18. IA Executed Capacity"      "19. IA Throughput by Region"   "20. ERAS and RRI Requests"     "21. Operational Volume Trend" 
+[25] "22. Withdrawn Volume Trend"    "23. Completion Rate Trend"     "24. Comp. Rate Gen Type"       "25. Comp. Rate Region"         "26. Withdrawn Ix. Phase"       "27. Post-IA Completion"       
+[31] "28. IR to WD"                  "29. IR to IA - all"            "30. IR to IA - region"         "31. IR to IA - type"           "32. IR to IA - size"           "33. IR to IA - service"       
+[37] "34. IA to COD - all"           "35. IA to COD - region"        "36. IA to COD - type"          "37. IR to COD - all"           "38. IR to COD - region"        "39. IR to COD - type"         
+[43] "40. IR to COD - size"         
+
+=== header names ===
+ [1] "q_id"           "q_status"       "q_date"         "prop_date"      "on_date"        "wd_date"        "ia_date"        "IA_phase_raw"   "IA_phase_clean" "county"         "state"         
+[12] "fips_code"      "poi_name"       "region"         "project_name"   "utility"        "entity"         "developer"      "cluster"        "service"        "project_type"   "type_1"        
+[23] "type_2"         "type_3"         "type_clean"     "mw_1"           "mw_2"           "mw_3"           "q_year"         "prop_year"     
+
+=== dim ===
+[1] 38201    30
+
+=== mw class after guess_max=Inf ===
+     mw_1      mw_2      mw_3 
+"numeric" "numeric" "numeric" 
+mw_1   nonNA= 38201 NA=     0 min=   -75.00 med=   100.00 mean=   179.06 max=  16875.00 sum=   6840119.4
+mw_2   nonNA=  1096 NA= 37105 min=     1.00 med=   150.00 mean=   217.33 max=   2107.40 sum=    238195.4
+mw_3   nonNA=    45 NA= 38156 min=     1.00 med=   205.92 mean=   446.60 max=   1650.00 sum=     20096.9
+
+=== rows where mw_2 present, by type_clean (top 20) ===
+# A tibble: 14 × 2
+   type_clean                      n
+   <chr>                       <int>
+ 1 Solar+Battery                 937
+ 2 Wind+Battery                   37
+ 3 Gas+Battery                    34
+ 4 Solar+Wind+Battery             28
+ 5 Other+Battery                  22
+ 6 Solar+Gas+Battery               9
+ 7 Solar+Gas                       8
+ 8 Battery                         6
+ 9 Solar+Wind                      5
+10 Battery+Other Storage           3
+11 Other+Battery+Other Storage     3
+12 Solar+Battery+Other Storage     2
+13 Geothermal+Battery              1
+14 Solar+Other+Battery             1
+
+=== compare mw_1 to old import ===
+identical mw_1: TRUE 
+identical q_id: TRUE 
+old mw_2 class: logical  new mw_2 class: numeric 
+old mw_2 non-NA: 1096  new mw_2 non-NA: 1096 

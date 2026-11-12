@@ -10,3 +10,31 @@ __pycache__/
 *.pkl
 model/out/
 .DS_Store
+
+# --- local tooling / OS ---
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.log
+
+# --- R ---
+.RData
+.Rhistory
+.Rproj.user/
+.Renviron
+renv/library/
+*.rds
+
+# --- raw / bulky / restricted data (see data/README.md) ---
+data/raw/
+research/**/RawData/
+# Exception: Stage 2.5 inputs are aggregate monthly/quarterly ERCOT series (no project rows).
+# Git ignores case on Windows, so the RawData rule above also matches this "rawdata" folder.
+!research/ercot/Stage 2.5/rawdata/
+research/pjm_quarterly/outputs/*.pkl
+research/pjm_quarterly/outputs/*_log.txt
+*.sqlite
+*.db
+.ipynb_checkpoints/

@@ -1,0 +1,15 @@
+"technology","technology_alias","techdetail","techdetail2","resourcedetail","display_name","default","scale","maturity","core_metric_case","units","value_num"
+"NaturalGas_FE","Natural Gas","","F-Frame CC 95% CCS","Natural Gas","NG Combined Cycle (F-Frame) 95% CCS","1","Utility","N","Market","$/kW",2255.03879747571
+"NaturalGas_FE","Natural Gas","","F-Frame CC 97% CCS","Natural Gas","NG Combined Cycle (F-Frame) 97% CCS","0","Utility","N","Market","$/kW",2286.21599393238
+"NaturalGas_FE","Natural Gas","","F-Frame CC","Natural Gas","NG Combined Cycle (F-Frame)","0","Utility","Y","Market","$/kW",1161.37850456715
+"NaturalGas_FE","Natural Gas","","H-Frame CC 95% CCS","Natural Gas","NG Combined Cycle (H-Frame) 95% CCS","0","Utility","N","Market","$/kW",2169.99992111897
+"NaturalGas_FE","Natural Gas","","H-Frame CC 97% CCS","Natural Gas","NG Combined Cycle (H-Frame) 97% CCS","0","Utility","N","Market","$/kW",2198.38346197917
+"NaturalGas_FE","Natural Gas","","H-Frame CC","Natural Gas","NG Combined Cycle (H-Frame)","0","Utility","Y","Market","$/kW",1184.95695780141
+"NaturalGas_FE","Natural Gas","","F-Frame CT","Natural Gas","NG Combustion Turbine (F-Frame)","0","Utility","Y","Market","$/kW",1049.52053448423
+"NaturalGas_FE","Natural Gas","","F-Frame CC 95% CCS","Natural Gas","NG Combined Cycle (F-Frame) 95% CCS","1","Utility","N","R&D","$/kW",2255.03879747571
+"NaturalGas_FE","Natural Gas","","F-Frame CC 97% CCS","Natural Gas","NG Combined Cycle (F-Frame) 97% CCS","0","Utility","N","R&D","$/kW",2286.21599393238
+"NaturalGas_FE","Natural Gas","","F-Frame CC","Natural Gas","NG Combined Cycle (F-Frame)","0","Utility","Y","R&D","$/kW",1161.37850456715
+"NaturalGas_FE","Natural Gas","","H-Frame CC 95% CCS","Natural Gas","NG Combined Cycle (H-Frame) 95% CCS","0","Utility","N","R&D","$/kW",2169.99992111897
+"NaturalGas_FE","Natural Gas","","H-Frame CC 97% CCS","Natural Gas","NG Combined Cycle (H-Frame) 97% CCS","0","Utility","N","R&D","$/kW",2198.38346197917
+"NaturalGas_FE","Natural Gas","","H-Frame CC","Natural Gas","NG Combined Cycle (H-Frame)","0","Utility","Y","R&D","$/kW",1184.95695780141
+"NaturalGas_FE","Natural Gas","","F-Frame CT","Natural Gas","NG Combustion Turbine (F-Frame)","0","Utility","Y","R&D","$/kW",1049.52053448423

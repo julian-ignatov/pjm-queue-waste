@@ -1,0 +1,48 @@
+poi_name,type_clean,mw_1,n_ids,span_days
+Existing gen 345kV Rio Nogales Power Project (# 5362),Gas,19,2,71
+3650 Elgin SS 138kV,Other,51.5,2,0
+68092 Liberty Station 345kV,Solar+Battery,206.11,2,712
+tap 345kV 5133 Elm Creek - 5915 SO TEX ckt 1,Solar+Battery,205.2,3,15
+42110 Angleton 138kV,Gas,153,2,0
+1150 Amoco Three Bar tap 138kV,Other,102.67,2,0
+Tap 345kV 3400 Twin Oak - 39950 TNP One,Battery,203.62,2,0
+"tap 345kV 43035 Oasis - 42500 Dow c27, c18",Solar,509.88,2,916
+8418 Rincon Station 138 kV,Other,101.63,2,0
+8601 Cebolla 345kV,Battery,150,2,0
+5885 Downie 138kV,Solar+Battery,150,2,321
+60387 Hendrick 138kV,Battery,150,2,0
+WA Parish 345 kV Bus #44000,Battery,154.2,2,128
+tap 345 kV 68001 Claytonville ‚Äì 68004 Phantom Hill Circuit 2,Solar+Battery,60,4,334
+"New POI station between 7132 L_GILLES8_1Y - 7126 L_FERGUS8_1Y 138kV line and 7132 L_GILLES8_1Y - 7128 L_HORSBA8_1Y 138kV line, then loop in both lines into the new POI station.",Solar+Battery,150,2,0
+Tap 345 kV 10049 Ranger Camp - 10057 Prong Moss CKT #01 and #02,Solar+Battery,1042.94,2,395
+Tap 345kV 79500 Palmito - 79501 King Fisher Ckt 1,Solar,213.8,2,0
+345 kV Cenizo Substation (#80220),Battery,125.62,2,0
+Tap 345kV 5725 PAWNEESW5 - 8164 COLETO7A,Solar+Battery,203,2,37
+345 kV Singleton (#44645),Battery,245.8,2,16
+#59916 Buck Canyon 345kV,Solar,500,2,28
+345kV MULESHOE (#59922),Solar+Battery,500,2,64
+39703 TNMP FM524 Substation 138kV,Gas,311,2,763
+Tap 138 KV 38045 IH20-38043 COWPEN,Gas,224.5,2,393
+Direct to Sub 69kv #5653 Ben Bolt.,Solar+Battery,61.5,2,0
+5690 WEST GEORGE WEST SUB 69kV,Solar+Battery,40.8,2,40
+345 kV 80078 Reforzar,Battery,207.6,2,0
+Tap 345kV 39950 TNP ONE PLANT - 3400 TWIN OAK Ckt 2,Battery,102.14,8,0
+Tap on 2427 WATMLL_W5 345.00 - 2432 TRICRN1_5 345.00 345kV line ckt 1.,Battery,102.1,6,32
+Tap 345 kV 1907 Venus Switch - 3383 BYNUM_5,Battery,1.44,2,0
+Tap 345 kV #1906 VENUS_S5  to #68091 NAVARRO,Battery,1.44,2,0
+9328 Austrop 138kV,Battery,102.1,3,0
+88249 SDI7A 345kV,Solar+Battery,301.4,2,127
+6235 ABILENE MULBERRY CREEK 345 kV,Solar,502.6,2,5
+Tap 345kV 11010 Wolf Switch - 11188 Quarry Field Switch Ckt 2,Gas,440,2,0
+#80227 Rapido 345 kV,Wind,197.75,2,0
+"tap 345 kV (76000) North McCamey -  (59903) Bearkat 
+(Benedum 345 kV station that LCRA will build part of 24RPG024).",Wind,290.4,2,0
+68090 Sam Switch Bus 345kV,Battery,514,2,0
+23908 Deaf Smith station 345 kV. This INR has a 600 MW PUN load at the medium voltage side of the MPTs for a total of 1800 MW PUN load (refer to the substation SLD).,Solar,445.4,2,0
+345 kV Line (3765) GRISTMILL_5 to (39950) TNTNP_ONE_3,Solar+Battery,243,2,0
+(#170174) LOST PINES 345 kV,Gas,113.02,2,0
+Double Tap 345kV #7042 Zorn - #7040 Austrop and #7042 Zorn - #9074 Lytton Springs,Gas,113.02,2,0
+Divide (#76090) to Sand Bluff Wind Farm (#59902) 345 kV,Solar,205.9,2,0
+Tap 345 1444 Brown Switch ‚Äì 60040 Bluff Creek Switch,Solar,251.5,2,0
+Tap 345 kV #80079 CRUCE7A  - #80355 DELSOL7A  ckt 1,Solar,167.6,2,7
+7254 Weimar 138 kV,Solar+Battery,100,2,0

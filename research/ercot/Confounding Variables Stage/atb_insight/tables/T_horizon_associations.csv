@@ -1,0 +1,4 @@
+forecast_year,n,spearman_next_year,spearman_release
+2030,20,-0.09,-0.03
+2035,20,-0.01,0.09
+2040,20,0.1,0.1

@@ -1,0 +1,562 @@
+<title>What Moved the ERCOT Queue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --ground:#f6f5f1; --surface:#fcfcfb; --surface-2:#efeee8; --fig-surface:#fcfcfb;
+  --ink:#15171a; --ink-2:#5a5c60; --ink-3:#8a8c90; --rule:#dcdbd4; --rule-strong:#c3c2b7;
+  --accent:#1c5cab; --accent-soft:#e3edf9;
+  --solar:#eb6834; --wind:#2a78d6; --battery:#1baf7a; --gas:#4a3aa7;
+  --lvl3:#1c5cab; --lvl2:#6da7ec; --lvl1:#b7d3f6; --null:#e6e5df; --contra:#f2b3b2;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#14161a; --surface:#1d2025; --surface-2:#242830;
+    --ink:#ecebe6; --ink-2:#b8bac0; --ink-3:#7f8288; --rule:#2e323a; --rule-strong:#3c414a;
+    --accent:#6da7ec; --accent-soft:#1c2a3d;
+    --solar:#e8704a; --wind:#3987e5; --battery:#22b57f; --gas:#9085e9;
+    --lvl3:#3987e5; --lvl2:#2a5c94; --lvl1:#233a55; --null:#2c2f36; --contra:#5a2f31;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#14161a; --surface:#1d2025; --surface-2:#242830;
+  --ink:#ecebe6; --ink-2:#b8bac0; --ink-3:#7f8288; --rule:#2e323a; --rule-strong:#3c414a;
+  --accent:#6da7ec; --accent-soft:#1c2a3d;
+  --solar:#e8704a; --wind:#3987e5; --battery:#22b57f; --gas:#9085e9;
+  --lvl3:#3987e5; --lvl2:#2a5c94; --lvl1:#233a55; --null:#2c2f36; --contra:#5a2f31;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;padding-inline:clamp(16px,4vw,40px);padding-block:0 96px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin-inline:auto}
+.col{max-width:68ch;margin-inline:auto}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,34px);margin-top:.2em}
+h3{font-size:21px;margin-top:1.6em;margin-bottom:.5em}
+h4{font-family:var(--sans);font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);margin-top:1.5em;margin-bottom:.4em}
+p{margin:0 0 1em}
+.lede{font-size:20px;line-height:1.5;color:var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px}
+.eyebrow b{color:var(--ink);font-weight:500}
+.eyebrow .dot{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.small{font-size:14.5px;color:var(--ink-2)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+strong{font-weight:600}
+ul,ol{padding-left:1.3em;margin:0 0 1em}
+li{margin-bottom:.35em}
+hr{border:0;border-top:1px solid var(--rule);margin:0}
+
+/* masthead */
+.mast{padding-block:56px 40px;border-bottom:1px solid var(--rule)}
+.mast .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.mast .meta span b{color:var(--ink);font-weight:500}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.key{background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--k);padding:14px 16px 12px}
+.key .t{font-family:var(--sans);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.key .m{font-family:var(--serif);font-size:19px;line-height:1.25;margin-top:6px}
+.key .s{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-top:8px;text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:820px){.keys{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.keys{grid-template-columns:1fr}}
+
+/* contents */
+nav.toc{padding-block:22px;border-bottom:1px solid var(--rule);font-size:14.5px}
+nav.toc ol{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;padding:0;margin:0}
+nav.toc a{color:var(--ink-2);text-decoration:none}
+nav.toc a:hover{color:var(--accent);text-decoration:underline}
+nav.toc .n{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-right:5px}
+
+section{padding-block:56px 8px;scroll-margin-top:16px}
+section + section{border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;margin-bottom:26px}
+.sec-head .num{font-family:var(--mono);font-size:13px;color:var(--ink-3);padding-top:12px;letter-spacing:.06em}
+@media (max-width:640px){.sec-head{grid-template-columns:1fr;gap:6px}}
+
+/* figures */
+figure{margin:34px 0 38px}
+figure .frame{background:var(--fig-surface);border:1px solid var(--rule);padding:6px}
+figure img{display:block;width:100%;height:auto;max-width:100%}
+figcaption{max-width:68ch;margin:12px auto 0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+figcaption b{font-family:var(--mono);font-weight:500;color:var(--ink);font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-right:6px}
+
+/* pull / callouts */
+.claim{border-left:3px solid var(--k,var(--accent));padding:4px 0 4px 18px;margin:26px 0;font-family:var(--serif);font-size:21px;line-height:1.4}
+.claim .lab{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
+.note{background:var(--surface-2);border:1px solid var(--rule);padding:16px 20px;margin:22px 0;font-size:15.5px}
+.note .lab{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.stat{background:var(--surface);border:1px solid var(--rule);padding:14px 16px}
+.stat .v{font-family:var(--serif);font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--k,var(--ink))}
+.stat .l{font-size:13.5px;color:var(--ink-2);margin-top:6px;line-height:1.35}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.stats{grid-template-columns:1fr}}
+
+/* level pills */
+.lvl{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:2px;white-space:nowrap;border:1px solid var(--rule-strong);color:var(--ink)}
+.lvl.l3{background:var(--lvl3);color:#fff;border-color:transparent}
+.lvl.l2{background:var(--lvl2);color:var(--ink);border-color:transparent}
+.lvl.l1{background:var(--lvl1);border-color:transparent}
+.lvl.l0{background:var(--null);border-color:transparent}
+:root[data-theme="dark"] .lvl.l2, :root:not([data-theme="light"]) .lvl.l2{color:var(--ink)}
+
+/* tables */
+.tbl{overflow-x:auto;margin:22px 0 28px;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:500;background:var(--surface-2)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td .tech{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:0}
+.tbl.wide table{min-width:760px}
+
+/* verdict cards */
+.verdicts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0}
+.verdict{background:var(--surface);border:1px solid var(--rule);padding:18px 20px 16px;border-top:3px solid var(--k)}
+.verdict h3{margin:0 0 6px;font-size:20px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.verdict .mech{font-family:var(--sans);font-weight:600;font-size:15px;margin-bottom:8px}
+.verdict p{font-size:15px;margin:0}
+@media (max-width:700px){.verdicts{grid-template-columns:1fr}}
+
+/* appendix */
+.app{font-size:15.5px}
+.app h3{font-size:18px}
+footer{padding-top:28px;border-top:1px solid var(--rule);margin-top:48px;font-size:13.5px;color:var(--ink-2);font-family:var(--mono)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="eyebrow">ERCOT interconnection-queue research · final report · monthly panel, 2019–2025</div>
+  <h1>What explains the changing technology composition of new ERCOT interconnection requests, 2019–2025?</h1>
+  <div class="col" style="margin-inline:0;margin-top:22px">
+    <p class="lede">No single economic variable does. The queue behaves as four technology-specific regimes: Wind moved on a federal policy step, Gas on a shift in ERCOT's own load-growth expectations, Battery on saturation of the storage market that a July-2025 policy date then cut off, and standalone Solar on nothing we could identify. Technology cost — the variable most models would reach for first — explains none of it.</p>
+  </div>
+  <div class="meta">
+    <span><b>Data</b> LBNL queue project data · NREL ATB · ERCOT LTLF/CDR · ERCOT market prices</span>
+    <span><b>Panel</b> 336 technology-months (4 × 84)</span>
+    <span><b>Estimator</b> Negative binomial (NB2), PPML for MW</span>
+    <span><b>Author</b> Emiliano Grieco</span>
+  </div>
+  <div class="keys">
+    <div class="key" style="--k:var(--wind)"><div class="t">Wind</div><div class="m">A ×5.5 level shift from September 2022, one month after the IRA</div><div class="s">Federal policy · timing-consistent</div></div>
+    <div class="key" style="--k:var(--gas)"><div class="t">Gas</div><div class="m">≈2.2× expected entries once ERCOT's 5-year growth outlook jumped 8% → 64%</div><div class="s">Load-growth regime · association</div></div>
+    <div class="key" style="--k:var(--battery)"><div class="t">Battery</div><div class="m">≈21% fewer entries per installed GW; July 2025 dates the collapse</div><div class="s">Saturation + policy date · predictive</div></div>
+    <div class="key" style="--k:var(--solar)"><div class="t">Solar</div><div class="m">Slow standalone decline; no mechanism found, and 111 GW of hybrids sit outside the panel</div><div class="s">Null · major caveat</div></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#s0"><span class="n">00</span>Summary</a></li>
+    <li><a href="#s1"><span class="n">01</span>The fact to explain</a></li>
+    <li><a href="#s2"><span class="n">02</span>Data and approach</a></li>
+    <li><a href="#s3"><span class="n">03</span>Cost is not the story</a></li>
+    <li><a href="#s4"><span class="n">04</span>Wind: a policy step</a></li>
+    <li><a href="#s5"><span class="n">05</span>Gas: an expectations regime</a></li>
+    <li><a href="#s6"><span class="n">06</span>Battery: saturation</a></li>
+    <li><a href="#s7"><span class="n">07</span>Solar</a></li>
+    <li><a href="#s8"><span class="n">08</span>Synthesis</a></li>
+    <li><a href="#s9"><span class="n">09</span>Unexplained</a></li>
+    <li><a href="#s10"><span class="n">10</span>Implications</a></li>
+    <li><a href="#sA"><span class="n">A</span>Appendix</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ 00 -->
+<section id="s0">
+  <div class="sec-head"><div class="num">00</div><h2>Summary</h2></div>
+  <div class="col" style="margin-inline:0">
+    <p>Between 2019 and 2025 the mix of generation technologies asking to connect to the ERCOT grid changed twice. In 2022–23 Wind re-entered the queue after years of near-absence and Battery requests climbed to more than a hundred per half-year. In 2024–25 Gas requests roughly doubled and grew to ~650 MW each, while Battery requests fell from 101 in the first half of 2025 to 23 in the second. Standalone Solar drifted slowly down throughout.</p>
+    <p>We tested five candidate explanations against a monthly panel of new requests by technology, using negative-binomial count models with technology-specific trends and Driscoll–Kraay standard errors: technology capital cost (NREL ATB), federal and Texas policy events, ERCOT's expected load growth, reliability and reserve-margin signals, and the state of the battery market itself. The verdicts:</p>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Technology</th><th>Best explanation</th><th>Headline estimate</th><th>Claim strength</th><th>What it does not settle</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tech" style="background:var(--wind)"></span>Wind</td><td>Federal policy (IRA, August 2022)</td><td>Level ×5.5 from Sep 2022; +4.7%/month post-IRA slope; true date beats ±6 and −12-month placebos by 8–13 AIC</td><td><span class="lvl l3">Level 3 · timing</span></td><td>National event with no within-ERCOT control; coincides with the ATB Solar/Wind LCOE shift</td></tr>
+        <tr><td><span class="tech" style="background:var(--gas)"></span>Gas</td><td>ERCOT expected 5-year load growth (LTLF vintages)</td><td>+0.139 per +10 pp (IRR 1.149); observed +56 pp step ⇒ ×2.2 expected entries</td><td><span class="lvl l2">Level 2 · association</span></td><td>Gas was rising before the forecast published; earlier break dates fit as well; no out-of-sample value</td></tr>
+        <tr><td><span class="tech" style="background:var(--battery)"></span>Battery</td><td>Installed-storage saturation, cut off by the July-2025 policy date</td><td>−0.241 per GW (IRR 0.786); July step −1.07 (IRR 0.34); ΔAIC −61 from saturation alone</td><td><span class="lvl l2">Level 2 · size</span> <span class="lvl l3">Level 3 · date</span></td><td>Saturation and policy are collinear (0.68) over six post-months; the causal split is not identified</td></tr>
+        <tr><td><span class="tech" style="background:var(--solar)"></span>Solar</td><td>None identified</td><td>Every coefficient within ±0.3</td><td><span class="lvl l0">Level 2 · null</span></td><td>516 Solar+Battery hybrids (~111 GW solar-side) are excluded by convention</td></tr>
+        <tr><td>All</td><td>Technology CAPEX (real ATB)</td><td>Elasticity unstable (+0.58 to −1.75), Gas wrong-signed, ΔAIC ≥ 0 in every specification</td><td><span class="lvl l0">Level 2 · robust null</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col" style="margin-inline:0">
+    <p>Claim strength follows a three-level ladder used throughout: <strong>Level 1</strong> is a descriptive fact or a weak association; <strong>Level 2</strong> is a robust association that survives joint estimation, leave-one-out checks and placebo tests but whose timing or causal channel is not identified; <strong>Level 3</strong> is a timing-consistent mechanism — the response begins when the mechanism says it should, and moving the date makes the model worse.</p>
+    <p>The strongest quantitative result in the project is the Battery saturation model: installed storage capacity is the only variable with genuine out-of-sample forecasting value, and it accounts for 61 of the 86 AIC points the full model gains over technology trends. The best-timed result is Wind. The most important unresolved question is Gas, where the load-growth regime describes the shift well but arrived after developers had already started moving.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 01 -->
+<section id="s1">
+  <div class="sec-head"><div class="num">01</div><h2>The fact to explain</h2></div>
+  <div class="col" style="margin-inline:0">
+    <p>The question is about composition, so the first thing to establish is what actually changed. Figure 1 stacks new-entry capacity by month; Figure 2 separates project counts by technology so that each regime can be read on its own scale.</p>
+  </div>
+
+  <figure>
+    <div class="frame"><img src="figures/fig01_monthly_mw_stacked.png" alt="Stacked area chart of monthly new interconnection-request MW in ERCOT by technology, 2019 to 2025, with Gas becoming the dominant band in 2024 and 2025"></div>
+    <figcaption><b>Figure 1</b>Monthly new-entry GW by technology, 3-month centered average, standalone projects. Battery becomes the largest band from 2021; Gas becomes the largest band in the second half of 2025.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="frame"><img src="figures/fig02_monthly_counts_facets.png" alt="Four small-multiple bar charts of monthly project counts for Solar, Wind, Battery and Gas with 6-month averages and event markers for the IRA, the 2024 load forecast and the OBBBA"></div>
+    <figcaption><b>Figure 2</b>Monthly requests by technology with a 6-month centered average. Read the shapes: Wind steps up once and stays up; Battery rises for four years and then drops off a cliff; Gas is flat for five years and then surges; Solar drifts.</figcaption>
+  </figure>
+
+  <div class="col" style="margin-inline:0">
+    <p>Two shifts stand out. The first, in 2022–23, is a shift <em>within</em> the renewable pair: Wind's share of standalone Wind+Solar requests goes from about 10% to about 40%, while Battery peaks at 115 requests in 2023-H1. The second, in 2024–25, is a shift <em>between</em> categories: Gas goes from 6–10 requests per half-year to 22–25, and its share of requested MW goes from 7% to 29%, while Battery collapses after July 2025.</p>
+  </div>
+
+  <figure>
+    <div class="frame"><img src="figures/fig03_annual_composition.png" alt="Two 100 percent stacked bar charts of annual technology share by project count and by MW, plus a grouped bar chart comparing standalone Solar MW with excluded Solar plus Battery hybrid MW"></div>
+    <figcaption><b>Figure 3</b>Annual composition of new requests (top), and the Solar caveat (bottom): the excluded Solar+Battery hybrids carry more solar-side MW than standalone Solar in every year from 2023. Standalone Solar's declining share is partly a definitional artefact of the hybrid convention.</figcaption>
+  </figure>
+
+  <div class="col" style="margin-inline:0">
+    <p>The bottom panel of Figure 3 is the report's most important caveat and it appears here rather than in a footnote for that reason. The panel follows the earlier project convention of excluding Solar+Battery and Wind+Battery hybrids so that results reconcile with prior annual and quarterly work. That decision removes 516 Solar+Battery projects and roughly 111 GW of solar-side capacity — more than the standalone Solar total since 2023. Everything said about Solar below is about standalone Solar only.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 02 -->
+<section id="s2">
+  <div class="sec-head"><div class="num">02</div><h2>Data and approach</h2></div>
+  <div class="col" style="margin-inline:0">
+    <p>Earlier stages of this project worked with annual correlations between technology shares and candidate drivers. Those cannot separate timing, and with seven annual observations they cannot separate much of anything. The final analysis is built on a monthly technology panel constructed from the LBNL project-level queue data using true interconnection-request dates, with explicit zero-entry months, reconciled exactly to the existing monthly, quarterly and annual queue outputs.</p>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <tbody>
+        <tr><th style="width:26%">Unit of observation</th><td>Technology × month; 4 technologies (Solar, Wind, Battery, Gas) × 84 months (2019-01 to 2025-12) = 336 rows</td></tr>
+        <tr><th>Outcomes</th><td>New interconnection requests per month (<span class="mono">new_project_count</span>, primary) and requested MW (<span class="mono">new_mw</span>, confirmation)</td></tr>
+        <tr><th>Estimator</th><td>Negative binomial (NB2) for counts; Poisson pseudo-maximum-likelihood for MW. Technology fixed effects and technology-specific linear trends in every specification, so each mechanism is tested against what a technology's own trajectory already implies</td></tr>
+        <tr><th>Inference</th><td>Driscoll–Kraay standard errors (serial and cross-technology correlation); technology×year cluster-robust CR2 as a stricter check; nested likelihood-ratio tests and AIC/BIC for model comparison</td></tr>
+        <tr><th>Mechanism variables</th><td>Real 2030 CAPEX and LCOE by ATB vintage, dated to release; IRA (Aug 2022) and OBBBA (Jul 2025) event dates; Texas Energy Fund terms; ERCOT Long-Term Load Forecast expected 5-year peak growth by vintage, dated to developer availability; CDR reserve margins and realized firm headroom; installed ERCOT storage capacity; ancillary-service clearing prices and day-ahead arbitrage spreads</td></tr>
+        <tr><th>Robustness</th><td>Placebo dates (±6, −12 months), lead placebos, leave-one-vintage / leave-one-year out, pooled common-slope tests, expanding-window out-of-sample forecasts of 2023, 2024 and 2025</td></tr>
+        <tr><th>Hybrid convention</th><td>Solar+Battery and Wind+Battery hybrids excluded, consistent with prior work. 516 Solar+Battery projects / ~111 GW solar-side MW; Wind+Battery is small (16 projects)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col" style="margin-inline:0">
+    <p>The models were built in five stages, each asking one question — does cost explain entry; do policy dates; does expected load growth or reliability; does the battery market; and, finally, do the surviving mechanisms hold up when estimated jointly. This report presents the empirical story those stages tell rather than the stages themselves. The final integrated specification is:</p>
+    <div class="note">
+      <div class="lab">Final integrated model (Model 5, pooled NB2)</div>
+      <div class="mono" style="font-size:14px;line-height:1.7">new_project_count<sub>it</sub> ~ technology FE + technology-specific trends<br>&nbsp;&nbsp;+ Wind × IRA level and post-IRA slope<br>&nbsp;&nbsp;+ Gas × expected 5-year load growth<br>&nbsp;&nbsp;+ Battery × installed storage GW<br>&nbsp;&nbsp;+ Battery × July-2025 step</div>
+    </div>
+    <p>One mechanism per technology is a design choice, not an assumption of convenience: pooled tests that force a common slope across technologies are rejected for load growth, storage and ancillary prices (LR p &lt; 0.001). Each mechanism loads on one technology and is approximately zero on the others.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 03 -->
+<section id="s3">
+  <div class="sec-head"><div class="num">03</div><h2>Finding 1 — Cost is not the story</h2></div>
+  <div class="col" style="margin-inline:0">
+    <div class="claim"><span class="lab">Claim · Level 2 (robust null)</span>Real technology capital cost, as codified in the NREL ATB, does not explain monthly queue entry in ERCOT once technology trends are controlled.</div>
+    <p>The natural first hypothesis is that developers file where the economics are best, so falling costs should draw entries. At face value the pooled CAPEX elasticity is about −0.77 — a 10% fall in real CAPEX associated with roughly 7% more entries. The number does not survive scrutiny.</p>
+  </div>
+
+  <figure>
+    <div class="frame"><img src="figures/fig04_capex_null.png" alt="Specification chart of the CAPEX elasticity of monthly entries across six model specifications and fourteen leave-one-vintage-out fits, all intervals crossing zero, plus technology-specific slopes showing Gas positive"></div>
+    <figcaption><b>Figure 4</b>The CAPEX elasticity across specifications. Every interval crosses zero; the point estimate flips sign when year effects are added and ranges from +0.58 to −1.75 depending on which ATB vintage is dropped. Technology-specific slopes (bottom) show Gas requests rising while Gas CAPEX rose.</figcaption>
+  </figure>
+
+  <div class="col" style="margin-inline:0">
+    <ul>
+      <li><strong>No fit gain.</strong> Adding CAPEX to the trend model changes AIC by +0.4 (Scheme A) and BIC by +3.9; in the final integrated model the CAPEX control is −0.40 with a DK standard error of 0.49 (LR p 0.54, ΔAIC +1.6, ΔBIC +5.1).</li>
+      <li><strong>Sign instability.</strong> With year fixed effects the elasticity is +0.15. Block-level estimates that treat each ATB vintage as one observation are approximately zero. Dropping any single vintage moves the estimate across the whole range shown in Figure 4.</li>
+      <li><strong>Wrong sign for Gas.</strong> Gas is the one technology whose entries surged, and its real CAPEX rose over the same vintages; the technology-specific slope is +5 to +7.</li>
+      <li><strong>Delayed-cost effects were an artefact.</strong> Specifications with 3- and 6-month lagged CAPEX looked stronger, but the apparent effect vanishes when Battery is removed — it was picking up Battery's 2025 collapse, not a cost response.</li>
+    </ul>
+    <p>Two nuances keep this from being a claim that economics are irrelevant. First, ATB vintages codify cost expectations with a lag; the queue moved before ATB 2023 recorded the shift, so CAPEX <em>as published</em> is a poor proxy for cost <em>as anticipated</em>. Second, the intra-renewable shift toward Wind does track the ATB's Solar/Wind LCOE ratio (r = 0.82 across five vintages) — a relative, policy-adjusted economics signal driven by O&amp;M and financing rather than CAPEX, and one that cannot be separated from the IRA itself. Neither nuance rescues CAPEX as a general explanation.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 04 -->
+<section id="s4">
+  <div class="sec-head"><div class="num">04</div><h2>Finding 2 — Wind: a policy step</h2></div>
+  <div class="col" style="margin-inline:0">
+    <div class="claim" style="--k:var(--wind)"><span class="lab">Claim · Level 3 (timing-consistent mechanism)</span>Wind requests rose by a factor of roughly five beginning in September 2022, one month after the Inflation Reduction Act was signed, with no positive pre-trend and a persistent post-enactment drift.</div>
+    <p>Wind had almost disappeared from the ERCOT queue by 2020–22: 8 to 14 requests per year against 96 for Solar. In the twelve months after August 2022 Wind entries averaged 2.7 per month against 0.75 in the twelve months before. The event-study estimates in Figure 5 show the shape of that response.</p>
+  </div>
+
+  <figure>
+    <div class="frame"><img src="figures/fig05_wind_ira_event_study.png" alt="Event-study chart of Wind entry rates by months relative to August 2022 on a log scale, flat before, rising from times four to times ten after, plus a bar chart showing the actual IRA date has the lowest AIC among placebo dates"></div>
+    <figcaption><b>Figure 5</b>Top: Wind entry rate relative to the pre-IRA reference, by event-time bin, with 95% Driscoll–Kraay intervals. The −6 to −4 bin contains no Wind entries at all. Bottom: AIC penalty from re-dating the policy step; the true date fits best by 8–13 points.</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat" style="--k:var(--wind)"><div class="v">×5.5</div><div class="l">Wind level effect from Sep 2022 (IRR; DK 95% CI 2.8–11), jointly estimated in the final model</div></div>
+    <div class="stat" style="--k:var(--wind)"><div class="v">+4.7%</div><div class="l">Additional monthly drift in expected Wind entries after enactment</div></div>
+    <div class="stat" style="--k:var(--wind)"><div class="v">47–71%</div><div class="l">Share of the 2023-H1 Wind excess over trend explained (policy model → event-study form)</div></div>
+  </div>
+
+  <div class="col" style="margin-inline:0">
+    <p>What makes this the best-timed result in the project is not the size of the coefficient but the shape around it. The pre-IRA bins are flat or below the reference — the eleven months before enactment were a lull, not a build-up. The response begins in the first post-enactment bin (×4.4 at 0–3 months) and grows to ×10.8 at 19+ months, consistent with developers first filing projects already in preparation and then expanding pipelines. Moving the policy date six months in either direction, or twelve months earlier, worsens fit by 8 to 13 AIC points; the storage-ITC effective date (January 2023) fits worse by 7.8.</p>
+    <p>The identification is associational. The IRA is a national event with no untreated ERCOT comparison group, and the 2022→2023 ATB vintage shift in the Solar/Wind LCOE ratio moves at the same time. What we can say is that the timing is consistent with the policy mechanism, that no plausible alternative date fits as well, and that the effect survives joint estimation with the Gas and Battery mechanisms unchanged (1.69 → 1.70).</p>
+  </div>
+</section>
+
+<!-- ============================================================ 05 -->
+<section id="s5">
+  <div class="sec-head"><div class="num">05</div><h2>Finding 3 — Gas: an expectations regime</h2></div>
+  <div class="col" style="margin-inline:0">
+    <div class="claim" style="--k:var(--gas)"><span class="lab">Claim · Level 2 (robust association / regime description)</span>The 2024–25 Gas surge is best described by the step change in ERCOT's own expected load growth, but the timing and causal channel are not cleanly identified.</div>
+    <p>For five years Gas requests ran at one to two per month. From mid-2024 they ran at three to four, with spikes of nine (July 2024) and eight (July 2025). Of the reliability and expectations variables tested, only one describes the shift: the expected 5-year peak-load growth embedded in ERCOT's Long-Term Load Forecast.</p>
+  </div>
+
+  <figure>
+    <div class="frame"><img src="figures/fig06_gas_load_growth.png" alt="Two-panel chart: expected five-year peak-load growth by ERCOT forecast vintage as a step function jumping from about 8 percent to 64 percent in April 2024, and monthly Gas requests with trend-only and load-growth fitted rates"></div>
+    <figcaption><b>Figure 6</b>Top: expected 5-year peak growth in the current ERCOT LTLF, by vintage, dated to when developers could act on it. Bottom: monthly Gas requests with the trend-only and trend + load-growth fitted rates. The July 2024 and July 2025 spikes are the largest residuals in the Gas model.</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat" style="--k:var(--gas)"><div class="v">+56 pp</div><div class="l">Jump in expected 5-year peak growth between the 2023 vintage (8%) and the 2024 vintage (64%)</div></div>
+    <div class="stat" style="--k:var(--gas)"><div class="v">×1.149</div><div class="l">Expected Gas entries per +10 pp of expected growth (IRR; DK SE 0.049; CR2 p 0.01–0.07)</div></div>
+    <div class="stat" style="--k:var(--gas)"><div class="v">×2.2</div><div class="l">Implied change in expected monthly Gas entries from the observed regime shift (≈1.4 → 3.0 per month)</div></div>
+  </div>
+
+  <div class="col" style="margin-inline:0">
+    <p>The coefficient is stable: it is unchanged in joint estimation (0.139 → 0.139), stable when any single LTLF vintage is dropped, and Gas-specific in the pooled test (Wind +0.07, Solar −0.03, Battery −0.19 — the last a regime coincidence with the Battery collapse, not a mechanism). It also carries over to capacity: the PPML model on requested MW returns the same sign.</p>
+    <h3>Why this is Level 2, not Level 3</h3>
+    <ul>
+      <li><strong>Gas was already moving.</strong> There is a significant pre-trend in the six months before the 2024 vintage was available (p 0.002). Earlier pseudo-break dates fit about as well as the true one, and dating the regime to the July 2024 formal posting halves the coefficient. The forecast codified expectations that developers had already begun to act on.</li>
+      <li><strong>The regime overlaps Texas policy.</strong> The 2024–25 load-growth regime coincides with the Texas Energy Fund and the state's dispatchable-generation agenda. TEF terms themselves do not explain the surge (jointly p 0.57; they fit one month, July 2024, and overpredict 2025-H1), but the two regimes cannot be separated with one informative vintage step.</li>
+      <li><strong>Fit within the regime is uneven.</strong> The model overpredicts 2025-H1 (10 observed vs 18 fitted) and only partly explains 2025-H2 (25 vs 18). The July spikes in both years remain unexplained.</li>
+      <li><strong>No out-of-sample value.</strong> Forecasting 2024 from 2019–23 requires extrapolating a coefficient estimated on 7–12% growth vintages into a 64% regime; the result is the worst forecast in the project (Appendix, Figure A1).</li>
+    </ul>
+    <h3>What did not explain Gas</h3>
+    <p>The obvious reliability hypothesis — that developers respond to published scarcity — finds no support. CDR planning reserve margins at two- and three-year horizons, the minimum five-year margin, CDR demand growth, and realized firm headroom all return ΔAIC ≥ 0 and coefficients near zero, unstable across CDR editions. Future reserve margins "predict" entry slightly better than current ones, which is what one would expect if both respond to the same expectations rather than one causing the other.</p>
+  </div>
+
+  <figure>
+    <div class="frame"><img src="figures/fig07_gas_projects_and_size.png" alt="Three bar panels by half-year: Gas project counts, average MW per Gas project rising from about 250 to about 650, and total Gas GW requested reaching 16.5 GW in the second half of 2025"></div>
+    <figcaption><b>Figure 7</b>The Gas surge on two margins. Requests per half-year (top) roughly double from 2024-H2; average size (middle) rises from ~250–290 MW in 2023 to ~650 MW in 2024-H1, 2025-H1 and 2025-H2. Total requested capacity (bottom) reaches 16.5 GW in 2025-H2 alone.</figcaption>
+  </figure>
+
+  <div class="col" style="margin-inline:0">
+    <p>The size decomposition matters for interpretation. A count model sees 25 Gas requests in 2025-H2; a grid planner sees 16.5 GW. The surge is not only more developers filing but a different kind of project being filed — combined-cycle-scale plants rather than peakers — which is consistent with a large-load expectations story and less consistent with a reserve-margin story, where smaller, faster peaking capacity would be the natural response.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 06 -->
+<section id="s6">
+  <div class="sec-head"><div class="num">06</div><h2>Finding 4 — Battery: a saturation-conditioned collapse</h2></div>
+  <div class="col" style="margin-inline:0">
+    <div class="claim" style="--k:var(--battery)"><span class="lab">Claim · Level 2 (size) / Level 3 (date)</span>Battery entry falls with installed storage capacity — about 21% fewer expected requests per additional GW — and the July-2025 policy date explains why the decline arrived abruptly rather than gradually.</div>
+    <p>Battery is the technology where the market-conditions hypothesis has the most to work with. Installed ERCOT storage went from 0.1 GW in 2019 to 2.1 GW at the start of 2023, 4.0 GW at the start of 2024, 8.4 GW at the start of 2025 and 13.8 GW by the end of it. Over the same period the revenue streams that early storage projects depended on collapsed: the best ancillary-service price available to storage averaged $55.8/MW-h in 2023-H2 and $4.9/MW-h in 2024-H2, and the composite monthly opportunity index fell from about $41k to under $5k per MW-month.</p>
+  </div>
+
+  <figure>
+    <div class="frame"><img src="figures/fig08_battery_saturation.png" alt="Three stacked panels: installed ERCOT battery storage rising to 13.8 GW, best ancillary-service price on a log scale collapsing from 2023 to 2025, and monthly Battery requests with trend, saturation and saturation-plus-July-2025 fitted rates, the last tracking the collapse to 23 requests in the second half of 2025"></div>
+    <figcaption><b>Figure 8</b>Installed storage (A), the best ancillary-service clearing price (B, log scale) and monthly Battery requests with the nested fitted rates from the integrated model (C). Revenue collapse leads entry collapse by 12–18 months; saturation bends the fitted curve down from early 2025; the July-2025 step drops it to the observed level.</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat" style="--k:var(--battery)"><div class="v">−21%</div><div class="l">Expected Battery entries per additional installed GW (β −0.241, IRR 0.786, DK SE 0.051), jointly estimated</div></div>
+    <div class="stat" style="--k:var(--battery)"><div class="v">−61</div><div class="l">ΔAIC from adding installed storage to the integrated model — the largest single improvement in the project</div></div>
+    <div class="stat" style="--k:var(--battery)"><div class="v">×0.34</div><div class="l">Battery entries after July 2025 conditional on saturation (β −1.07, IRR 0.343): a further ≈66% reduction</div></div>
+  </div>
+
+  <div class="col" style="margin-inline:0">
+    <h3>Why installed storage is the strongest model in the project</h3>
+    <ul>
+      <li>In a Battery-only model the storage coefficient is −0.31 to −0.36 per GW (26–30% fewer entries per GW), ΔAIC −31 against the Battery trend model. It is the only variable that removes the residual serial correlation in Battery entries (Ljung–Box p from 0.005 to 0.38).</li>
+      <li>It is Battery-specific: the same variable is +0.01 for Solar, +0.06 for Wind and +0.09 for Gas (the last is the Gas regime, not a mechanism).</li>
+      <li>It is stable leave-one-year-out and it is the best out-of-sample predictor in the whole project: a storage-only model forecasts each held-out year with a mean absolute error of 2.8–3.6 requests per month against 4.2–8.3 for trends alone.</li>
+      <li>Ancillary-service prices are directionally informative at 4–12 month lags (elasticities +0.19 and +0.40 alone) but become uninformative once installed storage is included — they are the price signal of the same saturation regime, not an independent channel. Energy arbitrage explains nothing (ΔAIC ≤ 4 in every form).</li>
+    </ul>
+    <h3>Accounting for 2025-H2</h3>
+    <p>The clearest way to see how the two mechanisms combine is to account for the second half of 2025, when 23 Battery requests were filed:</p>
+    <div class="tbl" style="max-width:560px">
+      <table>
+        <thead><tr><th>Model</th><th class="num">Expected 2025-H2 Battery requests</th></tr></thead>
+        <tbody>
+          <tr><td>Technology trend baseline</td><td class="num">144</td></tr>
+          <tr><td>+ installed-storage saturation</td><td class="num">42</td></tr>
+          <tr><td>+ July-2025 step (final model)</td><td class="num">23</td></tr>
+          <tr><td><strong>Observed</strong></td><td class="num"><strong>23</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Saturation explains about 84% of the shortfall against trend; the July-2025 step closes the remainder and, more importantly, fixes the date. Saturation alone predicts a decline beginning in early 2025 — a slope, not a cliff — while the observed collapse is abrupt and starts in July, with no pre-decline. Solar and Wind show no post-OBBBA decline, so the step is Battery-specific, and the enactment month fits better than the House-text month.</p>
+    <div class="note" style="border-left:3px solid var(--battery)">
+      <div class="lab">Final interpretation</div>
+      A <strong>saturation-conditioned collapse coinciding with the policy date</strong>. Saturation explains the magnitude: by mid-2025 the market had 8–10 GW installed and a fraction of the 2023 revenue per MW, and expected entry had already fallen by more than half. The July-2025 policy explains the abrupt timing. With six post-months and a 0.68 correlation between the two variables, the causal split between them is not identified, and we do not claim one.
+    </div>
+    <p>The 2023-H1 Battery peak (115 requests) is worth a note in the same spirit: a storage-market model explains 72–87% of its excess over trend and a policy (IRA / storage-ITC) model 62%, but the two are not separable from "early in the hump". The IRA level effect for Battery is approximately zero, and a storage-ITC step (+32%) is not preferred by AIC. Neither channel is identified for 2023.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 07 -->
+<section id="s7">
+  <div class="sec-head"><div class="num">07</div><h2>Solar — the null and the caveat</h2></div>
+  <div class="col" style="margin-inline:0">
+    <div class="claim" style="--k:var(--solar)"><span class="lab">Claim · Level 2 (null)</span>Standalone Solar requests follow a slow declining trend and respond to none of the mechanisms tested.</div>
+    <p>Every Solar coefficient sits within ±0.3: no IRA event-study bin, no OBBBA decline (Solar entries rose in 2025-H2), no load-growth, reserve-margin, storage or ancillary-price effect. Solar CAPEX has a slope of approximately zero. What the model sees is a technology filing 68–118 requests a year with a gentle downward drift.</p>
+    <p>The honest reading is that the panel may simply not contain standalone Solar's mechanism. Figure 3 showed that since 2023 more solar-side MW has entered the queue as Solar+Battery hybrids than as standalone Solar. If the relevant decision for a solar developer has become "with or without storage" rather than "whether to file", the standalone series is measuring the residual of that choice, and its slow decline is partly a migration into a category this analysis excludes. Extending the panel to include hybrids — as a fifth technology, or by attributing solar-side MW back to Solar — is the single most valuable extension of this work.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 08 -->
+<section id="s8">
+  <div class="sec-head"><div class="num">08</div><h2>Synthesis — what explains what</h2></div>
+  <div class="col" style="margin-inline:0">
+    <p>Figure 9 places every mechanism against every technology. The pattern is the finding: the evidence sits on the diagonal. Each mechanism has one technology on which it loads, and is null, weak or contradicted elsewhere.</p>
+  </div>
+
+  <figure>
+    <div class="frame"><img src="figures/fig09_mechanism_matrix.png" alt="Heat-map matrix of eight mechanisms by four technologies, tiles colored by evidence strength; strong evidence only for Wind with federal policy and Battery with installed storage, moderate for Gas with load growth, CAPEX contradicted for Gas"></div>
+    <figcaption><b>Figure 9</b>Evidence by mechanism and technology from Models 1–5. Cell text is the headline estimate. Strong evidence appears in exactly two cells — Wind × federal policy and Battery × installed storage — with moderate evidence for Gas × expected load growth and Battery × the July-2025 date.</figcaption>
+  </figure>
+
+  <div class="col" style="margin-inline:0">
+    <h3>How much each mechanism adds</h3>
+    <p>The nested comparison below adds the mechanisms to a technology-trend baseline one at a time. Battery saturation contributes 61 of the 86 AIC points the final model gains; Wind policy contributes 14; Gas load growth 3.4; the Battery July step 7.9.</p>
+  </div>
+
+  <div class="tbl" style="max-width:760px">
+    <table>
+      <thead><tr><th>Model</th><th class="num">k</th><th class="num">AIC</th><th class="num">ΔAIC vs previous</th><th class="num">LR p</th></tr></thead>
+      <tbody>
+        <tr><td>Technology FE + trends (baseline)</td><td class="num">8</td><td class="num">1586.9</td><td class="num">—</td><td class="num">—</td></tr>
+        <tr><td>+ Wind × IRA level and slope</td><td class="num">10</td><td class="num">1572.7</td><td class="num">−14.1</td><td class="num">0.0001</td></tr>
+        <tr><td>+ Gas × expected 5-year load growth</td><td class="num">11</td><td class="num">1569.3</td><td class="num">−3.4</td><td class="num">0.020</td></tr>
+        <tr><td>+ Battery × installed storage</td><td class="num">12</td><td class="num">1508.3</td><td class="num">−61.0</td><td class="num">&lt; 0.001</td></tr>
+        <tr><td>+ Battery × July-2025 step (final)</td><td class="num">13</td><td class="num">1500.4</td><td class="num">−7.9</td><td class="num">0.002</td></tr>
+        <tr><td style="color:var(--ink-2)">Final + log real CAPEX (248-row ATB sample)</td><td class="num">14</td><td class="num" style="color:var(--ink-2)">+1.6</td><td class="num" style="color:var(--ink-2)">worse</td><td class="num" style="color:var(--ink-2)">0.53</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col" style="margin-inline:0">
+    <h3>Counts versus capacity</h3>
+    <p>The PPML confirmation on requested MW returns the same signs for the Wind, Gas and Battery-saturation effects. The Battery July step is weaker in MW than in counts because the few Battery projects filed in 2025-H2 were large (about 330 MW on average against 160–200 MW earlier) — fewer developers filed, but those who did filed bigger projects.</p>
+    <h3>Out of sample</h3>
+    <p>The last test is the least flattering and the most useful. Forecasting each year from the years before it, only installed storage has genuine predictive value. The final integrated model improves on trends in 2023 and 2025 but fails in 2024, because the Gas load-growth coefficient must extrapolate from a world of 7–12% expected growth into one of 64%. The storage-only model is best in every year (Appendix, Figure A1). A model that describes 2024 well and forecasts it badly is a model that has learned a regime, not a law.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 09 -->
+<section id="s9">
+  <div class="sec-head"><div class="num">09</div><h2>What remains unexplained</h2></div>
+  <div class="col" style="margin-inline:0">
+    <p>A report that claims four mechanisms should be explicit about what those mechanisms leave on the table.</p>
+    <ul>
+      <li><strong>The Gas 2025-H1 lull.</strong> Ten requests against eighteen fitted. Nothing in the load-growth or policy regime predicts a pause.</li>
+      <li><strong>Gas 2025-H2.</strong> Twenty-five requests and 16.5 GW against eighteen fitted; the regime model captures the level shift but not the acceleration.</li>
+      <li><strong>The July 2024 and July 2025 Gas spikes.</strong> Nine and eight requests in single months, the two largest residuals in the Gas model. Neither TEF timing, forecast postings nor any reliability variable dates them. A queue-window or filing-deadline explanation is plausible and was not testable with the data used here.</li>
+      <li><strong>The causal split for Battery.</strong> Saturation and the July-2025 policy step are collinear over six post-months. The report describes their combination; it does not apportion it.</li>
+      <li><strong>A standalone Solar mechanism</strong>, for the reasons in Section 07.</li>
+      <li><strong>Early-sample Wind and Battery noise.</strong> With Wind at 0–3 requests a month in 2020–22 and Battery below 5 a month before 2021, the event-study pre-period bins are imprecise, and one Wind bin is empty.</li>
+    </ul>
+    <h3>Limitations of the design</h3>
+    <ul>
+      <li>All identification is time-series within one market. There is no untreated comparison region for the federal events, so the Wind result is timing-consistent rather than causally identified.</li>
+      <li>The LTLF series has seven vintages and one informative step; the Gas load-growth coefficient is estimated from that single transition.</li>
+      <li>Interconnection requests measure intent to build, not construction. The composition of the queue and the composition of the fleet are different objects, and withdrawal rates differ sharply by technology.</li>
+      <li>The hybrid exclusion is a consistency choice with a large cost for Solar; results for Solar should be read as results for standalone Solar only.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section id="s10">
+  <div class="sec-head"><div class="num">10</div><h2>Implications</h2></div>
+  <div class="verdicts">
+    <div class="verdict" style="--k:var(--battery)">
+      <h3>For developers</h3>
+      <div class="mech">Installed capacity is the leading indicator for storage entry.</div>
+      <p>Battery entry responded to the stock of installed storage, not to cost, and ancillary prices carried the same signal 12–18 months earlier. The variable that best forecast the queue was public and cumulative. For storage in a saturating market, the right question is not "what does a battery cost" but "how much is already connected and what is it earning".</p>
+    </div>
+    <div class="verdict" style="--k:var(--gas)">
+      <h3>For ERCOT and utilities</h3>
+      <div class="mech">Queue composition follows forecast vintages, not reserve margins.</div>
+      <p>Published scarcity metrics did not move Gas entry; the expected-growth outlook did, and developers appear to have moved on it before it was formally posted. The load forecast is a market signal in its own right, and the size of what it draws — 650 MW plants, 16.5 GW in one half-year — is different in kind from what a reserve-margin shortfall would attract.</p>
+    </div>
+    <div class="verdict" style="--k:var(--wind)">
+      <h3>For regulators and policymakers</h3>
+      <div class="mech">Policy dates move entry counts abruptly, in both directions.</div>
+      <p>The IRA is visible as a level shift in Wind within one month; the July-2025 act is visible as a cliff in Battery within the same month, on top of a market that was already saturating. Entry is sensitive to policy timing in a way that costs are not. A queue is not a fleet — but the step from a filing to a withdrawal is short, and policy that changes the calculus after filing will show up there next.</p>
+    </div>
+    <div class="verdict" style="--k:var(--solar)">
+      <h3>For the next analyst</h3>
+      <div class="mech">Put the hybrids back in.</div>
+      <p>The most valuable extension is a fifth technology row for Solar+Battery, which since 2023 carries more solar-side capacity than standalone Solar and probably carries the Solar mechanism this report could not find. After that: a queue-window or deadline variable for the July Gas spikes, and a second market with a different policy exposure to give the Wind result a comparison group.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ A -->
+<section id="sA" class="app">
+  <div class="sec-head"><div class="num">A</div><h2>Appendix</h2></div>
+  <div class="col" style="margin-inline:0">
+    <h3>A1 · Final integrated model coefficients</h3>
+    <p class="small">Model 5 primary specification, pooled NB2, 336 observations, 13 parameters, α 0.25. Driscoll–Kraay standard errors; CR2 p-values cluster on technology×year.</p>
+  </div>
+  <div class="tbl wide">
+    <table>
+      <thead><tr><th>Term</th><th>Scale</th><th class="num">β</th><th class="num">IRR</th><th class="num">DK SE</th><th class="num">DK 95% CI</th><th class="num">CR2 p</th><th>Single-mechanism β</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tech" style="background:var(--wind)"></span>Wind × IRA level</td><td>Level shift from 2022-08</td><td class="num">1.704</td><td class="num">5.50</td><td class="num">0.353</td><td class="num">1.01 – 2.40</td><td class="num">0.066</td><td class="mono">1.687</td></tr>
+        <tr><td><span class="tech" style="background:var(--wind)"></span>Wind × post-IRA slope</td><td>Per month after 2022-08</td><td class="num">0.046</td><td class="num">1.047</td><td class="num">0.013</td><td class="num">0.020 – 0.072</td><td class="num">0.092</td><td class="mono">0.045</td></tr>
+        <tr><td><span class="tech" style="background:var(--gas)"></span>Gas × expected load growth</td><td>Per +10 pp expected 5-yr peak growth</td><td class="num">0.139</td><td class="num">1.149</td><td class="num">0.049</td><td class="num">0.043 – 0.234</td><td class="num">0.013</td><td class="mono">0.139</td></tr>
+        <tr><td><span class="tech" style="background:var(--battery)"></span>Battery × installed storage</td><td>Per GW installed (t−1)</td><td class="num">−0.241</td><td class="num">0.786</td><td class="num">0.051</td><td class="num">−0.341 – −0.141</td><td class="num">0.03</td><td class="mono">−0.328</td></tr>
+        <tr><td><span class="tech" style="background:var(--battery)"></span>Battery × July-2025 step</td><td>Level shift from 2025-07</td><td class="num">−1.071</td><td class="num">0.343</td><td class="num">0.291</td><td class="num">−1.64 – −0.50</td><td class="num">0.16</td><td class="mono">−2.171</td></tr>
+        <tr><td style="color:var(--ink-2)">log real CAPEX (control, 248-row sample)</td><td style="color:var(--ink-2)">Elasticity</td><td class="num" style="color:var(--ink-2)">−0.399</td><td class="num" style="color:var(--ink-2)">0.671</td><td class="num" style="color:var(--ink-2)">0.489</td><td class="num" style="color:var(--ink-2)">−1.36 – 0.56</td><td class="num" style="color:var(--ink-2)">—</td><td class="mono" style="color:var(--ink-2)">LR p 0.54</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col" style="margin-inline:0">
+    <h3>A2 · Episode accounting</h3>
+    <p class="small">Observed requests in each episode against the expected count from the trend baseline and from the final integrated model.</p>
+  </div>
+  <div class="tbl" style="max-width:760px">
+    <table>
+      <thead><tr><th>Episode</th><th class="num">Observed</th><th class="num">Trend</th><th class="num">Final model</th><th class="num">Residual</th><th class="num">Share of trend gap explained</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tech" style="background:var(--wind)"></span>Wind 2023-H1</td><td class="num">18</td><td class="num">12.1</td><td class="num">14.8</td><td class="num">+3.2</td><td class="num">46%</td></tr>
+        <tr><td><span class="tech" style="background:var(--battery)"></span>Battery 2023-H1</td><td class="num">115</td><td class="num">67.3</td><td class="num">98.6</td><td class="num">+16.4</td><td class="num">66%</td></tr>
+        <tr><td><span class="tech" style="background:var(--gas)"></span>Gas 2024-H2</td><td class="num">22</td><td class="num">13.7</td><td class="num">18.0</td><td class="num">+4.0</td><td class="num">51%</td></tr>
+        <tr><td><span class="tech" style="background:var(--gas)"></span>Gas 2025-H1</td><td class="num">10</td><td class="num">14.8</td><td class="num">18.1</td><td class="num">−8.1</td><td class="num">overpredicted</td></tr>
+        <tr><td><span class="tech" style="background:var(--gas)"></span>Gas 2025-H2</td><td class="num">25</td><td class="num">16.1</td><td class="num">18.0</td><td class="num">+7.0</td><td class="num">22%</td></tr>
+        <tr><td><span class="tech" style="background:var(--battery)"></span>Battery 2025-H1</td><td class="num">101</td><td class="num">124.0</td><td class="num">88.0</td><td class="num">+13.0</td><td class="num">—</td></tr>
+        <tr><td><span class="tech" style="background:var(--battery)"></span>Battery 2025-H2</td><td class="num">23</td><td class="num">144.4</td><td class="num">23.2</td><td class="num">−0.2</td><td class="num">100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col" style="margin-inline:0">
+    <h3>A3 · Out-of-sample forecasts</h3>
+  </div>
+  <figure>
+    <div class="frame"><img src="figures/figA1_out_of_sample.png" alt="Grouped bar chart of mean absolute forecast error by held-out year for the trend baseline, a battery-storage-only model and the final integrated model; the integrated model's 2024 error is 18.4 against 3.6 for storage only"></div>
+    <figcaption><b>Figure A1</b>Mean absolute error of monthly counts across all four technologies when each year is forecast from the years before it. The integrated model's 2024 failure is the Gas load-growth term extrapolating into the unprecedented 2024 regime.</figcaption>
+  </figure>
+
+  <div class="col" style="margin-inline:0">
+    <h3>A4 · Reproducibility</h3>
+    <p class="small">Panel: <span class="mono">monthly_model/data/ercot_technology_month_panel.csv</span> (336 rows; reconciliation checks in <span class="mono">monthly_model/diagnostics/</span>). Model outputs and per-stage reports: <span class="mono">monthly_model/results/model1_capex</span> through <span class="mono">model5_integrated</span>. Figures in this report are produced by <span class="mono">monthly_model/scripts/final_figures.R</span> from those outputs; no estimation is repeated at the figure stage.</p>
+    <h3>A5 · Event dates used</h3>
+    <p class="small">IRA enactment 16 Aug 2022 (level effect dated from Sep 2022). ERCOT 2024 LTLF: developer availability 24 Apr 2024, formal posting 18 Jul 2024. OBBBA enactment 4 Jul 2025. Storage-ITC effective 1 Jan 2023 (tested as a placebo anchor for Wind and as a candidate step for Battery).</p>
+  </div>
+</section>
+
+<footer>
+  ERCOT interconnection-queue research · final report · monthly panel 2019-01 to 2025-12 · LBNL queue data, NREL ATB, ERCOT LTLF/CDR and market prices · figures rendered with R/ggplot2
+</footer>
+
+</div>

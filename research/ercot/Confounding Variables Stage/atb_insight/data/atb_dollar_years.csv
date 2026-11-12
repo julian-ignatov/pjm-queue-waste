@@ -1,0 +1,8 @@
+dollar_year,atb_vintage,source,cpi_u,deflator_to_2023usd
+2017,2019,ATB documentation,245.12,1.24307278067885
+2018,2020,ATB documentation,251.107,1.21343491021756
+2019,2021,ATB documentation,255.657,1.19183906562308
+2020,2022,ATB documentation,258.811,1.17731472000804
+2021,2023,ATB documentation,270.97,1.12448610547293
+2022,2024,ATB documentation,292.655,1.04116451111377
+2023,2025,assumed by pattern (2025 docs not verified),304.702,1

@@ -1,0 +1,8 @@
+technology,pair,r
+Wind,t_c ~ ira_level,0.865841254070385
+Wind,t_c ~ ira_slope,0.884523995982392
+Wind,ira_level ~ ira_slope,0.770663773596308
+Gas,t_c ~ ltlf_growth5,0.700954137862704
+Battery,t_c ~ storage,0.877314880110193
+Battery,storage ~ obbba,0.683448488678859
+Battery,t_c ~ obbba,0.446102898319928

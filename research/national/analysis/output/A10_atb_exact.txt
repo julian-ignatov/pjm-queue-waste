@@ -1,0 +1,234 @@
+
+
+######## ATB 2021 ########
+technologies: AEO | Biopower | Coal_FE | Commercial Battery Storage | CommPV | CSP | Geothermal | Hydropower | LandbasedWind | NaturalGas_FE | Nuclear | OffShoreWind | Pumped Storage Hydropower | Residential Battery Storage | ResPV | Utility-Scale Battery Storage | Utility-Scale PV-Plus-Battery | UtilityPV 
+units for CAPEX: $/kW 
+
+-- SOLAR (technology=UtilityPV) Class5 across case/crp/scenario --
+Key: <scenario, core_metric_case, crpyears>
+        scenario core_metric_case crpyears    CAPEX    CF   LCOE
+          <char>           <char>   <char>    <num> <num>  <num>
+ 1:     Advanced           Market       20  637.630 0.303 20.009
+ 2:     Advanced           Market       30  637.630 0.303 16.375
+ 3:     Advanced              R&D       20  637.630 0.303 20.476
+ 4:     Advanced              R&D       30  637.630 0.303 16.343
+ 5: Conservative           Market       20 1182.372 0.252 41.411
+ 6: Conservative           Market       30 1182.372 0.252 33.325
+ 7: Conservative              R&D       20 1182.372 0.252 42.448
+ 8: Conservative              R&D       30 1182.372 0.252 33.254
+ 9:     Moderate           Market       20  775.911 0.282 25.468
+10:     Moderate           Market       30  775.911 0.282 20.724
+11:     Moderate              R&D       20  775.911 0.282 26.076
+12:     Moderate              R&D       30  775.911 0.282 20.683
+
+-- GAS techdetail x display_name (2030, Moderate, R&D, CRP30) --
+      technology  techdetail                 display_name
+          <char>      <char>                       <char>
+1: NaturalGas_FE     CCAvgCF     Natural Gas FE CC Avg CF
+2: NaturalGas_FE  CCCCSAvgCF  Natural Gas FE CCCCS Avg CF
+3: NaturalGas_FE CCCCSHighCF Natural Gas FE CCCCS High CF
+4: NaturalGas_FE    CCHighCF    Natural Gas FE CC High CF
+5: NaturalGas_FE     CTAvgCF     Natural Gas FE CT Avg CF
+6: NaturalGas_FE    CTHighCF    Natural Gas FE CT High CF
+Key: <technology, techdetail>
+      technology  techdetail    CAPEX
+          <char>      <char>    <num>
+1: NaturalGas_FE     CCAvgCF  998.875
+2: NaturalGas_FE  CCCCSAvgCF 2166.604
+3: NaturalGas_FE CCCCSHighCF 2166.604
+4: NaturalGas_FE    CCHighCF  998.875
+5: NaturalGas_FE     CTAvgCF  846.467
+6: NaturalGas_FE    CTHighCF  846.467
+
+
+######## ATB 2022 ########
+technologies: AEO | Biopower | Coal_FE | Commercial Battery Storage | CommPV | CSP | DistributedWind | Geothermal | Hydropower | LandbasedWind | NaturalGas_FE | Nuclear | OffShoreWind | Pumped Storage Hydropower | Residential Battery Storage | ResPV | Utility-Scale Battery Storage | Utility-Scale PV-Plus-Battery | UtilityPV 
+units for CAPEX: $/kW 
+
+-- SOLAR (technology=UtilityPV) Class5 across case/crp/scenario --
+Key: <scenario, core_metric_case, crpyears>
+        scenario core_metric_case crpyears    CAPEX    CF   LCOE
+          <char>           <char>   <char>    <num> <num>  <num>
+ 1:     Advanced           Market       20  619.950 0.289 19.846
+ 2:     Advanced           Market       30  619.950 0.289 16.147
+ 3:     Advanced              R&D       20  617.612 0.289 20.264
+ 4:     Advanced              R&D       30  617.612 0.289 16.073
+ 5: Conservative           Market       20 1149.588 0.241 41.965
+ 6: Conservative           Market       30 1149.588 0.241 33.735
+ 7: Conservative              R&D       20 1145.253 0.241 42.894
+ 8: Conservative              R&D       30 1145.253 0.241 33.571
+ 9:     Moderate           Market       20  754.397 0.270 25.517
+10:     Moderate           Market       30  754.397 0.270 20.689
+11:     Moderate              R&D       20  751.551 0.270 26.062
+12:     Moderate              R&D       30  751.551 0.270 20.593
+
+-- GAS techdetail x display_name (2030, Moderate, R&D, CRP30) --
+      technology           techdetail                                              display_name
+          <char>               <char>                                                    <char>
+1: NaturalGas_FE              CCAvgCF                                             NG F-Frame CC
+2: NaturalGas_FE     CCCCSAvgCF2ndGen NG combined cycle 95% CCS (F-frame basis -> 2nd Gen Tech)
+3: NaturalGas_FE CCCCSHFrame95%2ndGen NG combined cycle 95% CCS (H-frame basis -> 2nd Gen Tech)
+4: NaturalGas_FE CCFFrameMaxCCS2ndGen NG combined cycle Max CCS (F-frame basis -> 2nd Gen Tech)
+5: NaturalGas_FE             CCHFrame                                             NG H-Frame CC
+6: NaturalGas_FE CCHFrameMaxCCS2ndGen NG combined cycle Max CCS (H-frame basis -> 2nd Gen Tech)
+7: NaturalGas_FE              CTAvgCF                                             NG F-Frame CT
+Key: <technology, techdetail>
+      technology           techdetail    CAPEX
+          <char>               <char>    <num>
+1: NaturalGas_FE              CCAvgCF  988.512
+2: NaturalGas_FE     CCCCSAvgCF2ndGen 1878.235
+3: NaturalGas_FE CCCCSHFrame95%2ndGen 1804.772
+4: NaturalGas_FE CCFFrameMaxCCS2ndGen 1908.936
+5: NaturalGas_FE             CCHFrame  928.701
+6: NaturalGas_FE CCHFrameMaxCCS2ndGen 1833.280
+7: NaturalGas_FE              CTAvgCF  838.440
+
+
+######## ATB 2023 ########
+technologies: Biopower | Coal_FE | Coal_Retrofits | Commercial Battery Storage | CommPV | CSP | DistributedWind | Geothermal | Hydropower | LandbasedWind | NaturalGas_FE | NaturalGas_Retrofits | Nuclear | OffShoreWind | Pumped Storage Hydropower | Residential Battery Storage | ResPV | Utility-Scale Battery Storage | Utility-Scale PV-Plus-Battery | UtilityPV 
+units for CAPEX: $/kW 
+
+-- SOLAR (technology=UtilityPV) Class5 across case/crp/scenario --
+Key: <scenario, core_metric_case, crpyears>
+        scenario core_metric_case crpyears    CAPEX    CF   LCOE
+          <char>           <char>    <int>    <num> <num>  <num>
+ 1:     Advanced           Market       20  917.365 0.287 15.538
+ 2:     Advanced           Market       30  917.365 0.287 13.740
+ 3:     Advanced              R&D       20  917.365 0.287 33.725
+ 4:     Advanced              R&D       30  917.365 0.287 27.590
+ 5: Conservative           Market       20 1205.956 0.261 30.980
+ 6: Conservative           Market       30 1205.956 0.261 26.523
+ 7: Conservative              R&D       20 1205.956 0.261 47.964
+ 8: Conservative              R&D       30 1205.956 0.261 39.102
+ 9:     Moderate           Market       20 1038.435 0.276 21.708
+10:     Moderate           Market       30 1038.435 0.276 18.852
+11:     Moderate              R&D       20 1038.435 0.276 39.417
+12:     Moderate              R&D       30 1038.435 0.276 32.196
+
+-- GAS techdetail x display_name (2030, Moderate, R&D, CRP30) --
+      technology techdetail                        display_name
+          <char>     <char>                              <char>
+1: NaturalGas_FE            NG Combined Cycle (F-Frame) 95% CCS
+2: NaturalGas_FE            NG Combined Cycle (F-Frame) 97% CCS
+3: NaturalGas_FE                    NG Combined Cycle (F-Frame)
+4: NaturalGas_FE            NG Combined Cycle (H-Frame) 95% CCS
+5: NaturalGas_FE            NG Combined Cycle (H-Frame) 97% CCS
+6: NaturalGas_FE                    NG Combined Cycle (H-Frame)
+7: NaturalGas_FE                NG Combustion Turbine (F-Frame)
+Key: <technology, techdetail>
+      technology techdetail    CAPEX
+          <char>     <char>    <num>
+1: NaturalGas_FE            1757.928
+
+
+######## ATB 2024 ########
+technologies: Biopower | Coal_FE | Coal_Retrofits | Commercial Battery Storage | CommPV | CSP | DistributedWind | Geothermal | Hydropower | LandbasedWind | NaturalGas_FE | NaturalGas_Retrofits | Nuclear | OffShoreWind | Pumped Storage Hydropower | Residential Battery Storage | ResPV | Utility-Scale Battery Storage | Utility-Scale PV-Plus-Battery | UtilityPV 
+tax_credit_case:  | ITC | PTC | PTC + ITC 
+units for CAPEX: $/kW 
+
+-- SOLAR (technology=UtilityPV) Class5 across case/crp/scenario --
+Key: <scenario, core_metric_case, crpyears>
+        scenario core_metric_case crpyears    CAPEX    CF   LCOE
+          <char>           <char>    <int>    <num> <num>  <num>
+ 1:     Advanced           Market       20 1069.566 0.287 18.493
+ 2:     Advanced           Market       30 1069.566 0.287 16.068
+ 3:     Advanced              R&D       20 1069.566 0.287 37.912
+ 4:     Advanced              R&D       30 1069.566 0.287 30.740
+ 5: Conservative           Market       20 1364.938 0.261 34.298
+ 6: Conservative           Market       30 1364.938 0.261 29.054
+ 7: Conservative              R&D       20 1364.938 0.261 52.506
+ 8: Conservative              R&D       30 1364.938 0.261 42.449
+ 9:     Moderate           Market       20 1193.481 0.276 24.810
+10:     Moderate           Market       30 1193.481 0.276 21.263
+11:     Moderate              R&D       20 1193.481 0.276 43.747
+12:     Moderate              R&D       30 1193.481 0.276 35.427
+
+-- GAS techdetail x display_name (2030, Moderate, R&D, CRP30) --
+       technology                                 techdetail                               display_name
+           <char>                                     <char>                                     <char>
+ 1: NaturalGas_FE            NG Combustion Turbine (F-Frame)            NG Combustion Turbine (F-Frame)
+ 2: NaturalGas_FE         NG 2-on-1 Combined Cycle (F-Frame)         NG 2-on-1 Combined Cycle (F-Frame)
+ 3: NaturalGas_FE         NG 2-on-1 Combined Cycle (H-Frame)         NG 2-on-1 Combined Cycle (H-Frame)
+ 4: NaturalGas_FE         NG 1-on-1 Combined Cycle (H-Frame)         NG 1-on-1 Combined Cycle (H-Frame)
+ 5: NaturalGas_FE NG 2-on-1 Combined Cycle (F-Frame) 95% CCS NG 2-on-1 Combined Cycle (F-Frame) 95% CCS
+ 6: NaturalGas_FE NG 2-on-1 Combined Cycle (H-Frame) 95% CCS NG 2-on-1 Combined Cycle (H-Frame) 95% CCS
+ 7: NaturalGas_FE NG 1-on-1 Combined Cycle (H-Frame) 95% CCS NG 1-on-1 Combined Cycle (H-Frame) 95% CCS
+ 8: NaturalGas_FE NG 2-on-1 Combined Cycle (F-Frame) 97% CCS NG 2-on-1 Combined Cycle (F-Frame) 97% CCS
+ 9: NaturalGas_FE NG 2-on-1 Combined Cycle (H-Frame) 97% CCS NG 2-on-1 Combined Cycle (H-Frame) 97% CCS
+10: NaturalGas_FE NG 1-on-1 Combined Cycle (H-Frame) 97% CCS NG 1-on-1 Combined Cycle (H-Frame) 97% CCS
+Key: <technology, techdetail>
+       technology                                 techdetail    CAPEX
+           <char>                                     <char>    <num>
+ 1: NaturalGas_FE         NG 1-on-1 Combined Cycle (H-Frame) 1668.858
+ 2: NaturalGas_FE NG 1-on-1 Combined Cycle (H-Frame) 95% CCS 3016.782
+ 3: NaturalGas_FE NG 1-on-1 Combined Cycle (H-Frame) 97% CCS 3054.670
+ 4: NaturalGas_FE         NG 2-on-1 Combined Cycle (F-Frame) 1403.307
+ 5: NaturalGas_FE NG 2-on-1 Combined Cycle (F-Frame) 95% CCS 2619.737
+ 6: NaturalGas_FE NG 2-on-1 Combined Cycle (F-Frame) 97% CCS 2654.505
+ 7: NaturalGas_FE         NG 2-on-1 Combined Cycle (H-Frame) 1427.711
+ 8: NaturalGas_FE NG 2-on-1 Combined Cycle (H-Frame) 95% CCS 2523.234
+ 9: NaturalGas_FE NG 2-on-1 Combined Cycle (H-Frame) 97% CCS 2554.659
+10: NaturalGas_FE            NG Combustion Turbine (F-Frame) 1270.476
+
+
+######## ATB 2025 ########
+technologies: Biopower | Coal_FE | Coal_Retrofits | Commercial Battery Storage | CommPV | CSP | DistributedWind | Geothermal | Hydropower | LandbasedWind | NaturalGas_FE | NaturalGas_Retrofits | Nuclear | OffShoreWind | Pumped Storage Hydropower | Residential Battery Storage | ResPV | Utility-Scale Battery Storage | Utility-Scale PV-Plus-Battery | UtilityPV 
+tax_credit_case:  | ITC | PTC | PTC + ITC 
+units for CAPEX: $/kW 
+
+-- SOLAR (technology=UtilityPV) Class5 across case/crp/scenario --
+Key: <scenario, core_metric_case, crpyears>
+        scenario core_metric_case crpyears    CAPEX    CF   LCOE
+          <char>           <char>    <int>    <num> <num>  <num>
+ 1:     Advanced              Exp       20  768.762 0.282 29.060
+ 2:     Advanced              Exp       30  768.762 0.282 23.792
+ 3:     Advanced         Exp + TC       20  767.895 0.282 28.660
+ 4:     Advanced         Exp + TC       30  767.895 0.282 23.383
+ 5:     Advanced              R&D       20  900.589 0.282 33.213
+ 6:     Advanced              R&D       30  900.589 0.282 27.042
+ 7:     Advanced         R&D + TC       20  899.572 0.282 32.745
+ 8:     Advanced         R&D + TC       30  899.572 0.282 26.564
+ 9: Conservative              Exp       20 1719.918 0.257 65.352
+10: Conservative              Exp       30 1719.918 0.257 52.401
+11: Conservative         Exp + TC       20 1717.977 0.257 64.369
+12: Conservative         Exp + TC       30 1717.977 0.257 51.397
+13: Conservative              R&D       20 1361.814 0.257 52.594
+14: Conservative              R&D       30 1361.814 0.257 42.339
+15: Conservative         R&D + TC       20 1360.277 0.257 51.815
+16: Conservative         R&D + TC       30 1360.277 0.257 41.544
+17:     Moderate              Exp       20 1210.084 0.272 44.731
+18:     Moderate              Exp       30 1210.084 0.272 36.109
+19:     Moderate         Exp + TC       20 1208.718 0.272 44.077
+20:     Moderate         Exp + TC       30 1208.718 0.272 35.441
+21:     Moderate              R&D       20 1164.224 0.272 43.229
+22:     Moderate              R&D       30 1164.224 0.272 34.934
+23:     Moderate         R&D + TC       20 1162.910 0.272 42.599
+24:     Moderate         R&D + TC       30 1162.910 0.272 34.291
+        scenario core_metric_case crpyears    CAPEX    CF   LCOE
+
+-- GAS techdetail x display_name (2030, Moderate, R&D, CRP30) --
+       technology                                 techdetail                               display_name
+           <char>                                     <char>                                     <char>
+ 1: NaturalGas_FE            NG Combustion Turbine (F-Frame)            NG Combustion Turbine (F-Frame)
+ 2: NaturalGas_FE         NG 2-on-1 Combined Cycle (F-Frame)         NG 2-on-1 Combined Cycle (F-Frame)
+ 3: NaturalGas_FE         NG 2-on-1 Combined Cycle (H-Frame)         NG 2-on-1 Combined Cycle (H-Frame)
+ 4: NaturalGas_FE         NG 1-on-1 Combined Cycle (H-Frame)         NG 1-on-1 Combined Cycle (H-Frame)
+ 5: NaturalGas_FE NG 2-on-1 Combined Cycle (F-Frame) 95% CCS NG 2-on-1 Combined Cycle (F-Frame) 95% CCS
+ 6: NaturalGas_FE NG 2-on-1 Combined Cycle (H-Frame) 95% CCS NG 2-on-1 Combined Cycle (H-Frame) 95% CCS
+ 7: NaturalGas_FE NG 1-on-1 Combined Cycle (H-Frame) 95% CCS NG 1-on-1 Combined Cycle (H-Frame) 95% CCS
+ 8: NaturalGas_FE NG 2-on-1 Combined Cycle (F-Frame) 97% CCS NG 2-on-1 Combined Cycle (F-Frame) 97% CCS
+ 9: NaturalGas_FE NG 2-on-1 Combined Cycle (H-Frame) 97% CCS NG 2-on-1 Combined Cycle (H-Frame) 97% CCS
+10: NaturalGas_FE NG 1-on-1 Combined Cycle (H-Frame) 97% CCS NG 1-on-1 Combined Cycle (H-Frame) 97% CCS
+Key: <technology, techdetail>
+       technology                                 techdetail    CAPEX
+           <char>                                     <char>    <num>
+ 1: NaturalGas_FE         NG 1-on-1 Combined Cycle (H-Frame) 1521.931
+ 2: NaturalGas_FE NG 1-on-1 Combined Cycle (H-Frame) 95% CCS 2791.561
+ 3: NaturalGas_FE NG 1-on-1 Combined Cycle (H-Frame) 97% CCS 2828.683
+ 4: NaturalGas_FE         NG 2-on-1 Combined Cycle (F-Frame) 1493.924
+ 5: NaturalGas_FE NG 2-on-1 Combined Cycle (F-Frame) 95% CCS 2696.009
+ 6: NaturalGas_FE NG 2-on-1 Combined Cycle (F-Frame) 97% CCS 2733.022
+ 7: NaturalGas_FE         NG 2-on-1 Combined Cycle (H-Frame) 1323.249
+ 8: NaturalGas_FE NG 2-on-1 Combined Cycle (H-Frame) 95% CCS 2523.796
+ 9: NaturalGas_FE NG 2-on-1 Combined Cycle (H-Frame) 97% CCS 2559.601
+10: NaturalGas_FE            NG Combustion Turbine (F-Frame) 1290.959

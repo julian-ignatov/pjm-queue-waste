@@ -1,0 +1,85 @@
+vintage,tech,case,tc,param,value
+2020,UtilityPV,Market,"",CAPEX,836.384
+2020,UtilityPV,R&D,"",CAPEX,836.384
+2020,UtilityPV,Market,"",CF,0.293
+2020,UtilityPV,R&D,"",CF,0.293
+2020,UtilityPV,Market,"",LCOE,18.369
+2020,UtilityPV,R&D,"",LCOE,18.296
+2020,LandbasedWind,Market,"",CAPEX,1226.718
+2020,LandbasedWind,R&D,"",CAPEX,1226.718
+2020,LandbasedWind,Market,"",CF,0.471
+2020,LandbasedWind,R&D,"",CF,0.471
+2020,LandbasedWind,Market,"",LCOE,25.263
+2020,LandbasedWind,R&D,"",LCOE,24.075
+2021,UtilityPV,Market,"",CAPEX,775.911
+2021,UtilityPV,R&D,"",CAPEX,775.911
+2021,UtilityPV,Market,"",CF,0.282
+2021,UtilityPV,R&D,"",CF,0.282
+2021,UtilityPV,Market,"",LCOE,20.724
+2021,UtilityPV,R&D,"",LCOE,20.683
+2021,LandbasedWind,Market,"",CAPEX,950
+2021,LandbasedWind,R&D,"",CAPEX,950
+2021,LandbasedWind,Market,"",CF,0.471
+2021,LandbasedWind,R&D,"",CF,0.471
+2021,LandbasedWind,Market,"",LCOE,21.696
+2021,LandbasedWind,R&D,"",LCOE,20.771
+2022,UtilityPV,Market,"",CAPEX,754.397
+2022,UtilityPV,Market,"",CF,0.27
+2022,UtilityPV,Market,"",LCOE,20.689
+2022,UtilityPV,R&D,"",CAPEX,751.551
+2022,UtilityPV,R&D,"",CF,0.27
+2022,UtilityPV,R&D,"",LCOE,20.593
+2022,LandbasedWind,Market,"",CAPEX,955.919
+2022,LandbasedWind,Market,"",CF,0.471
+2022,LandbasedWind,Market,"",LCOE,21.772
+2022,LandbasedWind,R&D,"",CAPEX,950
+2022,LandbasedWind,R&D,"",CF,0.471
+2022,LandbasedWind,R&D,"",LCOE,20.771
+2023,UtilityPV,Market,"",CAPEX,1038.435
+2023,UtilityPV,Market,"",CF,0.276
+2023,UtilityPV,Market,"",LCOE,18.852
+2023,UtilityPV,R&D,"",CAPEX,1038.435
+2023,UtilityPV,R&D,"",CF,0.276
+2023,UtilityPV,R&D,"",LCOE,32.196
+2023,LandbasedWind,Market,"",CAPEX,1150
+2023,LandbasedWind,Market,"",CF,0.475
+2023,LandbasedWind,Market,"",LCOE,9.307
+2023,LandbasedWind,R&D,"",CAPEX,1150
+2023,LandbasedWind,R&D,"",CF,0.475
+2023,LandbasedWind,R&D,"",LCOE,23.264
+2024,UtilityPV,Market,PTC,CF,0.276
+2024,UtilityPV,Market,PTC,LCOE,21.263
+2024,UtilityPV,Market,PTC,CAPEX,1193.481
+2024,UtilityPV,R&D,"",CF,0.276
+2024,UtilityPV,R&D,"",LCOE,35.427
+2024,UtilityPV,R&D,"",CAPEX,1193.481
+2024,LandbasedWind,Market,PTC,CF,0.475
+2024,LandbasedWind,Market,PTC,LCOE,12.106
+2024,LandbasedWind,Market,PTC,CAPEX,1407.953
+2024,LandbasedWind,R&D,"",CF,0.475
+2024,LandbasedWind,R&D,"",LCOE,26.765
+2024,LandbasedWind,R&D,"",CAPEX,1407.953
+2025,UtilityPV,Exp,"",CF,0.272
+2025,UtilityPV,Exp,"",LCOE,36.109
+2025,UtilityPV,Exp,"",CAPEX,1210.084
+2025,UtilityPV,Exp + TC,ITC,CF,0.272
+2025,UtilityPV,Exp + TC,ITC,LCOE,35.441
+2025,UtilityPV,Exp + TC,ITC,CAPEX,1208.718
+2025,UtilityPV,R&D,"",CF,0.272
+2025,UtilityPV,R&D,"",LCOE,34.934
+2025,UtilityPV,R&D,"",CAPEX,1164.224
+2025,UtilityPV,R&D + TC,ITC,CF,0.272
+2025,UtilityPV,R&D + TC,ITC,LCOE,34.291
+2025,UtilityPV,R&D + TC,ITC,CAPEX,1162.91
+2025,LandbasedWind,Exp + TC,PTC,CF,0.459
+2025,LandbasedWind,Exp + TC,PTC,LCOE,30.353
+2025,LandbasedWind,Exp + TC,PTC,CAPEX,1627.866
+2025,LandbasedWind,R&D,"",CF,0.459
+2025,LandbasedWind,R&D,"",LCOE,30.887
+2025,LandbasedWind,R&D,"",CAPEX,1630.891
+2025,LandbasedWind,R&D + TC,PTC,CF,0.459
+2025,LandbasedWind,R&D + TC,PTC,LCOE,30.353
+2025,LandbasedWind,R&D + TC,PTC,CAPEX,1627.866
+2025,LandbasedWind,Exp,"",CF,0.459
+2025,LandbasedWind,Exp,"",LCOE,30.887
+2025,LandbasedWind,Exp,"",CAPEX,1630.891

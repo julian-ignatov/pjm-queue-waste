@@ -1,0 +1,199 @@
+=== DIM ===
+[1] 38201    30
+
+=== NAMES ===
+ [1] "q_id"           "q_status"       "q_date"         "prop_date"      "on_date"        "wd_date"        "ia_date"        "IA_phase_raw"   "IA_phase_clean" "county"         "state"         
+[12] "fips_code"      "poi_name"       "region"         "project_name"   "utility"        "entity"         "developer"      "cluster"        "service"        "project_type"   "type_1"        
+[23] "type_2"         "type_3"         "type_clean"     "mw_1"           "mw_2"           "mw_3"           "q_year"         "prop_year"     
+
+=== CLASSES ===
+          q_id       q_status         q_date      prop_date        on_date        wd_date        ia_date   IA_phase_raw IA_phase_clean         county          state      fips_code       poi_name 
+   "character"    "character"      "POSIXct"      "POSIXct"      "POSIXct"      "POSIXct"      "POSIXct"    "character"    "character"    "character"    "character"      "numeric"    "character" 
+        region   project_name        utility         entity      developer        cluster        service   project_type         type_1         type_2         type_3     type_clean           mw_1 
+   "character"    "character"    "character"    "character"    "character"    "character"    "character"    "character"    "character"    "character"    "character"    "character"      "numeric" 
+          mw_2           mw_3         q_year      prop_year 
+     "logical"      "logical"      "numeric"      "numeric" 
+
+=== q_status ===
+# A tibble: 5 × 2
+  q_status        n
+  <chr>       <int>
+1 withdrawn   24221
+2 active       8513
+3 operational  4789
+4 suspended     668
+5 unknown        10
+
+=== region ===
+# A tibble: 9 × 2
+  region        n
+  <chr>     <int>
+1 West       8097
+2 PJM        7666
+3 MISO       5424
+4 Southeast  4334
+5 ERCOT      3757
+6 CAISO      2868
+7 SPP        2837
+8 NYISO      1936
+9 ISO-NE     1282
+
+=== entity (top 40) ===
+# A tibble: 40 × 2
+   entity         n
+   <chr>      <int>
+ 1 PJM         7666
+ 2 MISO        5378
+ 3 ERCOT       3757
+ 4 CAISO       2868
+ 5 SPP         2837
+ 6 PacifiCorp  2160
+ 7 NYISO       1936
+ 8 ISO-NE      1282
+ 9 SOCO        1245
+10 Duke        1069
+11 BPA          998
+12 IP           824
+13 TVA          705
+14 APS          619
+15 NVE          505
+16 NWMT         448
+17 PSCo         408
+18 FPL          385
+19 PNM          356
+20 S-C          317
+21 WAPA-IS      273
+22 Avista       173
+23 SRP          155
+24 PSE          142
+25 LGE-KU       136
+26 TEP          120
+27 Dominion     118
+28 PGE          114
+29 LADWP        113
+30 WAPA-RM      110
+31 TEC          108
+32 GTC          107
+33 TSGT         104
+34 AEC           94
+35 EPE           66
+36 PRPA          62
+37 BHCT          51
+38 MPC           46
+39 SRP_ANPP      45
+40 CLPT          40
+
+=== type_clean ===
+# A tibble: 49 × 2
+   type_clean                      n
+   <chr>                       <int>
+ 1 Solar                       13479
+ 2 Wind                         6470
+ 3 Battery                      5826
+ 4 Solar+Battery                4451
+ 5 Gas                          3744
+ 6 Other                        1767
+ 7 Hydro                         499
+ 8 Coal                          446
+ 9 Offshore Wind                 220
+10 Nuclear                       211
+11 Geothermal                    176
+12 Wind+Battery                  132
+13 Gas+Oil                       113
+14 Other Storage                 111
+15 Diesel                        108
+16 Other+Battery                  84
+17 Oil                            83
+18 Solar+Wind+Battery             75
+19 Gas+Battery                    48
+20 Solar+Other                    29
+21 Solar+Wind                     26
+22 Solar+Gas+Battery              23
+23 Solar+Gas                      16
+24 Gas+Other                      12
+25 Hydro+Battery                   8
+26 Battery+Other Storage           4
+27 Hydrogen                        4
+28 Wind+Other                      4
+29 Gas+Coal                        3
+30 Other+Battery+Other Storage     3
+31 Offshore Wind+Battery           2
+32 Oil+Other                       2
+33 Other+Coal                      2
+34 Solar+Battery+Other Storage     2
+35 Solar+Other+Battery             2
+36 Solar+Wind+Other Storage        2
+37 Wind+Gas                        2
+38 Gas+Battery+Diesel              1
+39 Gas+Battery+Other Storage       1
+40 Gas+Diesel                      1
+41 Gas+Oil+Other                   1
+42 Gas+Other Storage               1
+43 Geothermal+Battery              1
+44 Geothermal+Other                1
+45 Oil+Battery                     1
+46 Oil+Coal                        1
+47 Solar+Diesel                    1
+48 Solar+Geothermal                1
+49 Solar+Hydro                     1
+
+=== q_date summary ===
+                      Min.                    1st Qu.                     Median                       Mean                    3rd Qu.                       Max.                       NA's 
+"1995-11-08 00:00:00.0000" "2012-12-21 00:00:00.0000" "2019-04-29 00:00:00.0000" "2017-06-08 05:05:59.0792" "2022-09-14 00:00:00.0000" "2025-12-24 00:00:00.0000"                      "665" 
+NA q_date: 665 
+
+=== q_id ===
+rows: 38201  distinct q_id: 30299  NA: 0 
+
+=== mw fields present ===
+[1] "mw_1" "mw_2" "mw_3"
+
+=== mw summaries ===
+mw_1     n_nonNA= 38201  NA=     0  min=    -75.00 med=    100.00 mean=    179.06 max=  16875.00  n_zero=2  n_neg=16
+mw_2     n_nonNA=  1096  NA= 37105  min=      1.00 med=      1.00 mean=      1.00 max=      1.00  n_zero=0  n_neg=0
+mw_3     n_nonNA=    45  NA= 38156  min=      1.00 med=      1.00 mean=      1.00 max=      1.00  n_zero=0  n_neg=0
+
+=== type_1/2/3 combos (top 40) ===
+# A tibble: 40 × 4
+   type_1        type_2        type_3            n
+   <chr>         <chr>         <chr>         <int>
+ 1 Solar         <NA>          <NA>          13479
+ 2 Wind          <NA>          <NA>           6470
+ 3 Battery       <NA>          <NA>           5826
+ 4 Solar         Battery       <NA>           4216
+ 5 Gas           <NA>          <NA>           3744
+ 6 Other         <NA>          <NA>           1767
+ 7 Hydro         <NA>          <NA>            499
+ 8 Coal          <NA>          <NA>            446
+ 9 Battery       Battery       <NA>            243
+10 Offshore Wind <NA>          <NA>            220
+11 Nuclear       <NA>          <NA>            211
+12 Geothermal    <NA>          <NA>            176
+13 Wind          Battery       <NA>            124
+14 Gas           Oil           <NA>            113
+15 Other Storage <NA>          <NA>            111
+16 Diesel        <NA>          <NA>            108
+17 Other         Battery       <NA>             84
+18 Oil           <NA>          <NA>             83
+19 Solar         Wind          Battery          75
+20 Gas           Battery       <NA>             48
+21 Solar         Other         <NA>             29
+22 Solar         Wind          <NA>             26
+23 Solar         Gas           Battery          23
+24 Solar         Gas           <NA>             16
+25 Gas           Other         <NA>             12
+26 Hydro         Battery       <NA>              8
+27 Battery       Other Storage <NA>              4
+28 Hydrogen      <NA>          <NA>              4
+29 Wind          Other         <NA>              4
+30 Gas           Coal          <NA>              3
+31 Other         Battery       Other Storage     3
+32 Offshore Wind Battery       <NA>              2
+33 Oil           Other         <NA>              2
+34 Other         Coal          <NA>              2
+35 Solar         Battery       Other Storage     2
+36 Solar         Other         Battery           2
+37 Solar         Wind          Other Storage     2
+38 Wind          Gas           <NA>              2
+39 Gas           Battery       Diesel            1
+40 Gas           Battery       Other Storage     1

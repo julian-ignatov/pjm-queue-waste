@@ -1,0 +1,5 @@
+"technology","n_capex","capex_vs_future_share","n_revision","revision_vs_share_change"
+"Battery",3,-0.957893498637471,1,NA
+"Gas",4,0.994949403365496,3,0.981563606531523
+"Solar",4,-0.641324432963809,3,0.46268663287632
+"Wind",4,0.591759459878101,3,-0.744144550119023

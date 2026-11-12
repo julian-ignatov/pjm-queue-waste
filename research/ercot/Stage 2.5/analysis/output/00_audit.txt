@@ -1,0 +1,91 @@
+=== MONTHLY: dim 84 40 
+range: 2019-01 to 2025-12 
+=== QUARTERLY: dim 28 21 
+range: 2019-Q1 to 2025-Q4 
+
+--- monthly NA counts (nonzero only) ---
+    price_lag3     price_lag6    price_lag12  gasprice_lag3  gasprice_lag6 gasprice_lag12  headroom_lag3  headroom_lag6 headroom_lag12 
+             3              6             12              3              6             12              3              6             12 
+
+--- quarterly NA counts (nonzero only) ---
+   price_lag1    price_lag2    price_lag4 gasprice_lag1 gasprice_lag2 gasprice_lag4 headroom_lag1 headroom_lag2 headroom_lag4 
+            1             2             4             1             2             4             1             2             4 
+
+--- monthly queue vars summary ---
+   new_gas_mw      new_solar_mw     new_battery_mw    new_wind_mw     new_major_queue_mw
+ Min.   :   0.0   Min.   :  80.97   Min.   :   0.0   Min.   :   0.0   Min.   :  639.1   
+ 1st Qu.:  18.0   1st Qu.: 940.24   1st Qu.: 549.6   1st Qu.:   0.0   1st Qu.: 2861.6   
+ Median : 296.8   Median :1468.34   Median :1579.5   Median : 301.9   Median : 4140.1   
+ Mean   : 647.8   Mean   :1663.46   Mean   :1854.3   Mean   : 557.3   Mean   : 4722.8   
+ 3rd Qu.: 781.0   3rd Qu.:2241.87   3rd Qu.:2873.7   3rd Qu.: 852.9   3rd Qu.: 6095.7   
+ Max.   :5749.3   Max.   :4122.82   Max.   :7584.5   Max.   :3938.8   Max.   :12952.5   
+
+zero counts monthly:
+        new_gas_mw       new_solar_mw     new_battery_mw        new_wind_mw new_major_queue_mw 
+                18                  0                  7                 22                  0 
+
+--- quarterly queue vars summary ---
+   new_gas_mw       new_solar_mw  new_battery_mw   new_wind_mw     new_major_queue_mw
+ Min.   :   40.3   Min.   :2119   Min.   :    0   Min.   :  22.4   Min.   : 6759     
+ 1st Qu.:  331.0   1st Qu.:4048   1st Qu.: 2603   1st Qu.: 439.7   1st Qu.: 9886     
+ Median : 1153.6   Median :4989   Median : 5563   Median :1203.8   Median :12339     
+ Mean   : 1943.3   Mean   :4990   Mean   : 5563   Mean   :1671.9   Mean   :14168     
+ 3rd Qu.: 2629.7   3rd Qu.:5671   3rd Qu.: 7927   3rd Qu.:2674.7   3rd Qu.:18646     
+ Max.   :11112.9   Max.   :7409   Max.   :12788   Max.   :4654.6   Max.   :27354     
+
+zero counts quarterly:
+        new_gas_mw       new_solar_mw     new_battery_mw        new_wind_mw new_major_queue_mw 
+                 0                  0                  1                  0                  0 
+
+--- macro vars summary (monthly) ---
+ avg_dam_price     henry_hub_price firm_headroom_gw   peak_load_mw  
+ Min.   :  14.43   Min.   :1.490   Min.   : 0.2507   Min.   :45281  
+ 1st Qu.:  23.04   1st Qu.:2.265   1st Qu.: 9.3767   1st Qu.:57146  
+ Median :  30.01   Median :2.675   Median :18.3482   Median :65824  
+ Mean   :  56.48   Mean   :3.312   Mean   :18.0102   Mean   :66674  
+ 3rd Qu.:  41.66   3rd Qu.:3.897   3rd Qu.:27.2225   3rd Qu.:74866  
+ Max.   :1485.49   Max.   :8.810   Max.   :38.2930   Max.   :85544  
+
+max |new_major_queue_mw - sum of 4 techs| (monthly): 1.818989e-12 
+max |new_major_queue_mw - sum of 4 techs| (quarterly): 3.637979e-12 
+
+quarters with <3 months: (n=0)
+max recon diffs: gas 1.818989e-12 solar 9.094947e-13 bat 1.818989e-12 wind 4.547474e-13 price 2.273737e-13 hr 3.907985e-14 
+
+--- top 6 monthly gas queue months ---
+     month new_gas_mw new_major_queue_mw avg_dam_price henry_hub_price firm_headroom_gw
+83 2025-11    5749.30           12352.76      33.54913            3.79          21.0605
+67 2024-07    3577.98           11357.90      22.51719            2.07           5.1795
+82 2025-10    3392.18            4929.39      30.54015            3.19           9.9535
+68 2024-08    2455.80            6883.76      34.79105            1.99           0.8355
+66 2024-06    2403.00            4702.35      28.54911            2.54           6.2983
+63 2024-03    2246.31            9395.61      18.01120            1.49          30.6435
+
+--- top 6 quarterly gas ---
+   quarter new_gas_mw new_major_queue_mw avg_dam_price henry_hub_price firm_headroom_gw
+28 2025-Q4   11112.88           24995.83      32.49962        3.746667        17.906500
+23 2024-Q3    6895.50           24337.08      26.64164        2.113333         4.821833
+27 2025-Q3    5345.80           17328.90      34.98615        3.026667         4.034167
+26 2025-Q2    3531.06           18423.48      32.81249        3.186667        11.903833
+21 2024-Q1    3393.67           27354.28      25.71972        2.130000        22.742500
+25 2025-Q1    2916.00           19312.48      31.44717        4.146667        12.171833
+
+--- last 8 monthly rows (check for partial-year truncation) ---
+     month new_gas_mw new_solar_mw new_battery_mw new_wind_mw new_major_queue_mw avg_dam_price firm_headroom_gw
+77 2025-05     516.37        80.97         226.58        0.00             823.92      34.90645           7.3125
+78 2025-06    1864.39      1893.49        3512.01     2374.50            9644.39      31.37103           8.3445
+79 2025-07    2182.61      2254.02         982.50     2251.20            7670.33      36.24184           3.9325
+80 2025-08    1911.19      1127.37           0.00      869.90            3908.46      38.47103           2.2225
+81 2025-09    1252.00      1484.30        1570.21     1443.60            5750.11      30.24558           5.9475
+82 2025-10    3392.18       969.74         200.96      366.51            4929.39      30.54015           9.9535
+83 2025-11    5749.30      2235.76        3627.70      740.00           12352.76      33.54913          21.0605
+84 2025-12    1971.40      3903.24        1588.74      250.30            7713.68      33.40960          22.7055
+
+--- last 6 quarterly rows ---
+   quarter new_gas_mw new_solar_mw new_battery_mw new_wind_mw new_major_queue_mw
+23 2024-Q3    6895.50      3714.22       10176.54     3550.82           24337.08
+24 2024-Q4    1109.31      5542.82       10942.21     2915.80           20510.14
+25 2025-Q1    2916.00      2758.07        9530.87     4107.54           19312.48
+26 2025-Q2    3531.06      4487.27        7230.09     3175.06           18423.48
+27 2025-Q3    5345.80      4865.69        2552.71     4564.70           17328.90
+28 2025-Q4   11112.88      7108.74        5417.40     1356.81           24995.83

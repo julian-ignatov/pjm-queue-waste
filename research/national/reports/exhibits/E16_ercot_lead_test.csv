@@ -1,0 +1,7 @@
+"technology","n_same","r_same","n_lead","r_lead"
+"Battery",7,0.741,6,0.892
+"Gas",7,0.79,6,0.191
+"Wind",7,0.26,6,-0.503
+"Solar",7,0.747,6,0.536
+"Hybrid",7,-0.254,6,-0.732
+"Other Technology",7,-0.53,6,-0.7

@@ -1,0 +1,5 @@
+technology,Solar,Wind,Battery,Gas
+Solar,1,0.185,0.298,0.173
+Wind,0.185,1,0.187,0.078
+Battery,0.298,0.187,1,-0.057
+Gas,0.173,0.078,-0.057,1

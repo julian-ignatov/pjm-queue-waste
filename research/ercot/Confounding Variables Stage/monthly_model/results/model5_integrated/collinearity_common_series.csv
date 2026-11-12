@@ -1,0 +1,6 @@
+variable,t_c,ira_regime,ltlf_growth5,storage_l1,obbba
+t_c,1,0.866,0.701,0.877,0.446
+ira_regime,0.866,1,0.551,0.734,0.284
+ltlf_growth5,0.701,0.551,1,0.867,0.482
+storage_l1,0.877,0.734,0.867,1,0.683
+obbba,0.446,0.284,0.482,0.683,1

@@ -1,0 +1,20 @@
+type_clean,q_status,n,mw_1
+Other,operational,36,353.58
+Battery,active,23,228.41
+Solar,withdrawn,22,2641.04
+Other,withdrawn,20,1351.8
+Battery,withdrawn,8,1654.09
+Gas,operational,6,451
+Battery,operational,6,59.53
+Wind,withdrawn,5,1547.63
+Solar,suspended,4,1209.99
+Gas,active,3,16.1
+Oil,active,3,29.85
+Wind,suspended,2,621.8
+Other,suspended,2,69.95
+Gas,withdrawn,2,1349
+Solar,active,2,110.33
+Battery,suspended,2,597.2
+Solar+Battery,operational,1,157.1
+Solar+Battery,active,1,205.71
+Other Storage,withdrawn,1,3

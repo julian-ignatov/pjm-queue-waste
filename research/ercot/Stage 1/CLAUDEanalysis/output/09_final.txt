@@ -1,0 +1,298 @@
+
+
+########## 1. MASTER MODEL INVENTORY ##########
+             id                                        specification      sample  n     r2 adj_r2
+         A_FULL                                    A baseline levels        FULL 90 0.0617 0.0290
+       A_EX_URI                                    A baseline levels      EX_URI 89 0.4280 0.4078
+       A_NORMAL                                    A baseline levels      NORMAL 88 0.6434 0.6307
+ A_trend_EX_URI                                     A + linear trend      EX_URI 89 0.4346 0.4076
+ A_trend_NORMAL                                     A + linear trend      NORMAL 88 0.6435 0.6263
+ A_nocap_EX_URI                                   A without capacity      EX_URI 89 0.3262 0.3105
+ A_nocap_NORMAL                                   A without capacity      NORMAL 88 0.5316 0.5206
+         B_FULL                                   B peak load levels        FULL 90 0.0786 0.0465
+       B_EX_URI                                   B peak load levels      EX_URI 89 0.3509 0.3279
+       B_NORMAL                                   B peak load levels      NORMAL 88 0.6038 0.5896
+       C_EX_URI                                    C avg + peak load      EX_URI 89 0.4325 0.4055
+       C_NORMAL                                    C avg + peak load      NORMAL 88 0.6434 0.6263
+      C2_EX_URI                            C2 avg load + load factor      EX_URI 89 0.4320 0.4050
+      C2_NORMAL                            C2 avg load + load factor      NORMAL 88 0.6435 0.6263
+       D_EX_URI                                  D technology levels      EX_URI 89 0.4823 0.4376
+       D_NORMAL                                  D technology levels      NORMAL 88 0.6765 0.6482
+ D_share_NORMAL                                  D technology shares      NORMAL 88 0.6666 0.6374
+         F_FULL                                   F log-log baseline        FULL 90 0.4824 0.4643
+       F_EX_URI                                   F log-log baseline      EX_URI 89 0.6514 0.6391
+       F_NORMAL                                   F log-log baseline      NORMAL 88 0.7059 0.6954
+       Fpk_FULL                                       F log-log peak        FULL 90 0.4848 0.4669
+     Fpk_EX_URI                                       F log-log peak      EX_URI 89 0.5846 0.5700
+     Fpk_NORMAL                                       F log-log peak      NORMAL 88 0.6628 0.6508
+   F_trend_FULL                                    F log-log + trend        FULL 90 0.5070 0.4838
+        G1_FULL                               G1 peak/capacity ratio        FULL 90 0.0815 0.0604
+      G1_EX_URI                               G1 peak/capacity ratio      EX_URI 89 0.3200 0.3041
+      G1_NORMAL                               G1 peak/capacity ratio      NORMAL 88 0.5975 0.5881
+      G2_EX_URI                                G2 avg/capacity ratio      EX_URI 89 0.4093 0.3955
+      G3_EX_URI                              G3 nameplate slack (GW)      EX_URI 89 0.2270 0.2091
+      G4_EX_URI                           G4 firm (thermal) headroom      EX_URI 89 0.2991 0.2828
+      G2_NORMAL                                G2 avg/capacity ratio      NORMAL 88 0.6535 0.6453
+      G3_NORMAL                              G3 nameplate slack (GW)      NORMAL 88 0.5045 0.4929
+      G4_NORMAL                           G4 firm (thermal) headroom      NORMAL 88 0.5359 0.5250
+       G1L_FULL                    G1L log price ~ util_peak + ln HH        FULL 90 0.4852 0.4734
+     G1L_EX_URI                    G1L log price ~ util_peak + ln HH      EX_URI 89 0.5634 0.5532
+     G1L_NORMAL                    G1L log price ~ util_peak + ln HH      NORMAL 88 0.6492 0.6410
+       G4L_FULL                G4L log price ~ firm headroom + ln HH        FULL 90 0.4291 0.4160
+     G4L_EX_URI                G4L log price ~ firm headroom + ln HH      EX_URI 89 0.5448 0.5342
+     G4L_NORMAL                G4L log price ~ firm headroom + ln HH      NORMAL 88 0.6159 0.6069
+      H1_EX_URI                                       H1 + VRE share      EX_URI 89 0.6312 0.6182
+      H2_EX_URI                          H2 + VRE and storage shares      EX_URI 89 0.6658 0.6499
+      H3_EX_URI           H3 VRE share + trend (identification test)      EX_URI 89 0.6428 0.6257
+      H1_NORMAL                                       H1 + VRE share      NORMAL 88 0.6897 0.6786
+      H2_NORMAL                          H2 + VRE and storage shares      NORMAL 88 0.7162 0.7025
+      H3_NORMAL           H3 VRE share + trend (identification test)      NORMAL 88 0.7001 0.6857
+      I1_EX_URI                                   I1 tightness x gas      EX_URI 89 0.5635 0.5481
+      I2_EX_URI                                        I2 load x gas      EX_URI 89 0.5426 0.5265
+      I3_EX_URI                             I3 tightness x VRE share      EX_URI 89 0.6140 0.5956
+      I1_NORMAL                                   I1 tightness x gas      NORMAL 88 0.6492 0.6367
+      I2_NORMAL                                        I2 load x gas      NORMAL 88 0.6027 0.5885
+      I3_NORMAL                             I3 tightness x VRE share      NORMAL 88 0.6860 0.6709
+        J0_FULL                                      J0 log baseline        FULL 90 0.3877 0.3736
+        J1_FULL                                   J1 + month dummies        FULL 90 0.4545 0.3612
+        J2_FULL                                           J2 + trend        FULL 90 0.4659 0.4472
+        J3_FULL                                    J3 + lagged price        FULL 89 0.3873 0.3657
+        J4_FULL                                      J4 + lagged gas        FULL 89 0.4646 0.4457
+        J5_FULL        J5 dynamic: lags of price and gas + tightness        FULL 89 0.5526 0.5313
+      J0_EX_URI                                      J0 log baseline      EX_URI 89 0.5418 0.5312
+      J1_EX_URI                                   J1 + month dummies      EX_URI 89 0.6382 0.5755
+      J2_EX_URI                                           J2 + trend      EX_URI 89 0.6384 0.6257
+      J3_EX_URI                                    J3 + lagged price      EX_URI 88 0.5602 0.5445
+      J4_EX_URI                                      J4 + lagged gas      EX_URI 88 0.5542 0.5383
+      J5_EX_URI        J5 dynamic: lags of price and gas + tightness      EX_URI 88 0.6114 0.5926
+        E_prior                        E prior-work first difference DIFF-NORMAL 85 0.4539 0.4043
+       E_parsim                      E parsimonious first difference DIFF-NORMAL 85 0.4460 0.4183
+          E_log                               E log first difference DIFF-NORMAL 85 0.5442 0.5028
+         E_full                       E first difference, all months   DIFF-FULL 89 0.2752 0.2125
+     E_log_full                   E log first difference, all months   DIFF-FULL 89 0.4855 0.4735
+    E_log_full2                E log first difference + d(util_peak)   DIFF-FULL 89 0.5040 0.4864
+           MED1              Median hourly price ~ tightness + ln HH        FULL 90 0.8557 0.8524
+           MED2          Median hourly price ~ firm headroom + ln HH        FULL 90 0.8502 0.8468
+          RENT1 Scarcity premium ln(mean/median) ~ tightness + ln HH        FULL 90 0.1645 0.1453
+          RENT2             Scarcity premium ~ firm headroom + ln HH        FULL 90 0.1093 0.0888
+          SCAR1   ln mean price ~ tightness + ln HH + scarcity dummy        FULL 90 0.7568 0.7483
+          SCAR2         ln mean price ~ tightness x scarcity + ln HH        FULL 90 0.7769 0.7664
+                                                                                                                                key_coefficients
+                                              henry_hub_price=20.65(p=0.043); total_capacity_mw=-0.00124(p=0.206); avg_load_mw=0.001581(p=0.511)
+                                   avg_load_mw=0.002459(p=1.25e-08); henry_hub_price=7.243(p=3.31e-05); total_capacity_mw=-0.0006165(p=0.000199)
+                                     henry_hub_price=8.237(p=1.31e-14); avg_load_mw=0.001542(p=3.7e-10); total_capacity_mw=-0.000438(p=1.83e-06)
+                   avg_load_mw=0.002416(p=2.48e-08); henry_hub_price=7.143(p=4.33e-05); total_capacity_mw=-0.001319(p=0.0742); t=0.5589(p=0.327)
+                     henry_hub_price=8.23(p=2.17e-14); avg_load_mw=0.00154(p=5.3e-10); total_capacity_mw=-0.0004814(p=0.227); t=0.03435(p=0.911)
+                                                                             avg_load_mw=0.001631(p=1.32e-05); henry_hub_price=6.894(p=0.000209)
+                                                                             henry_hub_price=8.044(p=5.65e-12); avg_load_mw=0.0009201(p=2.3e-05)
+                                            henry_hub_price=19.48(p=0.0547); total_capacity_mw=-0.001493(p=0.105); peak_load_mw=0.00254(p=0.159)
+                                   peak_load_mw=0.001562(p=3.17e-06); henry_hub_price=7.111(p=0.000121); total_capacity_mw=-0.0004487(p=0.00638)
+                                  henry_hub_price=8.159(p=1.98e-13); peak_load_mw=0.001027(p=3.41e-08); total_capacity_mw=-0.0003456(p=0.000106)
+ henry_hub_price=7.358(p=2.83e-05); total_capacity_mw=-0.0006294(p=0.000166); avg_load_mw=0.003117(p=0.000807); peak_load_mw=-0.0005505(p=0.417)
+      henry_hub_price=8.23(p=2.21e-14); total_capacity_mw=-0.000437(p=2.52e-06); avg_load_mw=0.001497(p=0.00317); peak_load_mw=3.672e-05(p=0.92)
+          avg_load_mw=0.002399(p=4.46e-08); henry_hub_price=7.324(p=3e-05); total_capacity_mw=-0.0006336(p=0.000162); load_factor=46.38(p=0.442)
+       henry_hub_price=8.243(p=1.95e-14); avg_load_mw=0.001538(p=7.76e-10); total_capacity_mw=-0.0004396(p=2.46e-06); load_factor=3.772(p=0.907)
+                 avg_load_mw=0.002197(p=4.07e-07); henry_hub_price=8.112(p=0.000676); solar_mw=-0.009671(p=0.0112); storage_mw=0.009842(p=0.034)
+                 henry_hub_price=9.077(p=1.2e-10); avg_load_mw=0.001437(p=5.01e-09); solar_mw=-0.004359(p=0.0342); storage_mw=0.004758(p=0.0569)
+                      avg_load_mw=0.001507(p=1.58e-09); henry_hub_price=8.025(p=3.93e-09); storage_share=-2557(p=0.17); vre_share=-2421(p=0.211)
+                                                                  ln_hh=0.8605(p=6.88e-10); ln_load=2.013(p=7.34e-07); ln_cap=-1.692(p=0.000151)
+                                                                    ln_hh=0.714(p=1.78e-13); ln_load=2.096(p=4.2e-13); ln_cap=-1.439(p=1.53e-06)
+                                                                    ln_hh=0.74(p=1.15e-17); ln_load=1.765(p=1.11e-12); ln_cap=-1.267(p=5.41e-07)
+                                                                   ln_hh=0.8296(p=2.16e-09); ln_peak=1.964(p=5.93e-07); ln_cap=-1.383(p=0.00074)
+                                                                  ln_hh=0.7002(p=1.18e-11); ln_peak=1.794(p=8.16e-10); ln_cap=-1.014(p=0.000589)
+                                                                 ln_hh=0.7303(p=6.16e-16); ln_peak=1.531(p=3.78e-10); ln_cap=-0.9247(p=0.000146)
+                                              ln_hh=0.8751(p=2.45e-10); ln_load=1.961(p=9.35e-07); ln_cap=-7.193(p=0.00924); t=0.03111(p=0.0423)
+                                                                                       henry_hub_price=19.2(p=0.0538); util_peak=392.1(p=0.0625)
+                                                                                     util_peak=169.3(p=2e-05); henry_hub_price=7.716(p=3.75e-05)
+                                                                                  henry_hub_price=8.485(p=2.18e-14); util_peak=120.5(p=2.94e-08)
+                                                                                   util_avg=297.7(p=3.84e-08); henry_hub_price=7.646(p=1.32e-05)
+                                                                                   henry_hub_price=8.18(p=4.14e-05); slack_gw=-0.4791(p=0.00715)
+                                                                     I(firm_slack_mw/1000)=-1.244(p=7.83e-05); henry_hub_price=6.701(p=0.000419)
+                                                                                   henry_hub_price=8.414(p=1.17e-15); util_avg=198.6(p=4.48e-11)
+                                                                                 henry_hub_price=8.852(p=2.84e-13); slack_gw=-0.3573(p=0.000284)
+                                                                    henry_hub_price=7.877(p=1.25e-11); I(firm_slack_mw/1000)=-0.7712(p=1.52e-05)
+                                                                                            ln_hh=0.868(p=2.35e-10); util_peak=3.607(p=3.01e-07)
+                                                                                           ln_hh=0.7532(p=6.87e-13); util_peak=3.092(p=5.52e-09)
+                                                                                           ln_hh=0.7724(p=2.74e-17); util_peak=2.672(p=1.38e-09)
+                                                                              ln_hh=0.7731(p=4.8e-08); I(firm_slack_mw/1000)=-0.0238(p=3.19e-05)
+                                                                            ln_hh=0.6516(p=4.08e-10); I(firm_slack_mw/1000)=-0.02325(p=3.47e-08)
+                                                                             ln_hh=0.6874(p=8.11e-14); I(firm_slack_mw/1000)=-0.01924(p=7.1e-08)
+                                                               ln_hh=0.7439(p=1.96e-13); ln_load=2.017(p=4.55e-12); vre_share=-3.219(p=1.84e-05)
+                                ln_load=2.066(p=4.04e-13); ln_hh=0.6879(p=2.37e-12); storage_share=-6.745(p=0.00412); vre_share=-0.5417(p=0.634)
+                                                 ln_load=2.073(p=1.69e-12); ln_hh=0.64(p=3.52e-08); t=-0.01909(p=0.103); vre_share=5.18(p=0.317)
+                                                                ln_hh=0.7683(p=1.4e-17); ln_load=1.696(p=9.82e-12); vre_share=-2.876(p=5.54e-06)
+                                ln_hh=0.7225(p=1.87e-16); ln_load=1.751(p=8.85e-13); storage_share=-5.357(p=0.00667); vre_share=-0.7668(p=0.421)
+                                             ln_load=1.748(p=3.35e-12); ln_hh=0.6789(p=2.22e-11); t=-0.01636(p=0.0934); vre_share=4.317(p=0.316)
+                                                    ln_hh_c=0.756(p=1.5e-12); util_peak_c=3.082(p=9.2e-09); util_peak_c:ln_hh_c=-0.2042(p=0.864)
+                                                     ln_hh_c=0.6678(p=3.38e-10); ln_load_c=1.364(p=1.36e-07); ln_load_c:ln_hh_c=-0.2523(p=0.701)
+                  util_peak_c=3.855(p=4.44e-11); ln_hh_c=0.6691(p=5.9e-11); vre_share_c=2.244(p=0.00136); util_peak_c:vre_share_c=3.558(p=0.674)
+                                                 ln_hh_c=0.7719(p=9.23e-17); util_peak_c=2.673(p=2.07e-09); util_peak_c:ln_hh_c=0.03325(p=0.973)
+                                                      ln_hh_c=0.6982(p=1.69e-13); ln_load_c=1.11(p=5.74e-07); ln_load_c:ln_hh_c=-0.02089(p=0.97)
+                ln_hh_c=0.7155(p=1.95e-15); util_peak_c=3.244(p=4.17e-11); vre_share_c=1.702(p=0.00319); util_peak_c:vre_share_c=-3.188(p=0.649)
+                                                                                                ln_hh=0.806(p=3.53e-08); ln_load=1.165(p=0.0008)
+                                               ln_hh=0.8516(p=3.72e-08); moy_f8=0.7825(p=0.0144); moy_f2=0.3386(p=0.198); moy_f9=0.3073(p=0.285)
+                                                                    ln_hh=0.8508(p=1.53e-09); ln_load=1.941(p=2.34e-06); t=-0.008592(p=0.000632)
+                                                                  ln_hh=0.7866(p=5.4e-07); ln_load=1.143(p=0.00126); ln_price_l1=0.03437(p=0.71)
+                                                                 ln_hh=1.579(p=1.55e-08); ln_hh_l1=-0.8828(p=0.00068); ln_load=0.9444(p=0.00462)
+                                ln_hh=1.594(p=5.03e-09); util_peak=2.675(p=0.000142); ln_hh_l1=-0.9759(p=0.000742); ln_price_l1=0.1906(p=0.0434)
+                                                                                             ln_hh=0.6623(p=2.45e-10); ln_load=1.383(p=4.61e-08)
+                                               ln_hh=0.6946(p=6e-11); moy_f8=0.6864(p=0.00108); ln_load=0.7316(p=0.0394); moy_f9=0.2482(p=0.182)
+                                                                    ln_hh=0.7054(p=5.67e-13); ln_load=2.058(p=1.94e-12); t=-0.007535(p=7.66e-06)
+                                                                ln_hh=0.587(p=6.89e-08); ln_load=1.347(p=9.54e-08); ln_price_l1=0.1223(p=0.0533)
+                                                                  ln_load=1.292(p=5.29e-07); ln_hh=0.9445(p=6.22e-06); ln_hh_l1=-0.3129(p=0.107)
+                                 ln_hh=1.104(p=1.06e-07); util_peak=2.539(p=1.89e-06); ln_price_l1=0.1949(p=0.00567); ln_hh_l1=-0.5376(p=0.0131)
+                                   d_load=0.001952(p=6.55e-07); d_hh=9.142(p=4.72e-05); d_gas_mw=-0.02434(p=0.0465); d_coal_mw=0.02532(p=0.0854)
+                                   d_load=0.001896(p=6.89e-07); d_hh=8.874(p=4.32e-05); d_gas_mw=-0.02272(p=0.0542); d_coal_mw=0.02612(p=0.0722)
+                             d_ln_load=2.037(p=9.74e-08); d_ln_hh=1.017(p=2.31e-07); d_gas_mw=-0.000491(p=0.0355); d_coal_mw=0.0004982(p=0.0768)
+                                         d_hh=106.8(p=3.03e-05); d_wind_mw=-0.1166(p=0.105); d_gas_mw=-0.2403(p=0.108); d_load=0.005821(p=0.191)
+                                                                                          d_ln_hh=2.055(p=4.69e-10); d_ln_load=2.198(p=0.000767)
+                                                                d_ln_hh=1.873(p=2.94e-08); d_util_peak=2.69(p=0.0788); d_ln_load=0.9474(p=0.316)
+                                                                                          ln_hh=0.7887(p=9.29e-38); util_peak=0.8187(p=4.16e-05)
+                                                                           ln_hh=0.7653(p=9.19e-36); I(firm_slack_mw/1000)=-0.005885(p=0.000231)
+                                                                                             util_peak=2.788(p=9.51e-05); ln_hh=0.07934(p=0.534)
+                                                                              I(firm_slack_mw/1000)=-0.01792(p=0.00185); ln_hh=0.007862(p=0.953)
+                                                           scarcityTRUE=1.752(p=1.16e-15); ln_hh=0.7585(p=5.38e-14); util_peak=2.037(p=4.95e-05)
+                  ln_hh=0.7151(p=3.05e-13); util_peak=2.142(p=1.22e-05); scarcityTRUE=10.71(p=0.00141); util_peak:scarcityTRUE=-14.48(p=0.00697)
+                             diagnostic_concerns                                       note
+                                       Cook 0.90                                           
+                            Cook 1.62; heterosk.                                           
+              Cook 0.77; heterosk.; serial corr.                                           
+       VIF 31; Cook 1.46; heterosk.; RESET fails                  collinearity test vs time
+      VIF 31; Cook 0.85; heterosk.; serial corr.                  collinearity test vs time
+              Cook 1.64; heterosk.; serial corr.                                           
+                       serial corr.; RESET fails                                           
+                                       Cook 0.94                                           
+                          Cook 0.96; RESET fails                                           
+              Cook 0.60; heterosk.; serial corr.                                           
+                            Cook 1.44; heterosk.                                           
+              Cook 0.64; heterosk.; serial corr.                                           
+                            Cook 1.39; heterosk.                                           
+              Cook 0.64; heterosk.; serial corr.                                           
+      VIF 178; Cook 1.14; heterosk.; RESET fails                   severe multicollinearity
+                   VIF 184; Cook 0.60; heterosk.                   severe multicollinearity
+                  VIF 9513; Cook 0.61; heterosk.        shares are near-perfectly collinear
+                                       Cook 0.62                                           
+              Cook 0.56; heterosk.; serial corr.                                           
+                         heterosk.; serial corr.                                           
+                                       Cook 0.58                                           
+                         heterosk.; serial corr.                                           
+                         heterosk.; serial corr.                                           
+                               VIF 63; Cook 0.68                                           
+                                       Cook 1.20                                           
+                                       Cook 0.86                                           
+              Cook 0.93; heterosk.; serial corr.                                           
+                            Cook 1.66; heterosk.                                           
+                                    serial corr.                                           
+                                       Cook 1.12                                           
+              Cook 1.25; heterosk.; serial corr.                                           
+              Cook 0.64; heterosk.; serial corr.                                           
+                       serial corr.; RESET fails                                           
+                                       Cook 0.67                                           
+                         heterosk.; serial corr.                                           
+                         heterosk.; serial corr.                                           
+                                   none material                                           
+                         heterosk.; serial corr.                                           
+                                    serial corr.                                           
+              Cook 0.52; heterosk.; serial corr.                                           
+                         heterosk.; serial corr.                                           
+                 VIF 83; heterosk.; serial corr.                         vre_share vs trend
+              Cook 0.52; heterosk.; serial corr.                                           
+              Cook 0.53; heterosk.; serial corr.                                           
+                 VIF 83; heterosk.; serial corr.                         vre_share vs trend
+                         heterosk.; serial corr.                                           
+            heterosk.; serial corr.; RESET fails                                           
+              Cook 0.72; heterosk.; serial corr.                                           
+                         heterosk.; serial corr.                                           
+            heterosk.; serial corr.; RESET fails                                           
+              Cook 1.06; heterosk.; serial corr.                                           
+                                       Cook 0.66                                           
+                                       Cook 0.57                                           
+                                       Cook 0.58                                           
+                         Cook 0.74; serial corr.                                           
+              Cook 1.79; heterosk.; serial corr.                                           
+               Cook 1.12; heterosk.; RESET fails                                           
+              Cook 0.58; heterosk.; serial corr.                                           
+                         heterosk.; serial corr.                                           
+              Cook 0.53; heterosk.; serial corr.                                           
+              Cook 1.05; heterosk.; serial corr.                                           
+                         heterosk.; serial corr.                                           
+                            Cook 0.87; heterosk.                                           
+                         Cook 1.44; serial corr.        reproduction of prior specification
+                         Cook 1.97; serial corr.                                           
+                          Cook 0.99; RESET fails                                           
+            Cook 0.86; serial corr.; RESET fails                                           
+            Cook 1.24; serial corr.; RESET fails                                           
+            Cook 1.05; serial corr.; RESET fails                                           
+ Cook 0.55; heterosk.; serial corr.; RESET fails               preferred normal-price model
+              Cook 0.61; heterosk.; serial corr.                                           
+                          Cook 0.81; RESET fails                         scarcity component
+                                       Cook 0.58                         scarcity component
+                            Cook 2.45; heterosk. dummy is outcome-derived; descriptive only
+     VIF 406; Cook 19.79; heterosk.; RESET fails dummy is outcome-derived; descriptive only
+
+
+########## 2. ECONOMIC MAGNITUDES AT SAMPLE MEANS ##########
+Sample means: mean price $55.05/MWh, median-hour price $25.92/MWh, avg load 49038 MW, peak load 67193 MW,
+  nameplate 135676 MW, Henry Hub $3.35/MMBtu, peak/cap 0.5, firm headroom 17571 MW
+Because the mean price is inflated by Feb-2021, magnitudes below are also
+reported at the sample MEDIAN price of $29.74/MWh.
+                                                  effect    model pct_change dollars_at_median_price
+        +1,000 MW average load (log-log elasticity 2.01)   F_FULL       4.15                    1.23
+ +1,000 MW nameplate capacity (log-log elasticity -1.69)   F_FULL      -1.23                   -0.37
+             +$1/MMBtu Henry Hub, from the mean of $3.35   F_FULL      25.21                    7.50
+             +1,000 MW peak load, holding capacity fixed G1L_FULL       2.69                    0.80
+   +1,000 MW nameplate capacity, holding peak load fixed G1L_FULL      -3.13                   -0.93
+                  +1,000 MW dispatchable (firm) capacity G4L_FULL      -2.35                   -0.70
+          +1,000 MW peak load (firm headroom falls 1 GW) G4L_FULL       2.41                    0.72
+             +$1/MMBtu Henry Hub, from the mean of $3.35 G4L_FULL      22.39                    6.66
+    +1,000 MW dispatchable capacity -- MEDIAN-hour price     MED2      -0.59                   -0.15
+                +$1/MMBtu Henry Hub -- MEDIAN-hour price     MED2      22.13                    5.74
+     +1,000 MW dispatchable capacity -- SCARCITY PREMIUM    RENT2      -1.78                      NA
+
+-- renewable capacity share --
+H1 (ln price ~ ln load + ln HH + VRE share), price<=200 sample:
+  +1 percentage point of VRE capacity share => -2.83 % lower monthly mean price
+H2 adds storage share: VRE coefficient becomes -0.767 (p = 0.421 ) and storage share -5.357 (p = 0.0067 )
+  +1pp storage share => -5.22 % lower price -- BUT storage share is 0.90 correlated with a time trend
+I3 (conditioning on tightness instead of load+capacity): VRE coefficient flips to 1.702 
+=> the sign of the renewable-share coefficient is NOT identified in this dataset.
+
+-- first-difference magnitudes, for comparison --
+E_prior d_gas_mw =-0.02434$/MWh per MW => $24.3/MWh per +1 GW of gas capacity added IN A SINGLE MONTH.
+Monthly gas-capacity changes actually observed: sd = 150.6  MW, max = 685.7  MW.
+So the fitted contribution of d_gas_mw to d_price has sd = $3.67/MWh, against a d_price sd of $29.2/MWh.
+d_coal_mw is non-zero in only 3 of 89 months: 2019-10, 2021-01, 2025-01 
+=> its 'coefficient' is estimated from 3 events and is not an economic
+    elasticity. Same caution applies, less severely, to d_gas_mw.
+
+
+########## 3. CANDIDATE PREFERRED MODELS, HEAD TO HEAD ##########
+       id                                               spec      sample  n adj_r2 uses_all_90 max_cook  bp_p bg2_p reset_p max_vif
+ A_NORMAL                                  A baseline levels      NORMAL 88  0.631       FALSE     0.77 0.004 0.028   0.207     1.5
+   F_FULL                                 F log-log baseline        FULL 90  0.464        TRUE     0.62 0.371 0.533   0.074     1.5
+ G1L_FULL                  G1L log price ~ util_peak + ln HH        FULL 90  0.473        TRUE     0.67 0.064 0.252   0.172     1.0
+ G4L_FULL              G4L log price ~ firm headroom + ln HH        FULL 90  0.416        TRUE     0.49 0.323 0.127   0.651     1.0
+  J5_FULL      J5 dynamic: lags of price and gas + tightness        FULL 89  0.531       FALSE     1.12 0.026 0.542   0.015     5.9
+     MED1            Median hourly price ~ tightness + ln HH        FULL 90  0.852        TRUE     0.55 0.003 0.000   0.016     1.0
+     MED2        Median hourly price ~ firm headroom + ln HH        FULL 90  0.847        TRUE     0.61 0.001 0.000   0.062     1.0
+    SCAR1 ln mean price ~ tightness + ln HH + scarcity dummy        FULL 90  0.748        TRUE     2.45 0.000 0.648   0.129     1.1
+  E_prior                      E prior-work first difference DIFF-NORMAL 85  0.404       FALSE     1.44 0.990 0.024   0.128     1.3
+    E_log                             E log first difference DIFF-NORMAL 85  0.503       FALSE     0.99 0.998 0.060   0.014     1.3
+
+
+########## 4. OUT-OF-SAMPLE / PSEUDO-FORECAST CHECK ##########
+Expanding-window one-step-ahead forecasts from month 37 onward.
+ Errors are reported on the DOLLAR scale for all models (log models are
+ retransformed with a Duan smearing factor), so they are comparable.
+              model n_fc   MAE   RMSE MAE_exUri median_AE   MAPE
+           A levels   54 71.47 118.65     71.47     30.93 172.30
+          F log-log   54 24.81  39.83     24.81     15.51  56.02
+      G1L tightness   54 22.22  41.86     22.22      8.52  41.48
+  G4L firm headroom   54 35.96  48.39     35.96     29.44  84.63
+     gas price only   54 56.72  92.06     56.72     25.09 124.53
+ log gas price only   54 31.93  45.43     31.93     20.74  78.00
+
+Note: the first forecast month is 2022-01 -- Feb-2021 sits in the TRAINING
+  window, never the forecast window. MAE_exUri would drop any forecast error
+  above $500/MWh; it equals MAE here, i.e. no model missed any forecast month by
+  more than $500/MWh.

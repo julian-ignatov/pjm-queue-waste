@@ -1,0 +1,13 @@
+technology,sample,n,first,last,vintages,blocks
+Solar,base,53,2021-08,2025-12,5,5
+Wind,base,53,2021-08,2025-12,5,5
+Battery,base,65,2019-08,2025-12,6,6
+Gas,base,77,2019-08,2025-12,7,7
+Solar,"common(base,d3,d6)",47,2022-02,2025-12,5,5
+Wind,"common(base,d3,d6)",47,2022-02,2025-12,5,5
+Battery,"common(base,d3,d6)",53,2020-02,2025-12,6,6
+Gas,"common(base,d3,d6)",71,2020-02,2025-12,7,7
+Solar,lead placebo,48,2021-08,2025-07,4,4
+Wind,lead placebo,48,2021-08,2025-07,4,4
+Battery,lead placebo,47,2019-08,2025-07,4,4
+Gas,lead placebo,72,2019-08,2025-07,6,6

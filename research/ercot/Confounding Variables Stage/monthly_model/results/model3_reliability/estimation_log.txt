@@ -1,0 +1,339 @@
+Key: <vintage>
+   vintage publication_date developer_information_date peak_y0 peak_y3 peak_y5
+     <int>           <IDat>                     <IDat>   <num>   <num>   <num>
+1:    2019       2018-12-11                 2018-12-11   74853   80455   83716
+2:    2020       2019-12-16                 2019-12-16   76696   81593   84193
+3:    2021       2020-12-28                 2020-12-28   77244   81267   82838
+4:    2022       2022-02-10                 2022-02-10   77579   81088   82738
+5:    2023       2023-01-18                 2023-01-18   82308   87132   89090
+6:    2024       2024-07-18                 2024-04-24   86017  121140  140872
+7:    2025       2025-04-08                 2025-04-08   85759  121543  138944
+   peak_2030 growth3 growth5 rev_y3
+       <num>   <num>   <num>  <num>
+1:        NA   0.075   0.118     NA
+2:        NA   0.064   0.098 -0.006
+3:     85820   0.052   0.072 -0.021
+4:     85219   0.045   0.067 -0.012
+5:     90298   0.059   0.082  0.063
+6:    147977   0.408   0.638  0.369
+7:    138944   0.417   0.620 -0.115
+2025 TSP-provided alternative: 5-yr growth 1.221 
+    cdr_edition publication_date    y1 peak_y1 prm_h1 prm_h2 prm_h3 prm_min5
+         <char>           <IDat> <int>   <int>  <num>  <num>  <num>    <num>
+ 1:    Dec 2018       2018-12-11  2019   74853    8.1   10.7   12.2      7.5
+ 2:    May 2019       2019-05-08  2020   76845   10.5   15.2   13.0      7.8
+ 3:    Dec 2019       2019-12-05  2020   76696   10.6   18.2   17.3     10.6
+ 4:    May 2020       2020-05-13  2021   78299   17.3   19.7   18.0     14.1
+ 5:    Dec 2020       2020-12-16  2021   77244   15.5   27.3   27.2     15.5
+ 6:    May 2021       2021-05-06  2022   78855   28.8   35.1   34.7     28.8
+ 7:    Dec 2021       2021-12-29  2022   78084   23.9   39.4   41.7     23.9
+ 8:    May 2022       2022-05-16  2023   79857   36.2   46.2   45.9     36.2
+ 9:    Nov 2022       2022-11-29  2023   82739   22.2   39.9   44.3     22.2
+10:    May 2023       2023-05-05  2024   85029   34.1   44.4   44.3     34.1
+11:    Dec 2023       2023-12-07  2024   83765   29.4   46.7   54.1     29.4
+12:    May 2024       2024-05-24  2025   84754   43.4   54.4   58.7     43.4
+13:    Dec 2024       2025-02-12  2025   86717   18.9    5.2   -8.3    -32.4
+14:    May 2025       2025-05-15  2026   89667   17.2    9.0   -4.4    -16.8
+15:    Dec 2025       2025-12-19  2026   88639   18.3   11.4   -1.3    -12.7
+    growth rev_fixed avail_mi
+     <num>     <num>    <int>
+ 1:  0.097        NA        1
+ 2:  0.095     0.000        6
+ 3:  0.082    -0.007       13
+ 4:  0.075     0.000       18
+ 5:  0.062    -0.016       25
+ 6:  0.051     0.000       30
+ 7:  0.070    -0.005       37
+ 8:  0.058     0.000       42
+ 9:  0.088     0.047       48
+10:  0.069     0.000       54
+11:  0.066    -0.023       61
+12:  0.059     0.005       66
+13:  0.581     0.191       75
+14:  0.484    -0.158       78
+15:  0.492    -0.006       85
+Major LTLF revisions: 2024 0.369; 2025 -0.115 
+Major CDR PRM drops: Dec 2024 -49.2 
+Seasonality LR (G0q vs G0): stat 9.24  p 0.026  dAIC -3.2 
+                                 model     n n_blocks   coef   irr se_model
+                                <char> <int>    <int>  <num> <num>    <num>
+ 1:          G1a realized headroom (t)    84       NA -0.012 0.988    0.010
+ 2:           G1b headroom bin t-1..-3    75       NA -0.003 0.997    0.016
+ 3:           G1b headroom bin t-4..-9    75       NA  0.064 1.066    0.025
+ 4: G2a LTLF expected 5-yr peak growth    84        7  0.139 1.149    0.056
+ 5:      G2b LTLF expected 3-yr growth    84        7  0.224 1.251    0.089
+ 6:            G2c LTLF 2030 peak (GW)    60        5  0.009 1.009    0.007
+ 7:       G3a LTLF 3-yr-ahead revision    72        6 -0.023 0.977    0.061
+ 8: G3b CDR fixed-year demand revision    79       13 -0.262 0.769    0.142
+ 9:    G4a CDR PRM 2nd summer (per pp)    84       14 -0.008 0.992    0.006
+10:    G4b CDR PRM 3rd summer (per pp)    84       14 -0.006 0.994    0.004
+11:      G4c CDR min 5-yr PRM (per pp)    84       14 -0.004 0.996    0.005
+12:         G4d CDR 5-yr demand growth    84       14  0.082 1.085    0.067
+    se_hac se_cr2 p_hac p_cr2   AIC
+     <num>  <num> <num> <num> <num>
+ 1:  0.013     NA 0.354    NA 282.4
+ 2:  0.014     NA 0.804    NA 238.0
+ 3:  0.032     NA 0.049    NA 238.0
+ 4:  0.049  0.048 0.004 0.072 277.6
+ 5:  0.075  0.074 0.003 0.068 277.3
+ 6:  0.006  0.005 0.181 0.232 205.0
+ 7:  0.091  0.109 0.801 0.862 240.5
+ 8:  0.089  0.091 0.003 0.130 260.6
+ 9:  0.007  0.009 0.227 0.445 281.8
+10:  0.005  0.007 0.213 0.444 281.7
+11:  0.005  0.008 0.415 0.618 282.9
+12:  0.070  0.109 0.240 0.507 282.3
+                             model     n     k logLik   AIC   BIC alpha  dAIC
+                            <char> <int> <int>  <num> <num> <num> <num> <num>
+ 1:                  G0 trend [84]    84     2 -137.9 281.8 289.1 0.174    NA
+ 2:              G0 + quarter [84]    84     5 -133.3 278.5 293.1 0.088    NA
+ 3:            G-policy (TEF) [84]    84     5 -134.7 281.5 296.1 0.131  -0.3
+ 4:     G1a realized headroom [84]    84     3 -137.2 282.4 292.1 0.160   0.6
+ 5: G0 on headroom-bin sample [75]    75     2 -118.9 243.8 250.7 0.119    NA
+ 6:         G1b headroom bins [75]    75     4 -114.0 238.0 249.6 0.029  -5.8
+ 7:              G0 on LTLF sample    84     2 -137.9 281.8 289.1 0.174    NA
+ 8:               G2a LTLF growth5    84     3 -134.8 277.6 287.4 0.128  -4.1
+ 9:               G2b LTLF growth3    84     3 -134.6 277.3 287.0 0.124  -4.5
+10:     G0 on LTLF-revision sample    72     2 -116.3 238.7 245.5 0.119    NA
+11:              G3a LTLF revision    72     3 -116.3 240.5 249.6 0.116   1.9
+12:               G0 on CDR sample    84     2 -137.9 281.8 289.1 0.174    NA
+13:                 G4a CDR PRM h2    84     3 -136.9 281.8 291.5 0.159   0.0
+14:                 G4b CDR PRM h3    84     3 -136.9 281.7 291.4 0.157  -0.1
+15:                G4c CDR min PRM    84     3 -137.4 282.9 292.6 0.168   1.1
+16:                 G4d CDR growth    84     3 -137.1 282.3 292.0 0.164   0.5
+17:               G3b CDR revision    79     3 -126.3 260.6 270.0 0.126 -21.2
+    lb12_p
+     <num>
+ 1:  0.513
+ 2:  0.353
+ 3:  0.306
+ 4:  0.439
+ 5:  0.511
+ 6:  0.500
+ 7:  0.513
+ 8:  0.348
+ 9:  0.348
+10:  0.467
+11:  0.465
+12:  0.513
+13:  0.515
+14:  0.537
+15:  0.505
+16:  0.527
+17:  0.672
+G4 with quarter dummies: AIC 276.6  vs G4 279.3 ; LTLF growth5 per 10pp 0.112  CDR PRM h2 -0.004 
+VIF-type check: cor(ltlf_growth5, cdr_prm_h2) on CDR sample = -0.036 
+                                model     k   AIC   BIC alpha lb12_p
+                               <char> <int> <num> <num> <num>  <num>
+1:                    G0 [CDR sample]     2 281.8 289.1 0.174  0.513
+2:                        policy only     5 281.5 296.1 0.131  0.306
+3:                  LTLF growth5 only     3 277.6 287.4 0.128  0.348
+4:                    CDR PRM h2 only     3 281.8 291.5 0.159  0.515
+5:          LTLF growth5 + CDR PRM h2     4 279.3 291.4 0.125  0.383
+6:              LTLF growth5 + policy     6 281.8 298.8 0.115  0.300
+7: LTLF growth5 + CDR PRM h2 + policy     7 282.3 301.7 0.102  0.313
+                       model   coef   irr se_hac se_cr2 p_hac p_cr2
+                      <char>  <num> <num>  <num>  <num> <num> <num>
+1: G4 combined: LTLF growth5  0.127 1.136  0.060  0.037 0.034 0.072
+2:   G4 combined: CDR PRM h2 -0.004 0.997  0.005  0.009 0.515 0.731
+3:   G4+policy: LTLF growth5  0.229 1.258  0.054  0.202 0.000 0.439
+4:     G4+policy: CDR PRM h2 -0.008 0.992  0.005  0.007 0.104 0.349
+5:     LTLF growth5 + policy  0.220 1.246  0.055  0.218 0.000 0.476
+6:     G4+policy: TEF window -0.396 0.673  0.227     NA 0.081    NA
+7:       G4+policy: TEF post -0.959 0.383  0.308     NA 0.002    NA
+Warning messages:
+1: In theta.ml(Y, mu, sum(w), w, limit = control$maxit, trace = control$trace >  :
+  iteration limit reached
+2: In theta.ml(Y, mu, sum(w), w, limit = control$maxit, trace = control$trace >  :
+  iteration limit reached
+3: In theta.ml(Y, mu, sum(w), w, limit = control$maxit, trace = control$trace >  :
+  iteration limit reached
+4: In theta.ml(Y, mu, sum(w), w, limit = control$maxit, trace = control$trace >  :
+  iteration limit reached
+                     companion n_blocks     ols_coef      ols_se      nb_coef
+                        <char>    <int>        <num>       <num>        <num>
+1:     LTLF growth5 (per unit)        7  1.140707317 0.348371350  1.273694130
+2:         CDR PRM h2 (per pp)       14 -0.007164641 0.006106692 -0.008384522
+3: LTLF revision y3 (per unit)        6 -0.247610367 0.661873039 -0.291793798
+         nb_se
+         <num>
+1: 0.514489283
+2: 0.006356086
+3: 0.531890048
+Event month index: 65 = 2024-05 
+       bin      coef      irr  se_model    se_hac      ci_lo     ci_hi
+    <char>     <num>    <num>     <num>     <num>      <num>     <num>
+1:   m6_m1 0.5062635 1.659080 0.4202161 0.1612943  0.1901267 0.8224003
+2:   p0_p3 1.3634094 3.909500 0.4118218 0.2822376  0.8102238 1.9165950
+3:   p4_p9 0.4424393 1.556499 0.4762042 0.2478031 -0.0432547 0.9281333
+4: p10_p15 1.1552475 3.174809 0.4545316 0.3175378  0.5328733 1.7776216
+5: p16plus 1.1452743 3.143303 0.5170878 0.2776113  0.6011562 1.6893924
+                     test      wald    df            p
+                   <char>     <num> <num>        <num>
+1: pre-trend (-6..-1) = 0  9.851793     1 1.696663e-03
+2:         post 0..+9 = 0 25.518828     2 2.875126e-06
+3:           all post = 0 43.888750     4 6.766362e-09
+AIC event study: 279.2911  vs G0: 281.7599 
+                    placebo  anchor      level level_se_hac       slope
+                     <char>  <char>      <num>        <num>       <num>
+1:         actual (2024-05) 2024-05  0.7267610    0.3889223 0.009314727
+2:                -6 months 2023-11  0.6347541    0.2790258 0.025788437
+3: +3 months (xlsx posting) 2024-08  0.1437665    0.3132943 0.027189921
+4:                +6 months 2024-11 -0.5088041    0.3916814 0.091826954
+5:        -12 months pseudo 2023-05  0.4006754    0.2505764 0.036713115
+   slope_se_hac      joint_p      AIC
+          <num>        <num>    <num>
+1:  0.025665553 9.661898e-03 279.5467
+2:  0.013921147 2.190511e-04 278.7504
+3:  0.034468023 5.259358e-01 283.9218
+4:  0.027584742 3.649046e-03 282.3610
+5:  0.009559417 6.869112e-05 278.8873
+                                            model     n   coef se_hac p_hac
+                                           <char> <int>  <num>  <num> <num>
+1:                Lead placebo: next LTLF growth5    76  0.084  0.053 0.117
+2:                  Lead placebo: next CDR PRM h2    84 -0.017  0.006 0.003
+3: LTLF growth5, availability = xlsx posting date    84  0.064  0.065 0.321
+     AIC
+   <num>
+1: 244.7
+2: 275.1
+3: 282.4
+   dropped_ltlf_vintage     n coef_per10pp
+                  <int> <int>        <num>
+1:                 2019    72    0.1103854
+2:                 2020    72    0.1432585
+3:                 2021    70    0.1335789
+4:                 2022    73    0.1267982
+5:                 2023    69    0.1823787
+6:                 2024    72    0.1857197
+7:                 2025    76    0.1199317
+    dropped_cdr_edition     n  coef_per_pp
+                 <char> <int>        <num>
+ 1:            Dec 2018    79 -0.006040262
+ 2:            May 2019    77 -0.008015539
+ 3:            Dec 2019    79 -0.008937744
+ 4:            May 2020    77 -0.007648142
+ 5:            Dec 2020    79 -0.008073762
+ 6:            May 2021    77 -0.007641844
+ 7:            Dec 2021    79 -0.006989491
+ 8:            May 2022    78 -0.007837679
+ 9:            Nov 2022    78 -0.007127006
+10:            May 2023    77 -0.008058992
+11:            Dec 2023    79 -0.006727660
+12:            May 2024    75 -0.018190600
+13:            Dec 2024    81 -0.011781030
+14:            May 2025    77  0.002800442
+   technology coef_per10pp se_dk_per10pp irr_per10pp
+       <char>        <num>         <num>       <num>
+1:      Solar  -0.02505817    0.02520966   0.9752532
+2:       Wind   0.06818798    0.06781672   1.0705665
+3:    Battery  -0.18518755    0.06363472   0.8309484
+4:        Gas   0.13917034    0.04853778   1.1493199
+   technology  coef_per_pp       se_dk irr_per_pp
+       <char>        <num>       <num>      <num>
+1:      Solar -0.001085000 0.002283594  0.9989156
+2:       Wind -0.005455666 0.006022130  0.9945592
+3:    Battery  0.029363675 0.007760742  1.0297990
+4:        Gas -0.008171403 0.006738768  0.9918619
+Common-slope LTLF growth5 (per 10pp): -0.042  LR het: 28.21  p 0 
+                                        model     n   coef   irr se_hac se_cr2
+                                       <char> <int>  <num> <num>  <num>  <num>
+1:                      PPML MW: LTLF growth5    84  0.140 1.150  0.074  0.064
+2:                        PPML MW: CDR PRM h2    84 -0.009 0.991  0.008  0.011
+3:             PPML MW + policy: LTLF growth5    84  0.386 1.471  0.051  0.100
+4:               PPML MW + policy: CDR PRM h2    84 -0.014 0.987  0.006  0.008
+5: Gamma avg project MW | entry: LTLF growth5    66  0.074 1.077  0.049  0.015
+   p_hac p_cr2
+   <num> <num>
+1: 0.059 0.146
+2: 0.274 0.447
+3: 0.000 0.142
+4: 0.036 0.247
+5: 0.131 0.022
+      half projects       mw mean_project_mw median_project_mw mw_per_project
+    <char>    <int>    <num>           <num>             <num>          <num>
+ 1: 2019H1       10  2074.00       180.73333           140.000       207.4000
+ 2: 2019H2        7  1171.30        94.43333            40.300       167.3286
+ 3: 2020H1        4   934.40       188.63333           149.400       233.6000
+ 4: 2020H2       10  2486.68       245.26800           153.000       248.6680
+ 5: 2021H1        9  1321.17       175.23400            21.000       146.7967
+ 6: 2021H2        7  1665.93       304.86833           218.000       237.9900
+ 7: 2022H1        4   710.00       177.50000            84.000       177.5000
+ 8: 2022H2        9  2777.40       277.97500           326.775       308.6000
+ 9: 2023H1        6  1467.32       214.91500           189.000       244.5533
+10: 2023H2       10  2887.30       253.20333           212.750       288.7300
+11: 2024H1        9  6006.67       581.42600           750.000       667.4078
+12: 2024H2       22  8004.81       327.59306           234.150       363.8550
+13: 2025H1       10  6447.06       728.46639           710.575       644.7060
+14: 2025H2       25 16458.68       802.76996           717.340       658.3472
+    max_project_month_mw
+                   <num>
+ 1:               510.00
+ 2:               300.00
+ 3:               697.00
+ 4:              1350.00
+ 5:               680.00
+ 6:               518.83
+ 7:               524.00
+ 8:               520.00
+ 9:               453.00
+10:               660.00
+11:              1291.60
+12:              1536.40
+13:              1500.00
+14:              1660.40
+     half observed M1_trend_pooled M2_policy_pooled G0_gas_trend G_policy
+   <char>    <num>           <num>            <num>        <num>    <num>
+1: 2024H1        9            12.7             15.3         12.7     14.8
+2: 2024H2       22            13.7             14.4         13.8     17.6
+3: 2025H1       10            14.8             16.4         14.9     17.0
+4: 2025H2       25            16.1             20.6         16.2     16.7
+   G2_ltlf G4a_cdr G4_ltlf_cdr G4_policy resid_M1 resid_M2 resid_G0 resid_G4
+     <num>   <num>       <num>     <num>    <num>    <num>    <num>    <num>
+1:    11.4    11.3        10.8      14.2     -3.7     -6.3     -3.7     -1.8
+2:    18.0    11.6        16.4      15.1      8.3      7.6      8.2      5.6
+3:    18.1    16.8        18.6      17.7     -4.8     -6.4     -4.9     -8.6
+4:    18.0    20.0        19.6      19.2      8.9      4.4      8.8      5.4
+   resid_G4P resid_G2 pct_explained_G4_vs_M1 pct_explained_G4_vs_G0
+       <num>    <num>                  <num>                  <num>
+1:      -5.2     -2.4                   50.1                   50.7
+2:       6.9      4.0                   32.0                   31.4
+3:      -7.7     -8.1                  -78.8                  -75.2
+4:       5.8      7.0                   39.8                   39.0
+   pct_explained_G2_vs_G0 pct_explained_G4P_vs_M1
+                    <num>                   <num>
+1:                   35.6                   -42.3
+2:                   51.0                    16.3
+3:                  -63.7                   -58.6
+4:                   21.1                    34.9
+Warning messages:
+1: In sqrt(1/i) : NaNs produced
+2: In sqrt(1/i) : NaNs produced
+              model test_year   MAE  RMSE    dev
+             <char>     <int> <num> <num>  <num>
+ 1:        G0 trend      2023  0.84  0.99   12.1
+ 2:        G0 trend      2024  1.71  2.68   35.0
+ 3:        G0 trend      2025  1.58  2.18   18.2
+ 4:        G-policy      2023  0.84  0.99   12.1
+ 5:        G-policy      2024  1.67  2.53   28.3
+ 6:        G-policy      2025  1.69  2.17   18.0
+ 7: G2 LTLF growth5      2023  0.85  1.02   12.9
+ 8: G2 LTLF growth5      2024 62.39 76.16 1339.3
+ 9: G2 LTLF growth5      2025  1.81  2.13   17.0
+10:  G4a CDR PRM h2      2023  0.83  0.93   11.1
+11:  G4a CDR PRM h2      2024  1.75  2.68   35.0
+12:  G4a CDR PRM h2      2025  1.70  2.00   14.6
+13:   G4 LTLF + CDR      2023  0.85  0.95   11.5
+14:   G4 LTLF + CDR      2024  2.83  3.48   35.8
+15:   G4 LTLF + CDR      2025  1.93  2.18   17.7
+G4 Ljung-Box(12) p: 0.383  alpha: 0.125 
+   year_month new_project_count fit_G4    pr  cooks
+       <char>             <int>  <num> <num>  <num>
+1:    2024-07                 9   2.70  3.31 0.3670
+2:    2025-07                 8   3.24  2.23 0.1400
+3:    2019-08                 5   1.28  3.04 0.1110
+4:    2024-05                 0   2.76 -1.43 0.0533
+5:    2024-08                 5   2.71  1.20 0.0470
+6:    2025-03                 1   3.31 -1.07 0.0353
+
+Done.

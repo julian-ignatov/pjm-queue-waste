@@ -1,0 +1,561 @@
+<title>ATB Expectations and the ERCOT Queue</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #f8f8f4; --panel: #ffffff; --tint: #edf2f7;
+    --ink: #15170f; --ink-2: #3d4038; --muted: #5c5f57; --rule: #dcded6; --rule-strong: #b9bcb2;
+    --accent: #1f5b8e; --accent-ink: #163f63;
+    --battery: #2a78d6; --solar: #eb6834; --wind: #1baf7a; --gas: #52514e;
+    --good: #15803d; --bad: #b42318; --amb: #6b6e66;
+    --shadow: 0 1px 2px rgba(20,23,15,.06), 0 8px 24px rgba(20,23,15,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #16171a; --panel: #1d1f23; --tint: #1f2731;
+      --ink: #ecece6; --ink-2: #cfd0c8; --muted: #a2a49c; --rule: #2e3034; --rule-strong: #4a4d52;
+      --accent: #74afe8; --accent-ink: #a6cbf2;
+      --battery: #4c8fe0; --solar: #ee7f55; --wind: #2fc08b; --gas: #b7b9b1;
+      --good: #4ade80; --bad: #f87171; --amb: #9a9d95;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #16171a; --panel: #1d1f23; --tint: #1f2731;
+    --ink: #ecece6; --ink-2: #cfd0c8; --muted: #a2a49c; --rule: #2e3034; --rule-strong: #4a4d52;
+    --accent: #74afe8; --accent-ink: #a6cbf2;
+    --battery: #4c8fe0; --solar: #ee7f55; --wind: #2fc08b; --gas: #b7b9b1;
+    --good: #4ade80; --bad: #f87171; --amb: #9a9d95;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.6; padding-block: 0 96px; padding-inline: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mono, code, .num { font-family: "IBM Plex Mono", Consolas, "Courier New", monospace; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", "IBM Plex Sans", Helvetica, Arial, sans-serif; text-wrap: balance; line-height: 1.12; letter-spacing: -0.01em; margin: 0; }
+  h1 { font-size: clamp(34px, 5vw, 54px); font-weight: 700; font-variation-settings: "opsz" 96; }
+  h2 { font-size: clamp(24px, 3vw, 31px); font-weight: 700; margin-block: 64px 18px; padding-top: 22px; border-top: 2px solid var(--ink); }
+  h3 { font-size: 19px; font-weight: 700; margin-block: 34px 10px; }
+  p { margin: 0 0 16px; }
+  .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+  .frame { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; }
+  nav.toc { position: sticky; top: 24px; align-self: start; padding-top: 72px; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
+  nav.toc li a { display: block; padding: 5px 0 5px 14px; margin-left: -1px; border-left: 2px solid transparent; font-size: 13px; color: var(--muted); text-decoration: none; line-height: 1.35; }
+  nav.toc li a:hover { color: var(--ink); border-left-color: var(--rule-strong); }
+  nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); }
+  main { min-width: 0; }
+  .prose { max-width: 68ch; }
+  @media (max-width: 900px) { .frame { grid-template-columns: 1fr; gap: 0; } nav.toc { position: static; padding-top: 24px; } nav.toc ol { display: flex; flex-wrap: wrap; gap: 2px 14px; border: 0; } nav.toc li a { padding: 4px 0; border: 0; } }
+
+  header.masthead { padding-top: 64px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: 13px; color: var(--muted); }
+  .dek { font-size: 19px; line-height: 1.5; color: var(--ink-2); max-width: 62ch; margin-top: 22px; }
+
+  .glance { margin-top: 36px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .glance > div { padding: 16px 18px 16px 0; border-right: 1px solid var(--rule); }
+  .glance > div:last-child { border-right: 0; }
+  .glance > div + div { padding-left: 18px; }
+  .glance .tech { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+  .glance .arc { font-family: "IBM Plex Mono", monospace; font-size: 22px; margin-top: 6px; letter-spacing: -0.01em; }
+  .glance .arc small { font-size: 13px; color: var(--muted); }
+  .glance .note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  @media (max-width: 720px) { .glance { grid-template-columns: repeat(2, minmax(0,1fr)); } .glance > div:nth-child(2) { border-right: 0; } .glance > div:nth-child(3) { padding-left: 0; border-top: 1px solid var(--rule); } .glance > div:nth-child(4) { border-top: 1px solid var(--rule); } }
+
+  .verdict { background: var(--tint); border-left: 4px solid var(--accent); padding: 18px 22px; margin: 28px 0; border-radius: 0 6px 6px 0; }
+  .verdict p:last-child { margin-bottom: 0; }
+  ol.findings { list-style: none; counter-reset: f; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
+  ol.findings li { counter-increment: f; display: grid; grid-template-columns: 44px minmax(0,1fr); grid-auto-rows: auto; column-gap: 14px; row-gap: 6px; padding: 18px 0; border-top: 1px solid var(--rule); }
+  ol.findings li::before { content: counter(f); grid-column: 1; grid-row: 1 / span 3; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 30px; line-height: 1; color: var(--accent); }
+  ol.findings li > * { grid-column: 2; }
+  ol.findings li strong { display: block; font-size: 17px; line-height: 1.35; }
+  ol.findings li p { margin: 0; color: var(--ink-2); }
+  .tag { display: inline-block; justify-self: start; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border: 1px solid var(--rule-strong); border-radius: 3px; color: var(--muted); margin-top: 4px; }
+
+  figure { margin: 30px 0 34px; max-width: 1040px; }
+  figure img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: #fcfcfb; }
+  figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.5; max-width: 80ch; }
+  figcaption b { color: var(--ink-2); font-family: "IBM Plex Mono", monospace; font-weight: 500; }
+
+  .tbl { overflow-x: auto; margin: 22px 0 26px; max-width: 1040px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  caption { text-align: left; font-size: 13px; color: var(--muted); padding: 10px 12px 6px; caption-side: top; }
+  th, td { padding: 8px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--rule); }
+  thead th { border-top: 0; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--tint); white-space: nowrap; }
+  td.n, th.n { text-align: right; font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tbody tr:hover td { background: color-mix(in srgb, var(--tint) 55%, transparent); }
+  td.pos { color: var(--good); } td.neg { color: var(--bad); } td.amb { color: var(--amb); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+  ul.plain { padding-left: 18px; } ul.plain li { margin-bottom: 8px; }
+  .kind { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 20px 0; max-width: 1040px; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; }
+  .card h4 { margin: 0 0 8px; font-size: 14px; font-family: "IBM Plex Mono", monospace; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .card p { margin: 0; font-size: 14.5px; }
+  .notshow li { margin-bottom: 10px; }
+  .notshow li::marker { color: var(--bad); }
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); max-width: 68ch; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="frame">
+<nav class="toc" aria-label="Sections">
+  <ol>
+    <li><a href="#summary">Executive summary</a></li>
+    <li><a href="#question">Research question</a></li>
+    <li><a href="#data">Data and methodology</a></li>
+    <li><a href="#breaks">Harmonization and breaks</a></li>
+    <li><a href="#evolution">Expected economics</a></li>
+    <li><a href="#revisions">Forecast revisions</a></li>
+    <li><a href="#relative">Relative competitiveness</a></li>
+    <li><a href="#financing">Financing and policy</a></li>
+    <li><a href="#queue">The ERCOT queue</a></li>
+    <li><a href="#battery">Battery case study</a></li>
+    <li><a href="#robust">Horizons and robustness</a></li>
+    <li><a href="#limits">Limitations</a></li>
+    <li><a href="#conclusions">Conclusions</a></li>
+    <li><a href="#keytable">Key empirical findings</a></li>
+    <li><a href="#notshow">What the evidence does not show</a></li>
+    <li><a href="#appendix">Methodology appendix</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="masthead">
+  <div class="eyebrow">ERCOT × NREL ATB · Research report</div>
+  <h1 style="margin-top:14px">Do changes in expected technology economics explain the changing composition of the ERCOT interconnection queue?</h1>
+  <p class="dek">NREL Annual Technology Baseline vintages 2019–2025 tested against LBNL new-entry data for ERCOT, 2019Q1–2025Q4 — using CAPEX and its components, LCOE, capacity factor, O&amp;M, the full financing block, financial and tax-credit cases, scenarios and forecast horizons.</p>
+  <div class="meta">
+    <span>Prepared 14 September 2026</span>
+    <span>Inference unit: technology × ATB vintage (annual)</span>
+    <span>Code and data: <span class="mono">Confounding Variables Stage/atb_insight/</span></span>
+  </div>
+  <div class="glance" aria-label="Queue composition at a glance">
+    <div><div class="tech"><span class="sw" style="background:var(--solar)"></span>Solar</div><div class="arc">71% <small>→</small> 24%</div><div class="note">share of new queue MW, 2019 → 2025</div></div>
+    <div><div class="tech"><span class="sw" style="background:var(--battery)"></span>Battery</div><div class="arc">4% <small>→</small> 53% <small>→</small> 31%</div><div class="note">2019 → 2023 peak → 2025</div></div>
+    <div><div class="tech"><span class="sw" style="background:var(--gas)"></span>Gas</div><div class="arc">6% <small>→</small> 29%</div><div class="note">2023 → 2025 (39% in 2025 H2)</div></div>
+    <div><div class="tech"><span class="sw" style="background:var(--wind)"></span>Wind</div><div class="arc">5% <small>→</small> 16%</div><div class="note">2021 → 2025; surge in 2023 H1</div></div>
+  </div>
+</header>
+
+<section id="summary" class="prose">
+  <h2>1. Executive summary</h2>
+  <p>The ERCOT queue changed composition twice between 2019 and 2025: new-entry MW shifted from Solar to Battery, and then toward Gas. This report asks whether those shifts line up with changes in NREL's published expectations of technology economics, using every ATB variable that survives the comparability audit.</p>
+  <div class="verdict">
+    <p><strong>Headline answer: only partly, and not through the channel the original hypothesis assumed.</strong> Pooled across technologies, no ATB cost level, cost revision, relative-cost measure, financing revision or forecast-horizon measure predicts the next change in a technology's queue share with a consistent sign (correctly-signed |ρ| ≤ 0.35; n = 7–23 annual technology × vintage observations). Three specific components of expected economics <em>do</em> align with specific composition shifts, and one large shift (Gas) runs directly against every absolute ATB cost measure.</p>
+  </div>
+  <div class="eyebrow">The five most consequential findings</div>
+  <ol class="findings">
+    <li><strong>The post-2022 "ATB reset" is roughly half physical cost, one quarter financing, and the rest definitional.</strong><p>Between the 2022 and 2025 vintages, projected 2030 R&amp;D-case LCOE rose 53 log points for Solar and 40 for Wind. Exact decomposition: CAPEX 32.5 / 37.6 log points, financing (FCR) 13.6 / 5.7, fixed O&amp;M 7.4 / −6.3, capacity factor −0.7 / +2.5. Of the CAPEX term, 16.3 log points is the change of dollar year from 2020$ to 2023$, and in 2024 NREL began reporting grid-connection cost (≈$100/kW) separately, which alone accounts for 39–70% of the 2023→2024 CAPEX increases. In constant 2023 dollars the 2022→2025 CAPEX increase is +31% (Solar), +46% (Wind), +28% (Gas), +17% (Battery), versus +55%, +72%, +51%, +37% as published.</p><span class="tag">Data fact · n = 4 revisions per technology</span></li>
+    <li><strong>The 2023 WACC shock was uniform across technologies, but its LCOE impact was not — and the direction favours Gas.</strong><p>ATB 2023 raised the real R&amp;D-case WACC by 184 bp (Solar), 157 bp (Wind) and 163 bp (Gas). Holding all 2022 costs fixed, that financing change alone raises 2030 LCOE by 20.2% for Solar and 12.9% for Wind, versus ≈6.3% for a constructed Gas benchmark. For Wind the financing term (+13.5 log points) exceeded the entire net LCOE change (+11.3): without the WACC revision, Wind's 2030 LCOE would have <em>fallen</em> in the 2023 vintage.</p><span class="tag">Data fact for Solar/Wind · Gas constructed</span></li>
+    <li><strong>Within the renewable pair, the queue tracks relative LCOE, not relative CAPEX.</strong><p>The ATB Solar/Wind 2030 LCOE ratio went from 1.00 (2021–22) to 1.38 (2023), 1.32 (2024) and 1.13 (2025); Wind's share of new Wind+Solar queue MW went from 10–13% to 39%, 37% and 41%. Contemporaneous r = 0.82 (R&amp;D LCOE ratio), 0.71 (policy-adjusted), 0.06 (CAPEX ratio), n = 5. The relative move came from a 31% cut in Wind fixed O&amp;M and Solar's larger financing exposure, not from CAPEX.</p><span class="tag">Association · n = 5 · timing caveat</span></li>
+    <li><strong>Policy-adjusted economics moved far more than underlying economics, and the queue's timing follows the policy, not the ATB.</strong><p>At the 2030 horizon the tax-credit wedge was ≈0 in the 2021–22 vintages, −41% (Solar) / −60% (Wind) in 2023–24, and −2% in 2025. In the 2025 vintage the credit exists for commercial-operation years 2024–2029 and disappears from 2030 onward — a cliff consistent with the July 2025 federal phase-out. Wind's queue surge (2.3 GW in 2023Q1, 4.7 GW in 2023Q2) came <em>after</em> the IRA (August 2022) but <em>before</em> ATB 2023 (24 July 2023). ATB vintages are a lagging record of information developers already had.</p><span class="tag">Data fact + interpretation</span></li>
+    <li><strong>The Gas surge contradicts every absolute ATB cost measure; the Battery decline is only weakly consistent.</strong><p>Gas share rose from 6% (2023) to 29% (2025) — 39% in 2025H2 — while its projected 2030 CAPEX rose 51% nominal (28% real) and its WACC rose; Gas share vs its own CAPEX level is r = +0.82 (n = 7), the wrong sign. The one partial exception is relative $/kW: because Solar, Wind and Battery CAPEX rose faster in 2023–24, Gas moved from 4th-cheapest (2022) to 2nd (2024) before falling back to 3rd in 2025 — consistent with the 2024 surge only. Battery's share fell after the 2024 vintage's +62% CAPEX jump (two-vintage gap) and fell further in 2025 despite a −15% CAPEX revision.</p><span class="tag">Data fact for correlations · speculation for drivers</span></li>
+  </ol>
+  <p style="margin-top:22px"><strong>Bottom line.</strong> When ERCOT developers changed what they put into the queue, the changes corresponded to expected economics in one dimension — the <em>relative</em> and <em>policy-adjusted</em> cost of Wind versus Solar — and did not correspond in the two dimensions that dominate the 2024–25 shift (Gas up, Battery down). The components most consistent with behaviour are relative LCOE and the tax-credit wedge; the least consistent are absolute CAPEX levels and revisions, at every horizon.</p>
+</section>
+
+<section id="question" class="prose">
+  <h2>2. Research question</h2>
+  <p>Do changes in NREL ATB expectations of technology economics help explain the changing technology composition of the ERCOT interconnection queue between 2019 and 2025? Sub-questions Q1–Q8 (revisions vs levels; relative vs absolute cost; the post-2022 reset; CAPEX-up / policy-LCOE-down; capacity factor; financing; Battery; forecast horizons) are answered in Sections 5–11.</p>
+  <p>The hypothesis under test is the <strong>cost hypothesis</strong>: lower or improving expected cost for a technology → a subsequent gain in that technology's share of new queue MW. The expected sign of every correlation between a cost measure and a subsequent share change is therefore <em>negative</em>.</p>
+</section>
+
+<section id="data">
+  <div class="prose">
+  <h2>3. Data and methodology</h2>
+  <h3>3.1 Sources</h3>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>Content used</th><th>Frequency</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">research_outputs/ATB_ercot_full.csv (729,546 rows)</td><td>All ATB 2019–2025 rows for the four queue technologies incl. financing variables, tax-credit case, all techdetails</td><td>Annual vintage × forecast year</td></tr>
+      <tr><td class="mono">research_outputs/ATB_research_long.csv (51,402 rows)</td><td>8 metrics × representative configurations × 2021–2025 (validation cross-check; carries no financing variables, no Gas LCOE, no tax-credit flags)</td><td>Annual vintage × forecast year</td></tr>
+      <tr><td class="mono">Stage 2.5/rawdata/ERCOT_stage1_queue_merged_quarterly.csv</td><td>New ERCOT queue entries (MW) by technology from LBNL queue data; DAM price, Henry Hub, firm headroom</td><td>2019Q1–2025Q4 (28 quarters)</td></tr>
+    </tbody></table></div>
+  <div class="prose">
+  <h3>3.2 Representative configurations (unchanged)</h3>
+  <p>Gas: CCAvgCF (2019–22) → F-Frame CC (2023) → NG 2-on-1 Combined Cycle (F-Frame) (2024–25). Solar: Class 5 Utility PV (2021–25). Wind: Class 4 Land-Based Wind (2021–25). Battery: 4-Hour Battery Storage. Solar/Wind 2019–2020 (location / LTRG systems) are never mapped to Class 5/4 and appear nowhere in the quantitative analysis.</p>
+  <p>Two documented additions: (i) the 2019 ATB labels its central cost scenario "Mid" while labelling O&amp;M "Moderate"; "Mid" is mapped to Moderate for 2019 only. (ii) Technology-level financing rows (techdetail <code>*</code>) are attached to each technology; where 2019–2020 publish CRP-specific values, the 30-year value is used.</p>
+  <h3>3.3 Conventions</h3>
+  <p>Horizon 2030 (2035 and 2040 in Section 11); Moderate scenario; 30-year CRP for LCOE, FCR and CRF; primary cross-vintage baseline = <strong>R&amp;D</strong> financial case; the <strong>policy case</strong> is kept as a separate variable and is Market (2019–2024) or R&amp;D + TC (2025). CAPEX, OCC, GCC and CFC are never pooled into one series. All ATB values are nominal as published unless labelled "2023$".</p>
+  <h3>3.4 Outcome variables</h3>
+  <p>Queue share = a technology's new-entry MW divided by the four-technology total. Three timings: the ATB vintage year itself (<em>contemporaneous</em>), the following calendar year (<em>t+1</em>), and a <strong>release-aligned window</strong> from Q3 of the vintage year to Q2 of the next (ATB 2023 was published 24 July 2023, ATB 2024 on 24 June 2024). The 2025 window contains only two quarters.</p>
+  <h3>3.5 Statistical design</h3>
+  <p>ATB values are annual; the inference unit is the technology × vintage observation (Solar/Wind: 5 comparable vintages, 4 revisions; Gas: 7 vintages, 6 revisions; Battery: 6 CAPEX vintages with a gap at 2023). Quarterly queue data are used descriptively and for timing; repeated quarterly ATB values are never treated as independent. Evidence is organised around exact decompositions, effect magnitudes, sign consistency, rank correlations with n reported, and event-style timing. No multivariate regression is estimated; no p-values are reported as evidence.</p>
+  <h3>3.6 Market controls</h3>
+  <p>DAM price, Henry Hub and firm headroom are year-level variables common to all technologies. Because queue <em>shares</em> are a within-year allocation across technologies, a year-common variable cannot by itself explain composition. They are reported once as context (Section 9.4) and not modelled further, consistent with the earlier finding that they do not explain technology shares.</p>
+  </div>
+</section>
+
+<section id="breaks">
+  <div class="prose"><h2>4. ATB harmonization and structural breaks</h2><p>Every break that affects a comparison in this report.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Break</th><th>Vintages</th><th>Consequence</th></tr></thead>
+    <tbody>
+      <tr><td>Solar/Wind resource system (location/LTRG → classes)</td><td class="mono">2019–20 vs 2021–25</td><td>Solar/Wind quantitative analysis restricted to 2021–25</td></tr>
+      <tr><td>Battery CAPEX schema</td><td class="mono">2023 OCC only</td><td>No 2023 CAPEX; 2022→2024 revision is a two-vintage gap, labelled as such</td></tr>
+      <tr><td>Gas LCOE, CF, Fuel not published for the representative CC after 2020</td><td class="mono">2021–25</td><td>No Gas LCOE/CF series; a constructed fixed-cost benchmark is used only in §8.3</td></tr>
+      <tr><td>Gas Fixed O&amp;M definition</td><td class="mono">2020→2021: 12.9 → 27.3 $/kW-yr</td><td>Gas FOM revisions across 2020→21 are not interpreted</td></tr>
+      <tr><td>Gas scenario differentiation</td><td class="mono">identical before 2023</td><td>Gas scenario spread is zero by construction before 2023</td></tr>
+      <tr><td>Financial-case menu</td><td class="mono">Market/R&amp;D → Market incl. IRA → Market + PTC flag → R&amp;D, R&amp;D + TC, Exp, Exp + TC</td><td>"Market" means different things by vintage; the policy case is always compared to the same-vintage R&amp;D case</td></tr>
+      <tr><td>GCC reported separately</td><td class="mono">from 2024</td><td>CAPEX − OCC − CFC = 0 in 2023 and = GCC (≈$100/kW) in 2024–25; whether 2023 OCC embedded a connection cost is not determinable</td></tr>
+      <tr><td>Dollar year</td><td class="mono">2017$ … 2023$</td><td>Every nominal cross-vintage change embeds 1.2–8.0% of rebasing; a 2023$ series is carried alongside</td></tr>
+      <tr><td>Financing variables</td><td class="mono">Battery: none until 2025</td><td>Financing analysis covers Gas, Solar, Wind</td></tr>
+    </tbody></table></div>
+  <div class="prose"><p>The LCOE identity <span class="mono">LCOE = (FCR × CAPEX + FOM) / (8760 × CF) × 1000</span> reproduces the published R&amp;D-case Solar and Wind LCOE to within $0.05/MWh in every vintage. In the Market/TC cases the residual is the tax-credit term in $/MWh, which is how the policy wedge is decomposed in Section 8.</p></div>
+</section>
+
+<section id="evolution">
+  <div class="prose"><h2>5. Evolution of expected technology economics</h2><h3>5.1 Levels</h3></div>
+  <div class="tbl"><table>
+    <caption>Table 5.1 — Projected 2030 economics, R&amp;D case, Moderate, nominal $ (CAPEX $/kW; LCOE $/MWh; FOM $/kW-yr)</caption>
+    <thead><tr><th>Technology · metric</th><th class="n">2019</th><th class="n">2020</th><th class="n">2021</th><th class="n">2022</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th></tr></thead>
+    <tbody>
+      <tr><td><span class="dot" style="background:var(--gas)"></span>Gas CAPEX</td><td class="n">852</td><td class="n">983</td><td class="n">999</td><td class="n">989</td><td class="n">1,161</td><td class="n">1,403</td><td class="n">1,494</td></tr>
+      <tr><td><span class="dot" style="background:var(--solar)"></span>Solar CAPEX</td><td class="n">—</td><td class="n">—</td><td class="n">776</td><td class="n">752</td><td class="n">1,038</td><td class="n">1,193</td><td class="n">1,164</td></tr>
+      <tr><td><span class="dot" style="background:var(--wind)"></span>Wind CAPEX</td><td class="n">—</td><td class="n">—</td><td class="n">950</td><td class="n">950</td><td class="n">1,150</td><td class="n">1,408</td><td class="n">1,631</td></tr>
+      <tr><td><span class="dot" style="background:var(--battery)"></span>Battery CAPEX</td><td class="n">810</td><td class="n">817</td><td class="n">784</td><td class="n">895</td><td class="n"><em>OCC 1,204</em></td><td class="n">1,451</td><td class="n">1,229</td></tr>
+      <tr><td><span class="dot" style="background:var(--solar)"></span>Solar LCOE</td><td class="n">—</td><td class="n">—</td><td class="n">20.7</td><td class="n">20.6</td><td class="n">32.2</td><td class="n">35.4</td><td class="n">34.9</td></tr>
+      <tr><td><span class="dot" style="background:var(--wind)"></span>Wind LCOE</td><td class="n">—</td><td class="n">—</td><td class="n">20.8</td><td class="n">20.8</td><td class="n">23.3</td><td class="n">26.8</td><td class="n">30.9</td></tr>
+      <tr><td><span class="dot" style="background:var(--solar)"></span>Solar CF</td><td class="n">—</td><td class="n">—</td><td class="n">0.282</td><td class="n">0.270</td><td class="n">0.276</td><td class="n">0.276</td><td class="n">0.272</td></tr>
+      <tr><td><span class="dot" style="background:var(--wind)"></span>Wind CF</td><td class="n">—</td><td class="n">—</td><td class="n">0.471</td><td class="n">0.471</td><td class="n">0.475</td><td class="n">0.475</td><td class="n">0.459</td></tr>
+      <tr><td><span class="dot" style="background:var(--wind)"></span>Wind FOM</td><td class="n">—</td><td class="n">—</td><td class="n">38.95</td><td class="n">38.95</td><td class="n">27.0</td><td class="n">29.3</td><td class="n">35.1</td></tr>
+      <tr><td><span class="dot" style="background:var(--battery)"></span>Battery FOM</td><td class="n">32.9</td><td class="n">20.4</td><td class="n">19.6</td><td class="n">22.4</td><td class="n">30.1</td><td class="n">32.5</td><td class="n">43.4</td></tr>
+    </tbody></table></div>
+  <div class="prose"><p>Gas LCOE is published for the representative CC only in the 2019 and 2020 vintages ($41.3 and $39.1/MWh at 2030) and is not shown as a series.</p></div>
+  <figure><img src="figures/F03_capex_reset_nominal_vs_real.png" alt="Projected 2030 CAPEX indexed to the 2022 vintage, nominal versus constant 2023 dollars, for Battery, Gas, Solar and Wind"><figcaption><b>Figure 3.</b> The post-2022 CAPEX reset is real, but 30–50% of the nominal 2022→2025 rise is dollar-year rebasing. R&amp;D case, Moderate, indexed to 2022 = 100.</figcaption></figure>
+  <div class="prose">
+  <h3>5.2 How much of the post-2022 reset is real?</h3>
+  <ul class="plain">
+    <li><strong>Dollar year.</strong> Vintages 2022→2025 move from 2020$ to 2023$ (CPI-U +17.7%, 16.3 log points): 37% of Solar's nominal CAPEX log-change, 30% of Wind's, 40% of Gas's, 51% of Battery's.</li>
+    <li><strong>Grid-connection cost.</strong> 2024 is the first vintage reporting GCC; CAPEX − OCC − CFC equals exactly 0 in 2023 and exactly GCC in 2024–25 (Gas/Wind/Battery $100.0 → $104.1; Solar $108.5 → $149.0). Of the 2023→2024 CAPEX increases, GCC is $108.5 of Solar's +$155 (70%), $100 of Wind's +$258 (39%), $100 of Gas's +$242 (41%).</li>
+    <li><strong>Physical cost (OCC).</strong> Solar +4.1% then −6.3%; Wind +13.4% then +17.4%; Gas +11.5% then +8.3%; Battery +8.0% then −16.6%. In OCC terms the 2024–25 story is "Wind and Gas still rising, Solar and Battery already reversing".</li>
+    <li><strong>Term structure.</strong> Later vintages raised the whole curve but steepened its slope (Figure 9). Expected 2030→2040 CAPEX decline: Solar −9% → −26…−31%; Wind −10% → −20%; Gas −4% → −8%; Battery −12.5% → −19%. The 2040 Solar projection rose only +22% between 2022 and 2025 against +55% at 2030. NREL treated the shock as partly transitory.</li>
+    <li><strong>Uncertainty.</strong> The Conservative–Advanced spread at 2030 narrowed for Solar (70% of Moderate in 2021–22 → 25–28% in 2023–24) and Wind (32% → 15–17%), then re-widened for Solar in 2025 (40%; 71% at 2040) and appeared for Gas in 2023 (3%) and tripled in 2025 (10%; 18% at 2040) — Figure 11.</li>
+  </ul>
+  </div>
+  <figure><img src="figures/F09_term_structure.png" alt="Projected CAPEX by commercial-operation year 2025 to 2050, one line per ATB vintage, faceted by technology"><figcaption><b>Figure 9.</b> Term structure: later vintages raised the whole curve but steepened the expected decline. R&amp;D case, Moderate scenario; Battery 2023 not shown (OCC only).</figcaption></figure>
+  <figure><img src="figures/F11_scenario_dispersion.png" alt="Conservative minus Advanced CAPEX spread as a share of Moderate, by vintage and technology, at the 2030 and 2040 horizons"><figcaption><b>Figure 11.</b> The Conservative–Advanced CAPEX band narrowed in 2023–24 and re-widened in 2025 for Solar and Gas.</figcaption></figure>
+</section>
+
+<section id="revisions">
+  <div class="prose"><h2>6. Forecast revisions</h2></div>
+  <div class="tbl"><table>
+    <caption>Table 6.1 — One-vintage revisions of projected 2030 values (R&amp;D, Moderate), %. Wind 2022 is an exact carry-forward of 2021 (0.0 on every metric). Battery 2024 CAPEX spans two vintages and is excluded from one-year statistics.</caption>
+    <thead><tr><th>Technology · metric</th><th class="n">2020</th><th class="n">2021</th><th class="n">2022</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th></tr></thead>
+    <tbody>
+      <tr><td>Solar CAPEX</td><td class="n">—</td><td class="n">—</td><td class="n">−3.1</td><td class="n">+38.2</td><td class="n">+14.9</td><td class="n">−2.5</td></tr>
+      <tr><td>Solar CAPEX (2023$)</td><td class="n">—</td><td class="n">—</td><td class="n">−4.3</td><td class="n">+32.0</td><td class="n">+6.4</td><td class="n">−6.3</td></tr>
+      <tr><td>Solar LCOE</td><td class="n">—</td><td class="n">—</td><td class="n">−0.4</td><td class="n">+56.3</td><td class="n">+10.0</td><td class="n">−1.4</td></tr>
+      <tr><td>Solar CF</td><td class="n">—</td><td class="n">—</td><td class="n">−4.5</td><td class="n">+2.3</td><td class="n">0.0</td><td class="n">−1.5</td></tr>
+      <tr><td>Solar FOM</td><td class="n">—</td><td class="n">—</td><td class="n">−8.5</td><td class="n">+18.1</td><td class="n">0.0</td><td class="n">+13.4</td></tr>
+      <tr><td>Wind CAPEX</td><td class="n">—</td><td class="n">—</td><td class="n">0.0</td><td class="n">+21.1</td><td class="n">+22.4</td><td class="n">+15.8</td></tr>
+      <tr><td>Wind CAPEX (2023$)</td><td class="n">—</td><td class="n">—</td><td class="n">−1.2</td><td class="n">+15.6</td><td class="n">+13.4</td><td class="n">+11.3</td></tr>
+      <tr><td>Wind LCOE</td><td class="n">—</td><td class="n">—</td><td class="n">0.0</td><td class="n">+12.0</td><td class="n">+15.0</td><td class="n">+15.4</td></tr>
+      <tr><td>Wind FOM</td><td class="n">—</td><td class="n">—</td><td class="n">0.0</td><td class="n">−30.7</td><td class="n">+8.4</td><td class="n">+19.9</td></tr>
+      <tr><td>Gas CAPEX</td><td class="n">+15.4</td><td class="n">+1.6</td><td class="n">−1.0</td><td class="n">+17.5</td><td class="n">+20.8</td><td class="n">+6.5</td></tr>
+      <tr><td>Gas CAPEX (2023$)</td><td class="n">+12.6</td><td class="n">−0.2</td><td class="n">−2.2</td><td class="n">+12.2</td><td class="n">+11.9</td><td class="n">+2.2</td></tr>
+      <tr><td>Battery CAPEX</td><td class="n">+0.9</td><td class="n">−4.1</td><td class="n">+14.1</td><td class="n"><em>n/a</em></td><td class="n">+62.2 <span class="kind">(2-yr)</span></td><td class="n">−15.3</td></tr>
+      <tr><td>Battery OCC</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">+8.0</td><td class="n">−16.6</td></tr>
+      <tr><td>Battery FOM</td><td class="n">−38</td><td class="n">−4.1</td><td class="n">+14.1</td><td class="n">+34.6</td><td class="n">+8.0</td><td class="n">+33.4</td></tr>
+    </tbody></table></div>
+  <div class="prose"><h3>Do revisions matter more than levels?</h3></div>
+  <div class="tbl"><table>
+    <caption>Pooled Spearman ρ across technologies; expected sign negative.</caption>
+    <thead><tr><th>Predictor</th><th class="n">vs share change t+1</th><th class="n">vs share change, release window</th></tr></thead>
+    <tbody>
+      <tr><td>CAPEX level (within-tech z)</td><td class="n amb">+0.04 (n = 19)</td><td class="n amb">+0.05 (n = 23)</td></tr>
+      <tr><td>CAPEX revision, nominal</td><td class="n pos">−0.26 (n = 15)</td><td class="n amb">−0.09 (n = 19)</td></tr>
+      <tr><td>CAPEX revision, 2023$</td><td class="n pos">−0.35 (n = 15)</td><td class="n amb">−0.13 (n = 19)</td></tr>
+      <tr><td>R&amp;D LCOE revision</td><td class="n neg">+0.36 (n = 7)</td><td class="n amb">−0.17 (n = 9)</td></tr>
+      <tr><td>Fixed O&amp;M revision</td><td class="n pos">−0.30 (n = 16)</td><td class="n pos">−0.32 (n = 20)</td></tr>
+      <tr><td>CF revision</td><td class="n amb">−0.19 (n = 7)</td><td class="n neg">+0.22 (n = 9)</td></tr>
+    </tbody></table></div>
+  <div class="prose"><p>Revisions carry marginally more correctly-signed information than levels, but the magnitudes are small (|ρ| ≤ 0.35) and the CAPEX-revision result rests on one observation (Battery 2024→2025); with it removed the pooled correlation turns positive. <strong>Verdict on Q1: weakly supportive at best; not a robust finding.</strong></p></div>
+</section>
+
+<section id="relative">
+  <div class="prose"><h2>7. Relative technology competitiveness</h2><h3>7.1 Relative CAPEX (all four technologies)</h3></div>
+  <div class="tbl"><table>
+    <caption>Table 7.1 — CAPEX relative to Gas, 2030 R&amp;D</caption>
+    <thead><tr><th>Vintage</th><th class="n">Solar / Gas</th><th class="n">Wind / Gas</th><th class="n">Battery / Gas</th><th class="n">Gas $/kW rank (1 = cheapest)</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">2020</td><td class="n">—</td><td class="n">—</td><td class="n">0.83</td><td class="n">2</td></tr>
+      <tr><td class="mono">2021</td><td class="n">0.78</td><td class="n">0.95</td><td class="n">0.79</td><td class="n">4</td></tr>
+      <tr><td class="mono">2022</td><td class="n">0.76</td><td class="n">0.96</td><td class="n">0.91</td><td class="n">4</td></tr>
+      <tr><td class="mono">2023</td><td class="n">0.89</td><td class="n">0.99</td><td class="n">—</td><td class="n">3</td></tr>
+      <tr><td class="mono">2024</td><td class="n">0.85</td><td class="n">1.00</td><td class="n">1.03</td><td class="n">2</td></tr>
+      <tr><td class="mono">2025</td><td class="n">0.78</td><td class="n">1.09</td><td class="n">0.82</td><td class="n">3</td></tr>
+    </tbody></table></div>
+  <div class="prose">
+  <p>Relative-to-Gas CAPEX moved against Wind every year (0.95 → 1.09) while Wind's queue share tripled; Battery's relative CAPEX peaked in 2024 (1.03) the year before its share collapsed and then improved (0.82) while its share collapsed further. Gas's rank <em>improved</em> in 2023–24 — not because Gas got cheaper but because the others got dearer faster (including the 2024 GCC addition) — which is directionally consistent with Gas's 2024 share gain (Gas relative-to-median CAPEX change vs next-year share change: ρ = −0.60, n = 5) but not with 2025, when its relative CAPEX worsened while Gas entries peaked. Pooled correlations of relative-CAPEX changes with subsequent share changes are −0.26 (t+1, n = 14) and −0.12 / +0.14 (release window). <strong>CAPEX-based relative measures do slightly better than absolute CAPEX for Gas in 2024, and no better overall.</strong> A $/kW ranking across a fuel-burning and three zero-fuel technologies is not, in any case, a competitiveness measure.</p>
+  <h3>7.2 Relative LCOE within the renewable pair — the strongest positive finding</h3>
+  </div>
+  <figure><img src="figures/F06_wind_solar_pair.png" alt="Two panels: ATB Solar to Wind cost ratios by vintage, and Wind's share of new Wind plus Solar queue MW by year"><figcaption><b>Figure 6.</b> The queue tracks the LCOE ratio, not the CAPEX ratio. Contemporaneous r = 0.82 (R&amp;D LCOE), 0.71 (policy), 0.06 (CAPEX); n = 5. Association, not causation.</figcaption></figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Vintage</th><th class="n">Solar/Wind LCOE (R&amp;D)</th><th class="n">Solar/Wind LCOE (policy)</th><th class="n">Solar/Wind CAPEX</th><th class="n">Wind share of Wind+Solar entries</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">2021</td><td class="n">1.00</td><td class="n">0.96</td><td class="n">0.82</td><td class="n">9.7%</td></tr>
+      <tr><td class="mono">2022</td><td class="n">0.99</td><td class="n">0.95</td><td class="n">0.79</td><td class="n">12.6%</td></tr>
+      <tr><td class="mono">2023</td><td class="n">1.38</td><td class="n">2.03</td><td class="n">0.90</td><td class="n">38.6%</td></tr>
+      <tr><td class="mono">2024</td><td class="n">1.32</td><td class="n">1.76</td><td class="n">0.85</td><td class="n">37.0%</td></tr>
+      <tr><td class="mono">2025</td><td class="n">1.13</td><td class="n">1.13</td><td class="n">0.71</td><td class="n">40.7%</td></tr>
+    </tbody></table></div>
+  <div class="prose">
+  <p><strong>Why LCOE and not CAPEX.</strong> The Solar/Wind CAPEX ratio barely moved (0.79 → 0.90); the LCOE ratio jumped because ATB 2023 cut Wind fixed O&amp;M from $38.95 to $27.0/kW-yr (−31%, worth −13.4 log points of Wind LCOE) and because Solar's financing exposure is larger, so the uniform WACC increase raised Solar LCOE by 18.8 log points and Wind's by 13.5. A CAPEX-only view would have missed the entire relative move.</p>
+  <p><strong>Limitation.</strong> Five points, one large step (2022→2023); at t+1 and release-window timings Pearson falls to 0.5–0.6 and Spearman to 0. The association is also consistent with a common cause — the IRA — that changed both the ATB policy wedge and developer behaviour at once.</p>
+  </div>
+</section>
+
+<section id="financing">
+  <div class="prose"><h2>8. Financing and policy effects</h2><h3>8.1 Financing assumptions across vintages</h3></div>
+  <figure><img src="figures/F07_financing.png" alt="Real WACC by technology and vintage for R&D and policy cases, and the LCOE effect of the 2023 financing revision by technology"><figcaption><b>Figure 7.</b> The 2023 vintage raised real WACC 160–180 bp for every technology; the same shock raises 2030 LCOE by 20.2% (Solar), 12.9% (Wind) and ≈6.3% (Gas, constructed) at fixed 2022 costs.</figcaption></figure>
+  <div class="tbl"><table>
+    <caption>Table 8.1 — Real WACC assumed for 2030 projects (%), R&amp;D case; policy case in parentheses</caption>
+    <thead><tr><th>Vintage</th><th class="n">Gas</th><th class="n">Solar</th><th class="n">Wind</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">2019</td><td class="n">3.62 (3.62)</td><td class="n">3.30 (3.30)</td><td class="n">3.30 (3.30)</td></tr>
+      <tr><td class="mono">2020</td><td class="n">3.07 (3.07)</td><td class="n">2.13 (2.13)</td><td class="n">2.68 (2.68)</td></tr>
+      <tr><td class="mono">2021</td><td class="n">3.94 (3.34)</td><td class="n">1.71 (2.57)</td><td class="n">2.39 (2.96)</td></tr>
+      <tr><td class="mono">2022</td><td class="n">3.94 (3.34)</td><td class="n">1.71 (2.57)</td><td class="n">2.39 (2.96)</td></tr>
+      <tr><td class="mono">2023</td><td class="n">5.58 (5.58)</td><td class="n">3.55 (4.55)</td><td class="n">3.97 (5.77)</td></tr>
+      <tr><td class="mono">2024</td><td class="n">5.36 (5.36)</td><td class="n">3.43 (4.38)</td><td class="n">3.66 (5.19)</td></tr>
+      <tr><td class="mono">2025</td><td class="n">4.28 (4.16)</td><td class="n">3.06 (2.89)</td><td class="n">3.16 (2.99)</td></tr>
+    </tbody></table></div>
+  <div class="prose">
+  <p>Debt fraction (R&amp;D): Gas 55% from 2021; Solar 73.5–75.3%; Wind 67–72%. Real interest rate: 1.46% (Solar/Wind, 2021–22) → 4.39% (2023–24) → 3.90% (2025); Gas 2.44% → 5.37% → 4.88%. Three facts: the 2023 shock is essentially a uniform interest-rate revision, not a change in technology-specific risk premia; the R&amp;D case has consistently assumed cheaper capital for Solar and Wind than for Gas; and the policy-case WACC is <em>higher</em> than R&amp;D for Solar and Wind in 2021–24 (tax-equity capital is dearer) and lower in 2025. Nominal WACC, real WACC, interest rate and ROE are mechanically linked and are never entered together; FCR is the single summary of financing cost.</p>
+  <h3>8.2 Why CAPEX can rise while policy-adjusted LCOE falls</h3>
+  </div>
+  <figure><img src="figures/F05_policy_wedge.png" alt="Panel A: R&D versus policy-case 2030 LCOE by vintage for Solar and Wind. Panel B: the tax-credit wedge by commercial-operation year for each vintage"><figcaption><b>Figure 5.</b> Policy-adjusted 2030 LCOE fell in 2023 while R&amp;D LCOE jumped; the 2025 vintage carries the credit for COD years 2024–2029 and removes it from 2030.</figcaption></figure>
+  <div class="tbl"><table>
+    <caption>Table 8.2 — Decomposition of the 2030 policy wedge, $/MWh</caption>
+    <thead><tr><th>Technology</th><th>Vintage</th><th class="n">R&amp;D LCOE</th><th class="n">Policy LCOE</th><th class="n">Higher policy WACC</th><th class="n">Tax credit</th><th class="n">Wedge (% of R&amp;D)</th></tr></thead>
+    <tbody>
+      <tr><td>Solar</td><td class="mono">2022</td><td class="n">20.59</td><td class="n">20.69</td><td class="n">+0.04</td><td class="n">0</td><td class="n">+0.5%</td></tr>
+      <tr><td>Solar</td><td class="mono">2023</td><td class="n">32.20</td><td class="n">18.85</td><td class="n">+3.37</td><td class="n">−16.71</td><td class="n">−41.4%</td></tr>
+      <tr><td>Solar</td><td class="mono">2024</td><td class="n">35.43</td><td class="n">21.26</td><td class="n">+3.68</td><td class="n">−17.85</td><td class="n">−40.0%</td></tr>
+      <tr><td>Solar</td><td class="mono">2025</td><td class="n">34.93</td><td class="n">34.29</td><td class="n">−0.61</td><td class="n">0</td><td class="n">−1.8%</td></tr>
+      <tr><td>Wind</td><td class="mono">2022</td><td class="n">20.77</td><td class="n">21.77</td><td class="n">+0.93</td><td class="n">0</td><td class="n">+4.8%</td></tr>
+      <tr><td>Wind</td><td class="mono">2023</td><td class="n">23.26</td><td class="n">9.31</td><td class="n">+4.12</td><td class="n">−18.08</td><td class="n">−60.0%</td></tr>
+      <tr><td>Wind</td><td class="mono">2024</td><td class="n">26.76</td><td class="n">12.11</td><td class="n">+4.17</td><td class="n">−18.83</td><td class="n">−54.8%</td></tr>
+      <tr><td>Wind</td><td class="mono">2025</td><td class="n">30.89</td><td class="n">30.35</td><td class="n">−0.49</td><td class="n">0</td><td class="n">−1.7%</td></tr>
+    </tbody></table></div>
+  <div class="prose">
+  <p>In the 2023 vintage Solar CAPEX rose 38% and R&amp;D LCOE 56%, yet policy LCOE <em>fell</em> from $20.7 to $18.9/MWh because a $16.7/MWh production-credit term more than offset both the underlying increase (+$11.6) and the dearer tax-equity capital (+$3.4). For Wind the credit took policy LCOE to $9.3/MWh — the cheapest 2030 generation option in any ATB vintage examined.</p>
+  <p><strong>The 2025 cliff.</strong> In the 2025 vintage the credit is worth −28% (Solar) and −48 to −58% (Wind) for commercial-operation years 2024–2029 and −2% from 2030 onward. The 2023 and 2024 vintages carried it past 2040. That is a data fact; the interpretation that it reflects the July 2025 federal phase-out is consistent with the timing but was not verified from ATB documentation.</p>
+  <p><strong>Which economics does the queue follow?</strong> Wind's 2023 share jump lines up with the policy-adjusted ranking (Wind ≪ Solar), not the R&amp;D ranking. Gas's rise from 2024 is consistent with neither. Policy-adjusted economics are more consistent with the renewable-pair behaviour than underlying economics; for the Gas and Battery shifts neither is consistent.</p>
+  <h3>8.3 Differential financing exposure</h3>
+  <p>Holding every 2022 cost fixed and applying only the 2023 FCR, 2030 LCOE rises 20.2% (Solar, exact), 12.9% (Wind, exact) and 6.3% (Gas — constructed at 55% CF, ATB 2023 heat rate 6.24 MMBtu/MWh, $3.50/MMBtu, FCR ≈ CRF(WACC, 30) × the 2020 project-finance factor 1.071; 5.2–8.1% across nine CF/fuel combinations). A uniform interest-rate increase moves <em>relative</em> economics against capital-intensive, zero-fuel technologies by roughly 3:2:1. This is an economically coherent mechanism by which the 2023–24 financing revisions could favour Gas in the queue; the queue is consistent with it but cannot confirm it — the 2025 vintage reversed the WACC increase while Gas entries accelerated further.</p>
+  </div>
+  <figure><img src="figures/F04_lcoe_decomposition_solar_wind.png" alt="Stacked bars of CAPEX, financing, fixed O&M and capacity-factor contributions to each vintage-to-vintage change in projected 2030 LCOE for Solar and Wind"><figcaption><b>Figure 4.</b> Exact log-decomposition of the vintage-to-vintage change in projected 2030 LCOE. Financing drove ~40% of Solar's and more than the whole of Wind's 2023 increase.</figcaption></figure>
+</section>
+
+<section id="queue">
+  <div class="prose"><h2>9. Relationship to ERCOT queue composition</h2><h3>9.1 What changed in the queue</h3></div>
+  <figure><img src="figures/F01_queue_composition_annual.png" alt="Annual share of new ERCOT queue MW by technology, 2019 to 2025"><figcaption><b>Figure 1.</b> Composition shifted twice: Solar → Battery (2019–23), then → Gas (2024–25). LBNL queue data, quarterly new entries aggregated to years.</figcaption></figure>
+  <div class="tbl"><table>
+    <caption>Table 9.1 — Share of new ERCOT queue entries (MW-weighted, calendar year)</caption>
+    <thead><tr><th>Year</th><th class="n">Battery</th><th class="n">Gas</th><th class="n">Solar</th><th class="n">Wind</th><th class="n">Total new entries (GW)</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">2019</td><td class="n">4.4%</td><td class="n">9.3%</td><td class="n">70.8%</td><td class="n">15.4%</td><td class="n">34.8</td></tr>
+      <tr><td class="mono">2020</td><td class="n">26.6%</td><td class="n">10.2%</td><td class="n">59.7%</td><td class="n">3.5%</td><td class="n">33.5</td></tr>
+      <tr><td class="mono">2021</td><td class="n">41.6%</td><td class="n">7.2%</td><td class="n">46.2%</td><td class="n">4.9%</td><td class="n">41.5</td></tr>
+      <tr><td class="mono">2022</td><td class="n">49.1%</td><td class="n">6.6%</td><td class="n">38.7%</td><td class="n">5.6%</td><td class="n">52.5</td></tr>
+      <tr><td class="mono">2023</td><td class="n">52.7%</td><td class="n">6.2%</td><td class="n">25.2%</td><td class="n">15.8%</td><td class="n">69.8</td></tr>
+      <tr><td class="mono">2024</td><td class="n">48.2%</td><td class="n">16.6%</td><td class="n">22.2%</td><td class="n">13.0%</td><td class="n">84.6</td></tr>
+      <tr><td class="mono">2025</td><td class="n">30.9%</td><td class="n">28.6%</td><td class="n">24.0%</td><td class="n">16.5%</td><td class="n">80.1</td></tr>
+      <tr><td class="mono">2025 Q3–Q4</td><td class="n">18.8%</td><td class="n">38.9%</td><td class="n">28.3%</td><td class="n">14.0%</td><td class="n">42.3</td></tr>
+    </tbody></table></div>
+  <div class="prose"><h3>9.2 Timing</h3></div>
+  <figure><img src="figures/F02_queue_quarterly_events.png" alt="Quarterly new ERCOT queue entries in GW by technology from 2021 with the IRA, ATB 2023, ATB 2024, OBBBA and ATB 2025 dates marked"><figcaption><b>Figure 2.</b> The Wind surge (2023 H1) precedes ATB 2023; the Gas surge (2024 Q3, 2025 H2) follows no ATB cost gain.</figcaption></figure>
+  <div class="prose">
+  <ul class="plain">
+    <li><strong>Wind:</strong> 0.4–0.5 GW/quarter through 2022Q2; 1.4 GW in 2022Q3 (the IRA quarter); 2.3 and 4.7 GW in 2023Q1–Q2 — before ATB 2023 (24 July 2023).</li>
+    <li><strong>Gas:</strong> ≤2.7 GW/quarter through 2023; 3.4 GW (2024Q1), 6.9 GW (2024Q3), 5.3 and 11.1 GW (2025Q3–Q4). No ATB vintage shows an absolute Gas cost improvement over this period.</li>
+    <li><strong>Battery:</strong> 5.7–12.8 GW/quarter from 2023Q1 to 2025Q1 (median 10.2); 2.6 GW in 2025Q3.</li>
+  </ul>
+  <h3>9.3 Association summary</h3>
+  </div>
+  <figure><img src="figures/F10_association_summary.png" alt="Lollipop chart of Spearman correlations between each ATB-derived predictor and the next queue-share change, at two timings"><figcaption><b>Figure 10.</b> Pooled across technologies, no ATB cost measure predicts the next queue-share change with a consistent sign. Green = expected sign, red = wrong sign, grey = |ρ| &lt; 0.2.</figcaption></figure>
+  <div class="prose">
+  <p>Across 23 pooled predictors × 2 timings, no correlation with the expected sign exceeds |ρ| = 0.35; the two stronger ones (policy LCOE revision and change in the tax-credit wedge at t+1: +0.54 to +0.57, n = 7) have the wrong sign because the 2023 response was contemporaneous and the 2024 "unfavourable" policy revision was followed by rising Solar and Wind shares in 2025.</p>
+  <p>Per technology, the only pattern with a consistent expected sign is Battery: CAPEX level, revision and rank versus the next year's share change, ρ = −0.70 / −0.80 / −0.95 (n = 4–5). Gas shows the opposite sign on every absolute measure (CAPEX level ρ = +0.60, n = 6; share vs own CAPEX r = +0.82, n = 7), with the single exception of the change in its CAPEX relative to the cross-technology median (ρ = −0.60, n = 5), which captures the 2024 episode only. Solar and Wind show no consistent within-technology pattern.</p>
+  <h3>9.4 Market controls (context only)</h3>
+  <p>Gas share against year-level Henry Hub r = −0.17, DAM price −0.41, firm headroom −0.67 (n = 7). Headroom — a scarcity signal — is the only market variable with a notable correlation with the Gas surge, pointing to a reliability/firming driver rather than ATB cost economics. Battery share against DAM +0.30 (n = 6). None of these changes the ATB conclusions.</p>
+  </div>
+</section>
+
+<section id="battery">
+  <div class="prose"><h2>10. Battery case study</h2></div>
+  <figure><img src="figures/F08_battery.png" alt="Panel A: three separate 4-hour battery cost series across the 2023 schema break. Panel B: Battery share of new ERCOT queue MW by year"><figcaption><b>Figure 8.</b> Three non-identical Battery cost series, never joined across the 2023 schema break; Battery's queue share by year.</figcaption></figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Vintage</th><th class="n">CAPEX</th><th class="n">OCC</th><th class="n">CFC</th><th class="n">GCC</th><th class="n">FOM</th><th class="n">CAPEX (2023$)</th><th class="n">Battery/Gas CAPEX</th><th class="n">Share (same year)</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">2019</td><td class="n">810</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">32.9</td><td class="n">1,007</td><td class="n">0.95</td><td class="n">4.4%</td></tr>
+      <tr><td class="mono">2020</td><td class="n">817</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">20.4</td><td class="n">992</td><td class="n">0.83</td><td class="n">26.6%</td></tr>
+      <tr><td class="mono">2021</td><td class="n">784</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">19.6</td><td class="n">935</td><td class="n">0.79</td><td class="n">41.6%</td></tr>
+      <tr><td class="mono">2022</td><td class="n">895</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">22.4</td><td class="n">1,053</td><td class="n">0.91</td><td class="n">49.1%</td></tr>
+      <tr><td class="mono">2023</td><td class="n"><em>none</em></td><td class="n">1,204</td><td class="n">—</td><td class="n">—</td><td class="n">30.1</td><td class="n">—</td><td class="n">—</td><td class="n">52.7%</td></tr>
+      <tr><td class="mono">2024</td><td class="n">1,451</td><td class="n">1,300</td><td class="n">51.2</td><td class="n">100.0</td><td class="n">32.5</td><td class="n">1,511</td><td class="n">1.03</td><td class="n">48.2%</td></tr>
+      <tr><td class="mono">2025</td><td class="n">1,229</td><td class="n">1,084</td><td class="n">40.3</td><td class="n">104.1</td><td class="n">43.4</td><td class="n">1,229</td><td class="n">0.82</td><td class="n">30.9%</td></tr>
+    </tbody></table></div>
+  <div class="prose">
+  <ol class="plain" style="padding-left:20px">
+    <li><strong>2019–2022 (comparable schema):</strong> projected 2030 CAPEX was flat-to-falling in real terms while Battery's share rose from 4% to 49%. The growth coincided with <em>stable and low</em> expected cost — Battery was the cheapest or second-cheapest $/kW option in every vintage — but not with <em>improving</em> expectations after 2021.</li>
+    <li><strong>2023 (OCC only):</strong> OCC of $1,204/kW is 35% above the 2022 CAPEX; since CFC alone would add ≈4%, the 2023 vintage implied a large upward reset even though no CAPEX was published. Share peaked this year.</li>
+    <li><strong>2024–2025:</strong> CAPEX $1,451 → $1,229; the 2025 revision is the largest favourable CAPEX revision for any technology in the sample (−15.3%; OCC −16.6%). Fixed O&amp;M, however, rose in every vintage (2021→2025: +121%). Share fell to 31% in 2025 and 19% in 2025H2.</li>
+    <li><strong>Verdict:</strong> the growth coincided with low but not improving forward economics; the decline coincided with the 2024 upward reset (consistent) and continued through the 2025 favourable revision (inconsistent). ATB economics are not sufficient to explain the Battery trajectory. <em>Plausible omitted drivers — ancillary-service price compression as storage saturated, the shift toward firm capacity under load-growth expectations, interconnection-process changes — are speculation, not findings.</em></li>
+    <li>Battery has no LCOE or CF in the ATB sense (its "CF" of 0.167 is 4 h / 24 h); no storage $/MWh metric is constructed and no comparison with generation LCOE is made.</li>
+  </ol>
+  </div>
+</section>
+
+<section id="robust">
+  <div class="prose">
+  <h2>11. Robustness and alternative forecast horizons</h2>
+  <h3>11.1 Capacity factor</h3>
+  <p>Solar CF revisions are within ±4.5% (0.270–0.282); Wind within ±3.5%. Their LCOE contributions are the smallest term in every decomposition (|contribution| ≤ 4.6 log points). CAPEX per expected MWh of annual output rose 2022→2025 from $318 to $489 (Solar, +54%) and $230 to $406 (Wind, +77%): technologies became more capital-intensive without becoming more productive. CF neither offsets nor amplifies the CAPEX story in this period.</p>
+  <h3>11.2 Forecast horizons</h3>
+  <p>Comparable 2030/2035/2040 forecasts exist for all four technologies in every vintage with CAPEX. Correlations of the one-vintage CAPEX revision with the next share change, pooled (n = 20): 2030 horizon ρ = −0.03, 2035 +0.16, 2040 +0.28 (release-window timing: +0.02, +0.17, +0.14). Longer horizons do <em>worse</em>. The term-structure slope (2040−2030) is likewise uninformative and has the wrong sign within Gas and Solar. <strong>The queue is not better explained by long-run than by near-term ATB expectations.</strong></p>
+  <h3>11.3 Sensitivity of the main findings</h3>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Finding</th><th>Alternative specification</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Decomposition (Findings 1–2, 4)</td><td>20-year CRP (FCR implied from the identity, which reproduces the published 20-yr FCR exactly where both exist)</td><td>Solar 2023: net +41.4 lp, financing 14.7 (35% vs 42% at 30-yr); Wind 2023: net +12.0, financing 10.8 (90% vs 120%). Ordering unchanged</td></tr>
+      <tr><td>Pair LCOE ratio (Finding 3)</td><td>Policy ratio instead of R&amp;D; release window instead of calendar year</td><td>r = 0.71 / 0.54 vs 0.82; Spearman 0.6 → 0</td></tr>
+      <tr><td>Gas financing exposure</td><td>CF 45–60%, fuel $2.50–4.50/MMBtu (nine combinations)</td><td>Gas effect 5.2–8.1% (6.3% base); Solar:Wind:Gas ordering unchanged</td></tr>
+      <tr><td>Association summary</td><td>Mean-of-quarterly shares instead of MW-weighted</td><td>Not re-run; the earlier package used mean-of-quarterly shares and reached the same null on CAPEX</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="limits" class="prose">
+  <h2>12. Limitations</h2>
+  <ol class="plain" style="padding-left:20px">
+    <li><strong>Sample size.</strong> Five comparable vintages for Solar/Wind; four revisions. Every correlation is descriptive and can be overturned by one observation.</li>
+    <li><strong>ATB as a proxy for developer expectations.</strong> Developers use proprietary cost curves, PPA prices and interconnection studies; the Wind timing evidence shows ATB lagging the information developers acted on.</li>
+    <li><strong>Common causes.</strong> The IRA, the interest-rate cycle, the Texas load-growth narrative and the 2025 federal reversal each moved the ATB and the queue at the same time; no design here separates "ATB caused" from "both responded".</li>
+    <li><strong>Definitional drift inside the ATB.</strong> Dollar-year rebasing, GCC reporting, the changing meaning of "Market" and the Gas O&amp;M redefinition are handled explicitly; any undocumented method change would appear as a "revision".</li>
+    <li><strong>Queue data.</strong> New-entry MW measure proposals, not outcomes; 2025Q3–Q4 may be revised in later LBNL releases; the four-technology share ignores other technologies.</li>
+    <li><strong>Gas.</strong> No LCOE, CF or fuel-price series after 2020; the financing benchmark is a construction with stated assumptions.</li>
+    <li><strong>Battery.</strong> No cost-per-MWh metric exists in the ATB for storage; the 2023 break is bridged only qualitatively.</li>
+    <li><strong>2025 vintage documentation.</strong> The 2025 dollar year (2023$) and the meaning of the "Exp" case are assumed from pattern and from the data; the ATB website was unreachable during the study.</li>
+  </ol>
+</section>
+
+<section id="conclusions" class="prose">
+  <h2>13. Conclusions</h2>
+  <p><strong>When ERCOT developers changed what they were putting into the interconnection queue, did those changes correspond to changes in the expected economics of the competing technologies?</strong> Partly.</p>
+  <ul class="plain">
+    <li><em>Supported:</em> the shift within the renewable pair toward Wind (2023) corresponds to a large change in Wind's expected LCOE relative to Solar — driven by O&amp;M and financing terms rather than CAPEX — and to an even larger change in policy-adjusted LCOE. Battery's share peaked and fell as its expected CAPEX reset upward (2024).</li>
+    <li><em>Not supported:</em> absolute CAPEX levels, CAPEX revisions (nominal or real), CAPEX-based relative measures, cost ranks, capacity-factor revisions, financing revisions and longer-horizon or term-structure measures have no consistent relationship with subsequent queue-share changes. The largest composition change — Gas from 6% to 29–39% — occurred while every absolute ATB Gas cost measure worsened; the only consistent relative measure (Gas's $/kW rank, 2023–24) reversed in 2025 while Gas entries peaked.</li>
+  </ul>
+  <p><strong>Most consistent with developer behaviour:</strong> relative LCOE within a technology class, and the tax-credit wedge — with the caveat that the queue moved on the policy before the ATB reflected it. <strong>Least consistent:</strong> absolute CAPEX at any horizon, and any Gas cost measure. The most important lesson from the ATB side is that between 2022 and 2025 the published cost reset was roughly half hardware, one quarter financing and the remainder dollar-year and reporting-definition changes — and that the uniform 2023 financing shock had a technology-differentiated effect (Solar ≈ 3 × Gas) that a CAPEX-only reading of the ATB cannot see.</p>
+</section>
+
+<section id="keytable">
+  <div class="prose"><h2>Key empirical findings</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Finding</th><th>Type</th><th>Magnitude</th><th>Direction vs cost hypothesis</th><th class="n">n</th><th>Primary limitation</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>2022→2025 R&amp;D LCOE change decomposes into CAPEX 32.5/37.6, financing 13.6/5.7, FOM 7.4/−6.3, CF −0.7/+2.5 log points (Solar/Wind); 16.3 of the CAPEX term is dollar-year rebasing</td><td class="kind">Data fact</td><td class="mono">+53 / +40 lp net</td><td>n/a</td><td class="n">3 × 2</td><td>2025 dollar year assumed</td></tr>
+      <tr><td class="n">2</td><td>GCC first reported in 2024 (≈$100/kW): 39–70% of 2023→2024 CAPEX increases</td><td class="kind">Data fact</td><td class="mono">$100–108/kW</td><td>n/a</td><td class="n">4 tech</td><td>2023 OCC content unknown</td></tr>
+      <tr><td class="n">3</td><td>2023 real-WACC revision +157 to +184 bp for all technologies; LCOE effect 20.2% Solar, 12.9% Wind, ≈6.3% Gas at fixed costs</td><td class="kind">Data fact (Gas constructed)</td><td class="mono">3:2:1 exposure</td><td>Consistent with Gas gaining share; untestable</td><td class="n">3 tech</td><td>Gas FCR approximated</td></tr>
+      <tr><td class="n">4</td><td>Wind 2023 LCOE increase: financing +13.5 &gt; net +11.3 log points</td><td class="kind">Data fact</td><td class="mono">+13.5 vs +11.3</td><td>n/a</td><td class="n">1 step</td><td>—</td></tr>
+      <tr><td class="n">5</td><td>Solar/Wind LCOE ratio 1.00 → 1.38 → 1.13; Wind share of pair 10% → 39% → 41%; r = 0.82 (LCOE), 0.06 (CAPEX)</td><td class="kind">Association</td><td class="mono">Δ share +26 pp</td><td class="pos">Supports (relative LCOE)</td><td class="n">5</td><td>Contemporaneous only; IRA common cause</td></tr>
+      <tr><td class="n">6</td><td>Policy wedge at 2030: ≈0 (2021–22) → −41%/−60% (2023–24) → −2% (2025); 2025 vintage removes credit for COD ≥ 2030</td><td class="kind">Data fact</td><td class="mono">−17 to −19 $/MWh</td><td class="pos">Supports for Wind timing</td><td class="n">5</td><td>2025 cliff interpretation unverified</td></tr>
+      <tr><td class="n">7</td><td>Wind queue surge (2023Q1–Q2) after IRA, before ATB 2023</td><td class="kind">Data fact</td><td class="mono">0.4 → 4.7 GW/qtr</td><td>ATB lags developers</td><td class="n">quarterly</td><td>—</td></tr>
+      <tr><td class="n">8</td><td>Gas share vs own CAPEX r = +0.82; share 6% → 29% while CAPEX +51% nominal / +28% real; Gas $/kW rank 4th → 2nd (2022→24) then 3rd (2025)</td><td class="kind">Association</td><td class="mono">+23 pp</td><td class="neg">Contradicts (absolute); relative rank consistent 2024 only</td><td class="n">7</td><td>Omitted drivers; $/kW rank not a competitiveness measure</td></tr>
+      <tr><td class="n">9</td><td>Battery: share fell after +62% CAPEX reset (2022→2024) but fell further after −15% revision (2025)</td><td class="kind">Association</td><td class="mono">−22 pp</td><td class="amb">Mixed</td><td class="n">5</td><td>Schema break; 2025 window 2 quarters</td></tr>
+      <tr><td class="n">10</td><td>Pooled: no correctly-signed correlation with the next share change stronger than |ρ| = 0.35; the two stronger (0.54–0.57, n = 7) are wrong-signed; 2035/2040 horizons do worse than 2030</td><td class="kind">Null result</td><td class="mono">—</td><td class="neg">Does not support</td><td class="n">7–23</td><td>Small n</td></tr>
+      <tr><td class="n">11</td><td>ATB scenario spread: Solar 2030 CAPEX 70% → 25% → 40%; Gas 0 → 3% → 10%</td><td class="kind">Data fact</td><td class="mono">—</td><td>n/a</td><td class="n">—</td><td>Not testable vs queue</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="notshow" class="prose">
+  <h2>What the evidence does not show</h2>
+  <ul class="plain notshow">
+    <li>It does <strong>not</strong> show that developers respond to ATB CAPEX levels or revisions, at any horizon, in any dollar basis.</li>
+    <li>It does <strong>not</strong> show that ATB is a <em>leading</em> indicator of queue behaviour; where alignment exists (Wind 2023) the queue moved first.</li>
+    <li>It does <strong>not</strong> establish causation for the renewable-pair finding: a five-point contemporaneous correlation with one dominant step is consistent with a common cause (IRA).</li>
+    <li>It does <strong>not</strong> explain the Gas surge or the 2025 Battery decline; no absolute ATB measure moves in the right direction for either, and the one relative measure that does (Gas's $/kW rank, 2023–24) reverses in 2025.</li>
+    <li>It does <strong>not</strong> show that financing revisions predict share changes; it shows a mechanism (differential exposure) that is coherent and directionally consistent with 2024–25, nothing more.</li>
+    <li>It does <strong>not</strong> show whether the 2023 cost reset was mostly transitory or permanent; it shows NREL's own term structure treats it as partly transitory.</li>
+    <li>It does <strong>not</strong> show that market prices or headroom explain composition; they were not modelled beyond context.</li>
+    <li>It does <strong>not</strong> compare Battery with generation economics on a $/MWh basis, because the ATB provides no valid storage LCOE.</li>
+  </ul>
+</section>
+
+<section id="appendix">
+  <div class="prose"><h2>Methodology appendix</h2><h3>A. Derived variables</h3></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Variable</th><th>Definition</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">rev_X, revpct_X, gap_X</td><td>X(v) − X(v′), X(v)/X(v′) − 1, v − v′, where v′ is the most recent earlier vintage with non-missing X</td><td>gap = 2 flags a two-vintage change (Battery CAPEX 2024); excluded from one-year statistics</td></tr>
+      <tr><td class="mono">lcoe_no_credit</td><td>(FCR × CAPEX + FOM) / (CF × 8760) × 1000</td><td>Solar/Wind; reproduces published R&amp;D LCOE within $0.05/MWh</td></tr>
+      <tr><td class="mono">credit_term</td><td>LCOE − lcoe_no_credit</td><td>≈0 in R&amp;D; the $/MWh tax-credit term in Market/+TC</td></tr>
+      <tr><td class="mono">tc_wedge, tc_wedge_pct</td><td>LCOE_policy − LCOE; ÷ LCOE</td><td>Policy case = Market (2019–24), R&amp;D + TC (2025); compared within vintage only</td></tr>
+      <tr><td class="mono">dln_*_contrib</td><td>dln LCOE = s·dln FCR + s·dln CAPEX + (1−s)·dln FOM − dln CF + resid; s = average share of FCR·CAPEX in the numerator over the two vintages</td><td>Residual ≤ 0.3 log points</td></tr>
+      <tr><td class="mono">capex_per_mwh_yr</td><td>CAPEX / (CF × 8760) × 1000</td><td>Solar/Wind only</td></tr>
+      <tr><td class="mono">capex_rel_gas, capex_rel_median, capex_rank</td><td>CAPEX ÷ Gas CAPEX; ÷ cross-technology median; rank within vintage (1 = cheapest)</td><td>Also in 2023$</td></tr>
+      <tr><td class="mono">lcoe_rel_solar_wind</td><td>LCOE ÷ mean(Solar, Wind LCOE) in the vintage</td><td>R&amp;D and policy versions</td></tr>
+      <tr><td class="mono">z_CAPEX, z_LCOE, z_rev_CAPEX</td><td>Within-technology standardisation over comparable vintages</td><td></td></tr>
+      <tr><td class="mono">capex_slope_pct, lcoe_slope_pct</td><td>(2040 − 2030) ÷ 2030, R&amp;D case</td><td>Term-structure slope</td></tr>
+      <tr><td class="mono">CAPEX_2023usd etc.</td><td>Nominal × CPI-U(2023) / CPI-U(dollar year)</td><td>Dollar years 2017…2023 for vintages 2019…2025; 2025 assumed</td></tr>
+      <tr><td class="mono">Financing exposure</td><td>LCOE(2023 FCR, 2022 costs) ÷ LCOE(2022 FCR, 2022 costs) − 1; Gas FCR = CRF(WACC, 30) × 1.071, 55% CF, HR 6.238, $3.50/MMBtu</td><td>Solar/Wind exact; Gas constructed</td></tr>
+      <tr><td class="mono">release_vintage, share_rel, d_share_rel_window</td><td>Quarter Q3–Q4 of year v and Q1–Q2 of v+1 → vintage v; MW-weighted share in that window; change from the prior window</td><td>2025 window = 2 quarters</td></tr>
+      <tr><td class="mono">share_t, share_t1, d_share_t1</td><td>Calendar-year MW-weighted shares and year-on-year change</td><td></td></tr>
+    </tbody></table></div>
+  <div class="prose">
+  <h3>B. Exclusions honoured</h3>
+  <ul class="plain">
+    <li>Solar/Wind 2019–2020 excluded from all quantitative analysis; Battery 2023 CAPEX not imputed; OCC/CFC/GCC/CAPEX never mixed.</li>
+    <li>Gas LCOE, CF and Fuel do not exist after 2020 and are not constructed beyond §8.3; Gas FOM 2020→2021 is a definitional break.</li>
+    <li>Battery "CF" set to NA; no Battery $/MWh metric. Market vs R&amp;D compared only within a vintage. Financing variables never entered jointly.</li>
+    <li>Quarterly ATB values never used as independent observations; no multivariate regression estimated; the 2025 "Exp" cases not used.</li>
+  </ul>
+  <h3>C. Sample sizes</h3>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Unit</th><th class="n">Solar</th><th class="n">Wind</th><th class="n">Gas</th><th class="n">Battery</th></tr></thead>
+    <tbody>
+      <tr><td>Comparable vintages with CAPEX</td><td class="n">5</td><td class="n">5</td><td class="n">7</td><td class="n">6 (no 2023)</td></tr>
+      <tr><td>One-vintage CAPEX revisions</td><td class="n">4</td><td class="n">4</td><td class="n">6</td><td class="n">3 (+1 two-year)</td></tr>
+      <tr><td>LCOE vintages / revisions</td><td class="n">5 / 4</td><td class="n">5 / 4</td><td class="n">2 / 1</td><td class="n">0</td></tr>
+      <tr><td>Financing vintages</td><td class="n">7</td><td class="n">7</td><td class="n">7</td><td class="n">1 (partial)</td></tr>
+      <tr><td>Queue years / quarters</td><td class="n">7 / 28</td><td class="n">7 / 28</td><td class="n">7 / 28</td><td class="n">7 / 28</td></tr>
+    </tbody></table></div>
+  <div class="prose"><h3>D. Reproduction</h3><p class="mono" style="font-size:13px">scripts/01_build_rich_atb.R → 02_build_panels.R → 02b_analysis_tables.R → 03_figures.R</p><p>Inputs: <span class="mono">research_outputs/ATB_ercot_full.csv</span> and <span class="mono">Stage 2.5/rawdata/ERCOT_stage1_queue_merged_quarterly.csv</span>. Outputs: <span class="mono">data/</span>, <span class="mono">tables/</span>, <span class="mono">figures/</span> under <span class="mono">atb_insight/</span>.</p></div>
+</section>
+
+<footer>
+  <p>Sources consulted for ATB conventions: <a href="https://atb.nrel.gov/electricity/2024b/financial_cases_&amp;_methods">ATB 2024b financial cases</a> · <a href="https://atb.nrel.gov/electricity/2023/changes_in_2023">ATB 2023 changes (dollar year 2020→2021)</a> · <a href="https://atb.nrel.gov/electricity/2024/2023/definitions">ATB 2024 definitions (2022 USD, CPI-U)</a> · <a href="https://www.nrel.gov/news/detail/program/2023/informing-energy-transitions-the-2023-electricity-annual-technology-baseline">2023 ATB launch (24 July 2023)</a> · <a href="https://data.openei.org/submissions/6006">2024 ATB data release (24 June 2024)</a>. Queue data: LBNL interconnection queue file through 2025. Dollar deflation: BLS CPI-U annual averages.</p>
+</footer>
+</main>
+</div>
+
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+    var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+    if (!('IntersectionObserver' in window) || !targets.length) return;
+    var current = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) current = e.target.id; });
+      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + current); });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+    targets.forEach(function (t) { io.observe(t); });
+  })();
+</script>

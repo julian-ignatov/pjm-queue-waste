@@ -1,0 +1,203 @@
+Small solar (<=50 MW): n active=331, entry year median 2021, profile {'type_clean': 'Solar', 'service': 'NRIS', 'q_year': 2020, 'mw': 20.0, 'mw_ahead': 106559.382, 'n_ahead': 978, 'stage': 'studies', 'quarters_in_stage': 17}
+Large solar (>150 MW): n active=84, entry year median 2021, profile {'type_clean': 'Solar', 'service': 'NRIS', 'q_year': 2020, 'mw': 215.0, 'mw_ahead': 86819.226, 'n_ahead': 738, 'stage': 'studies', 'quarters_in_stage': 20}
+Battery: n active=266, entry year median 2022, profile {'type_clean': 'Battery', 'service': 'NRIS', 'q_year': 2020, 'mw': 100.0, 'mw_ahead': 108253.534, 'n_ahead': 1019, 'stage': 'studies', 'quarters_in_stage': 16}
+Gas: n active=43, entry year median 2020, profile {'type_clean': 'Gas', 'service': 'NRIS', 'q_year': 2020, 'mw': 69.0, 'mw_ahead': 54730.08500000001, 'n_ahead': 518, 'stage': 'studies', 'quarters_in_stage': 22}
+Wind: n active=34, entry year median 2021, profile {'type_clean': 'Wind', 'service': 'NRIS', 'q_year': 2020, 'mw': 148.5, 'mw_ahead': 106433.10750000001, 'n_ahead': 990, 'stage': 'studies', 'quarters_in_stage': 17}
+
+== PRODUCT OUTPUTS (withdrawals on): central [imputation range over 10 variants]
+
+-- Small solar (<=50 MW)
+                                       baseline 2015-19 post-transition ex-deadline current anchor 2025
+next-q withdraw                        0.05 [0.04-0.07]            0.06 [0.05-0.07]    0.12 [0.10-0.12]
+next-q IA                              0.05 [0.02-0.05]            0.02 [0.01-0.03]    0.03 [0.02-0.06]
+P(wd) 1y                               0.18 [0.14-0.24]            0.21 [0.19-0.24]    0.38 [0.31-0.39]
+P(wd) 2y                               0.34 [0.25-0.44]            0.39 [0.34-0.48]    0.63 [0.48-0.68]
+P(wd) 3y                               0.49 [0.32-0.59]            0.54 [0.44-0.65]    0.76 [0.55-0.82]
+P(wd) 5y                               0.70 [0.41-0.74]            0.73 [0.55-0.82]    0.89 [0.61-0.91]
+P(IA) 1y                               0.17 [0.06-0.17]            0.06 [0.04-0.11]    0.09 [0.07-0.18]
+P(IA) 2y                               0.30 [0.10-0.30]            0.10 [0.07-0.20]    0.14 [0.10-0.29]
+P(IA) 3y                               0.37 [0.13-0.37]            0.13 [0.08-0.27]    0.16 [0.12-0.35]
+P(IA) 5y                               0.44 [0.16-0.45]            0.17 [0.10-0.33]    0.17 [0.13-0.38]
+P(COD) 2y                              0.04 [0.01-0.07]            0.01 [0.01-0.01]    0.01 [0.01-0.03]
+P(COD) 3y                              0.08 [0.02-0.11]            0.02 [0.01-0.03]    0.02 [0.01-0.05]
+P(COD) 5y                              0.13 [0.03-0.15]            0.03 [0.02-0.04]    0.04 [0.02-0.07]
+P(unresolved) 5y                       0.17 [0.11-0.54]            0.23 [0.13-0.43]    0.07 [0.03-0.37]
+E remaining q (cap 10y)              11.66 [9.35-23.62]          12.86 [9.92-19.64]   7.15 [5.90-17.26]
+IA timing q (p10/p50/p90), central           (1, 6, 19)                  (2, 8, 24)          (1, 5, 13)
+IA p50 range                                        5-8                         5-8                 3-5
+COD timing q (p10/p50/p90), central         (6, 13, 26)                 (7, 17, 32)         (5, 13, 26)
+COD p50 range                                     10-21                       13-21               10-19
+
+-- Large solar (>150 MW)
+                                        baseline 2015-19 post-transition ex-deadline current anchor 2025
+next-q withdraw                         0.04 [0.04-0.06]            0.05 [0.05-0.06]    0.11 [0.09-0.11]
+next-q IA                               0.03 [0.01-0.03]            0.01 [0.01-0.02]    0.02 [0.01-0.03]
+P(wd) 1y                                0.19 [0.15-0.26]            0.22 [0.20-0.28]    0.40 [0.33-0.46]
+P(wd) 2y                                0.33 [0.27-0.46]            0.39 [0.36-0.50]    0.63 [0.52-0.72]
+P(wd) 3y                                0.46 [0.35-0.60]            0.52 [0.47-0.64]    0.76 [0.62-0.84]
+P(wd) 5y                                0.67 [0.47-0.78]            0.70 [0.60-0.82]    0.89 [0.70-0.94]
+P(IA) 1y                                0.13 [0.05-0.13]            0.04 [0.02-0.07]    0.06 [0.04-0.12]
+P(IA) 2y                                0.21 [0.08-0.22]            0.07 [0.03-0.13]    0.10 [0.05-0.20]
+P(IA) 3y                                0.27 [0.10-0.27]            0.09 [0.04-0.17]    0.11 [0.06-0.23]
+P(IA) 5y                                0.34 [0.13-0.34]            0.12 [0.05-0.22]    0.13 [0.07-0.26]
+P(COD) 2y                               0.02 [0.00-0.02]            0.00 [0.00-0.01]    0.01 [0.00-0.01]
+P(COD) 3y                               0.04 [0.01-0.04]            0.01 [0.01-0.01]    0.01 [0.01-0.01]
+P(COD) 5y                               0.07 [0.02-0.07]            0.02 [0.01-0.02]    0.02 [0.01-0.02]
+P(unresolved) 5y                        0.26 [0.17-0.50]            0.28 [0.17-0.38]    0.09 [0.04-0.28]
+E remaining q (cap 10y)              13.77 [10.79-21.97]         14.22 [10.55-17.88]   7.79 [5.85-14.38]
+IA timing q (p10/p50/p90), central            (2, 7, 22)                  (2, 9, 26)          (1, 5, 15)
+IA p50 range                                         7-9                         7-9                 4-5
+COD timing q (p10/p50/p90), central          (7, 16, 31)                 (8, 21, 35)         (7, 17, 32)
+COD p50 range                                      14-22                       17-22               14-20
+
+-- Battery
+                                        baseline 2015-19 post-transition ex-deadline current anchor 2025
+next-q withdraw                         0.03 [0.02-0.05]            0.04 [0.03-0.04]    0.08 [0.06-0.09]
+next-q IA                               0.02 [0.01-0.02]            0.00 [0.00-0.01]    0.01 [0.00-0.01]
+P(wd) 1y                                0.13 [0.09-0.17]            0.14 [0.13-0.16]    0.28 [0.23-0.30]
+P(wd) 2y                                0.26 [0.18-0.32]            0.28 [0.25-0.34]    0.50 [0.41-0.54]
+P(wd) 3y                                0.39 [0.26-0.47]            0.40 [0.35-0.50]    0.66 [0.55-0.72]
+P(wd) 5y                                0.59 [0.39-0.67]            0.60 [0.51-0.70]    0.85 [0.70-0.89]
+P(IA) 1y                                0.06 [0.02-0.06]            0.02 [0.00-0.02]    0.03 [0.01-0.04]
+P(IA) 2y                                0.11 [0.04-0.11]            0.03 [0.01-0.04]    0.05 [0.02-0.07]
+P(IA) 3y                                0.15 [0.05-0.15]            0.05 [0.01-0.06]    0.07 [0.02-0.10]
+P(IA) 5y                                0.21 [0.06-0.21]            0.07 [0.01-0.09]    0.08 [0.03-0.13]
+P(COD) 2y                               0.01 [0.00-0.02]            0.00 [0.00-0.00]    0.00 [0.00-0.01]
+P(COD) 3y                               0.02 [0.01-0.03]            0.00 [0.00-0.01]    0.01 [0.00-0.01]
+P(COD) 5y                               0.04 [0.01-0.05]            0.01 [0.01-0.01]    0.01 [0.01-0.02]
+P(unresolved) 5y                        0.37 [0.29-0.59]            0.40 [0.29-0.48]    0.14 [0.09-0.29]
+E remaining q (cap 10y)              17.25 [14.69-24.63]         17.94 [14.65-20.91]   9.86 [8.61-14.79]
+IA timing q (p10/p50/p90), central           (2, 11, 29)                 (3, 12, 31)          (2, 7, 21)
+IA p50 range                                        8-14                        8-13                 5-9
+COD timing q (p10/p50/p90), central          (7, 16, 32)                 (7, 18, 34)         (5, 13, 27)
+COD p50 range                                      12-24                       14-24               11-22
+
+-- Gas
+                                       baseline 2015-19 post-transition ex-deadline current anchor 2025
+next-q withdraw                        0.04 [0.03-0.07]            0.05 [0.04-0.07]    0.11 [0.07-0.13]
+next-q IA                              0.07 [0.02-0.07]            0.02 [0.00-0.05]    0.04 [0.01-0.09]
+P(wd) 1y                               0.15 [0.11-0.23]            0.18 [0.15-0.26]    0.34 [0.24-0.42]
+P(wd) 2y                               0.26 [0.19-0.38]            0.32 [0.26-0.43]    0.53 [0.37-0.63]
+P(wd) 3y                               0.35 [0.25-0.48]            0.43 [0.34-0.56]    0.64 [0.43-0.74]
+P(wd) 5y                               0.48 [0.32-0.61]            0.59 [0.43-0.71]    0.76 [0.49-0.83]
+P(IA) 1y                               0.23 [0.06-0.23]            0.08 [0.01-0.17]    0.12 [0.03-0.28]
+P(IA) 2y                               0.37 [0.09-0.37]            0.13 [0.02-0.29]    0.18 [0.05-0.42]
+P(IA) 3y                               0.45 [0.12-0.47]            0.17 [0.03-0.37]    0.22 [0.05-0.49]
+P(IA) 5y                               0.54 [0.15-0.58]            0.23 [0.04-0.46]    0.24 [0.06-0.54]
+P(COD) 2y                              0.12 [0.07-0.17]            0.03 [0.03-0.11]    0.05 [0.04-0.13]
+P(COD) 3y                              0.22 [0.11-0.25]            0.06 [0.05-0.16]    0.09 [0.08-0.18]
+P(COD) 5y                              0.35 [0.18-0.38]            0.12 [0.10-0.25]    0.14 [0.11-0.26]
+P(unresolved) 5y                       0.17 [0.11-0.30]            0.30 [0.19-0.32]    0.10 [0.05-0.25]
+E remaining q (cap 10y)              11.64 [9.44-14.89]         14.65 [11.16-15.38]   8.31 [6.43-12.65]
+IA timing q (p10/p50/p90), central           (1, 6, 19)                  (2, 9, 26)          (1, 5, 15)
+IA p50 range                                        6-8                         7-9                 4-5
+COD timing q (p10/p50/p90), central         (5, 12, 25)                 (6, 17, 32)         (5, 13, 26)
+COD p50 range                                     11-15                        9-17                8-13
+
+-- Wind
+                                        baseline 2015-19 post-transition ex-deadline current anchor 2025
+next-q withdraw                         0.03 [0.03-0.04]            0.04 [0.04-0.05]    0.08 [0.08-0.09]
+next-q IA                               0.02 [0.01-0.02]            0.01 [0.00-0.01]    0.01 [0.01-0.02]
+P(wd) 1y                                0.13 [0.11-0.17]            0.15 [0.15-0.17]    0.29 [0.26-0.31]
+P(wd) 2y                                0.27 [0.21-0.35]            0.30 [0.29-0.37]    0.53 [0.46-0.58]
+P(wd) 3y                                0.39 [0.30-0.49]            0.42 [0.40-0.53]    0.68 [0.59-0.75]
+P(wd) 5y                                0.58 [0.43-0.68]            0.61 [0.55-0.73]    0.85 [0.72-0.90]
+P(IA) 1y                                0.07 [0.02-0.07]            0.02 [0.01-0.03]    0.03 [0.03-0.06]
+P(IA) 2y                                0.12 [0.04-0.12]            0.04 [0.02-0.07]    0.06 [0.04-0.11]
+P(IA) 3y                                0.17 [0.06-0.17]            0.05 [0.03-0.09]    0.07 [0.05-0.14]
+P(IA) 5y                                0.23 [0.08-0.23]            0.08 [0.04-0.13]    0.09 [0.06-0.18]
+P(COD) 2y                               0.02 [0.00-0.03]            0.00 [0.00-0.01]    0.01 [0.00-0.01]
+P(COD) 3y                               0.04 [0.01-0.04]            0.01 [0.00-0.01]    0.01 [0.00-0.02]
+P(COD) 5y                               0.08 [0.01-0.08]            0.02 [0.01-0.02]    0.02 [0.01-0.03]
+P(unresolved) 5y                        0.34 [0.25-0.55]            0.37 [0.26-0.44]    0.12 [0.08-0.27]
+E remaining q (cap 10y)              16.38 [13.66-23.53]         17.11 [13.68-19.55]   9.32 [7.94-14.36]
+IA timing q (p10/p50/p90), central           (2, 10, 28)                 (2, 11, 30)          (1, 7, 19)
+IA p50 range                                        8-13                        8-12                 4-7
+COD timing q (p10/p50/p90), central          (7, 16, 32)                 (8, 20, 35)         (7, 15, 29)
+COD p50 range                                      12-23                       15-23               11-21
+
+== DELAY DEFINITIONS: central [range over 10 variants]; sign + = slower than baseline
+              project                     current                                            metric  central    lo    hi  sign_stable  width
+Small solar (<=50 MW) post-transition ex-deadline               M1 dP(IA 3y), same project, with wd    -0.24 -0.24 -0.01          1.0   0.22
+Small solar (<=50 MW) post-transition ex-deadline            M2 dP(IA 3y), same project, processing    -0.31 -0.34 -0.03          1.0   0.31
+Small solar (<=50 MW) post-transition ex-deadline                  M3 d proc time to IA, cap 5y (q)     5.16  0.51  5.57          1.0   5.05
+Small solar (<=50 MW) post-transition ex-deadline M4 d proc time to IA vs baseline peer, cap 5y (q)     5.80  1.28  5.80          1.0   4.52
+Small solar (<=50 MW) post-transition ex-deadline                 M5 d proc time to IA, cap 10y (q)    13.10  1.59 15.11          1.0  13.52
+Small solar (<=50 MW)         current anchor 2025               M1 dP(IA 3y), same project, with wd    -0.21 -0.21  0.01          0.9   0.22
+Small solar (<=50 MW)         current anchor 2025            M2 dP(IA 3y), same project, processing    -0.17 -0.17  0.15          0.6   0.32
+Small solar (<=50 MW)         current anchor 2025                  M3 d proc time to IA, cap 5y (q)     2.80 -2.39  2.80          0.6   5.19
+Small solar (<=50 MW)         current anchor 2025 M4 d proc time to IA vs baseline peer, cap 5y (q)     3.44 -1.89  3.44          0.7   5.33
+Small solar (<=50 MW)         current anchor 2025                 M5 d proc time to IA, cap 10y (q)     6.40 -4.59  6.40          0.6  10.99
+Large solar (>150 MW) post-transition ex-deadline               M1 dP(IA 3y), same project, with wd    -0.18 -0.18 -0.01          1.0   0.17
+Large solar (>150 MW) post-transition ex-deadline            M2 dP(IA 3y), same project, processing    -0.24 -0.24 -0.02          1.0   0.22
+Large solar (>150 MW) post-transition ex-deadline                  M3 d proc time to IA, cap 5y (q)     4.09  0.40  4.09          1.0   3.69
+Large solar (>150 MW) post-transition ex-deadline M4 d proc time to IA vs baseline peer, cap 5y (q)     3.60 -0.10  3.60          0.9   3.70
+Large solar (>150 MW) post-transition ex-deadline                 M5 d proc time to IA, cap 10y (q)    11.77  1.31 11.77          1.0  10.46
+Large solar (>150 MW)         current anchor 2025               M1 dP(IA 3y), same project, with wd    -0.16 -0.16  0.01          0.8   0.17
+Large solar (>150 MW)         current anchor 2025            M2 dP(IA 3y), same project, processing    -0.14 -0.14  0.12          0.6   0.26
+Large solar (>150 MW)         current anchor 2025                  M3 d proc time to IA, cap 5y (q)     2.31 -2.00  2.31          0.6   4.32
+Large solar (>150 MW)         current anchor 2025 M4 d proc time to IA vs baseline peer, cap 5y (q)     1.83 -2.36  1.83          0.6   4.19
+Large solar (>150 MW)         current anchor 2025                 M5 d proc time to IA, cap 10y (q)     6.20 -5.01  6.20          0.6  11.22
+              Battery post-transition ex-deadline               M1 dP(IA 3y), same project, with wd    -0.10 -0.10 -0.01          1.0   0.09
+              Battery post-transition ex-deadline            M2 dP(IA 3y), same project, processing    -0.12 -0.12 -0.01          1.0   0.11
+              Battery post-transition ex-deadline                  M3 d proc time to IA, cap 5y (q)     2.14  0.26  2.14          1.0   1.88
+              Battery post-transition ex-deadline M4 d proc time to IA vs baseline peer, cap 5y (q)     2.52  0.59  2.52          1.0   1.93
+              Battery post-transition ex-deadline                 M5 d proc time to IA, cap 10y (q)     7.36  0.88  7.36          1.0   6.48
+              Battery         current anchor 2025               M1 dP(IA 3y), same project, with wd    -0.08 -0.08  0.01          0.8   0.10
+              Battery         current anchor 2025            M2 dP(IA 3y), same project, processing    -0.07 -0.07  0.05          0.6   0.13
+              Battery         current anchor 2025                  M3 d proc time to IA, cap 5y (q)     1.26 -0.84  1.26          0.6   2.10
+              Battery         current anchor 2025 M4 d proc time to IA vs baseline peer, cap 5y (q)     1.64 -0.66  1.64          0.7   2.30
+              Battery         current anchor 2025                 M5 d proc time to IA, cap 10y (q)     4.21 -2.95  4.21          0.6   7.16
+                  Gas post-transition ex-deadline               M1 dP(IA 3y), same project, with wd    -0.28 -0.28 -0.02          1.0   0.26
+                  Gas post-transition ex-deadline            M2 dP(IA 3y), same project, processing    -0.34 -0.34 -0.04          1.0   0.30
+                  Gas post-transition ex-deadline                  M3 d proc time to IA, cap 5y (q)     5.61  0.99  5.61          1.0   4.62
+                  Gas post-transition ex-deadline M4 d proc time to IA vs baseline peer, cap 5y (q)     4.77 -0.53  4.77          0.8   5.30
+                  Gas post-transition ex-deadline                 M5 d proc time to IA, cap 10y (q)    12.85  2.56 12.85          1.0  10.30
+                  Gas         current anchor 2025               M1 dP(IA 3y), same project, with wd    -0.24 -0.24  0.02          0.8   0.26
+                  Gas         current anchor 2025            M2 dP(IA 3y), same project, processing    -0.18 -0.18  0.16          0.6   0.34
+                  Gas         current anchor 2025                  M3 d proc time to IA, cap 5y (q)     2.87 -2.41  2.87          0.6   5.28
+                  Gas         current anchor 2025 M4 d proc time to IA vs baseline peer, cap 5y (q)     2.03 -3.59  2.03          0.5   5.62
+                  Gas         current anchor 2025                 M5 d proc time to IA, cap 10y (q)     5.81 -4.01  5.81          0.6   9.82
+                 Wind post-transition ex-deadline               M1 dP(IA 3y), same project, with wd    -0.11 -0.11 -0.01          1.0   0.11
+                 Wind post-transition ex-deadline            M2 dP(IA 3y), same project, processing    -0.14 -0.14 -0.01          1.0   0.13
+                 Wind post-transition ex-deadline                  M3 d proc time to IA, cap 5y (q)     2.45  0.22  2.45          1.0   2.22
+                 Wind post-transition ex-deadline M4 d proc time to IA vs baseline peer, cap 5y (q)     2.87  0.61  2.87          1.0   2.27
+                 Wind post-transition ex-deadline                 M5 d proc time to IA, cap 10y (q)     8.21  0.79  8.21          1.0   7.43
+                 Wind         current anchor 2025               M1 dP(IA 3y), same project, with wd    -0.09 -0.09  0.01          0.8   0.11
+                 Wind         current anchor 2025            M2 dP(IA 3y), same project, processing    -0.08 -0.08  0.08          0.6   0.16
+                 Wind         current anchor 2025                  M3 d proc time to IA, cap 5y (q)     1.44 -1.23  1.44          0.6   2.67
+                 Wind         current anchor 2025 M4 d proc time to IA vs baseline peer, cap 5y (q)     1.87 -0.96  1.87          0.7   2.82
+                 Wind         current anchor 2025                 M5 d proc time to IA, cap 10y (q)     4.66 -3.91  4.66          0.6   8.57
+
+== stability summary by metric (median width, share of projects with stable sign)
+                                                                               median_width  sign_stable
+current                     metric                                                                      
+current anchor 2025         M1 dP(IA 3y), same project, with wd                        0.17         0.82
+                            M2 dP(IA 3y), same project, processing                     0.26         0.60
+                            M3 d proc time to IA, cap 5y (q)                           4.32         0.60
+                            M4 d proc time to IA vs baseline peer, cap 5y (q)          4.19         0.64
+                            M5 d proc time to IA, cap 10y (q)                          9.82         0.60
+post-transition ex-deadline M1 dP(IA 3y), same project, with wd                        0.17         1.00
+                            M2 dP(IA 3y), same project, processing                     0.22         1.00
+                            M3 d proc time to IA, cap 5y (q)                           3.69         1.00
+                            M4 d proc time to IA vs baseline peer, cap 5y (q)          3.70         0.94
+                            M5 d proc time to IA, cap 10y (q)                         10.30         1.00
+
+== PEER COMPARISON: 2015-19 peers (tech x size if n>=50 else tech), at the project's current quarters in studies
+Small solar (<=50 MW)  age 17q | peers: tech x size, n=787 | by this age peers: IA 0.42 [0.32-0.45], withdrew 0.49 [0.47-0.51], still in studies 0.07 | share of eventual signers who signed by this age 0.89 [0.75-0.91]
+Large solar (>150 MW)  age 20q | peers: tech x size, n=97 | by this age peers: IA 0.31 [0.22-0.31], withdrew 0.42 [0.42-0.42], still in studies 0.27 | share of eventual signers who signed by this age 0.64 [0.49-0.64]
+Battery                age 16q | peers: tech, n=228 | by this age peers: IA 0.27 [0.13-0.31], withdrew 0.51 [0.50-0.53], still in studies 0.21 | share of eventual signers who signed by this age 0.69 [0.54-0.74]
+Gas                    age 22q | peers: tech, n=295 | by this age peers: IA 0.41 [0.16-0.49], withdrew 0.49 [0.47-0.54], still in studies 0.03 | share of eventual signers who signed by this age 0.95 [0.86-0.99]
+Wind                   age 17q | peers: tech x size, n=55 | by this age peers: IA 0.22 [0.16-0.25], withdrew 0.56 [0.56-0.56], still in studies 0.22 | share of eventual signers who signed by this age 0.60 [0.50-0.70]
+
+== STATISTICAL interval (central variant; 100 draws from the penalized-Hessian covariance; env shifts re-solved per draw)
+Small solar (<=50 MW)  baseline 2015-19             P(IA 3y) 0.37 90% [0.29,0.43] | P(wd 2y) 0.34 90% [0.30,0.41] | E rem q 11.7 90% [10.1,13.4]
+Small solar (<=50 MW)  post-transition ex-deadline  P(IA 3y) 0.13 90% [0.11,0.15] | P(wd 2y) 0.39 90% [0.34,0.45] | E rem q 12.9 90% [11.0,15.1]
+Large solar (>150 MW)  baseline 2015-19             P(IA 3y) 0.27 90% [0.20,0.33] | P(wd 2y) 0.33 90% [0.27,0.41] | E rem q 13.8 90% [11.8,16.1]
+Large solar (>150 MW)  post-transition ex-deadline  P(IA 3y) 0.09 90% [0.07,0.12] | P(wd 2y) 0.39 90% [0.30,0.47] | E rem q 14.2 90% [11.6,17.3]
+Battery                baseline 2015-19             P(IA 3y) 0.15 90% [0.10,0.20] | P(wd 2y) 0.26 90% [0.21,0.31] | E rem q 17.2 90% [14.7,20.1]
+Battery                post-transition ex-deadline  P(IA 3y) 0.05 90% [0.04,0.06] | P(wd 2y) 0.28 90% [0.22,0.31] | E rem q 17.9 90% [16.1,21.4]
+Gas                    baseline 2015-19             P(IA 3y) 0.45 90% [0.35,0.51] | P(wd 2y) 0.26 90% [0.20,0.32] | E rem q 11.6 90% [10.3,13.4]
+Gas                    post-transition ex-deadline  P(IA 3y) 0.17 90% [0.13,0.22] | P(wd 2y) 0.32 90% [0.24,0.39] | E rem q 14.6 90% [12.4,17.6]
+Wind                   baseline 2015-19             P(IA 3y) 0.17 90% [0.12,0.21] | P(wd 2y) 0.27 90% [0.23,0.33] | E rem q 16.4 90% [13.7,19.0]
+Wind                   post-transition ex-deadline  P(IA 3y) 0.05 90% [0.04,0.06] | P(wd 2y) 0.30 90% [0.25,0.35] | E rem q 17.1 90% [14.6,20.0]

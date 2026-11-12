@@ -1,0 +1,26 @@
+event_name,announcement_date,enactment_date,effective_date,developer_information_date,technologies_expected_to_be_affected,expected_direction,source,confidence,modeled_in_model2
+Inflation Reduction Act,2022-07-27,2022-08-16,2022-08-16,2022-07-27,"Wind, Solar, Battery","Wind ++, Solar +, Battery ++, Gas 0",Public Law 117-169; Senate passage 2022-08-07; Schumer–Manchin agreement 2022-07-27,high,yes (anchor 2022-08)
+IRA: standalone storage ITC effective,2022-08-16,2022-08-16,2023-01-01,2022-08-16,Battery,Battery ++,IRC 48(a)(3)(A)(ix) as amended,high,yes (Battery onset variant 2023-01)
+IRS Notice 2022-61 prevailing wage/apprenticeship,2022-11-30,2022-11-30,2023-01-29,2022-11-30,"all credit-eligible (Solar, Wind, Battery)",neutral/+ (certainty),IRS Notice 2022-61,high,no
+IRS Notice 2023-29 energy community bonus,2023-04-04,2023-04-04,2023-04-04,2023-04-04,"Solar, Wind, Battery",+,IRS Notice 2023-29,high,no
+IRS Notice 2023-38 domestic content bonus,2023-05-12,2023-05-12,2023-05-12,2023-05-12,"Solar, Wind, Battery",+,IRS Notice 2023-38,high,no
+Transferability final regulations,2024-04-25,2024-04-25,2024-04-25,2023-06-14,"Solar, Wind, Battery",+ (financing),IRS IR-2024-120 / T.D. 9993,high,no
+45Y/48E tech-neutral credit final regulations,2025-01-07,2025-01-07,2025-01-01,2024-05-29,"Solar, Wind, Battery",neutral (codifies IRA),T.D. 10024 (Fed. Reg. 2025-01-15),high,no
+"Texas SB 2627 (Texas Energy Fund) + HB 1500 (PCM cap, reliability standard, firming) signed",2023-05-28,2023-06-09,2023-09-01,2023-05-28,"Gas (TEF loans, dispatchable incentives); Solar, Wind (firming obligation from 2027)",Gas ++; Solar/Wind −,Texas 88th Leg. SB 2627 / HB 1500 (signed 2023-06-09 / 2023-06-18; passed late May 2023),high,yes (Gas post-2023-06; Solar/Wind firming not modeled)
+Texas Proposition 7 (TEF constitutional amendment) approved,2023-06-09,2023-11-07,2023-11-07,2023-06-09,Gas,Gas +,Texas SOS election results,high,no (collinear with 2023-06 regime)
+PUCT adopts TEF In-ERCOT Generation Loan rule (16 TAC 25.510),2024-03-21,2024-03-21,2024-03-21,2024-03-21,Gas,Gas +,PUCT Project 55826,high,no
+TEF loan application window (queue position required to apply),2024-06-01,,2024-06-01,2024-03-21,Gas,Gas ++ (entry required for eligibility),PUCT news release 2024-06 / 2024-07-27 close,high,yes (Gas window 2024-04..2024-07)
+PUCT advances 17 gas projects (9.8 GW) to TEF due diligence,2024-08-29,2024-08-29,2024-08-29,2024-08-29,Gas,Gas +,PUCT news release 2024-08-29,high,yes (Gas post-2024-08)
+PUCT adopts ERCOT reliability standard,2024-08-29,2024-08-29,2024-08-29,2024-08-29,Gas (weak),Gas + (weak),PUCT Project 54584 order,medium,no
+PUCT shelves Performance Credit Mechanism,2024-12-19,2024-12-19,2024-12-19,2024-12-19,"Gas (weak, negative)",Gas − (weak),PUCT memo Dec 2024,medium,no
+First TEF loan agreement signed,2025-06-25,2025-06-25,2025-06-25,2025-06-25,Gas,Gas +,Governor's office release 2025-06-25,high,no
+Texas adds $5B to TEF (2025 session),2025-06-02,2025-06-02,2025-09-01,2025-06-02,Gas,Gas +,89th Leg. SB 1 / HB 2,medium,no
+ERCOT ECRS ancillary service launched,2023-06-10,2023-06-10,2023-06-10,2023-06-10,Battery,Battery + (revenue),ERCOT market notice,high,no (battery-market channel reserved)
+PUCT 16 TAC 25.195 interconnection cost allowance (SGIAs after 2025-12-31),2024-01-01,2024-01-01,2026-01-01,2024-01-01,all,"all + before 2026 (rush), then −",16 TAC §25.195 (HB 1500),medium,no
+House Ways & Means OBBBA text (credit termination proposed),2025-05-12,,,2025-05-12,"Solar, Wind, Battery","Solar/Wind −−, Battery −",H.R.1 W&M text,high,yes (variant 2025-05)
+House passes OBBBA,2025-05-22,,,2025-05-22,"Solar, Wind, Battery","Solar/Wind −−, Battery −",House roll call 2025-05-22,high,no
+OBBBA enacted (wind/solar 45Y/48E end for COD>2027 unless construction by 2026-07-04; storage retained; FEOC),2025-07-04,2025-07-04,2025-07-04,2025-07-04,"Solar, Wind (strong negative); Battery (negative via FEOC)","Solar/Wind −−, Battery −",Public Law 119-21,high,"yes (post-2025-07, Solar/Wind/Battery)"
+Executive Order 14315 (strict enforcement of terminations),2025-07-07,2025-07-07,2025-07-07,2025-07-07,"Solar, Wind",Solar/Wind −,EO 14315,high,no
+IRS Notice 2025-42 (beginning-of-construction tightened),2025-08-15,2025-08-15,2025-09-02,2025-08-15,"Solar, Wind",Solar/Wind −,IRS Notice 2025-42,high,no
+ERCOT 2024 long-term load forecast (+40 GW by 2030) [reserved for Model 3],2024-04-24,,,2024-04-24,Gas,Gas ++,ERCOT / Utility Dive 2024-04-24,high,no (Model 3)
+ERCOT CEO Senate testimony: peak could reach 150 GW by 2030 [reserved for Model 3],2024-06-12,,,2024-06-12,Gas,Gas ++,Texas Senate B&C hearing 2024-06-12,high,no (Model 3)

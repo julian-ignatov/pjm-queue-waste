@@ -1,0 +1,420 @@
+                                                 model     n     k logLik
+                                                <char> <int> <int>  <num>
+ 1:          M1 baseline (tech FE + trends) [full 336]   336     8 -784.4
+ 2:          M2 IRA event study (tech x 8 bins) [full]   336    40 -753.7
+ 3:     M2 policy (IRA level+slope, TEF, OBBBA) [full]   336    22 -732.3
+ 4:       M2 policy + Battery ITC onset 2023-01 [full]   336    23 -731.7
+ 5: M2 policy, 2025 anchor = House bill 2025-05 [full]   336    22 -734.3
+ 6:                     M1 baseline [CAPEX sample 248]   248     8 -575.9
+ 7:                                M1 CAPEX (A1) [248]   248     9 -575.1
+ 8:                           M2 IRA event study [248]   248    40 -554.5
+ 9:                                    M2 policy [248]   248    22 -539.1
+10:                            M2 policy + CAPEX [248]   248    23 -539.0
+       AIC    BIC alpha    LR LR_df     LR_p
+     <num>  <num> <num> <num> <int>    <num>
+ 1: 1586.9 1621.2 0.268    NA    NA       NA
+ 2: 1589.5 1746.0 0.191  61.4    32 1.35e-03
+ 3: 1510.5 1598.3 0.122 104.3    14 6.96e-16
+ 4: 1511.4 1603.0 0.120 105.4    15 1.20e-15
+ 5: 1514.5 1602.3 0.125 100.3    14 4.13e-15
+ 6: 1169.9 1201.5 0.284    NA    NA       NA
+ 7: 1170.3 1205.4 0.281   1.6     1 2.07e-01
+ 8: 1189.0 1329.5 0.201  42.9    32 9.44e-02
+ 9: 1124.1 1204.9 0.124  73.8    14 4.00e-10
+10: 1126.0 1210.4 0.124  73.8    15 9.13e-10
+CAPEX in M2 policy + CAPEX [248]: 0.251  DK SE: 0.78 
+coarse event study AIC: 1585.296  BIC: 1726.53 
+    technology                             test    df      wald            p
+        <char>                           <char> <int>     <num>        <num>
+ 1:      Solar  coarse: pre-trend bins = 0 (DK)     2  1.823568 4.018067e-01
+ 2:      Solar       coarse: post bins = 0 (DK)     5 14.978972 1.045257e-02
+ 3:      Solar coarse: immediate 0..+6 = 0 (DK)     2  9.013746 1.103291e-02
+ 4:       Wind  coarse: pre-trend bins = 0 (DK)     2  6.288268 4.310423e-02
+ 5:       Wind       coarse: post bins = 0 (DK)     5 11.722774 3.879034e-02
+ 6:       Wind coarse: immediate 0..+6 = 0 (DK)     2  7.364359 2.516806e-02
+ 7:    Battery  coarse: pre-trend bins = 0 (DK)     2  1.547507 4.612784e-01
+ 8:    Battery       coarse: post bins = 0 (DK)     5 36.480712 7.610800e-07
+ 9:    Battery coarse: immediate 0..+6 = 0 (DK)     2 18.935012 7.732400e-05
+10:        Gas  coarse: pre-trend bins = 0 (DK)     2  3.373106 1.851567e-01
+11:        Gas       coarse: post bins = 0 (DK)     5 17.554745 3.559452e-03
+12:        Gas coarse: immediate 0..+6 = 0 (DK)     2  3.811535 1.487085e-01
+    technology     bin  coef se_dk ci_lo_dk ci_hi_dk
+        <char>  <char> <num> <num>    <num>    <num>
+ 1:      Solar  m11_m7  0.09  0.13    -0.15     0.34
+ 2:       Wind  m11_m7  0.44  0.36    -0.27     1.14
+ 3:    Battery  m11_m7  0.25  0.40    -0.53     1.02
+ 4:        Gas  m11_m7 -0.28  0.38    -1.03     0.47
+ 5:      Solar   m6_m1 -0.01  0.17    -0.35     0.33
+ 6:       Wind   m6_m1 -0.69  0.59    -1.84     0.46
+ 7:    Battery   m6_m1  0.47  0.51    -0.54     1.48
+ 8:        Gas   m6_m1 -0.46  0.27    -0.99     0.06
+ 9:      Solar   p0_p3  0.11  0.21    -0.30     0.52
+10:       Wind   p0_p3  1.46  0.54     0.41     2.52
+11:    Battery   p0_p3  0.46  0.61    -0.74     1.65
+12:        Gas   p0_p3  0.12  0.31    -0.49     0.73
+13:      Solar   p4_p6 -0.27  0.23    -0.72     0.17
+14:       Wind   p4_p6  1.34  0.58     0.20     2.48
+15:    Battery   p4_p6  0.01  0.68    -1.32     1.34
+16:        Gas   p4_p6 -0.69  0.54    -1.75     0.37
+17:      Solar  p7_p12  0.05  0.25    -0.44     0.54
+18:       Wind  p7_p12  1.87  0.62     0.65     3.10
+19:    Battery  p7_p12  0.44  0.77    -1.08     1.96
+20:        Gas  p7_p12  0.00  0.40    -0.78     0.78
+21:      Solar p13_p18  0.11  0.31    -0.50     0.73
+22:       Wind p13_p18  1.79  0.70     0.41     3.17
+23:    Battery p13_p18  0.23  0.91    -1.55     2.01
+24:        Gas p13_p18  0.22  0.47    -0.69     1.14
+25:      Solar p19plus -0.02  0.35    -0.72     0.67
+26:       Wind p19plus  2.34  0.96     0.47     4.22
+27:    Battery p19plus -0.62  1.14    -2.85     1.61
+28:        Gas p19plus  0.77  0.61    -0.42     1.96
+    technology     bin  coef se_dk ci_lo_dk ci_hi_dk
+M2 policy without Gas IRA break: AIC 1509.015  vs with: 1510.518 
+                         model           term  coef   irr se_dk  p_dk
+                        <char>         <char> <num> <num> <num> <num>
+1: M2 policy, no Gas IRA break    tef_law_gas 0.444  1.56 0.216 0.040
+2: M2 policy, no Gas IRA break tef_window_gas 0.671  1.96 0.395 0.089
+3: M2 policy, no Gas IRA break   tef_post_gas 0.564  1.76 0.252 0.025
+    technology                             test    df         wald
+        <char>                           <char> <int>        <num>
+ 1:      Solar          pre-trend bins = 0 (DK)     3    8.8671676
+ 2:      Solar       pre-trend bins = 0 (model)     3    0.7981312
+ 3:      Solar               post bins = 0 (DK)     5   14.7167859
+ 4:      Solar    immediate bins 0..+6 = 0 (DK)     2    8.8053276
+ 5:       Wind          pre-trend bins = 0 (DK)     3 1151.4524314
+ 6:       Wind       pre-trend bins = 0 (model)     3    0.6501659
+ 7:       Wind               post bins = 0 (DK)     5   11.6973583
+ 8:       Wind    immediate bins 0..+6 = 0 (DK)     2    7.3881535
+ 9:    Battery          pre-trend bins = 0 (DK)     3    3.5961877
+10:    Battery       pre-trend bins = 0 (model)     3    2.0965150
+11:    Battery               post bins = 0 (DK)     5   35.9766056
+12:    Battery    immediate bins 0..+6 = 0 (DK)     2   18.6988417
+13:        Gas          pre-trend bins = 0 (DK)     3    5.2698551
+14:        Gas       pre-trend bins = 0 (model)     3    0.7457823
+15:        Gas               post bins = 0 (DK)     5   17.3986197
+16:        Gas    immediate bins 0..+6 = 0 (DK)     2    3.7838774
+17:      Solar  coarse: pre-trend bins = 0 (DK)     2    1.8235682
+18:      Solar       coarse: post bins = 0 (DK)     5   14.9789719
+19:      Solar coarse: immediate 0..+6 = 0 (DK)     2    9.0137462
+20:       Wind  coarse: pre-trend bins = 0 (DK)     2    6.2882683
+21:       Wind       coarse: post bins = 0 (DK)     5   11.7227743
+22:       Wind coarse: immediate 0..+6 = 0 (DK)     2    7.3643588
+23:    Battery  coarse: pre-trend bins = 0 (DK)     2    1.5475071
+24:    Battery       coarse: post bins = 0 (DK)     5   36.4807115
+25:    Battery coarse: immediate 0..+6 = 0 (DK)     2   18.9350125
+26:        Gas  coarse: pre-trend bins = 0 (DK)     2    3.3731058
+27:        Gas       coarse: post bins = 0 (DK)     5   17.5547451
+28:        Gas coarse: immediate 0..+6 = 0 (DK)     2    3.8115350
+    technology                             test    df         wald
+                p
+            <num>
+ 1:  3.111010e-02
+ 2:  8.499140e-01
+ 3:  1.164356e-02
+ 4:  1.224468e-02
+ 5: 2.501619e-249
+ 6:  8.848580e-01
+ 7:  3.917842e-02
+ 8:  2.487040e-02
+ 9:  3.084995e-01
+10:  5.526181e-01
+11:  9.601002e-07
+12:  8.701580e-05
+13:  1.530705e-01
+14:  8.623862e-01
+15:  3.802678e-03
+16:  1.507792e-01
+17:  4.018067e-01
+18:  1.045257e-02
+19:  1.103291e-02
+20:  4.310423e-02
+21:  3.879034e-02
+22:  2.516806e-02
+23:  4.612784e-01
+24:  7.610800e-07
+25:  7.732400e-05
+26:  1.851567e-01
+27:  3.559452e-03
+28:  1.487085e-01
+                p
+    technology     bin   coef   irr    se_model se_dk se_qtr_cr2
+        <char>  <fctr>  <num> <num>       <num> <num>      <num>
+ 1:      Solar  m11_m7   0.10  1.11        0.32  0.13       0.16
+ 2:       Wind  m11_m7   0.45  1.57        0.57  0.37       0.58
+ 3:    Battery  m11_m7   0.24  1.28        0.33  0.40       0.38
+ 4:        Gas  m11_m7  -0.27  0.76        0.59  0.38       0.47
+ 5:      Solar   m6_m4  -0.21  0.81        0.42  0.20       0.39
+ 6:       Wind   m6_m4 -35.92  0.00 26746462.47  1.07       0.44
+ 7:    Battery   m6_m4   0.54  1.72        0.39  0.49       0.53
+ 8:        Gas   m6_m4  -0.68  0.51        0.84  0.32       0.78
+ 9:      Solar   m3_m1   0.18  1.20        0.41  0.17       0.20
+10:       Wind   m3_m1   0.06  1.06        0.87  0.60       0.85
+11:    Battery   m3_m1   0.38  1.46        0.41  0.55       0.45
+12:        Gas   m3_m1  -0.28  0.76        0.75  0.27       0.36
+13:      Solar   p0_p3   0.12  1.13        0.40  0.21       0.22
+14:       Wind   p0_p3   1.48  4.39        0.63  0.54       0.80
+15:    Battery   p0_p3   0.45  1.57        0.40  0.62       0.52
+16:        Gas   p0_p3   0.13  1.14        0.65  0.32       0.41
+17:      Solar   p4_p6  -0.26  0.77        0.48  0.23       0.39
+18:       Wind   p4_p6   1.36  3.90        0.72  0.59       0.72
+19:    Battery   p4_p6   0.00  1.00        0.46  0.69       0.59
+20:        Gas   p4_p6  -0.68  0.51        0.91  0.55       1.49
+21:      Solar  p7_p12   0.07  1.07        0.43  0.25       0.28
+22:       Wind  p7_p12   1.90  6.67        0.67  0.63       0.70
+23:    Battery  p7_p12   0.43  1.54        0.44  0.78       0.66
+24:        Gas  p7_p12   0.01  1.01        0.70  0.40       0.55
+25:      Solar p13_p18   0.13  1.14        0.48  0.31       0.42
+26:       Wind p13_p18   1.82  6.17        0.76  0.71       0.85
+27:    Battery p13_p18   0.22  1.24        0.49  0.92       0.75
+28:        Gas p13_p18   0.23  1.26        0.75  0.47       0.68
+29:      Solar p19plus   0.00  1.00        0.56  0.35       0.42
+30:       Wind p19plus   2.38 10.80        0.90  0.96       1.04
+31:    Battery p19plus  -0.63  0.53        0.60  1.15       0.90
+32:        Gas p19plus   0.79  2.20        0.87  0.61       0.89
+    technology     bin   coef   irr    se_model se_dk se_qtr_cr2
+               term   coef   irr   pct se_model se_dk se_qtr_cr2  p_dk
+             <char>  <num> <num> <num>    <num> <num>      <num> <num>
+ 1:     (Intercept)  1.978  7.23 622.5    0.148 0.068      0.075 0.000
+ 2:  post_ira_solar  0.052  1.05   5.3    0.231 0.112      0.121 0.642
+ 3:   post_ira_wind  1.725  5.61 461.2    0.452 0.356      0.504 0.000
+ 4:   post_ira_batt -0.093  0.91  -8.9    0.210 0.151      0.202 0.536
+ 5:    post_ira_gas  0.099  1.10  10.4    0.469 0.254      0.395 0.698
+ 6: slope_ira_solar -0.002  1.00  -0.2    0.011 0.006      0.007 0.723
+ 7:  slope_ira_wind  0.044  1.05   4.5    0.018 0.013      0.017 0.001
+ 8:  slope_ira_batt -0.061  0.94  -5.9    0.011 0.010      0.012 0.000
+ 9:   slope_ira_gas  0.051  1.05   5.2    0.033 0.022      0.029 0.024
+10:     tef_law_gas -0.038  0.96  -3.7    0.511 0.300      0.481 0.900
+11:  tef_window_gas  0.375  1.45  45.4    0.472 0.410      1.106 0.361
+12:    tef_post_gas -0.174  0.84 -15.9    0.636 0.466      0.651 0.709
+13:     obbba_solar  0.214  1.24  23.8    0.297 0.170      0.275 0.209
+14:      obbba_wind  0.084  1.09   8.8    0.386 0.295      0.702 0.775
+15:      obbba_batt -1.527  0.22 -78.3    0.300 0.141      0.186 0.000
+                            test    df        wald            p
+                          <char> <int>       <num>        <num>
+1:     IRA level+slope, all tech     8  82.6273870 1.444511e-14
+2:          IRA Wind level+slope     2  24.5829636 4.590683e-06
+3:       IRA Battery level+slope     2  35.1897466 2.283724e-08
+4:         IRA Solar level+slope     2   0.3017718 8.599458e-01
+5: IRA Gas level+slope (control)     2   5.9351548 5.142775e-02
+6:               TEF terms (Gas)     3   2.0012021 5.721572e-01
+7:                   OBBBA terms     3 131.8726651 2.135446e-28
+                                   event technology mean_pre12 mean_post12
+                                  <char>     <char>      <num>       <num>
+1:                         IRA (2022-08)       Wind   0.750000    2.666667
+2:                         IRA (2022-08)    Battery  11.250000   16.666667
+3:                         IRA (2022-08)      Solar   7.916667    7.166667
+4: TEF window (2024-04..07) vs prior 12m        Gas   1.666667    3.250000
+5:          OBBBA (2025-07) vs prior 12m    Battery  17.000000    3.833333
+   fit_pre12_M1 fit_post12_M1 fit_pre12_M2 fit_post12_M2
+          <num>         <num>        <num>         <num>
+1:     4.688161      5.371713     5.251771      6.787166
+2:     4.688161      5.371713     5.251771      6.787166
+3:     4.688161      5.371713     5.251771      6.787166
+4:     5.977971      6.718907     6.856712      7.227708
+5:     7.542680      8.808896     7.058819      4.194660
+   technology episode observed fit_M1_trend fit_M1_capex fit_M2_es
+       <char>  <char>    <num>        <num>        <num>     <num>
+1:       Wind  2023H1       18         12.1         11.7      16.3
+2:    Battery  2023H1      115         67.3         70.4      98.3
+3:        Gas  2024H2       22         13.7         13.6      17.4
+4:        Gas  2025H1       10         14.8         15.4      17.5
+5:        Gas  2025H2       25         16.1         17.1      17.5
+6:    Battery  2025H2       23        144.4        129.4     106.6
+7:       Wind  2022H1        3         10.7          8.4       2.5
+8:    Battery  2025H1      101        124.0         97.2      86.8
+   fit_M2_policy fit_M2_policy_itc fit_M2_policy_noGasIRA resid_M1 resid_capex
+           <num>             <num>                  <num>    <num>       <num>
+1:          14.9              14.9                   14.9      5.9         6.3
+2:          98.2             107.4                   98.2     47.7        44.6
+3:          14.4              14.4                   17.6      8.3         8.4
+4:          16.4              16.4                   17.0     -4.8        -5.4
+5:          20.6              20.6                   16.7      8.9         7.9
+6:          23.0              23.0                   23.0   -121.4      -106.4
+7:           3.1               3.1                    3.1     -7.7        -5.4
+8:         104.3              99.9                  104.3    -23.0         3.8
+   resid_M2_es resid_M2_pol pct_explained_M2_es pct_explained_M2_pol
+         <num>        <num>               <num>                <num>
+1:         1.7          3.1                71.1                 47.4
+2:        16.7         16.8                64.9                 64.8
+3:         4.6          7.6                45.0                  8.8
+4:        -7.5         -6.4               -54.2                -31.6
+5:         7.5          4.4                15.9                 50.7
+6:       -83.6          0.0                31.2                100.0
+7:         0.5         -0.1                93.3                 98.4
+8:        14.2         -3.3                38.0                 85.5
+   pct_explained_capex
+                 <num>
+1:                -7.1
+2:                 6.4
+3:                -1.4
+4:               -11.2
+5:                12.2
+6:                12.4
+7:                30.4
+8:                83.4
+                    placebo technology level level_se_dk   slope slope_se_dk
+                     <char>     <char> <num>       <num>   <num>       <num>
+ 1:              actual IRA      Solar  0.00        0.11  0.0018      0.0060
+ 2:              actual IRA       Wind  1.70        0.35  0.0458      0.0134
+ 3:              actual IRA    Battery  0.14        0.21 -0.0812      0.0150
+ 4:              actual IRA        Gas  0.20        0.21  0.0427      0.0093
+ 5:           IRA -6 months      Solar  0.00        0.12  0.0021      0.0060
+ 6:           IRA -6 months       Wind  0.83        0.57  0.0545      0.0157
+ 7:           IRA -6 months    Battery  0.29        0.22 -0.0790      0.0156
+ 8:           IRA -6 months        Gas -0.19        0.20  0.0416      0.0103
+ 9:           IRA +6 months      Solar  0.02        0.11  0.0017      0.0066
+10:           IRA +6 months       Wind  0.72        0.58  0.0177      0.0189
+11:           IRA +6 months    Battery  0.11        0.17 -0.0858      0.0160
+12:           IRA +6 months        Gas  0.20        0.27  0.0404      0.0094
+13: pseudo-break -12 months      Solar  0.14        0.17  0.0057      0.0076
+14: pseudo-break -12 months       Wind  0.92        0.46  0.0771      0.0179
+15: pseudo-break -12 months    Battery  0.36        0.27 -0.0814      0.0188
+16: pseudo-break -12 months        Gas -0.26        0.35  0.0388      0.0130
+17:   storage ITC effective      Solar  0.02        0.11  0.0018      0.0064
+18:   storage ITC effective       Wind  1.11        0.49  0.0210      0.0190
+19:   storage ITC effective    Battery  0.12        0.17 -0.0846      0.0159
+20:   storage ITC effective        Gas  0.00        0.35  0.0415      0.0095
+                    placebo technology level level_se_dk   slope slope_se_dk
+    joint_p_dk    AIC
+         <num>  <num>
+ 1:      0.953 1525.8
+ 2:      0.000 1525.8
+ 3:      0.000 1525.8
+ 4:      0.000 1525.8
+ 5:      0.934 1537.6
+ 6:      0.002 1537.6
+ 7:      0.000 1537.6
+ 8:      0.000 1537.6
+ 9:      0.925 1538.0
+10:      0.450 1538.0
+11:      0.000 1538.0
+12:      0.000 1538.0
+13:      0.680 1539.2
+14:      0.000 1539.2
+15:      0.000 1539.2
+16:      0.001 1539.2
+17:      0.927 1533.6
+18:      0.065 1533.6
+19:      0.000 1533.6
+20:      0.000 1533.6
+    joint_p_dk    AIC
+   year_month new_project_count fit_M1 pearson_M1
+       <char>             <int>  <num>      <num>
+1:    2024-11                19   18.4       0.06
+2:    2024-12                20   18.9       0.10
+3:    2025-01                14   19.4      -0.49
+4:    2025-02                33   19.9       1.17
+5:    2025-03                18   20.4      -0.21
+6:    2025-04                15   20.9      -0.50
+7:    2025-05                 3   21.4      -1.53
+8:    2025-06                18   22.0      -0.32
+    year_month et_ira new_project_count fit_M1 fit_M2es fit_M2pol
+        <char>  <int>             <int>  <num>    <num>     <num>
+ 1:    2021-08    -12                 1   1.65     0.84      0.71
+ 2:    2021-09    -11                 0   1.67     1.27      0.68
+ 3:    2021-10    -10                 2   1.69     1.24      0.65
+ 4:    2021-11     -9                 0   1.71     1.20      0.62
+ 5:    2021-12     -8                 3   1.72     1.17      0.60
+ 6:    2022-01     -7                 1   1.74     1.14      0.57
+ 7:    2022-02     -6                 0   1.76     0.00      0.55
+ 8:    2022-03     -5                 0   1.78     0.00      0.53
+ 9:    2022-04     -4                 0   1.80     0.00      0.51
+10:    2022-05     -3                 2   1.81     0.68      0.49
+11:    2022-06     -2                 0   1.83     0.66      0.47
+12:    2022-07     -1                 0   1.85     0.65      0.45
+13:    2022-08      0                 1   1.87     2.60      2.42
+14:    2022-09      1                 7   1.89     2.53      2.43
+15:    2022-10      2                 2   1.91     2.45      2.44
+16:    2022-11      3                 0   1.93     2.38      2.45
+17:    2022-12      4                 1   1.95     2.06      2.46
+18:    2023-01      5                 5   1.97     2.00      2.46
+19:    2023-02      6                 0   1.99     1.94      2.47
+20:    2023-03      7                 3   2.01     3.23      2.48
+21:    2023-04      8                 2   2.03     3.14      2.49
+22:    2023-05      9                 1   2.05     3.05      2.50
+23:    2023-06     10                 7   2.08     2.96      2.51
+24:    2023-07     11                 3   2.10     2.88      2.52
+25:    2023-08     12                 2   2.12     2.79      2.52
+26:    2023-09     13                 3   2.14     2.51      2.53
+27:    2023-10     14                 2   2.16     2.44      2.54
+28:    2023-11     15                 0   2.19     2.37      2.55
+29:    2023-12     16                 3   2.21     2.30      2.56
+30:    2024-01     17                 4   2.23     2.24      2.57
+31:    2024-02     18                 2   2.25     2.17      2.58
+    year_month et_ira new_project_count fit_M1 fit_M2es fit_M2pol
+    year_month et_ira new_project_count fit_M1 fit_M2es fit_M2pol fit_M2itc
+        <char>  <int>             <int>  <num>    <num>     <num>     <num>
+ 1:    2021-08    -12                14   6.83     6.11      8.22      8.22
+ 2:    2021-09    -11                 9   7.00     8.07      8.76      8.76
+ 3:    2021-10    -10                13   7.18     8.35      9.34      9.34
+ 4:    2021-11     -9                 4   7.37     8.65      9.95      9.95
+ 5:    2021-12     -8                13   7.56     8.95     10.61     10.60
+ 6:    2022-01     -7                 4   7.75     9.26     11.30     11.30
+ 7:    2022-02     -6                11   7.95    12.92     12.04     12.04
+ 8:    2022-03     -5                22   8.16    13.37     12.83     12.83
+ 9:    2022-04     -4                 7   8.37    13.83     13.68     13.67
+10:    2022-05     -3                 7   8.58    12.18     14.57     14.57
+11:    2022-06     -2                16   8.81    12.60     15.53     15.52
+12:    2022-07     -1                15   9.03    13.04     16.55     16.54
+13:    2022-08      0                 8   9.26    14.44     16.07     13.88
+14:    2022-09      1                26   9.50    14.94     16.11     13.84
+15:    2022-10      2                 7   9.75    15.46     16.15     13.80
+16:    2022-11      3                20  10.00    16.00     16.19     13.76
+17:    2022-12      4                 8  10.26    10.62     16.23     13.71
+18:    2023-01      5                16  10.52    10.99     16.27     18.04
+19:    2023-02      6                 9  10.79    11.38     16.31     17.98
+20:    2023-03      7                24  11.07    18.01     16.35     17.93
+21:    2023-04      8                11  11.36    18.64     16.39     17.87
+22:    2023-05      9                25  11.65    19.29     16.43     17.82
+23:    2023-06     10                30  11.95    19.96     16.47     17.77
+24:    2023-07     11                16  12.26    20.65     16.52     17.71
+25:    2023-08     12                11  12.57    21.37     16.56     17.66
+26:    2023-09     13                11  12.90    17.91     16.60     17.60
+27:    2023-10     14                26  13.23    18.53     16.64     17.55
+28:    2023-11     15                20  13.57    19.18     16.68     17.50
+29:    2023-12     16                11  13.92    19.84     16.72     17.44
+30:    2024-01     17                14  14.28    20.54     16.77     17.39
+31:    2024-02     18                36  14.64    21.25     16.81     17.34
+    year_month et_ira new_project_count fit_M1 fit_M2es fit_M2pol fit_M2itc
+Key: <technology>
+   technology ljung_box12_M1 ljung_box12_M2     sd_M1     sd_M2
+       <fctr>          <num>          <num>     <num>     <num>
+1:      Solar   2.874607e-01      0.2448504 0.7433183 0.9311547
+2:       Wind   6.931594e-01      0.8488197 1.0231358 1.0299952
+3:    Battery   1.272341e-10      0.7571296 1.0867227 1.0566808
+4:        Gas   5.192367e-01      0.2448410 0.9909229 0.9718272
+   technology   half mean_pearson_M1 mean_pearson_M2   obs    fit_M1    fit_M2
+       <fctr> <char>           <num>           <num> <int>     <num>     <num>
+1:       Wind 2020H2      -0.6824254      -0.5295291     3  8.901992  6.526895
+2:       Wind 2021H2      -0.3315780       0.6144167     7 10.076850  3.991026
+3:    Battery 2020H2       0.3120494       0.8393705    38 31.396050 25.464448
+4:        Gas 2020H1      -0.3801448      -0.5110175     4  6.744225  7.769569
+5:        Gas 2024H1      -0.3381858      -0.5296959     9 12.672649 15.256646
+6:        Gas 2024H2       0.7388428       0.6408809    22 13.712269 14.444993
+7:        Gas 2025H1      -0.4023960      -0.5684231    10 14.837176 16.366912
+   test_year                                   model
+       <int>                                  <char>
+1:      2023                             M1 baseline
+2:      2023 M2 policy (terms known at training end)
+3:      2024                             M1 baseline
+4:      2024 M2 policy (terms known at training end)
+5:      2025                             M1 baseline
+6:      2025 M2 policy (terms known at training end)
+                                                                                                                                           usable_policy_terms
+                                                                                                                                                        <char>
+1:                                                                                                                                                        <NA>
+2:                                         post_ira_solar,post_ira_wind,post_ira_batt,post_ira_gas,slope_ira_solar,slope_ira_wind,slope_ira_batt,slope_ira_gas
+3:                                                                                                                                                        <NA>
+4:                             post_ira_solar,post_ira_wind,post_ira_batt,post_ira_gas,slope_ira_solar,slope_ira_wind,slope_ira_batt,slope_ira_gas,tef_law_gas
+5:                                                                                                                                                        <NA>
+6: post_ira_solar,post_ira_wind,post_ira_batt,post_ira_gas,slope_ira_solar,slope_ira_wind,slope_ira_batt,slope_ira_gas,tef_law_gas,tef_window_gas,tef_post_gas
+        MAE      RMSE poisson_dev
+      <num>     <num>       <num>
+1: 4.187568  7.365639    178.7405
+2: 4.634396  6.475652    387.8125
+3: 6.658507 10.862638    269.9372
+4: 3.207797  4.713824    114.8742
+5: 8.305758 15.202581    508.6615
+6: 4.125715  6.568243    205.0253
+
+Done. Results in research/ercot/Confounding Variables Stage/monthly_model/results/model2_policy 

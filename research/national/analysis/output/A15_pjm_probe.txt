@@ -1,0 +1,108 @@
+PJM q_id prefix x request year:
+   prefix 2019 2020 2021 2024 2025 2022 2023
+1     AE2  303    0    0    0    0    0    0
+2     AF1  317    0    0    0    0    0    0
+3     AF2   47  376    0    0    0    0    0
+4     AG1    0  501    0    0    0    0    0
+5     AG2    0   48  355    1  190    0    0
+6     AH1    0    1  452    1  197    0    0
+7     AH2    0    0   61    0    0  297    0
+8     AI1    0    0    0    0    0  166    0
+9     AI2    0    0    0    0    0   20  147
+10    AJ1    0    0    0    0    0    0   20
+11    C01    0    0    0    0    1    0    0
+
+PJM prefix x cluster field:
+   prefix cluster   n
+1     AE2     TC1  25
+2     AE2    <NA> 278
+3     AF1     TC1  36
+4     AF1    <NA> 281
+5     AF2     TC1  78
+6     AF2    <NA> 345
+7     AG1     TC1 167
+8     AG1    <NA> 334
+9     AG2     TC2 255
+10    AG2    <NA> 339
+11    AH1     TC2 278
+12    AH1    <NA> 373
+13    AH2    <NA> 358
+14    AI1    <NA> 166
+15    AI2    <NA> 167
+16    AJ1    <NA>  20
+17    C01     C01   1
+
+PJM 2025 IA_phase_clean / q_status:
+               IA_phase_clean  q_status   n
+1 In Progress (unknown study) withdrawn   1
+2         System Impact Study    active 228
+3         System Impact Study withdrawn 159
+
+PJM 2023 IA_phase_clean:
+     IA_phase_clean   n
+1 Feasibility Study 167
+
+PJM 2025 prop_year distribution:
+  prop_year   n
+1      2020   1
+2      2021   5
+3      2022  26
+4      2023  88
+5      2024 145
+6      2025  73
+7      2026   9
+8      2028   2
+9        NA  39
+AG2 series: q_id numeric range by request year
+  prefix   yr   n min_num max_num med_num
+1    AG2 2020  48       1      71    31.5
+2    AG2 2021 355      75     691   388.0
+3    AG2 2024   1     380     380   380.0
+4    AG2 2025 190       5     675   343.5
+5    AH1 2020   1     668     668   668.0
+6    AH1 2021 452       1     663   370.0
+7    AH1 2024   1     672     672   672.0
+8    AH1 2025 197       4     744   339.0
+
+Overlap of numeric ranges? sample of AG2 with 2021 vs 2025 dates:
+      q_id   yr     q_date cluster      IA_phase_clean prop_year type_clean
+1  AG2-005 2025 2025-02-19     TC2 System Impact Study      2022      Solar
+2  AG2-010 2025 2025-02-24     TC2 System Impact Study      2023    Battery
+3  AG2-014 2025 2025-02-03     TC2 System Impact Study      2023    Battery
+4  AG2-016 2025 2025-03-10     TC2 System Impact Study      2021      Solar
+5  AG2-029 2025 2025-02-13     TC2 System Impact Study      2024      Solar
+6  AG2-037 2025 2025-02-13     TC2 System Impact Study      2021      Solar
+7  AG2-049 2025 2025-02-21     TC2 System Impact Study      2020      Other
+8  AG2-057 2025 2025-04-16     TC2 System Impact Study      2022      Solar
+9  AG2-061 2025 2025-03-14     TC2 System Impact Study      2023    Battery
+10 AG2-062 2025 2025-02-04     TC2 System Impact Study      2022       Wind
+11 AG2-063 2025 2025-03-06     TC2 System Impact Study      2023      Solar
+12 AG2-068 2025 2025-02-05     TC2 System Impact Study      2025      Solar
+
+AG2 2021-dated: distinct months
+  floor_date(as.Date(q_date), "month")   n
+1                           2021-01-01  23
+2                           2021-02-01  41
+3                           2021-03-01 291
+
+AG2 2025-dated: distinct months
+  floor_date(as.Date(q_date), "month")   n
+1                           2025-01-01  18
+2                           2025-02-01 104
+3                           2025-03-01  59
+4                           2025-04-01   8
+5                           2025-05-01   1
+
+cluster label x year for AG2/AH1:
+   prefix   yr cluster   n
+1     AG2 2020     TC2   6
+2     AG2 2020    <NA>  42
+3     AG2 2021     TC2  58
+4     AG2 2021    <NA> 297
+5     AG2 2024     TC2   1
+6     AG2 2025     TC2 190
+7     AH1 2020     TC2   1
+8     AH1 2021     TC2  79
+9     AH1 2021    <NA> 373
+10    AH1 2024     TC2   1
+11    AH1 2025     TC2 197

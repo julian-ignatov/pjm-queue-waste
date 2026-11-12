@@ -1,0 +1,98 @@
+"atb_vintage","technology","representative_configuration","metric","units","value"
+2021,"Battery","4-Hour Battery Storage","CAPEX","$/kW",784.093821701792
+2022,"Battery","4-Hour Battery Storage","CAPEX","$/kW",894.692116561874
+2024,"Battery","4-Hour Battery Storage","CAPEX","$/kW",1451.31562121806
+2025,"Battery","4-Hour Battery Storage","CAPEX","$/kW",1228.60997492226
+2021,"Battery","4-Hour Battery Storage","CF","",0.167
+2022,"Battery","4-Hour Battery Storage","CF","",0.167
+2024,"Battery","4-Hour Battery Storage","CFC","",51.1628814596467
+2025,"Battery","4-Hour Battery Storage","CFC","",40.2708770487319
+2021,"Battery","4-Hour Battery Storage","Fixed O&M","$/KW-yr",19.6023455425448
+2022,"Battery","4-Hour Battery Storage","Fixed O&M","$/KW-yr",22.3673029140469
+2023,"Battery","4-Hour Battery Storage","Fixed O&M","$/kW-yr",30.0961282351483
+2024,"Battery","4-Hour Battery Storage","Fixed O&M","$/kW-yr",32.5038184939602
+2025,"Battery","4-Hour Battery Storage","Fixed O&M","$/kW-yr",43.3687639149413
+2024,"Battery","4-Hour Battery Storage","GCC","$/kW",100
+2025,"Battery","4-Hour Battery Storage","GCC","$/kW",104.12
+2023,"Battery","4-Hour Battery Storage","OCC","$/kW",1203.84512940593
+2024,"Battery","4-Hour Battery Storage","OCC","$/kW",1300.15273975841
+2025,"Battery","4-Hour Battery Storage","OCC","$/kW",1084.21909787353
+2021,"Gas","F-Frame Combined Cycle","CAPEX","$/kW",998.874644199823
+2022,"Gas","F-Frame Combined Cycle","CAPEX","$/kW",988.511649866072
+2023,"Gas","F-Frame Combined Cycle","CAPEX","$/kW",1161.37850456715
+2024,"Gas","F-Frame Combined Cycle","CAPEX","$/kW",1403.30708967983
+2025,"Gas","F-Frame Combined Cycle","CAPEX","$/kW",1493.92407784498
+2023,"Gas","F-Frame Combined Cycle","CFC","",122.078504567147
+2024,"Gas","F-Frame Combined Cycle","CFC","",144.007089679831
+2025,"Gas","F-Frame Combined Cycle","CFC","",133.704077844982
+2021,"Gas","F-Frame Combined Cycle","Fixed O&M","$/KW-yr",27.3
+2022,"Gas","F-Frame Combined Cycle","Fixed O&M","$/KW-yr",27.94
+2023,"Gas","F-Frame Combined Cycle","Fixed O&M","$/kW-yr",28.7
+2024,"Gas","F-Frame Combined Cycle","Fixed O&M","$/kW-yr",31.8
+2025,"Gas","F-Frame Combined Cycle","Fixed O&M","$/kW-yr",34.2
+2024,"Gas","F-Frame Combined Cycle","GCC","$/kW",100
+2025,"Gas","F-Frame Combined Cycle","GCC","$/kW",104.12
+2023,"Gas","F-Frame Combined Cycle","OCC","$/kW",1039.3
+2024,"Gas","F-Frame Combined Cycle","OCC","$/kW",1159.3
+2025,"Gas","F-Frame Combined Cycle","OCC","$/kW",1256.1
+2021,"Gas","F-Frame Combined Cycle","Variable O&M","$/MWh",1.74
+2022,"Gas","F-Frame Combined Cycle","Variable O&M","$/MWh",1.78
+2023,"Gas","F-Frame Combined Cycle","Variable O&M","$/MWh",1.84
+2024,"Gas","F-Frame Combined Cycle","Variable O&M","$/MWh",2.04
+2025,"Gas","F-Frame Combined Cycle","Variable O&M","$/MWh",2.19
+2021,"Solar","Class 5 Utility PV","CAPEX","$/kW",775.910612935358
+2022,"Solar","Class 5 Utility PV","CAPEX","$/kW",751.551359855168
+2023,"Solar","Class 5 Utility PV","CAPEX","$/kW",1038.4351943818
+2024,"Solar","Class 5 Utility PV","CAPEX","$/kW",1193.48094397705
+2025,"Solar","Class 5 Utility PV","CAPEX","$/kW",1164.22414259941
+2021,"Solar","Class 5 Utility PV","CF","",0.282347476327824
+2022,"Solar","Class 5 Utility PV","CF","",0.269705052014638
+2023,"Solar","Class 5 Utility PV","CF","",0.275787147599857
+2024,"Solar","Class 5 Utility PV","CF","",0.275787147599857
+2025,"Solar","Class 5 Utility PV","CF","",0.271670921516277
+2023,"Solar","Class 5 Utility PV","CFC","",36.1947659998909
+2024,"Solar","Class 5 Utility PV","CFC","",41.2817508814262
+2025,"Solar","Class 5 Utility PV","CFC","",37.6415803822208
+2021,"Solar","Class 5 Utility PV","Fixed O&M","$/KW-yr",16.6409501816446
+2022,"Solar","Class 5 Utility PV","Fixed O&M","$/KW-yr",15.2215717293468
+2023,"Solar","Class 5 Utility PV","Fixed O&M","$/kW-yr",17.982163358159
+2024,"Solar","Class 5 Utility PV","Fixed O&M","$/kW-yr",17.9906814745527
+2025,"Solar","Class 5 Utility PV","Fixed O&M","$/kW-yr",20.405560685166
+2024,"Solar","Class 5 Utility PV","GCC","$/kW",108.496841362292
+2025,"Solar","Class 5 Utility PV","GCC","$/kW",148.952368815591
+2021,"Solar","Class 5 Utility PV","LCOE","$/MWh",20.6829922052517
+2022,"Solar","Class 5 Utility PV","LCOE","$/MWh",20.5930989728931
+2023,"Solar","Class 5 Utility PV","LCOE","$/MWh",32.1962368097235
+2024,"Solar","Class 5 Utility PV","LCOE","$/MWh",35.4266507913137
+2025,"Solar","Class 5 Utility PV","LCOE","$/MWh",34.9337810592971
+2023,"Solar","Class 5 Utility PV","OCC","$/kW",1002.24042838191
+2024,"Solar","Class 5 Utility PV","OCC","$/kW",1043.70235173334
+2025,"Solar","Class 5 Utility PV","OCC","$/kW",977.630193401594
+2021,"Wind","Class 4 Land-Based Wind","CAPEX","$/kW",950
+2022,"Wind","Class 4 Land-Based Wind","CAPEX","$/kW",950
+2023,"Wind","Class 4 Land-Based Wind","CAPEX","$/kW",1150
+2024,"Wind","Class 4 Land-Based Wind","CAPEX","$/kW",1407.95322358678
+2025,"Wind","Class 4 Land-Based Wind","CAPEX","$/kW",1630.89055521372
+2021,"Wind","Class 4 Land-Based Wind","CF","",0.470608
+2022,"Wind","Class 4 Land-Based Wind","CF","",0.470608
+2023,"Wind","Class 4 Land-Based Wind","CF","",0.475434
+2024,"Wind","Class 4 Land-Based Wind","CF","",0.475434
+2025,"Wind","Class 4 Land-Based Wind","CF","",0.458866208888889
+2023,"Wind","Class 4 Land-Based Wind","CFC","",66.7531252778656
+2024,"Wind","Class 4 Land-Based Wind","CFC","",79.6454630322898
+2025,"Wind","Class 4 Land-Based Wind","CFC","",85.0769691157791
+2021,"Wind","Class 4 Land-Based Wind","Fixed O&M","$/KW-yr",38.95
+2022,"Wind","Class 4 Land-Based Wind","Fixed O&M","$/KW-yr",38.95
+2023,"Wind","Class 4 Land-Based Wind","Fixed O&M","$/kW-yr",27
+2024,"Wind","Class 4 Land-Based Wind","Fixed O&M","$/kW-yr",29.2637731474106
+2025,"Wind","Class 4 Land-Based Wind","Fixed O&M","$/kW-yr",35.081005
+2024,"Wind","Class 4 Land-Based Wind","GCC","$/kW",100
+2025,"Wind","Class 4 Land-Based Wind","GCC","$/kW",104.12
+2021,"Wind","Class 4 Land-Based Wind","LCOE","$/MWh",20.7713759870259
+2022,"Wind","Class 4 Land-Based Wind","LCOE","$/MWh",20.7713759870259
+2023,"Wind","Class 4 Land-Based Wind","LCOE","$/MWh",23.264024068089
+2024,"Wind","Class 4 Land-Based Wind","LCOE","$/MWh",26.7646199930112
+2025,"Wind","Class 4 Land-Based Wind","LCOE","$/MWh",30.8873141983161
+2023,"Wind","Class 4 Land-Based Wind","OCC","$/kW",1083.24687472213
+2024,"Wind","Class 4 Land-Based Wind","OCC","$/kW",1228.30776055449
+2025,"Wind","Class 4 Land-Based Wind","OCC","$/kW",1441.69358609794

@@ -1,0 +1,272 @@
+IA CALIBRATION BY PROCESS TRACK: per-track anchoring vs production (shared anchor)
+origins 2011Q4-2024Q4 (14); studies-stage projects; window used only where it closes by 2025Q4
+tracks: serial/legacy (before AE1), TC1 (AE1-AG1), TC2 (AG2/AH1), unclassified (AH2+); rule as in ia_by_track.py
+cells with fewer than 20 realized IAs are flagged '*'
+
+==============================================================================================================
+1. CALIBRATION: mean predicted P(IA within h) vs realized share, per origin
+==============================================================================================================
+
+--- IA within 1y: origins 2011Q4-2024Q4 (14)
+  all            pooled real 0.078 | production: pooled ratio 1.06, in band 9/14 origins with IAs | per-track: pooled ratio 1.00, in band 8/14 origins with IAs
+             n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                           
+  2011Q4   692  104  0.150            0.144             0.960           0.144            0.960     
+  2012Q4   458   53  0.116            0.126             1.093           0.126            1.093     
+  2013Q4   358   40  0.112            0.122             1.089           0.122            1.089     
+  2014Q4   346   39  0.113            0.137             1.213           0.137            1.213     
+  2015Q4   455   42  0.092            0.135             1.458           0.135            1.458     
+  2016Q4   582   56  0.096            0.082             0.853           0.082            0.853     
+  2017Q4   635   57  0.090            0.105             1.167           0.105            1.167     
+  2018Q4   749   66  0.088            0.079             0.900           0.057            0.652     
+  2019Q4  1053   99  0.094            0.076             0.808           0.066            0.700     
+  2020Q4  1537  147  0.096            0.123             1.288           0.113            1.181     
+  2021Q4  1987  106  0.053            0.078             1.459           0.070            1.307     
+  2022Q4  2222  124  0.056            0.047             0.843           0.045            0.811     
+  2023Q4  2008   77  0.038            0.054             1.421           0.049            1.280     
+  2024Q4  1162   96  0.083            0.046             0.553           0.052            0.624     
+  serial/legacy  pooled real 0.121 | production: pooled ratio 0.94, in band 7/13 origins with IAs | per-track: pooled ratio 1.00, in band 7/13 origins with IAs | origins with 0 IAs: 1 (pred prod 0.201, per-track 0.251)
+            n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                          
+  2011Q4  692  104  0.150            0.144             0.960           0.144            0.960     
+  2012Q4  458   53  0.116            0.126             1.093           0.126            1.093     
+  2013Q4  358   40  0.112            0.122             1.089           0.122            1.089     
+  2014Q4  346   39  0.113            0.137             1.213           0.137            1.213     
+  2015Q4  455   42  0.092            0.135             1.458           0.135            1.458     
+  2016Q4  582   56  0.096            0.082             0.853           0.082            0.853     
+  2017Q4  635   57  0.090            0.105             1.167           0.105            1.167     
+  2018Q4  526   52  0.099            0.079             0.801           0.082            0.825     
+  2019Q4  350   48  0.137            0.078             0.571           0.091            0.664     
+  2020Q4  238   57  0.239            0.108             0.449           0.141            0.590     
+  2021Q4  146   27  0.185            0.144             0.777           0.245            1.323     
+  2022Q4   90   23  0.256            0.150             0.588           0.199            0.777     
+  2023Q4   40    0  0.000            0.201               NaN           0.251              NaN    *
+  2024Q4   34    1  0.029            0.121             4.121           0.001            0.047    *
+  TC1            pooled real 0.098 | production: pooled ratio 1.07, in band 2/7 origins with IAs | per-track: pooled ratio 0.97, in band 2/7 origins with IAs
+             n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                           
+  2018Q4   223   14  0.063            0.080             1.269           0.001            0.010    *
+  2019Q4   703   51  0.073            0.075             1.032           0.053            0.734     
+  2020Q4  1252   89  0.071            0.126             1.767           0.112            1.573     
+  2021Q4  1007   73  0.072            0.099             1.367           0.082            1.124     
+  2022Q4   889  101  0.114            0.087             0.767           0.087            0.764     
+  2023Q4   638   77  0.121            0.133             1.103           0.139            1.148     
+  2024Q4   386   95  0.246            0.119             0.484           0.155            0.630     
+  TC2            pooled real 0.003 | production: pooled ratio 9.18, in band 0/2 origins with IAs | per-track: pooled ratio 3.77, in band 0/2 origins with IAs | origins with 0 IAs: 3 (pred prod 0.014, per-track 0.003)
+            n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                          
+  2020Q4   47    1  0.021            0.138             6.467           0.001            0.041    *
+  2021Q4  775    6  0.008            0.042             5.393           0.027            3.457    *
+  2022Q4  743    0  0.000            0.014               NaN           0.007              NaN    *
+  2023Q4  692    0  0.000            0.020               NaN           0.000              NaN    *
+  2024Q4  146    0  0.000            0.009               NaN           0.000              NaN    *
+  unclassified   pooled real 0.000 | production: pooled ratio n/a (0 IAs; pred mean 0.0050), in band 0/0 origins with IAs | per-track: pooled ratio n/a (0 IAs; pred mean 0.0000), in band 0/0 origins with IAs | origins with 0 IAs: 4 (pred prod 0.010, per-track 0.000)
+            n  IAs  real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                         
+  2021Q4   59    0   0.0            0.027               NaN             0.0              NaN    *
+  2022Q4  500    0   0.0            0.007               NaN             0.0              NaN    *
+  2023Q4  638    0   0.0            0.004               NaN             0.0              NaN    *
+  2024Q4  596    0   0.0            0.003               NaN             0.0              NaN    *
+
+--- IA within 2y: origins 2011Q4-2023Q4 (13)
+  all            pooled real 0.136 | production: pooled ratio 1.07, in band 8/13 origins with IAs | per-track: pooled ratio 0.99, in band 10/13 origins with IAs
+             n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                           
+  2011Q4   692  136  0.197            0.205             1.046           0.205            1.046     
+  2012Q4   458   80  0.175            0.182             1.040           0.182            1.040     
+  2013Q4   358   64  0.179            0.183             1.026           0.183            1.026     
+  2014Q4   346   61  0.176            0.205             1.165           0.205            1.165     
+  2015Q4   455   76  0.167            0.214             1.280           0.214            1.280     
+  2016Q4   582   88  0.151            0.132             0.870           0.132            0.870     
+  2017Q4   635  102  0.161            0.169             1.053           0.169            1.053     
+  2018Q4   749  123  0.164            0.129             0.786           0.092            0.558     
+  2019Q4  1053  203  0.193            0.129             0.670           0.112            0.582     
+  2020Q4  1537  248  0.161            0.217             1.344           0.198            1.228     
+  2021Q4  1987  230  0.116            0.146             1.264           0.129            1.114     
+  2022Q4  2222  201  0.090            0.092             1.019           0.088            0.972     
+  2023Q4  2008  173  0.086            0.103             1.190           0.089            1.034     
+  serial/legacy  pooled real 0.197 | production: pooled ratio 0.90, in band 7/13 origins with IAs | per-track: pooled ratio 0.95, in band 8/13 origins with IAs
+            n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                          
+  2011Q4  692  136  0.197            0.205             1.046           0.205            1.046     
+  2012Q4  458   80  0.175            0.182             1.040           0.182            1.040     
+  2013Q4  358   64  0.179            0.183             1.026           0.183            1.026     
+  2014Q4  346   61  0.176            0.205             1.165           0.205            1.165     
+  2015Q4  455   76  0.167            0.214             1.280           0.214            1.280     
+  2016Q4  582   88  0.151            0.132             0.870           0.132            0.870     
+  2017Q4  635  102  0.161            0.169             1.053           0.169            1.053     
+  2018Q4  526  100  0.190            0.127             0.666           0.130            0.684     
+  2019Q4  350  105  0.300            0.132             0.439           0.151            0.503     
+  2020Q4  238   84  0.353            0.177             0.503           0.230            0.652     
+  2021Q4  146   50  0.342            0.247             0.720           0.395            1.154     
+  2022Q4   90   23  0.256            0.252             0.987           0.312            1.219     
+  2023Q4   40    1  0.025            0.295            11.788           0.355           14.208    *
+  TC1            pooled real 0.171 | production: pooled ratio 1.12, in band 4/6 origins with IAs | per-track: pooled ratio 0.98, in band 3/6 origins with IAs
+             n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                           
+  2018Q4   223   23  0.103            0.135             1.310           0.001            0.012     
+  2019Q4   703   98  0.139            0.128             0.919           0.093            0.667     
+  2020Q4  1252  162  0.129            0.222             1.718           0.199            1.542     
+  2021Q4  1007  174  0.173            0.189             1.094           0.158            0.916     
+  2022Q4   889  178  0.200            0.171             0.855           0.173            0.866     
+  2023Q4   638  172  0.270            0.252             0.935           0.258            0.956     
+  TC2            pooled real 0.004 | production: pooled ratio 15.63, in band 0/2 origins with IAs | per-track: pooled ratio 6.59, in band 0/2 origins with IAs | origins with 0 IAs: 2 (pred prod 0.036, per-track 0.009)
+            n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                          
+  2020Q4   47    2  0.043            0.274             6.432           0.002            0.045    *
+  2021Q4  775    6  0.008            0.079            10.146           0.051            6.540    *
+  2022Q4  743    0  0.000            0.032               NaN           0.018              NaN    *
+  2023Q4  692    0  0.000            0.040               NaN           0.000              NaN    *
+  unclassified   pooled real 0.000 | production: pooled ratio n/a (0 IAs; pred mean 0.0129), in band 0/0 origins with IAs | per-track: pooled ratio n/a (0 IAs; pred mean 0.0001), in band 0/0 origins with IAs | origins with 0 IAs: 3 (pred prod 0.027, per-track 0.000)
+            n  IAs  real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                         
+  2021Q4   59    0   0.0            0.059               NaN             0.0              NaN    *
+  2022Q4  500    0   0.0            0.012               NaN             0.0              NaN    *
+  2023Q4  638    0   0.0            0.009               NaN             0.0              NaN    *
+
+--- IA within 3y: origins 2011Q4-2022Q4 (12)
+  all            pooled real 0.199 | production: pooled ratio 1.00, in band 8/12 origins with IAs | per-track: pooled ratio 0.92, in band 9/12 origins with IAs
+             n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                           
+  2011Q4   692  155  0.224            0.238             1.061           0.238            1.061     
+  2012Q4   458   88  0.192            0.207             1.078           0.207            1.078     
+  2013Q4   358   70  0.196            0.212             1.083           0.212            1.083     
+  2014Q4   346   71  0.205            0.235             1.147           0.235            1.147     
+  2015Q4   455   92  0.202            0.251             1.242           0.251            1.242     
+  2016Q4   582  123  0.211            0.157             0.742           0.157            0.742     
+  2017Q4   635  147  0.231            0.204             0.881           0.204            0.881     
+  2018Q4   749  193  0.258            0.157             0.608           0.112            0.435     
+  2019Q4  1053  284  0.270            0.164             0.607           0.143            0.530     
+  2020Q4  1537  372  0.242            0.287             1.185           0.262            1.084     
+  2021Q4  1987  307  0.155            0.206             1.334           0.179            1.161     
+  2022Q4  2222  297  0.134            0.135             1.009           0.128            0.958     
+  serial/legacy  pooled real 0.249 | production: pooled ratio 0.84, in band 8/12 origins with IAs | per-track: pooled ratio 0.88, in band 6/12 origins with IAs
+            n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                          
+  2011Q4  692  155  0.224            0.238             1.061           0.238            1.061     
+  2012Q4  458   88  0.192            0.207             1.078           0.207            1.078     
+  2013Q4  358   70  0.196            0.212             1.083           0.212            1.083     
+  2014Q4  346   71  0.205            0.235             1.147           0.235            1.147     
+  2015Q4  455   92  0.202            0.251             1.242           0.251            1.242     
+  2016Q4  582  123  0.211            0.157             0.742           0.157            0.742     
+  2017Q4  635  147  0.231            0.204             0.881           0.204            0.881     
+  2018Q4  526  157  0.298            0.155             0.519           0.159            0.532     
+  2019Q4  350  132  0.377            0.169             0.449           0.192            0.508     
+  2020Q4  238  107  0.450            0.222             0.493           0.285            0.634     
+  2021Q4  146   50  0.342            0.313             0.913           0.479            1.398     
+  2022Q4   90   24  0.267            0.322             1.207           0.377            1.414     
+  TC1            pooled real 0.239 | production: pooled ratio 1.03, in band 3/5 origins with IAs | per-track: pooled ratio 0.90, in band 2/5 origins with IAs
+             n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                           
+  2018Q4   223   36  0.161            0.161             0.997           0.002            0.009     
+  2019Q4   703  152  0.216            0.161             0.744           0.119            0.549     
+  2020Q4  1252  263  0.210            0.296             1.410           0.268            1.275     
+  2021Q4  1007  251  0.249            0.263             1.056           0.224            0.899     
+  2022Q4   889  273  0.307            0.251             0.816           0.258            0.839     
+  TC2            pooled real 0.005 | production: pooled ratio 18.55, in band 0/2 origins with IAs | per-track: pooled ratio 10.27, in band 0/2 origins with IAs | origins with 0 IAs: 1 (pred prod 0.051, per-track 0.029)
+            n  IAs   real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                          
+  2020Q4   47    2  0.043            0.364             8.544           0.003            0.066    *
+  2021Q4  775    6  0.008            0.121            15.590           0.078           10.135    *
+  2022Q4  743    0  0.000            0.051               NaN           0.029              NaN    *
+  unclassified   pooled real 0.000 | production: pooled ratio n/a (0 IAs; pred mean 0.0278), in band 0/0 origins with IAs | per-track: pooled ratio n/a (0 IAs; pred mean 0.0002), in band 0/0 origins with IAs | origins with 0 IAs: 2 (pred prod 0.055, per-track 0.000)
+            n  IAs  real  pred production  ratio production  pred per-track  ratio per-track flag
+  origin                                                                                         
+  2021Q4   59    0   0.0            0.090               NaN             0.0              NaN    *
+  2022Q4  500    0   0.0            0.021               NaN             0.0              NaN    *
+
+==============================================================================================================
+1b. RELIABILITY: 5 buckets of predicted probability (quintiles within track x version), pooled origins
+==============================================================================================================
+
+--- IA within 1y
+  all           production pred/real  B1 low: 0.005/0.000*  B2: 0.028/0.034  B3: 0.066/0.071  B4: 0.112/0.098  B5 high: 0.202/0.186
+  all           per-track  pred/real  B1 low: 0.000/0.001*  B2: 0.017/0.027  B3: 0.058/0.068  B4: 0.106/0.094  B5 high: 0.207/0.198
+  serial/legacy production pred/real  B1 low: 0.034/0.073  B2: 0.062/0.083  B3: 0.094/0.095  B4: 0.136/0.141  B5 high: 0.244/0.213
+  serial/legacy per-track  pred/real  B1 low: 0.034/0.067  B2: 0.064/0.086  B3: 0.099/0.090  B4: 0.144/0.135  B5 high: 0.262/0.227
+  TC1           production pred/real  B1 low: 0.025/0.028  B2: 0.065/0.073  B3: 0.101/0.078  B4: 0.132/0.138  B5 high: 0.203/0.173
+  TC1           per-track  pred/real  B1 low: 0.015/0.028  B2: 0.052/0.068  B3: 0.087/0.085  B4: 0.122/0.117  B5 high: 0.200/0.192
+  TC2           production pred/real  B1 low: 0.003/0.000*  B2: 0.008/0.000*  B3: 0.015/0.000*  B4: 0.029/0.000*  B5 high: 0.079/0.015*
+  TC2           per-track  pred/real  B1 low: 0.000/0.000*  B2: 0.000/0.002*  B3: 0.004/0.000*  B4: 0.012/0.000*  B5 high: 0.039/0.012*
+  unclassified  production pred/real  B1 low: 0.001/0.000*  B2: 0.002/0.000*  B3: 0.003/0.000*  B4: 0.005/0.000*  B5 high: 0.014/0.000*
+  unclassified  per-track  pred/real  B1 low: 0.000/0.000*  B2: 0.000/0.000*  B3: 0.000/0.000*  B4: 0.000/0.000*  B5 high: 0.000/0.000*
+
+--- IA within 2y
+  all           production pred/real  B1 low: 0.016/0.006*  B2: 0.061/0.077  B3: 0.126/0.139  B4: 0.200/0.180  B5 high: 0.328/0.280
+  all           per-track  pred/real  B1 low: 0.001/0.010  B2: 0.044/0.061  B3: 0.112/0.141  B4: 0.190/0.181  B5 high: 0.328/0.290
+  serial/legacy production pred/real  B1 low: 0.060/0.135  B2: 0.105/0.141  B3: 0.153/0.197  B4: 0.218/0.219  B5 high: 0.347/0.294
+  serial/legacy per-track  pred/real  B1 low: 0.061/0.129  B2: 0.109/0.149  B3: 0.162/0.174  B4: 0.229/0.222  B5 high: 0.374/0.313
+  TC1           production pred/real  B1 low: 0.048/0.058  B2: 0.124/0.126  B3: 0.187/0.165  B4: 0.245/0.221  B5 high: 0.353/0.286
+  TC1           per-track  pred/real  B1 low: 0.028/0.058  B2: 0.095/0.133  B3: 0.160/0.158  B4: 0.224/0.219  B5 high: 0.335/0.288
+  TC2           production pred/real  B1 low: 0.007/0.000*  B2: 0.020/0.000*  B3: 0.035/0.000*  B4: 0.062/0.000*  B5 high: 0.153/0.018*
+  TC2           per-track  pred/real  B1 low: 0.000/0.000*  B2: 0.001/0.002*  B3: 0.010/0.002*  B4: 0.028/0.000*  B5 high: 0.077/0.013*
+  unclassified  production pred/real  B1 low: 0.001/0.000*  B2: 0.004/0.000*  B3: 0.008/0.000*  B4: 0.013/0.000*  B5 high: 0.037/0.000*
+  unclassified  per-track  pred/real  B1 low: 0.000/0.000*  B2: 0.000/0.000*  B3: 0.000/0.000*  B4: 0.000/0.000*  B5 high: 0.000/0.000*
+
+--- IA within 3y
+  all           production pred/real  B1 low: 0.039/0.052  B2: 0.104/0.139  B3: 0.180/0.212  B4: 0.265/0.264  B5 high: 0.402/0.326
+  all           per-track  pred/real  B1 low: 0.018/0.040  B2: 0.087/0.133  B3: 0.162/0.216  B4: 0.253/0.270  B5 high: 0.397/0.335
+  serial/legacy production pred/real  B1 low: 0.077/0.170  B2: 0.132/0.206  B3: 0.188/0.262  B4: 0.259/0.284  B5 high: 0.391/0.325
+  serial/legacy per-track  pred/real  B1 low: 0.079/0.166  B2: 0.135/0.215  B3: 0.196/0.248  B4: 0.271/0.273  B5 high: 0.420/0.345
+  TC1           production pred/real  B1 low: 0.067/0.096  B2: 0.162/0.209  B3: 0.246/0.265  B4: 0.323/0.280  B5 high: 0.438/0.347
+  TC1           per-track  pred/real  B1 low: 0.036/0.108  B2: 0.120/0.212  B3: 0.212/0.248  B4: 0.294/0.287  B5 high: 0.411/0.341
+  TC2           production pred/real  B1 low: 0.012/0.000*  B2: 0.035/0.000*  B3: 0.066/0.000*  B4: 0.118/0.000*  B5 high: 0.244/0.026*
+  TC2           per-track  pred/real  B1 low: 0.006/0.006*  B2: 0.018/0.000*  B3: 0.034/0.000*  B4: 0.069/0.000*  B5 high: 0.136/0.019*
+  unclassified  production pred/real  B1 low: 0.003/0.000*  B2: 0.009/0.000*  B3: 0.018/0.000*  B4: 0.027/0.000*  B5 high: 0.082/0.000*
+  unclassified  per-track  pred/real  B1 low: 0.000/0.000*  B2: 0.000/0.000*  B3: 0.000/0.000*  B4: 0.000/0.000*  B5 high: 0.000/0.000*
+
+==============================================================================================================
+2. TIMING: share of realized IAs inside the predicted 80% range (p10-p90 of IA quarter)
+==============================================================================================================
+
+  A. 05 convention: origins <=2020Q4, 5-year horizon
+          track  IAs flag  inside production  early production  late production  inside per-track  early per-track  late per-track
+            all 2139                   0.841             0.021            0.138             0.856            0.022           0.121
+  serial/legacy 1363                   0.870             0.021            0.109             0.872            0.020           0.109
+            TC1  774                   0.789             0.021            0.190             0.829            0.027           0.143
+            TC2    2    *              1.000             0.000            0.000             1.000            0.000           0.000
+
+  B. origins 2021Q4-2024Q4, horizon = follow-up to 2025Q4 (4-16 quarters; truncated)
+          track  IAs flag  inside production  early production  late production  inside per-track  early per-track  late per-track
+            all  969                   0.956             0.038            0.006             0.954            0.041           0.005
+  serial/legacy   77                   0.948             0.039            0.013             0.987            0.000           0.013
+            TC1  886                   0.959             0.035            0.006             0.954            0.042           0.005
+            TC2    6    *              0.500             0.500            0.000             0.500            0.500           0.000
+
+==============================================================================================================
+3. AUC, IA within 1 year (14 origins)
+==============================================================================================================
+        track     n  IAs flag  AUC production  AUC per-track
+          all 14244 1106               0.7530         0.7667
+serial/legacy  4950  599               0.6369         0.6493
+          TC1  5098  500               0.6673         0.6768
+          TC2  2403    7    *          0.9766         0.9008
+ unclassified  1793    0    *             NaN            NaN
+
+  origins 2021Q4-2024Q4 only: AUC production 0.8478 | per-track 0.8656
+  by origin:
+  origin          2011Q4  2012Q4  2013Q4  2014Q4  2015Q4  2016Q4  2017Q4  2018Q4  2019Q4  2020Q4  2021Q4  2022Q4  2023Q4  2024Q4
+  AUC production   0.734   0.683   0.503   0.637   0.657   0.692   0.648   0.563   0.677   0.598   0.838   0.870   0.883   0.834
+  AUC per-track    0.734   0.683   0.503   0.637   0.657   0.692   0.648   0.561   0.709   0.671   0.842   0.876   0.889   0.852
+
+==============================================================================================================
+SUMMARY: pooled ratio and origins within 0.8-1.25x (of origins with at least one IA)
+==============================================================================================================
+                        in band                              pooled ratio                               
+version               per-track production                      per-track                     production
+track         horizon                                                                                   
+TC1           1y            2/7        2/7                           0.97                           1.07
+              2y            3/6        4/6                           0.98                           1.12
+              3y            2/5        3/5                           0.90                           1.03
+TC2           1y            0/2        0/2                           3.77                           9.18
+              2y            0/2        0/2                           6.59                          15.63
+              3y            0/2        0/2                          10.27                          18.55
+all           1y           8/14       9/14                           1.00                           1.06
+              2y          10/13       8/13                           0.99                           1.07
+              3y           9/12       8/12                           0.92                           1.00
+serial/legacy 1y           7/13       7/13                           1.00                           0.94
+              2y           8/13       7/13                           0.95                           0.90
+              3y           6/12       8/12                           0.88                           0.84
+unclassified  1y            0/0        0/0  n/a (0 IAs; pred mean 0.0000)  n/a (0 IAs; pred mean 0.0050)
+              2y            0/0        0/0  n/a (0 IAs; pred mean 0.0001)  n/a (0 IAs; pred mean 0.0129)
+              3y            0/0        0/0  n/a (0 IAs; pred mean 0.0002)  n/a (0 IAs; pred mean 0.0278)

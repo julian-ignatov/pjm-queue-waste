@@ -25,7 +25,7 @@ SHOW_NEXTQ_WITHDRAW = False   # G7 (approved): no project-level withdrawal forec
 BASE_RATE = {"studies": "about 18-21%", "ia": "about 14%"}
 # G7 (approved): rules-based deadline-exposure registry. Groups follow the PJM transition rules
 # (FERC ER22-2110, Nov 2022): AE1-AG1 -> Transition Cycle 1, AG2/AH1 -> Transition Cycle 2.
-DEADLINE_HISTORY = "In past PJM decision points the affected group withdrew at 11% (TC1 deposit, 2023Q3) and 77% (TC2 application deadline, 2024Q4) in the deadline quarter, vs about 3.5% for other projects."
+DEADLINE_HISTORY = "In past PJM decision points the affected group withdrew at 11% (TC1 deposit, 2023Q3) and 77% (TC2 application deadline, 2024Q4) in the deadline quarter, vs 2.9% (2023Q3) and 0.8% (2024Q4) for projects in neither transition cycle."
 DEADLINES = {  # queue group -> upcoming documented decision points as of the data date (label estimates as such)
     "TC2": [("2026Q2-2026Q3 (estimated)", "Transition Cycle 2 Decision Point II: opens after Phase 2 (expected to end around June 2026) and runs 30 days; "
                                          "projects must meet DP II requirements or be terminated. Source: PJM IPS materials (Nov 2024; Mar 2026 summary).")],

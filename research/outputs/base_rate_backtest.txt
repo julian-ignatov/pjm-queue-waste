@@ -1,0 +1,268 @@
+BASE-RATE BACKTEST: comparable-project withdrawal rates, PJM studies stage
+panel: model/out/panel_pjm.parquet | origins 2011Q4-2020Q4 | horizons [1, 3, 5] years
+history: Q4 snapshots whose h-year window closed by the origin | min bin 30 distinct projects, else fall back A->B->C
+test projects per origin: {2011: 692, 2012: 458, 2013: 358, 2014: 346, 2015: 455, 2016: 582, 2017: 635, 2018: 749, 2019: 1053, 2020: 1537}
+
+====================================================================================================
+VERSION A fine: bins = tech x size x age
+====================================================================================================
+
+--- 1-year horizon | pooled pred 0.231 vs realized 0.209 = ratio 1.10 | AUC pooled 0.553 | origins within 0.8-1.25x: 3/10 | worst 2020Q4 (1.87x)
+           window     n   pred   real  ratio   ok    auc  in bins<30
+2011Q4  2012-2012   692  0.193  0.325  0.594   NO  0.578         207
+2012Q4  2013-2013   458  0.206  0.314  0.655   NO  0.528         120
+2013Q4  2014-2014   358  0.224  0.321  0.698   NO  0.576         117
+2014Q4  2015-2015   346  0.259  0.197  1.316   NO  0.521          94
+2015Q4  2016-2016   455  0.254  0.244  1.041  yes  0.580         129
+2016Q4  2017-2017   582  0.286  0.213  1.344   NO  0.517         171
+2017Q4  2018-2018   635  0.244  0.231  1.052  yes  0.534         178
+2018Q4  2019-2019   749  0.231  0.203  1.138  yes  0.523         158
+2019Q4  2020-2020  1053  0.235  0.165  1.423   NO  0.564         199
+2020Q4  2021-2021  1537  0.215  0.115  1.868   NO  0.643         359
+  calibration by predicted-rate bucket (pooled origins):
+              n  pred_lo  pred_hi   pred   real  ratio
+  bucket                                              
+  Q1 low   1373    0.023    0.156  0.102  0.165  0.620
+  Q2       1373    0.156    0.199  0.180  0.211  0.852
+  Q3       1373    0.199    0.232  0.216  0.198  1.089
+  Q4       1373    0.232    0.331  0.277  0.205  1.354
+  Q5 high  1373    0.331    0.649  0.380  0.268  1.417
+  quarters to withdrawal (withdrawers within 1y, n=1437): predicted bin median, median over projects 2.0 | realized median 2.0 | median abs error 1.0 q
+  study-quarters among withdrawers: predicted 6.0 | realized 7.0 | median abs error 1.0 q
+  test project-origins: 6865 | in bins with <30 historical projects: 1732 (25.2%) | estimate source after fallback: {'A fine': 5133, 'B medium': 1162, 'C coarse': 570}
+
+--- 3-year horizon | pooled pred 0.456 vs realized 0.395 = ratio 1.16 | AUC pooled 0.477 | origins within 0.8-1.25x: 5/10 | worst 2019Q4 (1.85x)
+           window     n   pred   real  ratio   ok    auc  in bins<30
+2011Q4  2012-2014   692  0.344  0.604  0.570   NO  0.543         508
+2012Q4  2013-2015   458  0.366  0.561  0.653   NO  0.551         252
+2013Q4  2014-2016   358  0.417  0.480  0.868  yes  0.562         167
+2014Q4  2015-2017   346  0.445  0.402  1.108  yes  0.563         124
+2015Q4  2016-2018   455  0.470  0.473  0.994  yes  0.549         150
+2016Q4  2017-2019   582  0.494  0.459  1.076  yes  0.463         196
+2017Q4  2018-2020   635  0.492  0.411  1.197  yes  0.464         235
+2018Q4  2019-2021   749  0.515  0.360  1.430   NO  0.422         309
+2019Q4  2020-2022  1053  0.496  0.269  1.847   NO  0.508         398
+2020Q4  2021-2023  1537  0.455  0.278  1.636   NO  0.548         490
+  calibration by predicted-rate bucket (pooled origins):
+              n  pred_lo  pred_hi   pred   real  ratio
+  bucket                                              
+  Q1 low   1373    0.122    0.309  0.239  0.340  0.702
+  Q2       1373    0.309    0.409  0.364  0.526  0.693
+  Q3       1373    0.409    0.525  0.466  0.422  1.104
+  Q4       1373    0.525    0.607  0.563  0.291  1.931
+  Q5 high  1373    0.607    0.786  0.648  0.393  1.648
+  quarters to withdrawal (withdrawers within 3y, n=2709): predicted bin median, median over projects 4.0 | realized median 4.0 | median abs error 3.0 q
+  study-quarters among withdrawers: predicted 10.0 | realized 11.0 | median abs error 3.0 q
+  test project-origins: 6865 | in bins with <30 historical projects: 2829 (41.2%) | estimate source after fallback: {'A fine': 4036, 'B medium': 1626, 'C coarse': 1203}
+
+--- 5-year horizon | pooled pred 0.587 vs realized 0.550 = ratio 1.07 | AUC pooled 0.476 | origins within 0.8-1.25x: 4/10 | worst 2011Q4 (0.61x)
+           window     n   pred   real  ratio   ok    auc  in bins<30
+2011Q4  2012-2016   692  0.431  0.707  0.610   NO  0.528         578
+2012Q4  2013-2017   458  0.441  0.638  0.691   NO  0.568         313
+2013Q4  2014-2018   358  0.452  0.581  0.778   NO  0.571         222
+2014Q4  2015-2019   346  0.468  0.532  0.880  yes  0.561         169
+2015Q4  2016-2020   455  0.551  0.604  0.912  yes  0.525         174
+2016Q4  2017-2021   582  0.618  0.548  1.127  yes  0.462         218
+2017Q4  2018-2022   635  0.620  0.493  1.257   NO  0.486         242
+2018Q4  2019-2023   749  0.637  0.481  1.326   NO  0.454         330
+2019Q4  2020-2024  1053  0.647  0.425  1.521   NO  0.469         544
+2020Q4  2021-2025  1537  0.678  0.578  1.172  yes  0.590         852
+  calibration by predicted-rate bucket (pooled origins):
+              n  pred_lo  pred_hi   pred   real  ratio
+  bucket                                              
+  Q1 low   1373    0.156    0.432  0.349  0.563  0.620
+  Q2       1373    0.432    0.561  0.490  0.633  0.774
+  Q3       1373    0.561    0.694  0.622  0.558  1.115
+  Q4       1373    0.694    0.737  0.713  0.410  1.738
+  Q5 high  1373    0.737    0.828  0.760  0.587  1.295
+  quarters to withdrawal (withdrawers within 5y, n=3777): predicted bin median, median over projects 5.0 | realized median 7.0 | median abs error 4.0 q
+  study-quarters among withdrawers: predicted 10.5 | realized 14.0 | median abs error 5.0 q
+  test project-origins: 6865 | in bins with <30 historical projects: 3642 (53.1%) | estimate source after fallback: {'A fine': 3223, 'B medium': 1951, 'C coarse': 1691}
+
+====================================================================================================
+VERSION B medium: bins = tech x age
+====================================================================================================
+
+--- 1-year horizon | pooled pred 0.242 vs realized 0.209 = ratio 1.16 | AUC pooled 0.535 | origins within 0.8-1.25x: 2/10 | worst 2020Q4 (2.00x)
+           window     n   pred   real  ratio   ok    auc  in bins<30
+2011Q4  2012-2012   692  0.192  0.325  0.590   NO  0.590          63
+2012Q4  2013-2013   458  0.202  0.314  0.643   NO  0.486          56
+2013Q4  2014-2014   358  0.224  0.321  0.698   NO  0.515          80
+2014Q4  2015-2015   346  0.265  0.197  1.350   NO  0.512          33
+2015Q4  2016-2016   455  0.258  0.244  1.059  yes  0.611          78
+2016Q4  2017-2017   582  0.287  0.213  1.347   NO  0.533          22
+2017Q4  2018-2018   635  0.256  0.231  1.106  yes  0.528          52
+2018Q4  2019-2019   749  0.256  0.203  1.259   NO  0.508          48
+2019Q4  2020-2020  1053  0.258  0.165  1.560   NO  0.535          57
+2020Q4  2021-2021  1537  0.230  0.115  2.001   NO  0.658          81
+  calibration by predicted-rate bucket (pooled origins):
+              n  pred_lo  pred_hi   pred   real  ratio
+  bucket                                              
+  Q1 low   1373    0.037    0.176  0.143  0.189  0.757
+  Q2       1373    0.176    0.213  0.192  0.175  1.098
+  Q3       1373    0.213    0.250  0.232  0.227  1.022
+  Q4       1373    0.250    0.315  0.281  0.216  1.298
+  Q5 high  1373    0.315    0.649  0.362  0.239  1.515
+  quarters to withdrawal (withdrawers within 1y, n=1437): predicted bin median, median over projects 2.0 | realized median 2.0 | median abs error 1.0 q
+  study-quarters among withdrawers: predicted 6.0 | realized 7.0 | median abs error 1.0 q
+  test project-origins: 6865 | in bins with <30 historical projects: 570 (8.3%) | estimate source after fallback: {'B medium': 6295, 'C coarse': 570}
+
+--- 3-year horizon | pooled pred 0.473 vs realized 0.395 = ratio 1.20 | AUC pooled 0.420 | origins within 0.8-1.25x: 5/10 | worst 2019Q4 (1.95x)
+           window     n   pred   real  ratio   ok    auc  in bins<30
+2011Q4  2012-2014   692  0.342  0.604  0.566   NO  0.484         371
+2012Q4  2013-2015   458  0.361  0.561  0.644   NO  0.461         188
+2013Q4  2014-2016   358  0.430  0.480  0.894  yes  0.468          87
+2014Q4  2015-2017   346  0.465  0.402  1.157  yes  0.529          60
+2015Q4  2016-2018   455  0.479  0.473  1.015  yes  0.564         106
+2016Q4  2017-2019   582  0.502  0.459  1.095  yes  0.500          68
+2017Q4  2018-2020   635  0.503  0.411  1.224  yes  0.450          59
+2018Q4  2019-2021   749  0.521  0.360  1.445   NO  0.409          49
+2019Q4  2020-2022  1053  0.523  0.269  1.946   NO  0.470          63
+2020Q4  2021-2023  1537  0.495  0.278  1.780   NO  0.505         152
+  calibration by predicted-rate bucket (pooled origins):
+              n  pred_lo  pred_hi   pred   real  ratio
+  bucket                                              
+  Q1 low   1373    0.167    0.367  0.318  0.564  0.564
+  Q2       1373    0.367    0.445  0.405  0.361  1.122
+  Q3       1373    0.445    0.506  0.464  0.391  1.187
+  Q4       1373    0.506    0.570  0.542  0.302  1.797
+  Q5 high  1373    0.570    0.786  0.636  0.355  1.792
+  quarters to withdrawal (withdrawers within 3y, n=2709): predicted bin median, median over projects 4.0 | realized median 4.0 | median abs error 3.0 q
+  study-quarters among withdrawers: predicted 10.0 | realized 11.0 | median abs error 3.0 q
+  test project-origins: 6865 | in bins with <30 historical projects: 1203 (17.5%) | estimate source after fallback: {'B medium': 5662, 'C coarse': 1203}
+
+--- 5-year horizon | pooled pred 0.593 vs realized 0.550 = ratio 1.08 | AUC pooled 0.451 | origins within 0.8-1.25x: 5/10 | worst 2011Q4 (0.60x)
+           window     n   pred   real  ratio   ok    auc  in bins<30
+2011Q4  2012-2016   692  0.426  0.707  0.602   NO  0.479         470
+2012Q4  2013-2017   458  0.445  0.638  0.698   NO  0.459         271
+2013Q4  2014-2018   358  0.481  0.581  0.828  yes  0.423         163
+2014Q4  2015-2019   346  0.494  0.532  0.929  yes  0.477         117
+2015Q4  2016-2020   455  0.563  0.604  0.932  yes  0.537         109
+2016Q4  2017-2021   582  0.627  0.548  1.143  yes  0.475          86
+2017Q4  2018-2022   635  0.632  0.493  1.282   NO  0.467          81
+2018Q4  2019-2023   749  0.641  0.481  1.334   NO  0.428          79
+2019Q4  2020-2024  1053  0.653  0.425  1.535   NO  0.457         149
+2020Q4  2021-2025  1537  0.677  0.578  1.171  yes  0.589         166
+  calibration by predicted-rate bucket (pooled origins):
+              n  pred_lo  pred_hi   pred   real  ratio
+  bucket                                              
+  Q1 low   1373    0.212    0.443  0.407  0.653  0.623
+  Q2       1373    0.443    0.548  0.502  0.529  0.950
+  Q3       1373    0.548    0.679  0.596  0.608  0.979
+  Q4       1373    0.679    0.730  0.706  0.386  1.830
+  Q5 high  1373    0.730    0.824  0.755  0.575  1.312
+  quarters to withdrawal (withdrawers within 5y, n=3777): predicted bin median, median over projects 5.0 | realized median 7.0 | median abs error 4.0 q
+  study-quarters among withdrawers: predicted 10.5 | realized 14.0 | median abs error 5.0 q
+  test project-origins: 6865 | in bins with <30 historical projects: 1691 (24.6%) | estimate source after fallback: {'B medium': 5174, 'C coarse': 1691}
+
+====================================================================================================
+VERSION C coarse: bins = stage
+====================================================================================================
+
+--- 1-year horizon | pooled pred 0.224 vs realized 0.209 = ratio 1.07 | AUC pooled 0.481 | origins within 0.8-1.25x: 5/10 | worst 2020Q4 (1.92x)
+           window     n   pred   real  ratio   ok  auc  in bins<30
+2011Q4  2012-2012   692  0.195  0.325  0.598   NO  0.5           0
+2012Q4  2013-2013   458  0.218  0.314  0.692   NO  0.5           0
+2013Q4  2014-2014   358  0.228  0.321  0.709   NO  0.5           0
+2014Q4  2015-2015   346  0.235  0.197  1.195  yes  0.5           0
+2015Q4  2016-2016   455  0.232  0.244  0.952  yes  0.5           0
+2016Q4  2017-2017   582  0.233  0.213  1.095  yes  0.5           0
+2017Q4  2018-2018   635  0.231  0.231  0.999  yes  0.5           0
+2018Q4  2019-2019   749  0.231  0.203  1.140  yes  0.5           0
+2019Q4  2020-2020  1053  0.229  0.165  1.383   NO  0.5           0
+2020Q4  2021-2021  1537  0.221  0.115  1.917   NO  0.5           0
+  calibration by predicted-rate bucket (pooled origins):
+              n  pred_lo  pred_hi   pred   real  ratio
+  bucket                                              
+  Q1 low   1373    0.195    0.221  0.207  0.284  0.727
+  Q2       1373    0.221    0.228  0.221  0.127  1.744
+  Q3       1373    0.228    0.231  0.228  0.201  1.136
+  Q4       1373    0.231    0.232  0.231  0.216  1.070
+  Q5 high  1373    0.232    0.235  0.233  0.218  1.068
+  quarters to withdrawal (withdrawers within 1y, n=1437): predicted bin median, median over projects 2.0 | realized median 2.0 | median abs error 1.0 q
+  study-quarters among withdrawers: predicted 7.0 | realized 7.0 | median abs error 3.0 q
+  test project-origins: 6865 | in bins with <30 historical projects: 0 (0.0%) | estimate source after fallback: {'C coarse': 6865}
+
+--- 3-year horizon | pooled pred 0.432 vs realized 0.395 = ratio 1.09 | AUC pooled 0.433 | origins within 0.8-1.25x: 5/10 | worst 2011Q4 (0.59x)
+           window     n   pred   real  ratio   ok  auc  in bins<30
+2011Q4  2012-2014   692  0.358  0.604  0.593   NO  0.5           0
+2012Q4  2013-2015   458  0.366  0.561  0.652   NO  0.5           0
+2013Q4  2014-2016   358  0.401  0.480  0.835  yes  0.5           0
+2014Q4  2015-2017   346  0.437  0.402  1.088  yes  0.5           0
+2015Q4  2016-2018   455  0.450  0.473  0.953  yes  0.5           0
+2016Q4  2017-2019   582  0.453  0.459  0.986  yes  0.5           0
+2017Q4  2018-2020   635  0.449  0.411  1.092  yes  0.5           0
+2018Q4  2019-2021   749  0.451  0.360  1.251   NO  0.5           0
+2019Q4  2020-2022  1053  0.452  0.269  1.681   NO  0.5           0
+2020Q4  2021-2023  1537  0.448  0.278  1.612   NO  0.5           0
+  calibration by predicted-rate bucket (pooled origins):
+              n  pred_lo  pred_hi   pred   real  ratio
+  bucket                                              
+  Q1 low   1373    0.358    0.401  0.368  0.574  0.641
+  Q2       1373    0.401    0.448  0.441  0.310  1.423
+  Q3       1373    0.448    0.450  0.449  0.371  1.208
+  Q4       1373    0.450    0.452  0.451  0.363  1.243
+  Q5 high  1373    0.452    0.453  0.452  0.355  1.272
+  quarters to withdrawal (withdrawers within 3y, n=2709): predicted bin median, median over projects 4.0 | realized median 4.0 | median abs error 3.0 q
+  study-quarters among withdrawers: predicted 10.0 | realized 11.0 | median abs error 5.0 q
+  test project-origins: 6865 | in bins with <30 historical projects: 0 (0.0%) | estimate source after fallback: {'C coarse': 6865}
+
+--- 5-year horizon | pooled pred 0.530 vs realized 0.550 = ratio 0.96 | AUC pooled 0.460 | origins within 0.8-1.25x: 7/10 | worst 2011Q4 (0.61x)
+           window     n   pred   real  ratio   ok  auc  in bins<30
+2011Q4  2012-2016   692  0.432  0.707  0.611   NO  0.5           0
+2012Q4  2013-2017   458  0.435  0.638  0.682   NO  0.5           0
+2013Q4  2014-2018   358  0.468  0.581  0.806  yes  0.5           0
+2014Q4  2015-2019   346  0.488  0.532  0.918  yes  0.5           0
+2015Q4  2016-2020   455  0.522  0.604  0.864  yes  0.5           0
+2016Q4  2017-2021   582  0.555  0.548  1.012  yes  0.5           0
+2017Q4  2018-2022   635  0.564  0.493  1.143  yes  0.5           0
+2018Q4  2019-2023   749  0.565  0.481  1.175  yes  0.5           0
+2019Q4  2020-2024  1053  0.563  0.425  1.322   NO  0.5           0
+2020Q4  2021-2025  1537  0.566  0.578  0.979  yes  0.5           0
+  calibration by predicted-rate bucket (pooled origins):
+              n  pred_lo  pred_hi   pred   real  ratio
+  bucket                                              
+  Q1 low   1373    0.432    0.468  0.439  0.670  0.655
+  Q2       1373    0.468    0.555  0.519  0.552  0.939
+  Q3       1373    0.555    0.564  0.562  0.453  1.240
+  Q4       1373    0.564    0.566  0.565  0.465  1.213
+  Q5 high  1373    0.566    0.566  0.566  0.610  0.927
+  quarters to withdrawal (withdrawers within 5y, n=3777): predicted bin median, median over projects 6.0 | realized median 7.0 | median abs error 4.0 q
+  study-quarters among withdrawers: predicted 12.0 | realized 14.0 | median abs error 6.0 q
+  test project-origins: 6865 | in bins with <30 historical projects: 0 (0.0%) | estimate source after fallback: {'C coarse': 6865}
+
+====================================================================================================
+SUMMARY
+ version  h  pooled_ratio origins_ok        worst   auc                                                                                                        failing
+  A fine  1          1.10       3/10 2020Q4 1.87x 0.553               2011Q4 0.59x, 2012Q4 0.65x, 2013Q4 0.70x, 2014Q4 1.32x, 2016Q4 1.34x, 2019Q4 1.42x, 2020Q4 1.87x
+  A fine  3          1.16       5/10 2019Q4 1.85x 0.477                                           2011Q4 0.57x, 2012Q4 0.65x, 2018Q4 1.43x, 2019Q4 1.85x, 2020Q4 1.64x
+  A fine  5          1.07       4/10 2011Q4 0.61x 0.476                             2011Q4 0.61x, 2012Q4 0.69x, 2013Q4 0.78x, 2017Q4 1.26x, 2018Q4 1.33x, 2019Q4 1.52x
+B medium  1          1.16       2/10 2020Q4 2.00x 0.535 2011Q4 0.59x, 2012Q4 0.64x, 2013Q4 0.70x, 2014Q4 1.35x, 2016Q4 1.35x, 2018Q4 1.26x, 2019Q4 1.56x, 2020Q4 2.00x
+B medium  3          1.20       5/10 2019Q4 1.95x 0.420                                           2011Q4 0.57x, 2012Q4 0.64x, 2018Q4 1.44x, 2019Q4 1.95x, 2020Q4 1.78x
+B medium  5          1.08       5/10 2011Q4 0.60x 0.451                                           2011Q4 0.60x, 2012Q4 0.70x, 2017Q4 1.28x, 2018Q4 1.33x, 2019Q4 1.54x
+C coarse  1          1.07       5/10 2020Q4 1.92x 0.481                                           2011Q4 0.60x, 2012Q4 0.69x, 2013Q4 0.71x, 2019Q4 1.38x, 2020Q4 1.92x
+C coarse  3          1.09       5/10 2011Q4 0.59x 0.433                                           2011Q4 0.59x, 2012Q4 0.65x, 2018Q4 1.25x, 2019Q4 1.68x, 2020Q4 1.61x
+C coarse  5          0.96       7/10 2011Q4 0.61x 0.460                                                                       2011Q4 0.61x, 2012Q4 0.68x, 2019Q4 1.32x
+
+CONTEXT: realized withdrawal share by window for test sets, and deadline quarters inside each window
+  2020Q4 3y window 2021-2023 contains: 2023Q3 (TC1 deadline)
+  2018Q4 5y window 2019-2023 contains: 2023Q3 (TC1 deadline)
+  2019Q4 5y window 2020-2024 contains: 2023Q3 (TC1 deadline), 2024Q4 (TC2 deadline)
+  2020Q4 5y window 2021-2025 contains: 2023Q3 (TC1 deadline), 2024Q4 (TC2 deadline), 2025Q1 (TC2 follow-on)
+
+  5y-window withdrawals by exit year (pooled over origins, project-origins):
+  exit_qn
+  2012    225
+  2013    266
+  2014    273
+  2015    159
+  2016    239
+  2017    236
+  2018    335
+  2019    329
+  2020    352
+  2021    319
+  2022    190
+  2023    319
+  2024    313
+  2025    222

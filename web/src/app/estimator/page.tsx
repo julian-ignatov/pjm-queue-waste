@@ -1,33 +1,29 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/Page";
-import { getEstimatorLookup } from "@/lib/data";
+import { getEstimatorTrack } from "@/lib/data";
 import { EstimatorForm } from "./EstimatorForm";
 
 export const metadata: Metadata = { title: "Research: waste estimator | Queue Outlook" };
 
 export default function EstimatorPage() {
-  const { placeholder, rows } = getEstimatorLookup();
+  const data = getEstimatorTrack();
   return (
     <>
       <PageHeader
         title="Research: waste estimator"
-        description="Expected outcomes and waste for a project profile. Research view, kept for development."
-        placeholder={placeholder}
+        description={`What waiting costs, what failing costs, and the money at risk, by PJM process track. Data as of ${data.data_quarter}.`}
+        placeholder={data.placeholder}
       />
-      <div className="mb-4 max-w-3xl rounded-lg bg-warn-bg px-3 py-2.5 text-sm text-warn">
-        <p className="font-medium">Not part of the validated beta.</p>
-        <p className="mt-1">
-          This view shows 5-year outcomes, project-level withdrawal and withdrawal-weighted waste at a pace anchored on
-          2025. Historical validation found these outputs unreliable: withdrawal has no out-of-sample skill, 5-year
-          forecasts underperform, and 2025 is an unusual deadline year. Use the Project outlook for validated outputs.
-        </p>
-      </div>
-      <p className="mb-4 max-w-3xl text-sm text-muted">
-        The model trained on 2005–2020, and 2021+ entrants are scored as 2016–20. Results come from
-        the nearest of {rows.length.toLocaleString("en-US")} representative profiles, not your exact
-        project.
+      <p className="mb-4 max-w-3xl rounded-lg bg-surface px-3 py-2.5 text-sm">
+        Model-based IA odds are available for serial and TC1 projects in studies. For TC2 and new-cycle projects,
+        timing follows PJM&apos;s cycle schedule, and this page shows exposure instead.
       </p>
-      <EstimatorForm rows={rows} />
+      <p className="mb-4 max-w-3xl text-sm text-muted">
+        Research view built from a research export ({data.generated_by}), separate from the Project outlook and Queue
+        forecast. IA odds come from the nearest of {data.rows.length.toLocaleString("en-US")} representative profiles,
+        not your exact project.
+      </p>
+      <EstimatorForm data={data} />
     </>
   );
 }

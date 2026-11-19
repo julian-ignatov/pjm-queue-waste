@@ -162,3 +162,70 @@ export const getRealizedWaste = () => readData<RealizedWaste>("realized_waste.js
 export const getEstimatorLookup = () => readData<EstimatorLookup>("estimator_lookup.json");
 export const getForecast = () => readData<Forecast>("forecast.json");
 export const getDrivers = () => readData<Drivers>("drivers.json");
+
+export type TrackKey = "serial/legacy" | "TC1" | "TC2" | "unclassified";
+
+export type TrackRow = {
+  track: "serial/legacy" | "TC1";
+  tech: string;
+  mw_bin: string;
+  service_type: string;
+  cohort: string;
+  stage_age_bin: string;
+  mw: number;
+  quarters_in_stage: number;
+  ia_1y: number;
+  ia_2y: number;
+  ia_3y: number;
+  ia_5y: number;
+  ia_1y_anchor1y?: number;
+  ia_2y_anchor1y?: number;
+  ia_3y_anchor1y?: number;
+  timing: { p10: string; p50: string; p90: string } | null;
+};
+
+type CalibRange = { n_origins: number; ratio_q25: number; ratio_q75: number; lo_mult: number; hi_mult: number };
+type EraStat = { origins: string; mean: number; min: number; min_origin: string; max: number; max_origin: string };
+
+export type EstimatorTrack = {
+  placeholder: boolean;
+  data_quarter: string;
+  generated_by: string;
+  track_rule: Record<TrackKey | "source", string>;
+  active_queue: { track: TrackKey; stage: "studies" | "ia"; n: number; gw: number }[];
+  model: {
+    fit: string;
+    anchor_rule: string;
+    anchors: Record<"serial/legacy" | "TC1", { rule: string; window: string; ias: number; ias_1y?: number }>;
+    calibration: Record<"serial/legacy" | "TC1", Record<"1y" | "2y" | "3y", CalibRange>>;
+    calibration_source: string;
+    timing_note: string;
+  };
+  rows: TrackRow[];
+  cost_if_fails: {
+    studies: Record<string, { median_q: number; p25_q: number; p75_q: number; n_withdrawn: number; source: string }>;
+    note: string;
+    backtest: string;
+  };
+  era: {
+    by_horizon: Record<"1y" | "3y" | "5y", EraStat>;
+    era_averages: Record<string, { "1y": number; "3y": number; "5y": number | null }>;
+    note: string;
+  };
+  deadline: {
+    history: { label: string; share: number; n: number }[];
+    notes: string[];
+    upcoming: Partial<Record<TrackKey, string>>;
+    upcoming_note: string;
+  };
+  manual_14h: {
+    source: string;
+    scope: string;
+    study_deposit: { max_mw: number | null; usd: number }[];
+    study_deposit_nonrefundable: number;
+    rd1_per_mw: number;
+    phases: { key: string; label: string; rd1_at_risk: number }[];
+  };
+};
+
+export const getEstimatorTrack = () => readData<EstimatorTrack>("estimator_track.json");

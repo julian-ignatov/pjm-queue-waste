@@ -24,8 +24,11 @@ Put raw inputs under `data/raw/` (git-ignored) or point the environment variable
 | ERCOT day-ahead settlement point price reports (`DAMLZHBSPP_*.xlsx`) | ERCOT MIS public reports | `research/ercot/Stage 1/R Scripts/DAMPriceData.R` (`ERCOT_PRICE_DIR`) | Download from ERCOT MIS | Terms unverified; not committed |
 | EIA demand series | EIA Open Data API | `research/ercot/Stage 1/R Scripts/Ercot Demand.R` | Needs `EIA_API_KEY` in `~/.Renviron` | Public; **never commit the key** |
 | Henry Hub monthly spot prices | EIA | Stage 1 audit | Download from EIA | Public; not committed (raw) |
+| PJM Day-Ahead hourly LMPs (`data/raw/pjm_lmp/`) | PJM Data Miner 2 API, feed `da_hrl_lmps` | `research/financial_layer/lmp_ingest`, `pjm_pricing`, `06_eia_pjm_match.py` | Needs `PJM_API_KEY` in the git-ignored `.env` (see `.env.example`). `py -m lmp_ingest pull --zones --from 2013-01-01 --to 2025-12-31`, then `annual` and `audit` (run from `research/financial_layer`) | **Do not commit.** PJM Data Miner terms bar redistribution by non-members |
+| EIA-860 / EIA-923 workbooks (`data/raw/eia/860`, `923`) | EIA | `research/financial_layer/01_build_eia_panel.py`, `06_eia_pjm_match.py` | Download the annual zip files for 2013–2025 from EIA and unzip in place | Public; about 1 GB, not committed |
+| pjm_beta_v1 caches and artifacts (`research/pjm_quarterly/outputs/*.pkl`, `outputs/engine/`) | Built from the LBNL workbook | Engine, `/compare` | `00_build_cache.py`, `01_data_variants.py`, `py -m engine.artifact` (see the engine README) | **Do not commit**: project-level LBNL derivatives |
 | ERCOT ELCC values (`ercot_elcc_exact_2024_2025.csv`) | Unknown | Stage 1 analysis | — | **Provenance undocumented: not committed until the source is recorded** |
 
 ## Never commit
 
-`*.pkl`, `*.rds`, `.RData`, raw LBNL files, project-level LBNL-derived tables, full ATB files, browser profiles, local databases, logs, `.env` / `.Renviron` or any credential. These are covered by `.gitignore`.
+`*.pkl`, `*.rds`, `.RData`, raw LBNL files, project-level LBNL-derived tables, full ATB files, browser profiles, local databases, logs, `.env` / `.Renviron` or any credential (including `PJM_API_KEY`), PJM price extracts, and anything under `data/raw/`. These are covered by `.gitignore`.

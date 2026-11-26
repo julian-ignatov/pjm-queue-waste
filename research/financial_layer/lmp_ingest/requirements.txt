@@ -1,0 +1,5 @@
+# lmp_ingest: tested with Python 3.13.7 and the versions below (the repo's model/requirements.txt is separate).
+requests>=2.31        # tested 2.34.2
+pandas>=2.2           # tested 3.0.5
+pyarrow>=15           # tested 25.0.0
+pytest>=8             # tests only; tested 9.1.1

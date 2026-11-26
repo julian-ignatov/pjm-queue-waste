@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const links = [
   { href: "/", label: "Project outlook" },
+  { href: "/compare", label: "Compare projects" },
   { href: "/drivers", label: "Drivers & environment" },
   { href: "/forecast", label: "Queue forecast" },
   { href: "/history", label: "Queue history" },

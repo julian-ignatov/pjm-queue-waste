@@ -20,6 +20,17 @@
   --scen-bg: #f8eddf;
   --ok: #2f6b3d;
   --ok-bg: #e4f1e6;
+  /* Restrained accent (muted teal) and per-project series for the Compare overview */
+  --accent: #2f7466;
+  --accent-bg: #e7f1ee;
+  --accent-line: #b9d6ce;
+  --panel: #fafafb;
+  --proj-1: #2f7466;
+  --proj-2: #3a6fb8;
+  --proj-3: #7461c4;
+  --proj-4: #a8722a;
+  --proj-5: #b0566c;
+  --loss: #a95c43;
 }
 
 @theme inline {
@@ -31,6 +42,10 @@
   --color-scen-bg: var(--scen-bg);
   --color-ok: var(--ok);
   --color-ok-bg: var(--ok-bg);
+  --color-accent: var(--accent);
+  --color-accent-bg: var(--accent-bg);
+  --color-accent-line: var(--accent-line);
+  --color-panel: var(--panel);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -62,6 +77,16 @@
     --scen-bg: #2e2110;
     --ok: #8fd19e;
     --ok-bg: #132a18;
+    --accent: #7fb8ab;
+    --accent-bg: #142320;
+    --accent-line: #2c4a43;
+    --panel: #111114;
+    --proj-1: #7fb8ab;
+    --proj-2: #7ea3dc;
+    --proj-3: #a596de;
+    --proj-4: #d2ad72;
+    --proj-5: #d68e9f;
+    --loss: #d39580;
   }
 }
 

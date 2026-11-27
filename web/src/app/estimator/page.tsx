@@ -19,7 +19,7 @@ export default function EstimatorPage() {
         <p className="mt-1">
           This view shows 5-year outcomes, project-level withdrawal and withdrawal-weighted waste at a pace anchored on
           2025. Historical validation found these outputs unreliable: withdrawal has no out-of-sample skill, 5-year
-          forecasts underperform, and 2025 is an unusual deadline year. Use the Project outlook for validated outputs.
+          forecasts underperform, and 2025 is an unusual deadline year. Use My Projects and Compare Projects for validated outputs; the Waste Estimator (Developer Tools) values COD timing from the validated simulation.
         </p>
       </div>
       <p className="mb-4 max-w-3xl text-sm text-muted">

@@ -44,7 +44,7 @@ function BandBar({ b, label, display }: { b: Band; label: string; display: strin
   );
 }
 
-function IACell({ r }: { r: ForecastRecord }) {
+export function IACell({ r }: { r: ForecastRecord }) {
   const f = r.forecast;
   if (f.basis === "not_available") {
     const out = r.support.level === "OUT_OF_SUPPORT";
@@ -182,7 +182,7 @@ function TimingChart({ recs }: { recs: ForecastRecord[] }) {
   );
 }
 
-function Trust({ r }: { r: ForecastRecord }) {
+export function Trust({ r }: { r: ForecastRecord }) {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-1.5">
@@ -209,20 +209,20 @@ function Trust({ r }: { r: ForecastRecord }) {
   );
 }
 
-export function Results({ result, stale, simulation }: { result: CompareResult; stale: boolean; simulation?: ReactNode }) {
+export function Results({ result, stale, simulation, hideSummary }: { result: CompareResult; stale: boolean; simulation?: ReactNode; hideSummary?: boolean }) {
   const recs = result.projects;
   const n = recs.length;
   const summary = summarize(result.pairwise, recs);
   const cols: CSSProperties = { gridTemplateColumns: `10.5rem repeat(${n}, minmax(12rem, 1fr))` };
   return (
     <div className={stale ? "opacity-50" : ""}>
-      <section className="rounded-xl border border-line p-4" aria-label="Comparison summary">
+      {!hideSummary && <section className="rounded-xl border border-line p-4" aria-label="Comparison summary">
         <p className="font-mono text-[11px] tracking-widest text-muted uppercase">Summary</p>
         <p className="mt-1 text-lg leading-snug font-semibold">{summary.headline}</p>
         <ul className="mt-1.5 grid gap-0.5 text-xs text-muted">
           {summary.details.map((d) => <li key={d}>{d}</li>)}
         </ul>
-      </section>
+      </section>}
 
       <div className="mt-2 overflow-x-auto">
         <div className="grid min-w-max lg:min-w-0" style={cols}>
@@ -338,6 +338,7 @@ export function Results({ result, stale, simulation }: { result: CompareResult; 
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-4">
+        {hideSummary && <p className="w-full text-xs text-muted">{summary.details.join(" ")}</p>}
         {simulation}
         <p className="text-xs text-muted">
           Not compared: {result.excluded_metrics.join(", ")}. Model {result.model_version}, forecast origin {result.forecast_origin}.

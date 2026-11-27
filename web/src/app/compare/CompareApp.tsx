@@ -1,114 +1,48 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { EMPTY_FORM, ProjectForm } from "./ProjectForm";
-import { PRICING_ZONES } from "./pricingZones";
-import { duplicateForm, financialEligible, normalizeProject, resolvePricing, toPayload } from "./projectModel";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CompareOverview, projColor } from "./CompareOverview";
+import { COMPARE_MAX, COMPARE_MIN, selectedProjects, toggleSelection, withWorkspace } from "./projectLibrary";
+import { toPayload } from "./projectModel";
+import { describe } from "./ProjectSummary";
 import { Results } from "./Results";
 import { SimulationPanel } from "./SimulationPanel";
-import { STAGE_LABEL } from "./format";
-import type { CompareResult, EngineMeta, ExistingProject, ProjectInput, UserForm } from "./types";
+import { getCompare, putCompare } from "./simulationCache";
+import { useEngineMeta } from "./useEngineMeta";
+import { WorkflowSteps } from "./WorkflowSteps";
+import { useProjectLibrary } from "./useProjectLibrary";
+import type { CompareResult } from "./types";
 
-const MAX = 5;
-const STORAGE_KEY = "pjm-compare-projects-v1";
-let seq = 0;
-const newId = () => `p${++seq}`;
-
-function techLabel(meta: EngineMeta | null, value: string) {
-  return meta?.options.technologies.find((t) => t.value === value)?.label ?? value;
-}
-
-function uniqueLabel(base: string, taken: string[]) {
-  if (!taken.includes(base)) return base;
-  for (let i = 2; ; i++) if (!taken.includes(`${base} (${i})`)) return `${base} (${i})`;
-}
-
-function describe(p: ProjectInput, meta: EngineMeta | null) {
-  if (p.source === "existing") {
-    const e = p.project;
-    return `${techLabel(meta, e.technology)} · ${e.mw.toLocaleString("en-US")} MW · ${e.zone} / ${e.state} · entered ${e.queue_entry_quarter}`;
-  }
-  const f = p.form;
-  const where = [f.zone, f.state].filter(Boolean).join(" / ");
-  const when = f.current_stage === "pre_queue" ? `entry ${f.expected_queue_entry_quarter}` : `entered ${f.queue_entry_quarter}`;
-  return `${techLabel(meta, f.technology)} · ${f.mw} MW · ${f.service_type} · ${where} · ${STAGE_LABEL[f.current_stage]} · ${when}`;
-}
-
-const EXAMPLE: { label: string; form: UserForm }[] = [
-  { label: "Virginia Solar 100 MW", form: { ...EMPTY_FORM, technology: "Solar", mw: "100", state: "VA", zone: "Dominion", current_stage: "studies", queue_entry_quarter: "2019Q3" } },
-  { label: "Virginia Solar 200 MW", form: { ...EMPTY_FORM, technology: "Solar", mw: "200", state: "VA", zone: "Dominion", current_stage: "studies", queue_entry_quarter: "2019Q3" } },
-];
-
+// Compare Projects: select 2–5 saved projects from My Projects and run the existing comparison.
+// Project creation and editing live in My Projects; the engine request is unchanged (toPayload of each selected
+// project, in selection order). Layout: selector -> overview (cards, IA chart, timing, takeaway) -> collapsed
+// detailed analysis (the full existing comparison grid) -> Monte Carlo card -> workflow steps.
 export function CompareApp() {
-  const [meta, setMeta] = useState<EngineMeta | null>(null);
-  const [metaError, setMetaError] = useState<string | null>(null);
-  const [projects, setProjects] = useState<ProjectInput[]>([]);
-  const [editing, setEditing] = useState<{ id: string | null; label: string; form: UserForm } | null>(null);
-  const [query, setQuery] = useState("");
+  const { meta, error: metaError } = useEngineMeta();
+  const { ready, workspace, projects, selection, setSelection } = useProjectLibrary();
   const [result, setResult] = useState<CompareResult | null>(null);
   const [ranWith, setRanWith] = useState<string>("");
   const [running, setRunning] = useState(false);
   const [runError, setRunError] = useState<string | null>(null);
+  const [simulated, setSimulated] = useState(false);
+  const detailRef = useRef<HTMLDetailsElement>(null);
+  const href = (h: string) => withWorkspace(h, workspace);
 
-  // keep the project list across reloads (inputs only; results are always recomputed by the backend)
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]") as ProjectInput[];
-      if (Array.isArray(saved) && saved.length) {
-        seq = saved.length + 1;
-        // normalizeProject: projects saved before the pricing field existed load unchanged (pricing unset)
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from localStorage after mount
-        setProjects(saved.slice(0, MAX).map((p, i) => ({ ...normalizeProject(p), id: `r${i}` })));
-      }
-    } catch {
-      /* ignore corrupt storage */
-    }
-  }, []);
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
-  }, [projects]);
-
-  useEffect(() => {
-    fetch("/api/compare/meta")
-      .then((r) => r.json())
-      .then((d) => (d.ok ? setMeta(d.result) : setMetaError(d.error)))
-      .catch((e) => setMetaError(String(e)));
-  }, []);
-
-  const labels = projects.map((p) => p.label);
-  const payload = useMemo(() => JSON.stringify(projects.map(toPayload)), [projects]);
+  const chosen = useMemo(() => selectedProjects(projects, selection), [projects, selection]);
+  const payload = useMemo(() => JSON.stringify(chosen.map(toPayload)), [chosen]);
   const stale = !!result && ranWith !== payload;
 
-  const matches = useMemo(() => {
-    if (!meta || query.trim().length < 2) return [];
-    const q = query.trim().toLowerCase();
-    return meta.existing_projects.items
-      .filter((e) => [e.queue_id, e.zone, e.state, e.county, e.technology].some((v) => String(v).toLowerCase().includes(q)))
-      .slice(0, 8);
-  }, [meta, query]);
-
-  function saveForm(label: string, form: UserForm) {
-    if (!editing) return;
-    setProjects((ps) =>
-      editing.id && ps.some((p) => p.id === editing.id)
-        ? ps.map((p) => (p.id === editing.id ? { id: p.id, label, source: "user", form } : p))
-        : [...ps, { id: newId(), label, source: "user", form }],
-    );
-    setEditing(null);
-  }
-
-  function duplicate(p: ProjectInput) {
-    if (projects.length >= MAX) return;
-    const form = duplicateForm(p); // keeps the queue zone and the pricing-zone selection
-    const label = uniqueLabel(`${p.label} (copy)`, labels);
-    // a duplicate becomes an editable hypothetical project so one characteristic can be changed
-    setEditing({ id: newId(), label, form });
-  }
-
-  function addExisting(e: ExistingProject) {
-    setProjects((ps) => [...ps, { id: newId(), label: uniqueLabel(e.queue_id, ps.map((p) => p.label)), source: "existing", project: e }]);
-    setQuery("");
-  }
+  // returning to the page: show the last comparison if it was run on exactly these inputs and this model
+  useEffect(() => {
+    if (!meta || !ready || result || chosen.length < COMPARE_MIN) return;
+    const cached = getCompare(sessionStorage, payload, meta.model_version);
+    if (cached) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- restore a cached result once inputs are known
+      setResult(cached);
+      setRanWith(payload);
+    }
+  }, [meta, ready, payload, result, chosen.length]);
 
   async function run() {
     setRunning(true);
@@ -119,6 +53,8 @@ export function CompareApp() {
       if (d.ok) {
         setResult(d.result);
         setRanWith(payload);
+        setSimulated(false);
+        if (meta) putCompare(sessionStorage, payload, meta.model_version, d.result);
       } else setRunError(d.error);
     } catch (e) {
       setRunError(String(e));
@@ -127,180 +63,106 @@ export function CompareApp() {
     }
   }
 
+  function showDetail() {
+    const d = detailRef.current;
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   if (metaError) return <p className="rounded-md bg-warn-bg p-3 text-sm text-warn">The forecasting engine is not available: {metaError}</p>;
 
+  const upToDate = !!result && !stale;
   return (
-    <div>
-      {meta && (
-        <p className="mb-4 rounded-lg border border-line px-3 py-2 text-xs text-muted">
-          <b className="text-foreground">PJM calibration · {meta.model_version}</b> · model data as of <b className="text-foreground">{meta.data_asof}</b> ({meta.staleness_quarters} quarters old,{" "}
-          {meta.staleness_status}). Existing queue records show their {meta.data_asof} state, not the current queue. Every project is held at the
-          model&apos;s reference queue position.
+    <div className="grid gap-5">
+      {workspace?.demo && (
+        <p className="rounded-xl border border-dashed border-scen/60 bg-scen-bg px-4 py-2.5 text-sm text-scen" role="note">
+          <b>Demonstration set:</b> hypothetical projects for testing the Waste Estimator, not real PJM projects. Your own saved
+          projects are untouched; open <a className="underline" href="/compare">/compare</a> to return to them.
         </p>
       )}
 
-      <section aria-label="Projects to compare">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-base font-semibold">Projects <span className="font-normal text-muted">({projects.length} of {MAX})</span></h3>
-          {projects.length === 0 && meta && (
-            <button type="button" className="text-sm text-model underline" onClick={() => setProjects(EXAMPLE.map((e) => ({ id: newId(), label: e.label, source: "user", form: e.form })))}>
-              Load an example (100 MW vs 200 MW solar)
+      {/* project selection: compact chips over the saved library */}
+      <section aria-label="Projects to compare" className="rounded-2xl border border-line bg-panel px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm">
+            <span className="font-semibold">Projects</span>{" "}
+            <span className="text-muted">· {selection.length} of {COMPARE_MAX} selected · choose {COMPARE_MIN}–{COMPARE_MAX}</span>
+          </p>
+          <div className="flex items-center gap-4">
+            <Link href={href("/projects")} className="text-xs text-muted underline-offset-2 hover:text-foreground hover:underline">Create or edit in My Projects</Link>
+            <button type="button" onClick={run} disabled={chosen.length < COMPARE_MIN || running || !meta || upToDate}
+              className={`rounded-lg px-4 py-2 text-sm font-semibold disabled:cursor-default ${upToDate ? "border border-line text-muted" : "bg-foreground text-background disabled:opacity-40"}`}>
+              {running ? "Running…" : upToDate ? "Comparison up to date" : result ? "Update comparison" : "Run comparison"}
             </button>
-          )}
-        </div>
-
-        {projects.length > 0 && (
-          <ol className="mt-2 divide-y divide-line rounded-xl border border-line">
-            {projects.map((p, i) => (
-              <li key={p.id} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
-                <span className="font-mono text-xs text-muted">{String.fromCharCode(65 + i)}</span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold">{p.label}</p>
-                  <p className="truncate text-xs text-muted">
-                    {p.source === "existing" ? <span className="mr-1.5 rounded bg-warn-bg px-1 text-warn">PJM record · data as of {meta?.data_asof}</span> : <span className="mr-1.5 rounded bg-surface px-1">Hypothetical</span>}
-                    {describe(p, meta)}
-                  </p>
-                  <PricingBadge
-                    p={p}
-                    onConfirm={(pnode) =>
-                      setProjects((ps) => ps.map((x) => (x.id === p.id && x.source === "existing" ? { ...x, pricing_pnode_id: pnode || undefined } : x)))
-                    }
-                  />
-                </div>
-                <div className="flex gap-1 text-xs">
-                  {p.source === "user" ? (
-                    <button type="button" className="rounded border border-line px-2 py-1 hover:bg-surface" onClick={() => setEditing({ id: p.id, label: p.label, form: p.form })}>Edit</button>
-                  ) : (
-                    <button type="button" className="rounded border border-line px-2 py-1 hover:bg-surface" onClick={() => {
-                      const l = window.prompt("Project label", p.label)?.trim();
-                      if (l && !labels.filter((x) => x !== p.label).includes(l)) setProjects((ps) => ps.map((x) => (x.id === p.id ? { ...x, label: l } : x)));
-                    }}>Rename</button>
-                  )}
-                  <button type="button" disabled={projects.length >= MAX} className="rounded border border-line px-2 py-1 hover:bg-surface disabled:opacity-40" onClick={() => duplicate(p)}>Duplicate</button>
-                  <button type="button" className="rounded border border-line px-2 py-1 hover:bg-surface" onClick={() => setProjects((ps) => ps.filter((x) => x.id !== p.id))}>Remove</button>
-                </div>
-              </li>
-            ))}
-          </ol>
-        )}
-
-        {editing && meta ? (
-          <div className="mt-3">
-            <ProjectForm
-              key={editing.id ?? "new"}
-              meta={meta}
-              title={projects.some((p) => p.id === editing.id) ? `Edit ${editing.label}` : "Add a hypothetical project"}
-              initialLabel={editing.label}
-              initial={editing.form}
-              takenLabels={labels.filter((l) => !(projects.find((p) => p.id === editing.id)?.label === l))}
-              onSave={saveForm}
-              onCancel={() => setEditing(null)}
-            />
           </div>
-        ) : (
-          projects.length < MAX && (
-            <div className="mt-3 grid gap-3 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
-              <button
-                type="button"
-                disabled={!meta}
-                className="rounded-md border border-foreground px-3.5 py-2 text-sm font-medium hover:bg-surface disabled:opacity-40"
-                onClick={() => setEditing({ id: null, label: uniqueLabel(`Project ${String.fromCharCode(65 + projects.length)}`, labels), form: EMPTY_FORM })}
-              >
-                + Add hypothetical project
-              </button>
-              {meta?.existing_projects.available && (
-                <div className="relative">
-                  <input
-                    className="w-full rounded-md border border-line bg-background px-3 py-2 text-sm"
-                    placeholder={`Or search ${meta.existing_projects.items.length.toLocaleString("en-US")} active PJM queue records (data as of ${meta.data_asof}): queue ID, zone, state, county`}
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    aria-label="Search existing PJM projects"
-                  />
-                  {matches.length > 0 && (
-                    <ul className="absolute z-10 mt-1 w-full divide-y divide-line rounded-md border border-line bg-background shadow-sm">
-                      {matches.map((e) => (
-                        <li key={e.project_id}>
-                          <button type="button" className="w-full px-3 py-2 text-left text-sm hover:bg-surface" onClick={() => addExisting(e)}>
-                            <b>{e.queue_id}</b> <span className="text-muted">· {techLabel(meta, e.technology)} · {e.mw} MW · {e.zone} / {e.state} · entered {e.queue_entry_quarter}</span>
-                            <span className="ml-2 rounded bg-warn-bg px-1 text-[11px] text-warn">data as of {meta.data_asof}</span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
-            </div>
-          )
-        )}
-        {!meta && <p className="mt-3 text-sm text-muted">Loading the forecasting engine…</p>}
-
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={run}
-            disabled={projects.length < 2 || running || !!editing}
-            className="rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background disabled:opacity-40"
-          >
-            {running ? "Running comparison…" : result && !stale ? "Comparison up to date" : "Run comparison"}
-          </button>
-          {projects.length < 2 && <span className="text-xs text-muted">Add at least two projects.</span>}
-          {stale && !running && <span className="text-xs text-warn">Projects changed since the last run. Re-run to update.</span>}
-          {runError && <span className="text-sm text-warn" role="alert">{runError}</span>}
         </div>
+        {!ready ? (
+          <p className="mt-3 text-sm text-muted">Loading saved projects…</p>
+        ) : projects.length === 0 ? (
+          <p className="mt-3 text-sm text-muted">
+            No saved projects yet. <Link href={href("/projects")} className="text-accent underline">Open My Projects</Link> to create one or load the example pair.
+          </p>
+        ) : (
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {projects.map((p) => {
+              const idx = selection.indexOf(p.id);
+              const on = idx >= 0;
+              const full = !on && selection.length >= COMPARE_MAX;
+              return (
+                <li key={p.id}>
+                  <label title={describe(p, meta)}
+                    className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${on ? "border-foreground/30 bg-surface text-foreground" : "border-line text-muted hover:border-foreground/30"} ${full ? "cursor-not-allowed opacity-40" : "cursor-pointer"}`}>
+                    <input type="checkbox" className="sr-only" checked={on} disabled={full || running} onChange={() => setSelection(toggleSelection(selection, p.id))} aria-label={`Compare ${p.label}`} />
+                    <span className="size-2 rounded-full" style={{ background: on ? projColor(idx) : "var(--line)" }} aria-hidden="true" />
+                    {p.label}
+                    {p.source === "existing" && <span className="text-[10.5px] text-warn">PJM record</span>}
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {(stale || runError || (ready && projects.length > 0 && chosen.length < COMPARE_MIN)) && (
+          <p className={`mt-3 text-xs ${runError || stale ? "text-warn" : "text-muted"}`} role={runError ? "alert" : undefined}>
+            {runError ?? (stale ? "Selection or projects changed since the last run. Update the comparison to refresh." : "Select at least two projects.")}
+          </p>
+        )}
       </section>
 
       {result && (
-        <div className="mt-8">
-          <Results result={result} stale={stale}
-            simulation={<SimulationPanel key={ranWith} payload={ranWith} meta={meta?.simulation} stale={stale} />} />
-        </div>
-      )}
-    </div>
-  );
-}
+        <>
+          <CompareOverview result={result} stale={stale} onShowDetail={showDetail} />
 
-// Pricing-zone status per project (financial analysis only; the queue comparison ignores it).
-function PricingBadge({ p, onConfirm }: { p: ProjectInput; onConfirm: (pnodeId: string) => void }) {
-  const s = resolvePricing(p);
-  if (financialEligible(s)) {
-    return (
-      <p className="text-[11px] text-muted">
-        Pricing zone: <b className="text-foreground">{s.zone.name}</b> · pnode {s.zone.pnodeId}
-        {s.status === "from_queue_zone" ? ` · from queue zone ${s.queueZone} (same transmission zone)` : " · selected"}
-        {p.source === "existing" && s.status === "selected" && (
-          <button type="button" className="ml-1.5 underline" onClick={() => onConfirm("")}>
-            reset
-          </button>
-        )}
-      </p>
-    );
-  }
-  const msg =
-    s.status === "needs_confirmation"
-      ? `Queue zone ${s.queueZone}: ${s.note}. Confirm a pricing zone before financial analysis.`
-      : s.status === "invalid"
-        ? `Saved pricing zone ${s.value} is not in the current lookup. Choose again before financial analysis.`
-        : "No pricing zone selected: needed before financial analysis (the queue forecast is unaffected).";
-  return (
-    <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-warn">
-      <span>{msg}</span>
-      {p.source === "existing" && (
-        <select
-          aria-label={`Confirm pricing zone for ${p.label}`}
-          className="rounded border border-line bg-background px-1 py-0.5 text-[11px] text-foreground"
-          value=""
-          onChange={(e) => onConfirm(e.target.value)}
-        >
-          <option value="">Choose pricing zone…</option>
-          {PRICING_ZONES.map((z) => (
-            <option key={z.pnodeId} value={String(z.pnodeId)}>
-              {z.name}
-            </option>
-          ))}
-        </select>
+          <details ref={detailRef} className="group scroll-mt-4 rounded-2xl border border-line bg-panel">
+            <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
+              <span className="text-lg leading-none text-muted transition group-open:rotate-90" aria-hidden="true">›</span>
+              <span className="font-semibold">Detailed analysis</span>
+              <span className="hidden truncate text-sm text-muted sm:inline">Pairwise statuses, scenario robustness, historical peers, operation outlook, risks and confidence</span>
+            </summary>
+            <div className="border-t border-line px-5 py-4">
+              {meta && (
+                <p className="mb-4 text-xs text-muted">
+                  <b className="text-foreground">PJM calibration · {meta.model_version}</b> · model data as of <b className="text-foreground">{meta.data_asof}</b> ({meta.staleness_quarters} quarters old,{" "}
+                  {meta.staleness_status}). Existing queue records show their {meta.data_asof} state, not the current queue. Every project is held at the
+                  model&apos;s reference queue position.
+                </p>
+              )}
+              <Results result={result} stale={stale} hideSummary />
+            </div>
+          </details>
+
+          <SimulationPanel key={ranWith} payload={ranWith} meta={meta?.simulation} modelVersion={meta?.model_version} stale={stale}
+            wasteHref={href("/waste-estimator")} onResult={setSimulated} onRefresh={chosen.length >= COMPARE_MIN && !running ? run : undefined} />
+        </>
       )}
+
+      <WorkflowSteps steps={[
+        { label: "My Projects", state: projects.length ? "done" : "todo", href: href("/projects") },
+        { label: "Compare Projects", state: "current" },
+        { label: "Simulation", state: simulated && upToDate ? "done" : "todo" },
+        { label: "Waste Estimator", state: "todo", href: href("/waste-estimator") },
+      ]} />
     </div>
   );
 }

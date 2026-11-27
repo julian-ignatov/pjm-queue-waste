@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { quarterIndex, quarterLabel } from "./format";
+import { latestForProfiles, putSimulation } from "./simulationCache";
 import type { SimTiming, SimulatedProject, SimulationMeta, SimulationMode, SimulationResult } from "./types";
 
 // Simulation V1: reproducible quarter-by-quarter paths from the same fitted model as the deterministic comparison.
@@ -136,7 +138,30 @@ function PathStrip({ p }: { p: SimulatedProject }) {
   );
 }
 
-export function SimulationPanel({ payload, meta, stale }: { payload: string; meta?: SimulationMeta; stale: boolean }) {
+// Monte Carlo entry card: the visual transition from the deterministic comparison into simulation.
+export function Wave() {
+  // decorative dotted wave (pure SVG, no data)
+  const dots: { x: number; y: number; o: number }[] = [];
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 46; col++) {
+      const x = col * 9;
+      const y = 70 + Math.sin(col / 6 + row / 2.2) * (18 + row * 3) - row * 6 + Math.cos(col / 11) * 10;
+      dots.push({ x, y, o: 0.12 + (row / 9) * 0.35 * (0.4 + 0.6 * Math.sin((col / 46) * Math.PI)) });
+    }
+  }
+  return (
+    <svg viewBox="0 0 420 140" className="pointer-events-none absolute top-0 right-0 hidden h-full w-[55%] md:block" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r="1.1" fill="var(--accent)" opacity={d.o} />)}
+    </svg>
+  );
+}
+
+export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref, onResult, onRefresh }: {
+  payload: string; meta?: SimulationMeta; modelVersion?: string; stale: boolean; wasteHref?: string;
+  onResult?: (validated: boolean) => void;
+  /** Re-run the deterministic comparison for the current projects (Compare owns it); shown when this panel is stale. */
+  onRefresh?: () => void;
+}) {
   const m = meta ?? FALLBACK_META;
   const [open, setOpen] = useState(false);
   const [scenario, setScenario] = useState(m.default_scenario);
@@ -147,6 +172,25 @@ export function SimulationPanel({ payload, meta, stale }: { payload: string; met
   const [running, setRunning] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [ms, setMs] = useState<number | null>(null);
+  const [restored, setRestored] = useState(false);
+
+  // Returning to Compare: reopen the most recent run cached in this session for exactly these profiles, model and
+  // simulation version, with its own settings. Nothing is re-simulated.
+  useEffect(() => {
+    if (!modelVersion || !meta) return;
+    const e = latestForProfiles(sessionStorage, JSON.parse(payload), modelVersion, meta.version);
+    if (!e) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time restore from the session cache */
+    setRes(e.result);
+    setScenario(e.identity.scenario);
+    setSeed(String(e.identity.seed));
+    setPaths(e.identity.n_paths);
+    setHorizon(e.identity.horizon_quarters);
+    setOpen(true);
+    setRestored(true);
+    onResult?.(e.result.validation?.status === "passed");
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [payload, modelVersion, meta]); // eslint-disable-line react-hooks/exhaustive-deps -- onResult is a notification only
 
   async function run() {
     setRunning(true);
@@ -158,8 +202,18 @@ export function SimulationPanel({ payload, meta, stale }: { payload: string; met
         body: JSON.stringify({ profiles: JSON.parse(payload), scenario, seed: Number(seed), n_paths: paths, horizon_quarters: horizon }),
       });
       const d = await r.json();
-      if (d.ok) setRes(d.result);
-      else setErr(d.error);
+      if (d.ok) {
+        setRes(d.result);
+        setRestored(false);
+        onResult?.(d.result.validation?.status === "passed");
+        // cache for reuse by the Waste Estimator (identity: profiles, scenario, seed, paths, horizon, versions)
+        if (modelVersion && meta) {
+          putSimulation(sessionStorage, {
+            profiles: JSON.parse(payload), scenario, seed: Number(seed), n_paths: paths, horizon_quarters: horizon,
+            model_version: modelVersion, simulation_version: meta.version, source: "compare",
+          }, d.result);
+        }
+      } else setErr(d.error);
       setMs(performance.now() - t0);
     } catch (e) {
       setErr(String(e));
@@ -169,11 +223,44 @@ export function SimulationPanel({ payload, meta, stale }: { payload: string; met
   }
 
   if (!open) {
+    const n = (JSON.parse(payload) as unknown[]).length;
     return (
-      <button type="button" disabled={stale} onClick={() => setOpen(true)}
-        className="rounded-md border border-foreground px-3.5 py-1.5 text-sm font-medium hover:bg-surface disabled:opacity-40">
-        Simulate projects
-      </button>
+      <section className="relative overflow-hidden rounded-2xl border border-accent-line bg-gradient-to-br from-accent-bg via-panel to-panel p-6 md:p-8" aria-labelledby="mc-cta-title">
+        <Wave />
+        <div className="relative flex flex-wrap items-center justify-between gap-6">
+          <div className="flex max-w-2xl gap-5">
+            <span className="grid size-14 shrink-0 place-items-center rounded-full border border-accent-line bg-accent-bg text-accent" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></svg>
+            </span>
+            <div>
+              <h3 id="mc-cta-title" className="text-2xl font-semibold tracking-tight">Explore possible timelines</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                Run a Monte Carlo simulation of how these projects could move through interconnection milestones over the next {m.max_horizon_quarters} quarters,
+                drawn from the same fitted model as the comparison above.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-background/40 px-3 py-1 text-xs text-muted">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 13V8M8 13V3M13 13V6" /></svg>
+                {n} project{n === 1 ? "" : "s"} · {m.default_paths.toLocaleString("en-US")} paths · {m.scenarios.find((x) => x.scenario_id === m.default_scenario)?.display_name ?? "default scenario"}
+              </span>
+            </div>
+          </div>
+          <div className="grid justify-items-end gap-2">
+            <button type="button" disabled={stale || running} onClick={() => { setOpen(true); run(); }}
+              className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-background shadow-sm transition hover:brightness-110 disabled:opacity-40">
+              Run simulation <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" disabled={stale} onClick={() => setOpen(true)} className="text-xs text-muted underline-offset-2 hover:underline disabled:opacity-40">
+              Choose scenario, seed and paths first
+            </button>
+            {stale && (
+              <span className="text-xs text-warn">
+                Projects changed since the comparison.{" "}
+                {onRefresh && <button type="button" className="font-semibold underline" onClick={onRefresh}>Update comparison</button>}
+              </span>
+            )}
+          </div>
+        </div>
+      </section>
     );
   }
 
@@ -182,7 +269,18 @@ export function SimulationPanel({ payload, meta, stale }: { payload: string; met
   const notSim = res?.projects.filter((p) => !p.simulated) ?? [];
   const sim = res?.projects.filter((p) => p.simulated) ?? [];
   return (
-    <section className="w-full rounded-xl border border-line p-4" aria-label="Simulation">
+    <section className="w-full rounded-2xl border border-accent-line bg-panel p-5" aria-label="Simulation">
+      {stale && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warn/40 bg-warn-bg px-4 py-2.5 text-sm text-warn" role="status">
+          <span>
+            <b>Out of date:</b> these paths were simulated for the previous project inputs. Update the comparison, then run the simulation again
+            for the current inputs.
+          </span>
+          {onRefresh && (
+            <button type="button" onClick={onRefresh} className="rounded-lg border border-warn/50 px-3 py-1 text-xs font-semibold hover:bg-warn/10">Update comparison</button>
+          )}
+        </div>
+      )}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-base font-semibold">Simulation <span className="font-normal text-muted">· distribution of plausible quarter-by-quarter paths</span></h3>
         <button type="button" className="text-xs text-muted underline" onClick={() => setOpen(false)}>Hide</button>
@@ -218,17 +316,19 @@ export function SimulationPanel({ payload, meta, stale }: { payload: string; met
           </select>
         </label>
         <button type="button" onClick={run} disabled={running || stale || !seedOk}
-          className="rounded-md bg-foreground px-4 py-1.5 text-sm font-semibold text-background disabled:opacity-40">
+          className="rounded-md bg-accent px-4 py-1.5 text-sm font-semibold text-background disabled:opacity-40">
           {running ? "Simulating…" : res ? "Re-run simulation" : "Run simulation"}
         </button>
         {err && <span className="text-sm text-warn" role="alert">{err}</span>}
       </div>
 
+      {res && stale && <p className="sr-only">The results below are out of date.</p>}
       {res && (
-        <div className="mt-5">
+        <div className={`mt-5 transition-opacity ${stale ? "pointer-events-none opacity-40" : ""}`} aria-hidden={stale || undefined}>
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-md border border-foreground px-2 py-1 text-sm font-semibold">Scenario: {res.scenario.display_name}</span>
             <span className="font-mono text-[11px] text-muted">{res.scenario.scenario_id} · {res.n_paths.toLocaleString("en-US")} paths · {res.horizon_quarters} quarters · seed {res.seed}</span>
+            {restored && <span className="text-[11px] text-muted">· restored from this session (same projects, settings and model)</span>}
           </div>
           <p className={`mt-2 rounded-md px-3 py-2 text-sm ${passed ? "bg-ok-bg text-ok" : "bg-warn-bg text-warn"}`} role="status">
             {passed ? "✓ " : "⚠ "}{res.validation.message}
@@ -301,6 +401,14 @@ export function SimulationPanel({ payload, meta, stale }: { payload: string; met
                   ))}
                 </div>
               </details>
+
+              {wasteHref && (
+                <p className="mt-6 rounded-lg border border-line px-3 py-2.5 text-sm">
+                  <b>Financial impact of COD delay</b> is in the{" "}
+                  <Link href={wasteHref} className="text-model underline">Waste Estimator</Link>. This simulation is reused there for any of these
+                  projects (same scenario, seed, paths and horizon), so it does not need to run again.
+                </p>
+              )}
             </>
           )}
 

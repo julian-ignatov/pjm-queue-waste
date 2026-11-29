@@ -340,6 +340,13 @@ def outcomes_v2(A, plan, runs, env0):
     holder = st["stage_model"] == "ia"
     tg = support.tech_group(p.technology)
     warns = outcome_warnings(A, tg, st["stage_model"])
+    cohort = (None if plan["sup"]["level"] != "UNPROCESSED_COHORT" else
+              "warn" if cfg.get("unprocessed_cohort_policy") == "warn" else "block")
+    if cohort == "warn":
+        for o in ("ia", "withdraw_pre_ia"):
+            warns[o] = warns[o] + [{"source_output": "cohort_2021", "technology": "all", "direction": "under-predicted" if o != "ia" else "not checked",
+                                    "horizons": ["1y", "2y"], "horizon_quarters": [4, 8], "views": ["recent"],
+                                    "text": cfg["unprocessed_cohort_warning"]}]
     per_q = []
     for k in range(1, Hq + 1):
         row = {"quarter_index": k, "quarter": str(first_q + (k - 1))}
@@ -361,7 +368,8 @@ def outcomes_v2(A, plan, runs, env0):
         outputs["ia"]["status"] = "not applicable: IA already signed (cumulative new IA stays 0)"
     return {"available": True, "origin": str(first_q - 1), "horizon_anchor": st["horizon_anchor"], "horizon_quarters": Hq,
             "analytical_basis": ("historical_analog" if p.current_stage == "pre_queue" else
-                                 "scenario_outlook" if plan["sup"]["level"] == "UNPROCESSED_COHORT" else "forecast"),
+                                 "scenario_outlook" if cohort == "block" else "forecast"),
+            **({"cohort_warning": cfg["unprocessed_cohort_warning"]} if cohort == "warn" else {}),
             "scenario_id": "pjm.v2.default", "variant": cv, "technology_group": tg, "stage_at_origin": st["stage_model"],
             "definitions": {"ia": "cumulative probability of signing an IA (new signings after the origin)",
                             "withdraw_pre_ia": "cumulative probability of withdrawing before signing an IA",
@@ -380,6 +388,9 @@ def _assemble(A, plan, runs, origin, scenarios, generated_at):
     signed_undated = p.ia_status == "signed_undated"
     pre = p.current_stage == "pre_queue"
     unprocessed = level == "UNPROCESSED_COHORT"
+    # v2 (Ticket 7b): 2021+ entrants keep the UNPROCESSED_COHORT check but get the forecast plus a warning; v1 still blocks.
+    cohort_warn = unprocessed and cfg.get("unprocessed_cohort_policy") == "warn"
+    blocked = unprocessed and not cohort_warn
     dl = registry.deadline_state(p, A["registry"])
     legacy = registry.legacy_dating_sensitive(p, A["registry"])
     cv = man["central_variant"]
@@ -390,7 +401,7 @@ def _assemble(A, plan, runs, origin, scenarios, generated_at):
         return _band(vals, runs[(cv, env)][kind][k - 1])
 
     stage_model = st["stage_model"]
-    basis = ("not_available" if not model_ok else "historical_analog" if pre else "scenario_outlook" if unprocessed else "forecast")
+    basis = ("not_available" if not model_ok else "historical_analog" if pre else "scenario_outlook" if blocked else "forecast")
     horizon_anchor = st["horizon_anchor"]
     first_q = q(st["first_quarter"])
     qlabel = lambda k: str(first_q + (k - 1))
@@ -496,6 +507,7 @@ def _assemble(A, plan, runs, origin, scenarios, generated_at):
     if p.project_source == "user_defined_project": flags.append("hypothetical_input")
     if pre: flags.append("pre_queue_assumption")
     if unprocessed: flags.append("unprocessed_cohort")
+    if cohort_warn: forecast["cohort_warning"] = cfg["unprocessed_cohort_warning"]
     if signed_undated: flags.append("signed_undated")
     stale, gen_q = _staleness(man["data_asof"], generated_at)
     sr = cfg["staleness_rules"]
@@ -507,7 +519,7 @@ def _assemble(A, plan, runs, origin, scenarios, generated_at):
         overall = "NOT_RATED"; trace.append(f"{'signed_undated' if signed_undated else level}: no rated forecast")
     elif unprocessed or sup["limited_reason_count"] >= 2 or (w is not None and w > 0.15):
         overall = "LOW"
-        trace += [r for r, c in [("unprocessed_cohort", unprocessed), ("2+ limited-support reasons", sup["limited_reason_count"] >= 2),
+        trace += [r for r, c in [("unprocessed_cohort (warning, forecast shown)" if cohort_warn else "unprocessed_cohort", unprocessed), ("2+ limited-support reasons", sup["limited_reason_count"] >= 2),
                                  ("3-year IA band wider than 15 points", w is not None and w > 0.15)] if c]
     else:
         med = [f for f in flags if f in ("IA_data_sensitive", "probability_capped", "probability_upper_range", "weak_technology",
@@ -537,7 +549,7 @@ def _assemble(A, plan, runs, origin, scenarios, generated_at):
     body = {
         "output_version": OUTPUT_VERSION, "project": project,
         "support": {"level": level, "reasons": sup["reasons"], "checks": sup["checks"],
-                    "copy": COPY.get(level) if level in COPY else (COPY["signed_undated"] if signed_undated else None)},
+                    "copy": cfg["unprocessed_cohort_warning"] if cohort_warn else COPY.get(level) if level in COPY else (COPY["signed_undated"] if signed_undated else None)},
         "forecast": forecast, "timing": timing, "peers": pr, "scenarios": scen, "drivers": drivers,
         "confidence": {"overall": overall, "flags": flags, "rule_trace": trace},
         "currency": {"data_asof": man["data_asof"], "forecast_origin": str(origin), "staleness_quarters": stale,
@@ -550,7 +562,9 @@ def _assemble(A, plan, runs, origin, scenarios, generated_at):
                        "data_snapshot_sha256": man["data_snapshot_hash"], "data_asof": man["data_asof"], "forecast_origin": str(origin),
                        "project_source": p.project_source, "scenario_default": env0, "scenarios": list(scenarios),
                        "sensitivity_variants": man["variants"], "central_variant": cv, "queue_position": "ref_pos_v1",
-                       "cohort_assumption": ("Scenario outlook if processed like historical cohorts (2021+ merged into 2016-20)"
+                       "cohort_assumption": ("2021+ entrant: forecast from the 2021+ cohort level, with a warning"
+                                             if cohort_warn else
+                                             "Scenario outlook if processed like historical cohorts (2021+ merged into 2016-20)"
                                              if unprocessed else "pre-queue: historical-analog scoring at entry" if pre else "none"),
                        "legacy_redating_applied_in_band": bool(p.legacy_redated_entry_quarter) and not pre,
                        "user_assumptions": list(p.assumptions), "profile": p.to_dict(), "simulation_seed": None},
@@ -560,6 +574,8 @@ def _assemble(A, plan, runs, origin, scenarios, generated_at):
         forecast["suppressed"] = [x for x in forecast["suppressed"] if x not in ("withdrawal", "5-year outputs",
                                                                                  "probability still unresolved")]
         forecast["suppressed_note"] = "v2: withdrawal, still-waiting and horizons to 40 quarters are in the outcomes block."
+        drivers["integrated_model_traits"] = [("cohort (entry year; 2021+ its own level)" if x.startswith("cohort") else x)
+                                              for x in drivers["integrated_model_traits"]]
         body["outcomes"] = outcomes_v2(A, plan, runs, env0)
     blob = dumps(body)
     body["provenance"]["output_sha256"] = sha256_bytes(blob.encode())

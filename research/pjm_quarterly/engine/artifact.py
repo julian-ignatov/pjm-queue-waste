@@ -233,22 +233,45 @@ CONFIG_V2 = {
                            "post-IA withdrawal replaced by observed 2021+ signer hazards (output C)",
     "ia_data_method": "central base/observed; the other five IA-date variants (base/lag, base/mid, redated x observed/lag/mid) "
                       "are sensitivity only (band), never central",
-    "cohort_method": "no cohort collapse in the fit (2021+ is its own cohort level); support gating unchanged: 2021+ entrants "
-                     "in studies stay UNPROCESSED_COHORT (scenario outlook only)",
+    "cohort_method": "no cohort collapse in the fit (2021+ is its own cohort level); 2021+ entrants in studies are still "
+                     "marked UNPROCESSED_COHORT by the support check, but in v2 this is a warning, not a block (Ticket 7b): "
+                     "they get the model forecast with a 2021+ warning",
     "environment_default": "default", "scenarios": list(ENVIRONMENTS_V2),
     "horizon_quarters": MAX_HORIZON_V2,
     "withdrawal": "output in v2: before IA from the in-studies model (no-wave baseline); after IA from observed 2021+ hazards",
     "output_basis": {
         "ia": {"basis": "validated", "validated_horizon_quarters": 12},
-        "withdraw_pre_ia": {"basis": "model, no-wave baseline", "validated_horizon_quarters": None},
-        "withdraw_post_ia": {"basis": "observed 2021+ rates", "validated_horizon_quarters": None,
+        "withdraw_pre_ia": {"basis": "model, no-wave baseline", "validated_horizon_quarters": 4},
+        "withdraw_post_ia": {"basis": "observed 2021+ rates", "validated_horizon_quarters": 12,
                              "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that."},
-        "cod": {"basis": "model, historical pace", "validated_horizon_quarters": None,
+        "cod": {"basis": "model, historical pace", "validated_horizon_quarters": 12,
                 "note": "Recent projects have been slower to reach COD in their first 1-2 years after IA."},
         "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": None},
     },
+    "validated_horizon_note": "validated_horizon_quarters marks how far each output was checked against held-out outcomes "
+                              "(Ticket 7b); quarters past it are flagged beyond_validated. The basis field is unchanged.",
+    "unprocessed_cohort_policy": "warn",
+    "unprocessed_cohort_warning": "Entered 2021 or later: few of these projects have resolved yet. In recent validation (origins "
+                                  "2022Q4-2024Q2) the model under-predicted withdrawal before IA for 2021+ entrants: 0.62x of "
+                                  "observed at 1 year and 0.46x at 2 years (wave quarters censored), against 0.96x and 0.77x for all "
+                                  "projects in studies. Too few 2021+ entrants have signed an IA to check the IA forecast.",
     "adoption_note": "Ticket 6d V1s adopted with a +0.01 tolerance on the other-technology guard rail (Ticket 7).",
 }
+
+
+CHECKS_7B = RESEARCH_DIR / "outputs" / "ticket7b_checks.json"
+PINNED_V2 = {"python": "3.9.6", "pandas": "2.3.3", "numpy": "2.0.2", "statsmodels": "0.14.6", "scipy": "1.13.1"}
+
+
+def _validated_horizons():
+    """Chosen horizons and their source (view, ratio, events) from research/pjm_quarterly/22_ticket7b_checks.py."""
+    c = json.loads(CHECKS_7B.read_text())
+    h = c["horizons"]
+    for k, v in h.items():
+        assert v["validated_horizon_quarters"] == CONFIG_V2["output_basis"][k]["validated_horizon_quarters"], (k, v)
+    return {"source": "research/pjm_quarterly/outputs/ticket7b_checks.json (22_ticket7b_checks.py)",
+            "pass_band": [0.8, 1.25], "min_events": 30, "by_output": h,
+            "still_waiting": "not flagged separately: it is the remainder of the flagged outputs"}
 
 
 def _warnings_records():
@@ -302,6 +325,10 @@ def build_artifact_v2(V=None):
                                                  "rows": _warnings_records()}, indent=2, sort_keys=True) + "\n")
 
     import scipy, statsmodels
+    used = {"python": platform.python_version(), "pandas": pd.__version__, "numpy": np.__version__,
+            "statsmodels": statsmodels.__version__, "scipy": scipy.__version__}
+    if used != PINNED_V2:
+        print(f"  WARNING: build environment {used} differs from the v2 pins {PINNED_V2}", flush=True)
     files = sorted(p.name for p in d.iterdir() if p.is_file() and p.name != "manifest.json")
     manifest = {
         "model_version": MODEL_VERSION_V2, **{k: CONFIG_V2[k] for k in ["model_specification", "training_start", "training_end",
@@ -314,12 +341,18 @@ def build_artifact_v2(V=None):
         "sensitivity_variants_note": "Five non-central IA-date variants are sensitivity only (min-max band); all outputs and "
                                      "simulated paths use the central base_observed variant.",
         "scenarios": ["pjm.v2.default"], "horizon_max_quarters": MAX_HORIZON_V2,
+        "validated_horizons": _validated_horizons(),
+        "unprocessed_cohort_policy": {"v2": "warn (forecast shown with a 2021+ warning)", "v1": "block (scenario outlook only)",
+                                      "evidence": "research/pjm_quarterly/outputs/ticket7b_checks.json gate_rows"},
         "ref_pos_v1": {"mw_ahead": ref["mw_ahead"], "n_ahead": ref["n_ahead"]},
         "deadline_registry_version": registry.REGISTRY_VERSION,
         "dependencies": {"python": platform.python_version(), "pandas": pd.__version__, "numpy": np.__version__,
                          "statsmodels": statsmodels.__version__, "scipy": scipy.__version__},
-        "dependency_note": "built with the versions above; engine/requirements.txt pins the teammate's Windows environment "
-                           "(Python 3.13.7, pandas 3.0.5, statsmodels 0.15.0, numpy 2.3.4)",
+        "pinned_versions": PINNED_V2,
+        "dependency_note": "pjm_beta_v2 is pinned to the environment it was built and tested in (model/.venv: Python 3.9.6, "
+                           "pandas 2.3.3, numpy 2.0.2, statsmodels 0.14.6, scipy 1.13.1). Python 3.13 was not available on the "
+                           "build machine, so it was not rebuilt under engine/requirements.txt (Python 3.13.7, pandas 3.0.5, "
+                           "statsmodels 0.15.0, numpy 2.3.4, the pins pjm_beta_v1 was validated with).",
         "code_commit": _git("rev-parse", "HEAD"),
         "code_files": {str(p.relative_to(ROOT)).replace("\\", "/"): sha256_file(p)
                        for p in sorted(list(ENGINE_DIR.glob("*.py")) + list((ROOT / "model" / "pjmq").glob("*.py")))},

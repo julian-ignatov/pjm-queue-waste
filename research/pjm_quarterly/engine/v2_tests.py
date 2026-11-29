@@ -7,7 +7,8 @@ V4 outcome identity: withdraw_pre + withdraw_post + COD + still waiting = 1 ever
 V5 parity gate: Monte Carlo == exact chain within 4 MC SE (IA, withdraw pre/post, COD, waiting) + timing DKW, 40 quarters
 V6 path consistency: no COD after a withdrawal; path table sums to n_paths and reproduces the simulated cumulatives
 V7 reproducibility: same request -> byte-identical simulation output; fewer paths = prefix
-V8 basis / warnings / validated-horizon flags on the four example projects
+V8 basis / warnings / validated-horizon flags on the four example projects (Ticket 7b horizons; 2021+ entrants
+   get the forecast with a cohort warning in v2 and stay scenario outlook in v1)
 V9 scenario and horizon separation: v1 scenarios rejected for v2 and vice versa; horizon 40 only for v2
 V10 API: meta defaults to v2; outcomes action returns the five outputs, warnings and path table
 """
@@ -48,8 +49,13 @@ A = load_artifact(MODEL_VERSION_V2)
 man, cfg = A["manifest"], A["config"]
 record("V1 artifact + manifest", man["central_variant"] == "base_observed" and len(man["variants"]) == 6
        and man["scenarios"] == ["pjm.v2.default"] and man["horizon_max_quarters"] == 40 and cfg["scenarios"] == ["default"]
-       and "sensitivity only" in man["ia_data_method"],
-       {"central": man["central_variant"], "variants": man["variants"], "scenarios": man["scenarios"],
+       and "sensitivity only" in man["ia_data_method"]
+       and {k: v["validated_horizon_quarters"] for k, v in man["validated_horizons"]["by_output"].items()}
+       == {"ia": 12, "withdraw_pre_ia": 4, "cod": 12, "withdraw_post_ia": 12}
+       and man["pinned_versions"] == {k: man["dependencies"][k] for k in man["pinned_versions"]}
+       and man["pinned_versions"]["python"] == "3.9.6",
+       {"central": man["central_variant"], "pinned_versions": man["pinned_versions"],
+        "validated_horizons": {k: v["validated_horizon_quarters"] for k, v in man["validated_horizons"]["by_output"].items()}, "variants": man["variants"], "scenarios": man["scenarios"],
         "files_hashed": len(man["files"]), "hash_verified_on_load": True})
 
 # V2 -----------------------------------------------------------------------------------------------------
@@ -145,16 +151,44 @@ want_basis = {"ia": "validated", "withdraw_pre_ia": "model, no-wave baseline", "
               "cod": "model, historical pace"}
 b_ok = all(r["outcomes"]["outputs"][k]["basis"] == v for r in recs for k, v in want_basis.items())
 note_ok = all("slower to reach COD" in r["outcomes"]["outputs"]["cod"]["note"] for r in recs)
-ia13 = all("ia" not in r["outcomes"]["quarters"][11]["beyond_validated"] and "ia" in r["outcomes"]["quarters"][12]["beyond_validated"]
-           for r in recs)
+WANT_VH = {"ia": 12, "withdraw_pre_ia": 4, "withdraw_post_ia": 12, "cod": 12, "still_waiting": None}
+
+
+def flags_ok(r):
+    qs, outs = r["outcomes"]["quarters"], r["outcomes"]["outputs"]
+    ok = all(outs[o]["validated_horizon_quarters"] == h for o, h in WANT_VH.items())
+    for o, h in WANT_VH.items():
+        if o == "still_waiting" or (o == "ia" and r["outcomes"]["stage_at_origin"] == "ia"):
+            continue
+        ok &= o not in qs[h - 1]["beyond_validated"] and o in qs[h]["beyond_validated"]
+    return ok
+
+
+hz_ok = all(flags_ok(r) for r in recs)
 sto = recs[3]["outcomes"]["outputs"]
 sol = recs[0]["outcomes"]["outputs"]
-w_ok = (any(w["source_output"] == "D_COD_all" for w in sto["cod"]["warnings"]) and sto["withdraw_pre_ia"]["warnings"]
-        and not any(sol[k]["warnings"] for k in sol))
-record("V8 basis, COD note, validated-horizon flags, warnings", b_ok and note_ok and ia13 and w_ok,
-       {"basis_ok": b_ok, "cod_note": note_ok, "ia_flag_from_q13": ia13,
+non_cohort = lambda ws: [w for w in ws if w["source_output"] != "cohort_2021"]  # noqa: E731
+NEW21 = ("2022 solar entrant in studies (AH2-066)", "PJM|PJM|AH2-066")
+p21 = api.build_profiles([{"label": NEW21[0], "source": "existing", "project_id": NEW21[1]}], man["data_asof"], man["data_version"], min_n=1)[0]
+r21 = forecast_project(p21, model_version=MODEL_VERSION_V2, generated_at=GEN)
+r_v1 = forecast_project(p21, model_version=MODEL_VERSION, generated_at=GEN)
+cohort_ok = (r21["support"]["level"] == "UNPROCESSED_COHORT" and r21["forecast"]["basis"] == "forecast"
+             and r21["outcomes"]["analytical_basis"] == "forecast" and "cohort_warning" in r21["outcomes"]
+             and r21["forecast"]["p_ia"] is not None and "unprocessed_cohort" in r21["confidence"]["flags"]
+             and any(w["source_output"] == "cohort_2021" for w in r21["outcomes"]["outputs"]["withdraw_pre_ia"]["warnings"])
+             and not any(r["support"]["level"] == "UNPROCESSED_COHORT" for r in recs))
+v1_blocks = r_v1["support"]["level"] == "UNPROCESSED_COHORT" and r_v1["forecast"]["basis"] == "scenario_outlook" and r_v1["forecast"]["p_ia"] is None
+w_ok = (any(w["source_output"] == "D_COD_all" for w in sto["cod"]["warnings"]) and non_cohort(sto["withdraw_pre_ia"]["warnings"])
+        and not any(non_cohort(sol[k]["warnings"]) for k in sol))
+record("V8 basis, COD note, validated-horizon flags, warnings, 2021+ cohort", b_ok and note_ok and hz_ok and w_ok and cohort_ok and v1_blocks,
+       {"basis_ok": b_ok, "cod_note": note_ok, "flags_at_ticket7b_horizons": hz_ok,
+        "first_flagged_quarter": {o: recs[0]["outcomes"]["outputs"][o]["first_quarter_beyond_validated"] for o in WANT_VH},
+        "cohort_2021_warn_not_block_v2": cohort_ok, "v1_still_scenario_outlook": v1_blocks,
+        "cohort_example": {"project": NEW21[1], "v2_basis": r21["forecast"]["basis"], "v2_confidence": r21["confidence"]["overall"],
+                           "v2_p_ia_3y": r21["forecast"]["p_ia"][2]["central"] if r21["forecast"]["p_ia"] else None,
+                           "v1_basis": r_v1["forecast"]["basis"], "warning": r21["outcomes"].get("cohort_warning")},
         "storage_warnings": {k: [w["text"] for w in v["warnings"]] for k, v in sto.items() if v["warnings"]},
-        "solar_warnings": {k: v["warnings"] for k, v in sol.items() if v["warnings"]}})
+        "solar_warnings": {k: [w["text"] for w in v["warnings"]] for k, v in sol.items() if v["warnings"]}})
 
 # V9 -----------------------------------------------------------------------------------------------------
 rej = {}

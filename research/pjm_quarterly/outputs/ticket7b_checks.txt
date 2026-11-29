@@ -1,0 +1,31 @@
+TICKET 7b CHECKS (production v2 = Ticket 6d V1s fit, long-run, base_observed panel)
+
+Validated-horizon evidence (pooled pred/obs; pass = 0.80-1.25 with >= 30 events)
+  B_recent_nowave    4q 0.96 (603 ev) pass | 8q 0.77 (957 ev)
+  B_recent_plain     4q 0.28 (2175 ev) | 8q 0.27 (3322 ev)
+  B_14_nowave        4q 1.27 (1982 ev) | 8q 1.31 (2881 ev) | 12q 1.36 (3206 ev) | 20q 1.45 (2815 ev)
+  B_14_plain         4q 0.89 (2884 ev) pass | 8q 0.87 (4489 ev) pass | 12q 0.93 (4923 ev) pass | 20q 1.26 (3300 ev)
+  D_all_14           4q 1.03 (767 ev) pass | 8q 1.02 (1335 ev) pass | 12q 1.00 (1725 ev) pass | 20q 0.95 (2041 ev) pass
+  D_holders_14       4q 1.24 (386 ev) pass | 8q 1.15 (652 ev) pass | 12q 1.15 (762 ev) pass
+
+Chosen horizons:
+  ia                12  {"source": "Ticket 6 verdict: A validated to 3 years (kept)"}
+  withdraw_pre_ia   4  {"source_view": "recent", "rule": "pooled pred/obs within 0.80-1.25 (>= 30 events) at every horizon up to this one, wave-quarter withdrawals censored; recent-origin view, else 14-origin", "ratio_at_horizon": 0.9590889659014659, "events_at_horizon": 603}
+  cod               12  {"validated_horizon_quarters_all_active": 20, "validated_horizon_quarters_ia_holders": 12, "source_view": "14-origin", "rule": "pooled pred/obs within 0.80-1.25 (>= 30 events) at every horizon up to this one", "ratio_at_horizon_all_active": 0.949079932161739, "ratio_at_horizon_ia_holders": 1.1473122766037849}
+  withdraw_post_ia  12  {"source": "observed 2021+ signer rates cover 3 years after signing"}
+
+2021+ entrants in studies, recent-origin view (all = every project in studies at the same origins)
+                     output horizon  events    n  ratio_2021  ratio_all  relative  passes_band  within_band_of_all  judged
+                       A_IA      1y       0 5083         NaN      0.924       NaN        False               False   False
+                       A_IA      2y       0 3838         NaN      1.013       NaN        False               False   False
+                 B_wd_preIA      1y    1368 5083       0.198      0.283     0.701        False               False    True
+                 B_wd_preIA      2y    2144 3838       0.174      0.268     0.648        False               False    True
+B_wd_preIA (waves censored)      1y     415 5083       0.617      0.959     0.643        False               False    True
+B_wd_preIA (waves censored)      2y     692 3838       0.460      0.770     0.597        False               False    True
+Gate decision for v2: keep, as a warning (2021+ cells fall outside the band)
+
+Cohort gate on the 1259 active 2025Q4 records: 740 marked UNPROCESSED_COHORT
+stage    ia_status 
+studies  not_signed    740
+Support level they would have without the cohort check: {"IN_SUPPORT": 432, "LIMITED_SUPPORT": 285, "OUT_OF_SUPPORT": 23}
+Runtime 83s

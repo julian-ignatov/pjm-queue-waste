@@ -37,6 +37,15 @@ The validation chain above (`00 → 01 → 04 → 05`) was re-run from this layo
 | `09_g8_recalibration.py` | Post-processing recalibration tests | G8 |
 | `10_peer_benchmarks.py` | Peer-group thresholds and stability | Beta |
 | `11_region_field_coverage.py` | Field coverage across LBNL regions | Generalization audit |
+| `07_waste_scorecard.py` | Waste-estimator scorecard (Ticket 1): A–D cumulative outputs vs Aalen-Johansen observed, 14 origins, breakdown cells | Validation |
+| `12_waste_scorecard_ticket2.py` | Ticket 2: calendar inputs (studies) and recency weighting (post-IA) scored on the waste scorecard, plus leave-one-deadline-out | Research only |
+| `13_waste_scorecard_ticket3.py` | Ticket 3: 2005 training start, mix shift vs era effect, era indicator and TC-group wave dummies (fit only, 0 in forecasts), recent-origin view | Research only |
+| `14_waste_scorecard_ticket4.py` | Ticket 4: mean-abs-log-ratio scoring, signer-cohort holdout, era x early post-IA quarters, early COD intercepts recalibrated to 2017+ signers | Research only |
+| `15_waste_scorecard_ticket5.py` | Ticket 5: early post-IA COD recalibrated to 2021+ signers (recent / historical pace flag), post-IA wave dummies, leave-last-year-out, final V3 scorecard | Research only |
+| `16_waste_scorecard_ticket6.py` | Ticket 6: COD delay shift for 2021+ signers (k by ML), post-IA fit on the extended panel, base_observed vs base_lag verdicts, observed post-IA withdrawal fallback; picks the final model | Research only |
+| `18_waste_scorecard_ticket6c.py` | Ticket 6c: hybrid and storage calibration (tech x era, tech x stage age, rolling recalibration) with solar/wind/gas and pooled guard rails; restates the final model spec | Research only |
+| `19_waste_scorecard_ticket6d.py` | Ticket 6d: storage-only era term (and storage x log MW) against the Ticket 6c guard rails; final model spec and hybrid/storage warning table | Research only |
+| `17_pjm_live_extend.py` | Ticket 6b: match PJM's live queue exports (Serial + Cycle, Nov 2026) to the panel, report disagreements, build `outputs/panel_ext2026q3.parquet` (exits through 2026Q3; git-ignored, PJM terms) | Research only; needs `data/pjm_live/*.xlsx` |
 | `beta_generator.py`, `run_examples.py` | Scratch quarterly output generator (re-fits through 2025Q4 on six IA-date variants) | **Research only. Not production; Phase 2 needs G6 agreement** |
 
 ## national and ercot (R)

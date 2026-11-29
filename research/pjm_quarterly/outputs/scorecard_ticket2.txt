@@ -1,0 +1,323 @@
+TICKET 2 SCORECARD: deadline waves and slow IA -> COD (PJM stage model, research variants)
+Training from 2011Q1 to each origin; long-run intercepts; ridge lambda 3.0; 14 origins 2011Q4-2024Q4; censored at 2025Q4. Exact simulation, 0 draws.
+
+==============================================================================================================
+STEP 0: PJM IA signers reaching COD (and withdrawing) within 4/8/12 quarters of signing, by signing year
+Shares use signers with full follow-up to that horizon (data end 2025Q4); n = signers counted.
+==============================================================================================================
+ sign_year  signers        COD 4q        COD 8q       COD 12q WD 4q WD 8q WD 12q FERC-dated
+      2014       47  27.7% (n=47)  44.7% (n=47)  51.1% (n=47)  8.5% 12.8%  19.1%        81%
+      2015       42  14.3% (n=42)  33.3% (n=42)  50.0% (n=42)  2.4% 11.9%  16.7%        79%
+      2016       46  23.9% (n=46)  34.8% (n=46)  43.5% (n=46)  6.5% 15.2%  32.6%        85%
+      2017       66  10.6% (n=66)  16.7% (n=66)  30.3% (n=66) 19.7% 33.3%  40.9%        91%
+      2018       57   8.8% (n=57)  21.1% (n=57)  31.6% (n=57) 17.5% 26.3%  42.1%        72%
+      2019       70   7.1% (n=70)  17.1% (n=70)  28.6% (n=70)  5.7% 18.6%  27.1%        61%
+      2020      136 18.4% (n=136) 19.9% (n=136) 29.4% (n=136)  2.9% 10.3%  14.7%        83%
+      2021      154  5.2% (n=154) 12.3% (n=154) 27.9% (n=154)  6.5% 14.3%  24.0%        81%
+      2022      106  2.8% (n=106)  7.5% (n=106) 17.9% (n=106)  6.6% 15.1%  24.5%        93%
+      2023      124  0.0% (n=124)  3.2% (n=124)      censored  4.0% 15.3%      -       100%
+      2024       77   2.6% (n=77)      censored      censored 16.9%     -      -       100%
+Reading: the slowdown is already visible for 2021 (5.2% within 4q, 12.3% within 8q) and 2022 signers
+(2.8%, 7.5%), who have 3-4 years of follow-up, and it builds from about 2017. It is not only 2024-25
+reporting lag, so the ticket continues.
+
+==============================================================================================================
+MODEL LEVEL: pooled predicted / observed, 14-origin scorecard (band 0.80-1.25; * = outside)
+V3 = Change 1 + V2b (chosen: more pooled passes, then smaller mean |log ratio| on C and D signers)
+==============================================================================================================
+                             events     V0     V1    V2a    V2b     V3
+output              horizon                                           
+A_IA                1y         1106   0.89   0.83   0.89   0.89   0.83
+                    2y         1785   0.85  0.78*   0.85   0.85  0.78*
+                    3y         2199  0.76*  0.74*  0.76*  0.76*  0.74*
+                    5y         2139  0.60*  0.59*  0.60*  0.60*  0.59*
+B_wd_preIA          1y         2884   0.86   0.85   0.86   0.86   0.85
+                    2y         4489  0.77*   0.80  0.77*  0.77*   0.80
+                    3y         4923   0.80   0.82   0.80   0.80   0.82
+                    5y         3300   1.17   1.19   1.17   1.17   1.19
+C_wd_postIA_holders 1y          444   0.81   0.81   0.81   0.81   0.81
+                    2y          712  0.80*  0.80*  0.79*  0.79*  0.79*
+                    3y          862  0.73*  0.73*  0.73*  0.73*  0.73*
+C_wd_postIA_signers 1y          225   1.02   1.02   0.97   0.99   0.99
+                    2y          434   0.92   0.92   0.87   0.89   0.89
+                    3y          567   0.91   0.91   0.87   0.88   0.88
+D_COD_all           1y          767   1.04   1.05   1.04   1.04   1.05
+                    2y         1335   1.02   1.03   1.02   1.02   1.03
+                    3y         1725   1.00   1.00   1.00   1.00   1.00
+                    5y         2041   0.93   0.93   0.95   0.94   0.94
+D_COD_holders       1y          386   1.22   1.22   1.20   1.21   1.21
+                    2y          652   1.13   1.13   1.11   1.12   1.12
+                    3y          762   1.14   1.14   1.12   1.13   1.13
+D_COD_signers       1y          192  2.48*  2.48*  2.54*  2.53*  2.53*
+                    2y          357  1.95*  1.95*  2.00*  1.99*  1.99*
+                    3y          626  1.27*  1.27*  1.32*  1.30*  1.30*
+passing (of 24): V0 16, V1 16, V2a 16, V2b 16, V3 16
+
+Ranking, AUC pooled (cumulative/dynamic):
+                       V0     V1    V2a    V2b     V3
+output     horizon                                   
+A_IA       2y       0.729  0.717  0.729  0.729  0.717
+           3y       0.671  0.667  0.671  0.671  0.667
+B_wd_preIA 2y       0.439  0.457  0.439  0.439  0.457
+           3y       0.399  0.389  0.399  0.399  0.389
+
+D_COD_signers within 1y and 2y of IA, predicted / observed by origin (pooled across signers of that origin):
+          V0         V2a         V2b       events
+          1y    2y    1y    2y    1y    2y     1y
+origin                                           
+2011Q4  2.89  2.82  2.93  2.86  2.92  2.84     19
+2012Q4  2.09  2.29  2.11  2.32  2.10  2.31     14
+2013Q4  1.32  1.20  1.26  1.17  1.29  1.18     15
+2014Q4  0.91  0.95  0.81  0.87  0.85  0.90     15
+2015Q4  1.12  1.26  1.14  1.25  1.13  1.25     17
+2016Q4  1.22  0.98  1.37  1.07  1.30  1.03     22
+2017Q4  2.95  2.01  3.99  2.61  3.57  2.37     18
+2018Q4  2.47  1.97  2.75  2.26  2.65  2.15     19
+2019Q4  1.63  1.64  1.67  1.73  1.66  1.70     31
+2020Q4  6.52  3.59  6.59  3.66  6.67  3.70     13
+2021Q4  8.43  3.91  7.51  3.47  7.91  3.67      5
+2022Q4  9.98  3.83  8.03  3.04  8.75  3.34      2
+2023Q4  3.72   NaN  2.77   NaN  3.12   NaN      2
+2024Q4   NaN   NaN   NaN   NaN   NaN   NaN      0
+
+==============================================================================================================
+B (withdraw before IA): calendar-year predicted / observed events, pooled origins
+==============================================================================================================
+      observed events    V0    V1   V2a   V2b    V3
+cell                                               
+2021              295  1.85  1.92  1.85  1.85  1.92
+2022              247  2.23  2.37  2.23  2.23  2.37
+2023              706  0.69  0.74  0.69  0.69  0.74
+2024             2496  0.19  0.21  0.19  0.19  0.21
+2025             1621  0.38  0.34  0.38  0.38  0.34
+
+==============================================================================================================
+LEAVE-ONE-DEADLINE-OUT (Change 1): fit through 2024Q2 (TC1 deadline 2023Q3 in training, TC2 out);
+predict 2024Q3-2025Q4 for projects active at 2024Q2. Only 6 quarters of follow-up, so horizons are
+1y and 1.5y; a 2-year AUC is not available.
+==============================================================================================================
+-- V0
+    output horizon    n  events  pred   obs  ratio
+      A_IA      1y 1820     153 0.044 0.084  0.524
+      A_IA    1.5y 1820     156 0.064 0.086  0.750
+B_wd_preIA      1y 1820     833 0.086 0.458  0.189
+B_wd_preIA    1.5y 1820     985 0.124 0.541  0.228
+   AUC: A_IA 1y 0.877; A_IA 1.5y 0.880; B_wd_preIA 1y 0.600; B_wd_preIA 1.5y 0.591
+   calendar year: A_IA 2024 41/60 = 0.69; A_IA 2025 76/96 = 0.79; B_wd_preIA 2024 83/597 = 0.14; B_wd_preIA 2025 142/388 = 0.37
+-- V1
+    output horizon    n  events  pred   obs  ratio
+      A_IA      1y 1820     153 0.027 0.084  0.317
+      A_IA    1.5y 1820     156 0.036 0.086  0.421
+B_wd_preIA      1y 1820     833 0.134 0.458  0.294
+B_wd_preIA    1.5y 1820     985 0.176 0.541  0.325
+   AUC: A_IA 1y 0.818; A_IA 1.5y 0.850; B_wd_preIA 1y 0.659; B_wd_preIA 1.5y 0.623
+   calendar year: A_IA 2024 25/60 = 0.41; A_IA 2025 41/96 = 0.43; B_wd_preIA 2024 133/597 = 0.22; B_wd_preIA 2025 187/388 = 0.48
+
+B by quarter and TC group, predicted / observed withdrawals before IA (LODO):
+run              V0    V1  observed
+quarter group                      
+2024Q3  TC1    20.0  25.0        16
+        TC2    13.0  14.0        45
+        other   9.0  16.0        11
+2024Q4  TC1    19.0  23.0        35
+        TC2    13.0  40.0       486
+        other   9.0  15.0         4
+2025Q1  TC1    17.0  21.0       113
+        TC2    13.0  37.0        47
+        other   8.0  12.0        26
+2025Q2  TC1    16.0  19.0         3
+        TC2    12.0  11.0        31
+        other   8.0  11.0        16
+2025Q3  TC1    14.0  17.0         3
+        TC2    12.0  11.0        66
+        other   8.0  11.0        11
+2025Q4  TC1    13.0  16.0        36
+        TC2    12.0  10.0         0
+        other   8.0  10.0        36
+V1 calendar coefficients at the LODO fit (odds ratio per unit, i.e. flag on vs off):
+             withdraw    ia   cod
+tc1              0.86  1.32  0.87
+tc2              0.80  0.83  0.27
+deadline         3.22  7.12  0.79
+post_reform      2.21  0.40  1.72
+
+==============================================================================================================
+SUBGROUP FIX LIST, best run = V0: pooled cells with >= 30 events outside 0.80-1.25 (not part of the model-level pass)
+==============================================================================================================
+168 cells
+             output horizon       breakdown            cell  events  pred   obs  ratio
+               A_IA      1y            tech          Hybrid      48 0.061 0.038  1.600
+               A_IA      1y            tech            Wind      75 0.040 0.059  0.683
+               A_IA      1y             age             4+y     347 0.108 0.153  0.705
+               A_IA      1y            tech         Storage      91 0.031 0.041  0.747
+               A_IA      2y            tech            Wind     141 0.068 0.115  0.589
+               A_IA      2y            tech          Hybrid      74 0.115 0.069  1.658
+               A_IA      2y            tech           Other      41 0.134 0.089  1.509
+               A_IA      2y             age            2-4y     752 0.108 0.155  0.698
+               A_IA      2y            size  large (>85 MW)     512 0.084 0.111  0.756
+               A_IA      2y            tech         Storage     134 0.053 0.069  0.763
+               A_IA      2y             age             4+y     400 0.176 0.224  0.785
+               A_IA      2y            tech           Solar    1196 0.137 0.172  0.797
+               A_IA      3y            tech            Wind     192 0.087 0.167  0.521
+               A_IA      3y            tech           Other      43 0.163 0.097  1.689
+               A_IA      3y             age            2-4y     992 0.168 0.276  0.610
+               A_IA      3y            tech          Hybrid      83 0.173 0.109  1.582
+               A_IA      3y            size  large (>85 MW)     666 0.110 0.172  0.640
+               A_IA      3y            tech         Storage     163 0.074 0.110  0.676
+               A_IA      3y            tech           Solar    1489 0.177 0.256  0.692
+               A_IA      3y          cohort           2016+    1603 0.138 0.198  0.698
+               A_IA      3y            size  mid (20-85 MW)     527 0.135 0.183  0.737
+               A_IA      3y stage_at_origin      in studies    2199 0.150 0.199  0.757
+               A_IA      3y             age             4+y     317 0.179 0.232  0.773
+               A_IA      5y          cohort           2016+    1495 0.170 0.380  0.448
+               A_IA      5y            size  large (>85 MW)     684 0.136 0.295  0.463
+               A_IA      5y            tech           Solar    1438 0.213 0.431  0.493
+               A_IA      5y            size  mid (20-85 MW)     531 0.167 0.330  0.508
+               A_IA      5y            tech            Wind     204 0.110 0.214  0.512
+               A_IA      5y             age            2-4y     671 0.189 0.364  0.520
+               A_IA      5y            tech           Other      43 0.200 0.108  1.857
+               A_IA      5y stage_at_origin      in studies    2139 0.187 0.312  0.602
+               A_IA      5y             age             <2y    1295 0.192 0.317  0.607
+               A_IA      5y            tech         Storage     144 0.150 0.225  0.666
+               A_IA      5y            size small (<=20 MW)     924 0.239 0.315  0.759
+         B_wd_preIA      1y             age            2-4y    1297 0.132 0.234  0.562
+         B_wd_preIA      1y            tech         Storage     453 0.121 0.205  0.588
+         B_wd_preIA      1y            tech          Hybrid     249 0.125 0.198  0.634
+         B_wd_preIA      1y            tech           Other     129 0.191 0.274  0.696
+         B_wd_preIA      1y             age             4+y     605 0.188 0.266  0.706
+         B_wd_preIA      1y             age             <2y     982 0.206 0.153  1.349
+         B_wd_preIA      2y            tech          Hybrid     394 0.164 0.368  0.446
+         B_wd_preIA      2y            tech         Storage     732 0.172 0.378  0.456
+         B_wd_preIA      2y             age            2-4y    2118 0.201 0.435  0.462
+         B_wd_preIA      2y            tech           Other     209 0.294 0.454  0.646
+         B_wd_preIA      2y          cohort           2016+    3289 0.232 0.325  0.715
+         B_wd_preIA      2y            size  large (>85 MW)    1481 0.238 0.321  0.743
+         B_wd_preIA      2y             age             4+y     628 0.266 0.351  0.757
+         B_wd_preIA      2y stage_at_origin      in studies    4489 0.266 0.343  0.774
+         B_wd_preIA      2y            size  mid (20-85 MW)    1096 0.244 0.311  0.784
+         B_wd_preIA      2y            size small (<=20 MW)    1912 0.307 0.387  0.792
+         B_wd_preIA      3y            tech          Hybrid     399 0.234 0.526  0.445
+         B_wd_preIA      3y            tech         Storage     799 0.247 0.538  0.460
+         B_wd_preIA      3y             age            2-4y    1594 0.295 0.444  0.664
+         B_wd_preIA      3y            tech           Other     239 0.364 0.537  0.677
+         B_wd_preIA      3y          cohort           2016+    3504 0.323 0.432  0.747
+         B_wd_preIA      3y            size  large (>85 MW)    1650 0.334 0.426  0.783
+         B_wd_preIA      5y            tech           Solar    1370 0.606 0.411  1.475
+         B_wd_preIA      5y            size  mid (20-85 MW)     683 0.571 0.424  1.347
+         B_wd_preIA      5y          cohort           2016+    1699 0.581 0.432  1.346
+         B_wd_preIA      5y            tech         Storage     420 0.495 0.656  0.755
+         B_wd_preIA      5y            tech           Other     240 0.458 0.600  0.763
+         B_wd_preIA      5y             age            2-4y     725 0.506 0.393  1.287
+C_wd_postIA_holders      1y            tech          Hybrid      49 0.131 0.308  0.426
+C_wd_postIA_holders      1y            tech      Gas/fossil      43 0.063 0.134  0.475
+C_wd_postIA_holders      1y             age             <2y      39 0.084 0.152  0.551
+C_wd_postIA_holders      1y            size  mid (20-85 MW)      33 0.100 0.063  1.580
+C_wd_postIA_holders      1y          cohort        pre-2016     205 0.114 0.162  0.702
+C_wd_postIA_holders      1y            size small (<=20 MW)     361 0.144 0.196  0.733
+C_wd_postIA_holders      2y            tech          Hybrid      77 0.226 0.575  0.393
+C_wd_postIA_holders      2y            tech      Gas/fossil      75 0.106 0.237  0.449
+C_wd_postIA_holders      2y            size  mid (20-85 MW)      42 0.185 0.100  1.843
+C_wd_postIA_holders      2y             age             <2y      66 0.155 0.258  0.601
+C_wd_postIA_holders      2y            tech            Wind      45 0.129 0.195  0.661
+C_wd_postIA_holders      2y          cohort        pre-2016     357 0.190 0.284  0.669
+C_wd_postIA_holders      2y            tech         Storage      42 0.232 0.331  0.700
+C_wd_postIA_holders      2y            size small (<=20 MW)     590 0.248 0.346  0.718
+C_wd_postIA_holders      2y             age            2-4y     283 0.217 0.301  0.721
+C_wd_postIA_holders      2y stage_at_origin        holds IA     712 0.213 0.267  0.796
+C_wd_postIA_holders      3y            tech          Hybrid      90 0.256 0.826  0.310
+C_wd_postIA_holders      3y            tech      Gas/fossil     101 0.132 0.324  0.407
+C_wd_postIA_holders      3y             age             <2y     108 0.213 0.422  0.504
+C_wd_postIA_holders      3y            size  mid (20-85 MW)      44 0.254 0.142  1.792
+C_wd_postIA_holders      3y            tech            Wind      59 0.165 0.288  0.574
+C_wd_postIA_holders      3y            tech         Storage      48 0.286 0.485  0.589
+C_wd_postIA_holders      3y          cohort        pre-2016     478 0.240 0.384  0.626
+C_wd_postIA_holders      3y             age            2-4y     407 0.291 0.446  0.653
+C_wd_postIA_holders      3y            size small (<=20 MW)     723 0.315 0.470  0.669
+C_wd_postIA_holders      3y            size  large (>85 MW)      95 0.163 0.226  0.720
+C_wd_postIA_holders      3y stage_at_origin        holds IA     862 0.278 0.380  0.732
+C_wd_postIA_signers      1y            tech          Hybrid      33 0.062 0.223  0.279
+C_wd_postIA_signers      1y            tech         Storage      38 0.074 0.153  0.481
+C_wd_postIA_signers      1y          cohort        pre-2016      58 0.052 0.090  0.582
+C_wd_postIA_signers      1y            size  mid (20-85 MW)      42 0.082 0.054  1.522
+C_wd_postIA_signers      1y            tech           Solar     139 0.088 0.069  1.285
+C_wd_postIA_signers      2y            tech          Hybrid      46 0.129 0.366  0.351
+C_wd_postIA_signers      2y          cohort        pre-2016     122 0.099 0.189  0.522
+C_wd_postIA_signers      2y            tech      Gas/fossil      32 0.075 0.132  0.569
+C_wd_postIA_signers      2y            tech            Wind      30 0.075 0.129  0.586
+C_wd_postIA_signers      2y            tech         Storage      48 0.140 0.210  0.666
+C_wd_postIA_signers      2y            size  mid (20-85 MW)      79 0.159 0.116  1.372
+C_wd_postIA_signers      2y            size small (<=20 MW)     254 0.175 0.230  0.763
+C_wd_postIA_signers      3y            tech          Hybrid      57 0.194 0.598  0.325
+C_wd_postIA_signers      3y            tech      Gas/fossil      52 0.101 0.216  0.468
+C_wd_postIA_signers      3y          cohort        pre-2016     169 0.134 0.262  0.511
+C_wd_postIA_signers      3y            tech         Storage      58 0.196 0.299  0.655
+C_wd_postIA_signers      3y            tech            Wind      35 0.107 0.161  0.668
+C_wd_postIA_signers      3y             age             4+y      49 0.184 0.123  1.493
+C_wd_postIA_signers      3y            size small (<=20 MW)     343 0.246 0.328  0.750
+C_wd_postIA_signers      3y            size  mid (20-85 MW)     106 0.230 0.177  1.300
+          D_COD_all      1y            tech         Storage      34 0.028 0.014  1.968
+          D_COD_all      1y            tech            Wind      56 0.047 0.036  1.284
+          D_COD_all      2y            tech         Storage      62 0.054 0.030  1.814
+          D_COD_all      2y            size  mid (20-85 MW)     299 0.059 0.076  0.778
+          D_COD_all      2y            tech            Wind      98 0.086 0.067  1.282
+          D_COD_all      3y            tech         Storage      74 0.086 0.047  1.846
+          D_COD_all      3y            size  mid (20-85 MW)     382 0.090 0.120  0.748
+          D_COD_all      3y            tech      Gas/fossil     598 0.272 0.345  0.788
+          D_COD_all      5y            tech         Storage      71 0.205 0.102  2.008
+          D_COD_all      5y            size  mid (20-85 MW)     432 0.164 0.245  0.670
+          D_COD_all      5y          cohort           2016+     738 0.124 0.172  0.725
+          D_COD_all      5y stage_at_origin      in studies    1361 0.154 0.198  0.776
+          D_COD_all      5y            tech      Gas/fossil     711 0.350 0.446  0.784
+          D_COD_all      5y            tech           Other     156 0.413 0.326  1.267
+      D_COD_holders      1y            tech            Wind      33 0.215 0.128  1.672
+      D_COD_holders      1y             age            2-4y      92 0.147 0.098  1.505
+      D_COD_holders      1y            size small (<=20 MW)     216 0.156 0.117  1.328
+      D_COD_holders      1y            tech      Gas/fossil      70 0.282 0.217  1.295
+      D_COD_holders      1y          cohort        pre-2016     216 0.215 0.171  1.256
+      D_COD_holders      2y             age             <2y      44 0.336 0.172  1.956
+      D_COD_holders      2y            tech            Wind      52 0.386 0.225  1.715
+      D_COD_holders      2y            tech           Other      33 0.623 0.371  1.680
+      D_COD_holders      2y            tech         Storage      30 0.360 0.236  1.523
+      D_COD_holders      2y             age            2-4y     181 0.258 0.193  1.338
+      D_COD_holders      2y            size small (<=20 MW)     363 0.270 0.213  1.271
+      D_COD_holders      3y             age             <2y      60 0.439 0.234  1.875
+      D_COD_holders      3y            tech           Other      38 0.746 0.447  1.668
+      D_COD_holders      3y            tech            Wind      65 0.528 0.317  1.664
+      D_COD_holders      3y            tech         Storage      32 0.496 0.323  1.534
+      D_COD_holders      3y            size small (<=20 MW)     432 0.361 0.281  1.284
+      D_COD_holders      3y             age            2-4y     252 0.347 0.276  1.256
+      D_COD_signers      1y            size  large (>85 MW)      30 0.145 0.029  4.971
+      D_COD_signers      1y          cohort           2016+      95 0.133 0.041  3.258
+      D_COD_signers      1y            size  mid (20-85 MW)      35 0.146 0.045  3.245
+      D_COD_signers      1y            tech           Solar      82 0.127 0.040  3.149
+      D_COD_signers      1y             age            2-4y      60 0.143 0.052  2.732
+      D_COD_signers      1y stage_at_origin      in studies     192 0.159 0.064  2.479
+      D_COD_signers      1y             age             <2y     109 0.180 0.081  2.226
+      D_COD_signers      1y          cohort        pre-2016      97 0.257 0.151  1.705
+      D_COD_signers      1y            size small (<=20 MW)     127 0.180 0.107  1.682
+      D_COD_signers      1y            tech      Gas/fossil      51 0.282 0.195  1.449
+      D_COD_signers      2y            size  mid (20-85 MW)      68 0.241 0.100  2.401
+      D_COD_signers      2y            tech            Wind      38 0.371 0.159  2.334
+      D_COD_signers      2y          cohort           2016+     195 0.221 0.099  2.244
+      D_COD_signers      2y            size  large (>85 MW)      91 0.245 0.110  2.224
+      D_COD_signers      2y             age             <2y     178 0.295 0.141  2.099
+      D_COD_signers      2y            tech           Solar     186 0.213 0.105  2.025
+      D_COD_signers      2y             age            2-4y     120 0.237 0.120  1.971
+      D_COD_signers      2y stage_at_origin      in studies     357 0.262 0.134  1.951
+      D_COD_signers      2y          cohort        pre-2016     162 0.418 0.252  1.663
+      D_COD_signers      2y            size small (<=20 MW)     198 0.291 0.177  1.644
+      D_COD_signers      2y             age             4+y      59 0.233 0.159  1.470
+      D_COD_signers      2y            tech      Gas/fossil      82 0.454 0.324  1.402
+      D_COD_signers      3y            tech         Storage      31 0.448 0.189  2.372
+      D_COD_signers      3y            tech            Wind      52 0.484 0.240  2.017
+      D_COD_signers      3y             age             <2y     305 0.384 0.266  1.443
+      D_COD_signers      3y          cohort        pre-2016     243 0.530 0.377  1.405
+      D_COD_signers      3y            size small (<=20 MW)     291 0.377 0.279  1.350
+      D_COD_signers      3y stage_at_origin      in studies     626 0.347 0.274  1.267
+
+Notes:
+- Recency weights: effective sample share of the post-IA training rows, mean over origins: V2a 0.83, V2b 0.92.
+- Weighted fits keep the collapses and scaling chosen by the unweighted production fit.
+- Calendar terms with no variation in an origin's training rows are left out of that fit; before 2023Q3
+  that leaves only the TC1/TC2 membership dummies.
+Runtime 206s.

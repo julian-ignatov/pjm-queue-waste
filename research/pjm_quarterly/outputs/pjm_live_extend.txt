@@ -1,0 +1,174 @@
+TICKET 6b (revised): PJM live queue exports -> panel extended through 2026Q3
+Exports: PlanningQueues_1.xlsx, CycleProjects-All.xlsx (current to Nov 2026). Panel: variants10 ('base','observed').
+
+====================================================================================================
+1. MATCHING (Generation Interconnection only)
+====================================================================================================
+Serial GI rows 8253 (913 carry ' - moved to TC1/TC2'); Cycle GI rows 1775 (TC1/TC2 959, C01 816).
+Export records used: 8308 (TC1/TC2 from the Cycle file, the rest from Serial). C01 entrants (816) are new 2026 requests and are left out.
+Serial rows marked 'moved' with no Cycle TC1/TC2 row (Serial row used): 9
+Export records matched to the panel: 7612 / 8308 (91.6%)
+Panel projects (kept) found in the export: 7471 / 7522 (99.3%)
+C01 IDs found in the panel: 1
+
+Match rate by entry year (panel: LBNL q_year; export: Submitted Date):
+           panel n  panel matched  export n  export matched  panel match %  export match %
+1997-2004      375            375       453             449          100.0            99.1
+2005-09        904            894       898             895           98.9            99.7
+2010-14       1277           1259      1301            1261           98.6            96.9
+2015-17       1043           1033      1063            1036           99.0            97.5
+2018-19       1101           1090      1140            1094           99.0            96.0
+2020           917            916      1003             943           99.9            94.0
+2021           868            868      1335            1205          100.0            90.3
+2022           481            481       551             483          100.0            87.7
+2023           166            166       467             167          100.0            35.8
+2024             2              2         0               0          100.0             NaN
+2025           388            387        49              31           99.7            63.3
+
+Unmatched export records (696) by source / export state / queue prefix:
+0                  AE2  AF1  AF2  AG1  AG2  AH1  AH2  AI1  AI2  Z1  other
+source exp_state                                                         
+Cycle  active        0    0    1    0   15   26    0    0    0   0      0
+       withdrawn     0    0    0    0   17    8    0    0    0   0      0
+Serial active        0    0    0    0    0    4    0    0    0   0      0
+       in service    6   15    9    2    0    0    0    0    0  11     48
+       withdrawn     4    4    6   31   54   37   58    9  304   0     27
+Unmatched panel projects (51) by LBNL status / final event at 2025Q4:
+final_event  cod  withdrawn
+q_status                   
+operational    2          0
+withdrawn      0         49
+  examples: AA1-035, AA1-090, AA1-119, AA1-120, AA2-172, AB1-031A, AB1-185, AB1-186, AC2-032, AC2-033, AC2-034, AC2-065
+
+====================================================================================================
+2. DISAGREEMENTS vs current panel (LBNL + FERC IA repair), events up to 2025Q4 (report only)
+====================================================================================================
+Matched projects: 7471  (panel withdrawn 5032, COD 1180, active at 2025Q4 1259)
+panel withdrawn, export in service                             0
+panel withdrawn, export active                                 0
+panel COD, export withdrawn                                    0
+panel COD, export active (not in service)                      0
+panel active at 2025Q4, export withdrawal dated <= 2025Q4      3
+panel active at 2025Q4, export in service dated <= 2025Q4      6
+both withdrawn, withdrawal quarter differs                     0
+both COD, in-service quarter differs                           0
+panel COD, export has no actual in-service date                0
+export withdrawn with no withdrawal date                     361
+  withdrawal quarter difference (export - panel) where they differ: median +0, |diff| = 1: 0, 2-4: 0, > 4: 0
+  in-service quarter difference (export - panel) where they differ: median +0, |diff| = 1: 0, 2-4: 0, > 4: 0
+
+10 examples (spread across types):
+   q_id                                                      type final_event panel_exit source     status export_wd export_is
+AG1-368 panel active at 2025Q4, export withdrawal dated <= 2025Q4    censored     2025Q4 Serial  Withdrawn    2025Q4       NaT
+AH2-181 panel active at 2025Q4, export withdrawal dated <= 2025Q4    censored     2025Q4 Serial  Withdrawn    2024Q2       NaT
+AI1-092 panel active at 2025Q4, export withdrawal dated <= 2025Q4    censored     2025Q4 Serial  Withdrawn    2025Q3       NaT
+AB2-136 panel active at 2025Q4, export in service dated <= 2025Q4    censored     2025Q4 Serial In Service       NaT    2025Q4
+AD1-025 panel active at 2025Q4, export in service dated <= 2025Q4    censored     2025Q4 Serial In Service       NaT    2025Q4
+AD1-039 panel active at 2025Q4, export in service dated <= 2025Q4    censored     2025Q4 Serial In Service       NaT    2023Q2
+AD1-128 panel active at 2025Q4, export in service dated <= 2025Q4    censored     2025Q4 Serial In Service       NaT    2025Q4
+AF1-268                  export withdrawn with no withdrawal date    censored     2025Q4 Serial  Withdrawn       NaT       NaT
+AH2-001                  export withdrawn with no withdrawal date    censored     2025Q4 Serial  Withdrawn       NaT       NaT
+AH2-002                  export withdrawn with no withdrawal date    censored     2025Q4 Serial  Withdrawn       NaT       NaT
+
+====================================================================================================
+3. EXTENDED PANEL through 2026Q3 (censored at 2026Q3 end)
+====================================================================================================
+Rebuild check: production builder on the panel's input rows reproduces the current panel: True
+Rows <= 2025Q4: current 94442, extended 94442; outcome changed on 0 of them (2025Q4 IA moves of projects that then exit is expected: 0)
+
+Projects active at 2025Q4 in the current panel: 1259
+  withdrew 2026Q1-Q3 (export withdrawal date):       276
+  in service 2026Q1-Q3 (export actual in-service):   11
+  still active at 2026Q3 end (rows to 2026Q3):       601
+  2026 status unknown, kept censored at 2025Q4:      371
+      export withdrawn, no date: 361
+      export in service <= 2025Q4: 6
+      export withdrawal <= 2025Q4: 3
+      other: 1
+Export exits by quarter (active-at-2025Q4 projects): withdrawals {Period('2026Q1', 'Q-DEC'): 152, Period('2026Q2', 'Q-DEC'): 37, Period('2026Q3', 'Q-DEC'): 87}, in service {Period('2026Q1', 'Q-DEC'): 6, Period('2026Q2', 'Q-DEC'): 3, Period('2026Q3', 'Q-DEC'): 2}
+IA dates after 2025Q4 already in the panel inputs (LBNL/FERC), dropped (no new IA dates): 23
+No IA date and active into 2026 (663): export shows an agreement (Serial ISA/GIA 'Document Posted' or WMPA, or Cycle Final Agreement / EPA-GIA-WMPA posted) for 162; they stay 'in studies' (no dates invented).
+  Cycle stage of in-studies TC1/TC2 projects active into 2026: Serial 425, PHASE 3 151, FINAL AGREEMENT 87
+
+Extended panel outcome counts by calendar year (2024+):
+outcome_label  cod  ia  stay  withdraw
+cal_year                              
+2024            60  77  8046       821
+2025            47  96  5937       607
+2026            11   0  2021       276
+NOTE: 2026 rows exist only for projects whose 2026 status the export gives; 2026 IA moves are not
+observed (no IA dates in the export), so the studies-stage IA hazard is 0 there and 2026 studies rows
+should not be used to fit IA timing. mw_ahead/n_ahead in 2026 omit C01 entrants and unknown-status projects.
+Saved outputs/panel_ext2026q3.parquet (96750 rows) and panel_ext2026q3_projects.parquet
+
+====================================================================================================
+4. POST-IA EVENTS, 2021+ signers, by technology: current panel (to 2025Q4) vs extended (to 2026Q3)
+====================================================================================================
+            current holder_q  current cod  current withdraw  extended holder_q  extended cod  extended withdraw  new COD  new withdraw
+tech                                                                                                                                  
+Gas/fossil                73            4                 5                 85             4                  5        0             0
+Hybrid                   329            1                25                394             1                 29        0             4
+Other                     47            1                 4                 47             1                  4        0             0
+Solar                   3539           75                79               4234            79                113        4            34
+Storage                  428            7                19                535             8                 22        1             3
+Wind                     241            1                 3                299             1                  4        0             1
+total                   4657           89               135               5594            94                177        5            42
+(holder_q = holder-quarters at risk; events in 2026 come only from projects with known 2026 status)
+
+====================================================================================================
+5. DELAY SHIFT (Ticket 5 recent-pace COD recalibration), leave-last-year-out moved forward one year
+====================================================================================================
+No 'Ticket 6' script or output exists in this repo or its session history; the delay shift with a
+leave-last-year-out test is Ticket 5's (V1a <= 8 / V1b <= 12 quarters since IA; V2 = post-IA wave
+dummies; V3 = V2 + V1a, chosen in Ticket 5). Same runs and decision rule as Ticket 5.
+Original: fit through 2024Q4, recalibrate on 2021-2023 signers, predict 2025 (4 quarters), current panel.
+Extended: fit through 2025Q4, recalibrate on 2021-2024 signers, predict 2026Q1-Q3 (3 quarters), extended
+panel; IA holders whose 2026 status is unknown are censored at 2025Q4 and so are not in the 2025Q4
+at-risk set (they have no 2026 rows).
+  V1a recalibration: 3164 early rows, 33 COD events; shifts 1 -0.68 (pooled), 2 -0.68 (pooled), 3-4 -0.77 (own bin), 5-8 -0.33 (own bin)
+  V1b recalibration: 4031 early rows, 72 COD events; shifts 1 -0.28 (pooled), 2 -0.28 (pooled), 3-4 -0.77 (own bin), 5-8 -0.33 (own bin), 9-12 +0.27 (own bin)
+  V3 recalibration: 3164 early rows, 33 COD events; shifts 1 -0.68 (pooled), 2 -0.68 (pooled), 3-4 -0.77 (own bin), 5-8 -0.33 (own bin)
+
+ORIGINAL panel (2025, from scorecard_ticket5.csv): predicted / actual events (* = fewer than 30 events, not judged)
+run                                               V0               V1a                                 V1b                                  V2                V3                  
+scenario                                  historical        historical            recent        historical            recent        historical        historical            recent
+grp                       outcome                                                                                                                                                 
+2021+ signers (2021-2023) cod       28.7/21 = 1.37 *  28.7/21 = 1.37 *  27.4/21 = 1.31 *  28.7/21 = 1.37 *  34.6/21 = 1.65 *  28.9/21 = 1.37 *  28.9/21 = 1.37 *  27.6/21 = 1.31 *
+                          withdraw    32.3/32 = 1.01    32.3/32 = 1.01    32.4/32 = 1.01    32.3/32 = 1.01    31.8/32 = 0.99    30.7/32 = 0.96    30.7/32 = 0.96    30.7/32 = 0.96
+all IA holders            cod         40.9/38 = 1.08    40.9/38 = 1.08    37.0/38 = 0.97    40.9/38 = 1.08    44.6/38 = 1.17    41.0/38 = 1.08    41.0/38 = 1.08    37.2/38 = 0.98
+                          withdraw    46.1/52 = 0.89    46.1/52 = 0.89    46.3/52 = 0.89    46.1/52 = 0.89    45.8/52 = 0.88    44.0/52 = 0.85    44.0/52 = 0.85    44.2/52 = 0.85
+mean |log ratio| over judged rows (recent pace where it exists): V0 0.067, V1a 0.051, V1b 0.098, V2 0.095, V3 0.075
+Ticket 5 rule (V1a vs V1b, lower score): V1a; V3 vs V0: 0.075 vs 0.067; recent vs historical pace for V3: 0.075 vs 0.095
+
+EXTENDED panel (2026Q1-Q3): predicted / actual events (* = fewer than 30 events, not judged)
+run                                              V0              V1a                               V1b                                V2               V3                 
+scenario                                 historical       historical           recent       historical           recent       historical       historical           recent
+grp                       outcome                                                                                                                                         
+2021+ signers (2021-2024) cod       22.0/5 = 4.40 *  22.0/5 = 4.40 *  21.2/5 = 4.25 *  22.0/5 = 4.40 *  23.4/5 = 4.67 *  22.1/5 = 4.43 *  22.1/5 = 4.43 *  21.4/5 = 4.28 *
+                          withdraw   28.6/32 = 0.89   28.6/32 = 0.89   28.7/32 = 0.90   28.6/32 = 0.89   28.5/32 = 0.89   26.3/32 = 0.82   26.3/32 = 0.82   26.4/32 = 0.82
+all IA holders            cod       29.9/9 = 3.33 *  29.9/9 = 3.33 *  27.6/9 = 3.06 *  29.9/9 = 3.33 *  29.7/9 = 3.30 *  30.1/9 = 3.35 *  30.1/9 = 3.35 *  27.7/9 = 3.08 *
+                          withdraw   36.6/43 = 0.85   36.6/43 = 0.85   36.7/43 = 0.85   36.6/43 = 0.85   36.6/43 = 0.85   33.8/43 = 0.78   33.8/43 = 0.78   33.9/43 = 0.79
+mean |log ratio| over judged rows (recent pace where it exists): V0 0.136, V1a 0.134, V1b 0.139, V2 0.219, V3 0.216
+Ticket 5 rule (V1a vs V1b, lower score): V1a; V3 vs V0: 0.216 vs 0.136; recent vs historical pace for V3: 0.216 vs 0.219
+
+====================================================================================================
+DECISION
+====================================================================================================
+Judged rows in the forward test (>= 30 events): 2 for V0. New post-IA events for 2021+ signers in 2026Q1-Q3: COD 5, withdrawal 42.
+1. The delay shift (COD after signing) cannot be judged on 2026Q1-Q3: 9 COD events among IA holders
+   at 2025Q4 (rule needs >= 30). Every run over-predicts them (ratios 3.06-3.35); recent pace is lower than historical (V1a 3.06 vs 3.33), the same direction as in Ticket 5, but on
+   too few events to count. The judged rows are withdrawals only, which the COD recalibration does not
+   touch, so the V1a-vs-V1b pick (V1a) is decided by withdrawal noise, not by the delay shift.
+   Part of the gap may be posting lag: only a few 2026Q3 in-service dates are in a Nov 2026 export, and
+   partially-in-service projects are not counted as COD (LBNL does not count them either).
+   Decision: keep the Ticket 5 result (V1a as the recent-pace scenario; no change to the default); rerun
+   this test once a full 2026 (and PJM's posting of 2026 in-service dates) is available.
+2. Post-IA withdrawal, 2026Q1-Q3, all holders: V0 0.85, V2/V3 (wave dummies) 0.78/0.78. Both under-predict; the post-IA wave dummies move it further from
+   1 forward, as they did in 2025 (0.89 -> 0.85). The 2026Q3 withdrawal spike (TC1/TC2 decision
+   points) is not in the no-wave forecast by design.
+3. Extend the panel? Yes for exits (withdrawal and full in-service) of projects active at 2025Q4:
+   the export agrees with the panel exactly on every matched pre-2026 withdrawal and COD date, and
+   it adds 2026 exits. No for IA timing: the export has no IA dates, so 2026 studies rows understate
+   the IA move and must be excluded from studies-stage fits (or the IA move treated as censored).
+   Use panel_ext2026q3 for post-IA withdrawal/COD counts and forward checks; keep the current panel
+   for model fitting until IA dates for 2026 are available (FERC eLibrary repair, or next LBNL edition).

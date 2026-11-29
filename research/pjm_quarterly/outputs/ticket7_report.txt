@@ -51,7 +51,8 @@ pjmq.simulate, pjm_beta_v2: pjmq.model_v2}. v2 = prepare_panel (tc1, tc2, 7 wave
 2005Q1-2025Q4, extras dropped when constant in the training rows), transition_tables (stage x age x [stay, withdraw, IA,
 COD], waves 0, observed post-IA withdrawal applied), exact_chain, cumulative_outcomes.
 Note: v2 follows the research fit exactly, so the 2021+ cohort is NOT merged into 2016-20 as in v1 (v1 kept 2021+ out of
-the fit by collapse). His support gating is unchanged: 2021+ entrants in studies are still UNPROCESSED_COHORT.
+the fit by collapse). 2021+ entrants in studies are still marked UNPROCESSED_COHORT by his support check; since Ticket 7b
+this warns instead of blocking in v2 (forecast shown, LOW confidence, cohort warning); v1 still blocks.
 
 1. Design columns identical: True (10 columns)
 2. Coefficients (max |production - research| over every parameter)
@@ -117,7 +118,7 @@ under-predicted only mildly in the recent view (0.64x, 0.72x vs 0.32x, 0.37x und
 ==============================================================================================================
 5. ARTIFACT pjm_beta_v2 (research/pjm_quarterly/outputs/engine/artifacts/pjm_beta_v2, git-ignored)
 ==============================================================================================================
-  built with: py -m engine.artifact --v2 (artifact.build_artifact_v2, same conventions as v1)   manifest sha256 7263538ac2d62deef05956e071f046b19073b155dfcfbccff32c79132979ea18
+  built with: py -m engine.artifact --v2 (artifact.build_artifact_v2, same conventions as v1)   manifest sha256 cb078ea220ce696a30f8b2ef8ca24fc038349c0b045210ac4e2e52def33aa3da
   model_version              pjm_beta_v2
   central_variant            base_observed
   variants                   ["base_lag", "base_observed", "base_mid", "redated_observed", "redated_lag", "redated_mid"]
@@ -130,11 +131,14 @@ under-predicted only mildly in the recent view (0.64x, 0.72x vs 0.32x, 0.37x und
   data_asof                  2025Q4
   data_snapshot_hash         dd703e19608501d9c23967bacb7e699e649d1dc155936cae9929fcf7d7d7b1b5
   ia_data_method             central base/observed; the other five IA-date variants (base/lag, base/mid, redated x observed/lag/mid) are sensitivity only (band), never central
-  cohort_method              no cohort collapse in the fit (2021+ is its own cohort level); support gating unchanged: 2021+ entrants in studies stay UNPROCESSED_COHORT (scenario outlook only)
+  cohort_method              no cohort collapse in the fit (2021+ is its own cohort level); 2021+ entrants in studies are still marked UNPROCESSED_COHORT by the support check, but in v2 this is a warning, not a block (Ticket 7b): they get the model forecast with a 2021+ warning
   adoption_note              Ticket 6d V1s adopted with a +0.01 tolerance on the other-technology guard rail (Ticket 7).
   dependencies               {"numpy": "2.0.2", "pandas": "2.3.3", "python": "3.9.6", "scipy": "1.13.1", "statsmodels": "0.14.6"}
-  code_commit                4b6d231a33bf1c3ca776e6de059537c01c6cec57
-  built_at                   2026-11-29T05:31:38Z
+  pinned_versions            {"numpy": "2.0.2", "pandas": "2.3.3", "python": "3.9.6", "scipy": "1.13.1", "statsmodels": "0.14.6"}
+  dependency_note            pjm_beta_v2 is pinned to the environment it was built and tested in (model/.venv: Python 3.9.6, pandas 2.3.3, numpy 2.0.2, statsmodels 0.14.6, scipy 1.13.1). Python 3.13 was not available on the build machine, so it was not rebuilt under engine/requirements.txt (Python 3.13.7, pandas 3.0.5, statsmodels 0.15.0, numpy 2.3.4, the pins pjm_beta_v1 was validated with).
+  code_commit                1152e82da5e0749e09edb5efc48d20e32be310e4
+  built_at                   2026-11-29T07:00:50Z
+  validated_horizons         {"cod": 12, "ia": 12, "withdraw_post_ia": 12, "withdraw_pre_ia": 4} (source and ratios per output in the manifest; Ticket 7b)
   source_data_hashes         cache.pkl 10d21766d6b992bd..., variants10.pkl d7ac284e9d238cf2...
   files (25, SHA-256 each, verified on load): 6 fits, 12 peer tables, environment_shifts (default = 0),
     ref_pos_v1, support_thresholds, deadline_registry, config (horizon 40, output basis), c_hazards, warnings
@@ -195,35 +199,35 @@ still_waiting = 1 in every quarter. 'beyond_validated' lists outputs past their 
    "analytical_basis": "forecast",
    "technology_group": "Solar",
    "quarters": [
-    {"q": 1, "quarter": "2026Q1", "ia": 0.0521, "withdraw_pre_ia": 0.0383, "withdraw_post_ia": 0.0, "cod": 0.0027, "still_waiting": 0.959, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 4, "quarter": "2026Q4", "ia": 0.1811, "withdraw_pre_ia": 0.1333, "withdraw_post_ia": 0.0043, "cod": 0.0145, "still_waiting": 0.848, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 8, "quarter": "2027Q4", "ia": 0.3036, "withdraw_pre_ia": 0.2234, "withdraw_post_ia": 0.0196, "cod": 0.0342, "still_waiting": 0.7228, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 12, "quarter": "2028Q4", "ia": 0.3865, "withdraw_pre_ia": 0.2843, "withdraw_post_ia": 0.0441, "cod": 0.0577, "still_waiting": 0.614, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
+    {"q": 1, "quarter": "2026Q1", "ia": 0.0521, "withdraw_pre_ia": 0.0383, "withdraw_post_ia": 0.0, "cod": 0.0027, "still_waiting": 0.959, "beyond_validated": []},
+    {"q": 4, "quarter": "2026Q4", "ia": 0.1811, "withdraw_pre_ia": 0.1333, "withdraw_post_ia": 0.0043, "cod": 0.0145, "still_waiting": 0.848, "beyond_validated": []},
+    {"q": 8, "quarter": "2027Q4", "ia": 0.3036, "withdraw_pre_ia": 0.2234, "withdraw_post_ia": 0.0196, "cod": 0.0342, "still_waiting": 0.7228, "beyond_validated": ["withdraw_pre_ia", "still_waiting"]},
+    {"q": 12, "quarter": "2028Q4", "ia": 0.3865, "withdraw_pre_ia": 0.2843, "withdraw_post_ia": 0.0441, "cod": 0.0577, "still_waiting": 0.614, "beyond_validated": ["withdraw_pre_ia", "still_waiting"]},
     {"q": 13, "quarter": "2029Q1", "ia": 0.4026, "withdraw_pre_ia": 0.2962, "withdraw_post_ia": 0.0508, "cod": 0.0642, "still_waiting": 0.5888, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
     {"q": 20, "quarter": "2030Q4", "ia": 0.4804, "withdraw_pre_ia": 0.3534, "withdraw_post_ia": 0.0991, "cod": 0.1127, "still_waiting": 0.4348, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
     {"q": 40, "quarter": "2035Q4", "ia": 0.5483, "withdraw_pre_ia": 0.4033, "withdraw_post_ia": 0.204, "cod": 0.2194, "still_waiting": 0.1733, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]}
    ],
    "outputs": {
     "ia": {"basis": "validated", "validated_horizon_quarters": 12, "warnings": []},
-    "withdraw_pre_ia": {"basis": "model, no-wave baseline", "validated_horizon_quarters": null, "warnings": []},
-    "withdraw_post_ia": {"basis": "observed 2021+ rates", "validated_horizon_quarters": null, "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that.", "warnings": []},
-    "cod": {"basis": "model, historical pace", "validated_horizon_quarters": null, "note": "Recent projects have been slower to reach COD in their first 1-2 years after IA.", "warnings": []},
-    "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": null, "warnings": []}
+    "withdraw_pre_ia": {"basis": "model, no-wave baseline", "validated_horizon_quarters": 4, "warnings": []},
+    "withdraw_post_ia": {"basis": "observed 2021+ rates", "validated_horizon_quarters": 12, "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that.", "warnings": []},
+    "cod": {"basis": "model, historical pace", "validated_horizon_quarters": 12, "note": "Recent projects have been slower to reach COD in their first 1-2 years after IA.", "warnings": []},
+    "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": 4, "warnings": []}
    },
    "simulation": {
     "status": "ok",
     "parity": "reconciles",
     "simulated": {
-     "q12": {"ia": 0.3833, "withdraw_pre_ia": 0.287, "withdraw_post_ia": 0.0448, "cod": 0.0572, "still_waiting": 0.611},
-     "q40": {"ia": 0.5455, "withdraw_pre_ia": 0.4059, "withdraw_post_ia": 0.2085, "cod": 0.2184, "still_waiting": 0.1672}
+     "q12": {"ia": 0.3914, "withdraw_pre_ia": 0.2856, "withdraw_post_ia": 0.0447, "cod": 0.0555, "still_waiting": 0.6142},
+     "q40": {"ia": 0.5529, "withdraw_pre_ia": 0.3996, "withdraw_post_ia": 0.2038, "cod": 0.2185, "still_waiting": 0.1781}
     },
     "path_table": {
      "n_paths": 10000,
-     "distinct_rows": 1348,
+     "distinct_rows": 1342,
      "first_rows": [
-      {"exit_type": "cod", "exit_quarter": "2026Q1", "ia_quarter": null, "count": 29},
-      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": null, "count": 21},
-      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": "2026Q1", "count": 6}
+      {"exit_type": "cod", "exit_quarter": "2026Q1", "ia_quarter": null, "count": 30},
+      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": null, "count": 27},
+      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": "2026Q1", "count": 7}
      ]
     }
    }
@@ -235,35 +239,35 @@ still_waiting = 1 in every quarter. 'beyond_validated' lists outputs past their 
    "analytical_basis": "forecast",
    "technology_group": "Solar",
    "quarters": [
-    {"q": 1, "quarter": "2026Q1", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.0235, "cod": 0.0247, "still_waiting": 0.9518, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 4, "quarter": "2026Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.0875, "cod": 0.0918, "still_waiting": 0.8207, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 8, "quarter": "2027Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.1593, "cod": 0.1672, "still_waiting": 0.6736, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 12, "quarter": "2028Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.2182, "cod": 0.229, "still_waiting": 0.5528, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
+    {"q": 1, "quarter": "2026Q1", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.0235, "cod": 0.0247, "still_waiting": 0.9518, "beyond_validated": []},
+    {"q": 4, "quarter": "2026Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.0875, "cod": 0.0918, "still_waiting": 0.8207, "beyond_validated": []},
+    {"q": 8, "quarter": "2027Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.1593, "cod": 0.1672, "still_waiting": 0.6736, "beyond_validated": ["withdraw_pre_ia", "still_waiting"]},
+    {"q": 12, "quarter": "2028Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.2182, "cod": 0.229, "still_waiting": 0.5528, "beyond_validated": ["withdraw_pre_ia", "still_waiting"]},
     {"q": 13, "quarter": "2029Q1", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.2312, "cod": 0.2426, "still_waiting": 0.5262, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
     {"q": 20, "quarter": "2030Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.3063, "cod": 0.3214, "still_waiting": 0.3724, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
     {"q": 40, "quarter": "2035Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.4203, "cod": 0.4411, "still_waiting": 0.1386, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]}
    ],
    "outputs": {
     "ia": {"basis": "validated", "validated_horizon_quarters": 12, "status": "not applicable: IA already signed (cumulative new IA stays 0)", "warnings": []},
-    "withdraw_pre_ia": {"basis": "model, no-wave baseline", "validated_horizon_quarters": null, "warnings": []},
-    "withdraw_post_ia": {"basis": "observed 2021+ rates", "validated_horizon_quarters": null, "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that.", "warnings": []},
-    "cod": {"basis": "model, historical pace", "validated_horizon_quarters": null, "note": "Recent projects have been slower to reach COD in their first 1-2 years after IA.", "warnings": []},
-    "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": null, "warnings": []}
+    "withdraw_pre_ia": {"basis": "model, no-wave baseline", "validated_horizon_quarters": 4, "warnings": []},
+    "withdraw_post_ia": {"basis": "observed 2021+ rates", "validated_horizon_quarters": 12, "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that.", "warnings": []},
+    "cod": {"basis": "model, historical pace", "validated_horizon_quarters": 12, "note": "Recent projects have been slower to reach COD in their first 1-2 years after IA.", "warnings": []},
+    "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": 4, "warnings": []}
    },
    "simulation": {
     "status": "ok",
     "parity": "reconciles",
     "simulated": {
-     "q12": {"ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.217, "cod": 0.2218, "still_waiting": 0.5612},
-     "q40": {"ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.4242, "cod": 0.4383, "still_waiting": 0.1375}
+     "q12": {"ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.2174, "cod": 0.2269, "still_waiting": 0.5557},
+     "q40": {"ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.4183, "cod": 0.4367, "still_waiting": 0.145}
     },
     "path_table": {
      "n_paths": 10000,
      "distinct_rows": 81,
      "first_rows": [
-      {"exit_type": "cod", "exit_quarter": "2026Q1", "ia_quarter": null, "count": 229},
-      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": null, "count": 210},
-      {"exit_type": "cod", "exit_quarter": "2026Q3", "ia_quarter": null, "count": 236}
+      {"exit_type": "cod", "exit_quarter": "2026Q1", "ia_quarter": null, "count": 272},
+      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": null, "count": 240},
+      {"exit_type": "cod", "exit_quarter": "2026Q3", "ia_quarter": null, "count": 211}
      ]
     }
    }
@@ -275,35 +279,35 @@ still_waiting = 1 in every quarter. 'beyond_validated' lists outputs past their 
    "analytical_basis": "forecast",
    "technology_group": "Solar",
    "quarters": [
-    {"q": 1, "quarter": "2026Q1", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.0235, "cod": 0.0252, "still_waiting": 0.9513, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 4, "quarter": "2026Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.0874, "cod": 0.0927, "still_waiting": 0.8199, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 8, "quarter": "2027Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.1592, "cod": 0.1662, "still_waiting": 0.6746, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 12, "quarter": "2028Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.2183, "cod": 0.2266, "still_waiting": 0.5551, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
+    {"q": 1, "quarter": "2026Q1", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.0235, "cod": 0.0252, "still_waiting": 0.9513, "beyond_validated": []},
+    {"q": 4, "quarter": "2026Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.0874, "cod": 0.0927, "still_waiting": 0.8199, "beyond_validated": []},
+    {"q": 8, "quarter": "2027Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.1592, "cod": 0.1662, "still_waiting": 0.6746, "beyond_validated": ["withdraw_pre_ia", "still_waiting"]},
+    {"q": 12, "quarter": "2028Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.2183, "cod": 0.2266, "still_waiting": 0.5551, "beyond_validated": ["withdraw_pre_ia", "still_waiting"]},
     {"q": 13, "quarter": "2029Q1", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.2313, "cod": 0.24, "still_waiting": 0.5287, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
     {"q": 20, "quarter": "2030Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.3069, "cod": 0.3173, "still_waiting": 0.3759, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
     {"q": 40, "quarter": "2035Q4", "ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.4226, "cod": 0.4356, "still_waiting": 0.1418, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]}
    ],
    "outputs": {
     "ia": {"basis": "validated", "validated_horizon_quarters": 12, "status": "not applicable: IA already signed (cumulative new IA stays 0)", "warnings": []},
-    "withdraw_pre_ia": {"basis": "model, no-wave baseline", "validated_horizon_quarters": null, "warnings": []},
-    "withdraw_post_ia": {"basis": "observed 2021+ rates", "validated_horizon_quarters": null, "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that.", "warnings": []},
-    "cod": {"basis": "model, historical pace", "validated_horizon_quarters": null, "note": "Recent projects have been slower to reach COD in their first 1-2 years after IA.", "warnings": []},
-    "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": null, "warnings": []}
+    "withdraw_pre_ia": {"basis": "model, no-wave baseline", "validated_horizon_quarters": 4, "warnings": []},
+    "withdraw_post_ia": {"basis": "observed 2021+ rates", "validated_horizon_quarters": 12, "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that.", "warnings": []},
+    "cod": {"basis": "model, historical pace", "validated_horizon_quarters": 12, "note": "Recent projects have been slower to reach COD in their first 1-2 years after IA.", "warnings": []},
+    "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": 4, "warnings": []}
    },
    "simulation": {
     "status": "ok",
     "parity": "reconciles",
     "simulated": {
-     "q12": {"ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.222, "cod": 0.2248, "still_waiting": 0.5532},
-     "q40": {"ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.4253, "cod": 0.4303, "still_waiting": 0.1444}
+     "q12": {"ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.2154, "cod": 0.2281, "still_waiting": 0.5565},
+     "q40": {"ia": 0.0, "withdraw_pre_ia": 0.0, "withdraw_post_ia": 0.4155, "cod": 0.4431, "still_waiting": 0.1414}
     },
     "path_table": {
      "n_paths": 10000,
      "distinct_rows": 81,
      "first_rows": [
-      {"exit_type": "cod", "exit_quarter": "2026Q1", "ia_quarter": null, "count": 254},
-      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": null, "count": 232},
-      {"exit_type": "cod", "exit_quarter": "2026Q3", "ia_quarter": null, "count": 219}
+      {"exit_type": "cod", "exit_quarter": "2026Q1", "ia_quarter": null, "count": 227},
+      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": null, "count": 230},
+      {"exit_type": "cod", "exit_quarter": "2026Q3", "ia_quarter": null, "count": 237}
      ]
     }
    }
@@ -315,40 +319,40 @@ still_waiting = 1 in every quarter. 'beyond_validated' lists outputs past their 
    "analytical_basis": "forecast",
    "technology_group": "Storage",
    "quarters": [
-    {"q": 1, "quarter": "2026Q1", "ia": 0.0298, "withdraw_pre_ia": 0.0388, "withdraw_post_ia": 0.0, "cod": 0.0005, "still_waiting": 0.9608, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 4, "quarter": "2026Q4", "ia": 0.1074, "withdraw_pre_ia": 0.1397, "withdraw_post_ia": 0.0068, "cod": 0.0037, "still_waiting": 0.8498, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 8, "quarter": "2027Q4", "ia": 0.1881, "withdraw_pre_ia": 0.2446, "withdraw_post_ia": 0.026, "cod": 0.0101, "still_waiting": 0.7194, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
-    {"q": 12, "quarter": "2028Q4", "ia": 0.2488, "withdraw_pre_ia": 0.3234, "withdraw_post_ia": 0.0506, "cod": 0.0184, "still_waiting": 0.6075, "beyond_validated": ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
+    {"q": 1, "quarter": "2026Q1", "ia": 0.0298, "withdraw_pre_ia": 0.0388, "withdraw_post_ia": 0.0, "cod": 0.0005, "still_waiting": 0.9608, "beyond_validated": []},
+    {"q": 4, "quarter": "2026Q4", "ia": 0.1074, "withdraw_pre_ia": 0.1397, "withdraw_post_ia": 0.0068, "cod": 0.0037, "still_waiting": 0.8498, "beyond_validated": []},
+    {"q": 8, "quarter": "2027Q4", "ia": 0.1881, "withdraw_pre_ia": 0.2446, "withdraw_post_ia": 0.026, "cod": 0.0101, "still_waiting": 0.7194, "beyond_validated": ["withdraw_pre_ia", "still_waiting"]},
+    {"q": 12, "quarter": "2028Q4", "ia": 0.2488, "withdraw_pre_ia": 0.3234, "withdraw_post_ia": 0.0506, "cod": 0.0184, "still_waiting": 0.6075, "beyond_validated": ["withdraw_pre_ia", "still_waiting"]},
     {"q": 13, "quarter": "2029Q1", "ia": 0.2614, "withdraw_pre_ia": 0.3399, "withdraw_post_ia": 0.0573, "cod": 0.0209, "still_waiting": 0.5819, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
     {"q": 20, "quarter": "2030Q4", "ia": 0.3285, "withdraw_pre_ia": 0.4271, "withdraw_post_ia": 0.106, "cod": 0.0395, "still_waiting": 0.4274, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]},
     {"q": 40, "quarter": "2035Q4", "ia": 0.4071, "withdraw_pre_ia": 0.5292, "withdraw_post_ia": 0.2177, "cod": 0.085, "still_waiting": 0.1681, "beyond_validated": ["ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"]}
    ],
    "outputs": {
     "ia": {"basis": "validated", "validated_horizon_quarters": 12, "warnings": ["Storage IA: model has under-predicted (as low as 0.64x of observed) historically at 1y, 2y (recent view)."]},
-    "withdraw_pre_ia": {"basis": "model, no-wave baseline", "validated_horizon_quarters": null, "warnings": ["Storage withdrawal before IA: model has under-predicted (as low as 0.21x of observed) historically at 1y, 2y, 3y (14-origin; leave-last-year-out; recent view)."]},
-    "withdraw_post_ia": {"basis": "observed 2021+ rates", "validated_horizon_quarters": null, "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that.", "warnings": []},
+    "withdraw_pre_ia": {"basis": "model, no-wave baseline", "validated_horizon_quarters": 4, "warnings": ["Storage withdrawal before IA: model has under-predicted (as low as 0.21x of observed) historically at 1y, 2y, 3y (14-origin; leave-last-year-out; recent view)."]},
+    "withdraw_post_ia": {"basis": "observed 2021+ rates", "validated_horizon_quarters": 12, "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that.", "warnings": []},
     "cod": {
      "basis": "model, historical pace",
-     "validated_horizon_quarters": null,
+     "validated_horizon_quarters": 12,
      "note": "Recent projects have been slower to reach COD in their first 1-2 years after IA.",
      "warnings": ["Storage COD: model has over-predicted ~1.6-1.9x historically at 1y, 2y, 3y, 5y (14-origin view)."]
     },
-    "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": null, "warnings": []}
+    "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": 4, "warnings": []}
    },
    "simulation": {
     "status": "ok",
     "parity": "reconciles",
     "simulated": {
-     "q12": {"ia": 0.2456, "withdraw_pre_ia": 0.3187, "withdraw_post_ia": 0.0485, "cod": 0.0191, "still_waiting": 0.6137},
-     "q40": {"ia": 0.4071, "withdraw_pre_ia": 0.529, "withdraw_post_ia": 0.2163, "cod": 0.0882, "still_waiting": 0.1665}
+     "q12": {"ia": 0.2542, "withdraw_pre_ia": 0.3203, "withdraw_post_ia": 0.0512, "cod": 0.0202, "still_waiting": 0.6083},
+     "q40": {"ia": 0.4084, "withdraw_pre_ia": 0.5264, "withdraw_post_ia": 0.2189, "cod": 0.0896, "still_waiting": 0.1651}
     },
     "path_table": {
      "n_paths": 10000,
-     "distinct_rows": 1224,
+     "distinct_rows": 1215,
      "first_rows": [
-      {"exit_type": "cod", "exit_quarter": "2026Q1", "ia_quarter": null, "count": 13},
-      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": null, "count": 3},
-      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": "2026Q1", "count": 3}
+      {"exit_type": "cod", "exit_quarter": "2026Q1", "ia_quarter": null, "count": 6},
+      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": null, "count": 6},
+      {"exit_type": "cod", "exit_quarter": "2026Q2", "ia_quarter": "2026Q1", "count": 4}
      ]
     }
    }
@@ -392,18 +396,19 @@ v2 (engine/v2_tests.py, new):
   [PASS] V5 parity gate (Monte Carlo vs exact chain, 40 quarters, 10,000 paths)
   [PASS] V6 path consistency (no COD after withdrawal; path table exact)
   [PASS] V7 reproducibility
-  [PASS] V8 basis, COD note, validated-horizon flags, warnings
+  [PASS] V8 basis, COD note, validated-horizon flags, warnings, 2021+ cohort
   [PASS] V9 scenario / horizon separation (v1 keeps working)
   [PASS] V10 API defaults to v2; outcomes action
 
 ==============================================================================================================
 10. CAVEATS
 ==============================================================================================================
-- Validated horizons: only IA has one (12 quarters). Withdrawal before IA, COD and still-waiting carry no validated horizon
-  (Ticket 6 verdicts: scenario-based), so every quarter lists them in beyond_validated. Withdrawal after IA is observed
-  over 3 years since signing and held flat after that.
+- Validated horizons (Ticket 7b): IA 12 quarters, withdrawal before IA 4, COD 12, withdrawal after IA 12 (observed over
+  3 years since signing, year-3 hazard held after that). Still-waiting (the remainder) takes the shortest, 4.
+  Quarters past each horizon list that output in beyond_validated; the basis field is unchanged.
 - The output-C rates come from Ticket 6's extended panel (P2, which uses PJM live exports for 2026Q1-Q3 exits); only the
   12 published rates enter the artifact, no PJM records.
-- 2021+ entrants in studies keep his UNPROCESSED_COHORT gating (scenario outlook, LOW confidence) although v2 now fits
-  the 2021+ cohort; changing that rule is a separate decision.
-- Results confirmed in this machine's environment only (Python 3.9.6 stack), not in his pinned 3.13 environment.
+- 2021+ entrants in studies (740 of the 1,259 active 2025Q4 records): v2 shows the forecast with a cohort warning instead
+  of the scenario outlook (Ticket 7b); the model under-predicted their withdrawal before IA in recent validation.
+- Results confirmed in this machine's environment only (Python 3.9.6 stack). The v2 manifest pins that stack
+  (pinned_versions); his engine/requirements.txt (3.13.7) still describes the v1 environment.

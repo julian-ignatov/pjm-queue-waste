@@ -1,0 +1,88 @@
+TICKET 7b REPORT: v2 horizon flags, 2021+ cohort gate, v2 manifest versions
+Branch model-v2, local commits only. pjm_beta_v2 rebuilt: manifest sha256 cb078ea220ce696a30f8b2ef8ca24fc038349c0b045210ac4e2e52def33aa3da, code_commit 1152e82.
+
+==============================================================================================================
+1. VALIDATED-HORIZON FLAGS
+==============================================================================================================
+Evidence: production v2 fit (Ticket 6d V1s), long-run, base_observed panel, pooled origins; pass = pred/obs within
+0.80-1.25 with >= 30 events. Chosen horizon = longest horizon such that it and every shorter checked horizon pass.
+
+Withdraw before IA (B), projects in studies:
+  recent-origin, waves censored   4q 0.96 (603 ev) PASS | 8q 0.77 (957 ev)
+  recent-origin, plain (context)  4q 0.28 (2175 ev) | 8q 0.27 (3322 ev)
+  14-origin, waves censored       4q 1.27 (1982 ev) | 8q 1.31 (2881 ev) | 12q 1.36 (3206 ev) | 20q 1.45 (2815 ev)
+  14-origin, plain (context)      4q 0.89 (2884 ev) PASS | 8q 0.87 (4489 ev) PASS | 12q 0.93 (4923 ev) PASS | 20q 1.26 (3300 ev)
+  -> 4 quarters, source recent view (ratio 0.959, 603 events). The recent view passes at 4q and fails at 8q (0.77), so the 14-origin fallback
+     is not used (it would give 0 anyway: 1.27 at 4q with waves censored).
+COD (D), 14-origin view (historical pace is the default):
+  all active  4q 1.03 (767 ev) PASS | 8q 1.02 (1335 ev) PASS | 12q 1.00 (1725 ev) PASS | 20q 0.95 (2041 ev) PASS
+  IA holders  4q 1.24 (386 ev) PASS | 8q 1.15 (652 ev) PASS | 12q 1.15 (762 ev) PASS
+  -> 12 quarters = the shorter of all active (20q, ratio 0.95) and IA holders (12q, ratio 1.15; 12q is the longest holder horizon
+     checked). One horizon per output keeps the flag the same for every project; the per-group values are in the manifest.
+IA: 12 quarters (kept). Withdraw after IA: 12 quarters (observed 2021+ signer rates cover 3 years after signing).
+Still waiting: not checked on its own (it is 1 - withdrawals - COD), so it takes the shortest horizon of its parts:
+  4 quarters, flagged from q5 (without a horizon it would be flagged in every quarter).
+
+Applied: config.output_basis.<output>.validated_horizon_quarters, so per-quarter beyond_validated and
+first_quarter_beyond_validated now read:
+  cod 12q (flag from q13), ia 12q (flag from q13), withdraw_post_ia 12q (flag from q13), withdraw_pre_ia 4q (flag from q5)
+Basis strings unchanged. Manifest field validated_horizons holds horizon, view, rule, ratio and events per output.
+
+==============================================================================================================
+2. 2021+ COHORT GATE
+==============================================================================================================
+2021+ entrants in studies vs all projects in studies, recent-origin view (origins 2022Q4, 2023Q2, 2023Q4, 2024Q2):
+  output                         horizon  events      n   2021+     all  2021+/all  judged
+  A_IA                                1y       0   5083       -   0.924          -  no (< 30 events)
+  A_IA                                2y       0   3838       -   1.013          -  no (< 30 events)
+  B_wd_preIA                          1y    1368   5083   0.198   0.283       0.70  context
+  B_wd_preIA                          2y    2144   3838   0.174   0.268       0.65  context
+  B_wd_preIA (waves censored)         1y     415   5083   0.617   0.959       0.64  yes
+  B_wd_preIA (waves censored)         2y     692   3838   0.460   0.770       0.60  yes
+  A (IA): 0 IA events among 2021+ entrants at either horizon, so it cannot be judged.
+  B (withdraw before IA, waves censored, the same measure as the horizon rule): 0.62 at 1y and 0.46 at 2y, outside
+  0.80-1.25, and 0.64x / 0.60x of the all-project ratio, also outside the band. Plain B tells the same story (0.70x / 0.65x).
+Decision: KEEP the gate for v2, as a warning instead of a block (gate_remove_for_v2 = False). v1 unchanged.
+  v2 now: support.level stays UNPROCESSED_COHORT and the unprocessed_cohort flag and LOW confidence stay, but
+  forecast.basis and outcomes.analytical_basis are 'forecast', the IA probabilities and timing are shown, simulation mode
+  is forecast_paths, and the warning text is set in forecast.cohort_warning, outcomes.cohort_warning, support.copy and
+  the IA and withdraw-before-IA warning lists (config.unprocessed_cohort_policy = 'warn'; v1's config has no policy -> block).
+  Warning text: Entered 2021 or later: few of these projects have resolved yet. In recent validation (origins 2022Q4-2024Q2) the model under-predicted withdrawal before IA for 2021+ entrants: 0.62x of observed at 1 year and 0.46x at 2 years (wave quarters censored), against 0.96x and 0.77x for all projects in studies. Too few 2021+ entrants have signed an IA to check the IA forecast.
+
+Projects affected: 740 of the 1259 active 2025Q4 records are UNPROCESSED_COHORT (all in studies, IA not signed).
+  Support level they get from the other checks: IN_SUPPORT 432, LIMITED_SUPPORT 285, OUT_OF_SUPPORT 23. Under v2 the 717 in or limited support now get a forecast with the warning; the 23 OUT_OF_SUPPORT stay unforecast
+  (support level is the most restrictive check, so their cohort mark sat on top of another block).
+  By technology: Solar 367, Battery 189, Solar+Battery 117, Gas 29, Wind 20, Other 6, Offshore Wind 6, Nuclear 5, Solar+Diesel 1
+
+==============================================================================================================
+3. MANIFEST PYTHON VERSION
+==============================================================================================================
+Python 3.13 is not installed on this machine (no python3.13, uv or pyenv), so v2 was not rebuilt under the 3.13 pins.
+The v2 manifest now records the environment it was built and tested in as its pins:
+  pinned_versions  {"numpy": "2.0.2", "pandas": "2.3.3", "python": "3.9.6", "scipy": "1.13.1", "statsmodels": "0.14.6"}
+  dependencies     {"numpy": "2.0.2", "pandas": "2.3.3", "python": "3.9.6", "scipy": "1.13.1", "statsmodels": "0.14.6"} (the build environment; the build warns if they differ)
+  dependency_note  pjm_beta_v2 is pinned to the environment it was built and tested in (model/.venv: Python 3.9.6, pandas 2.3.3, numpy 2.0.2, statsmodels 0.14.6, scipy 1.13.1). Python 3.13 was not available on the build machine, so it was not rebuilt under engine/requirements.txt (Python 3.13.7, pandas 3.0.5, statsmodels 0.15.0, numpy 2.3.4, the pins pjm_beta_v1 was validated with).
+pjm_beta_v1 manifest untouched (last built in Ticket 7, not rebuilt here): dependencies {"numpy": "2.0.2", "pandas": "2.3.3", "python": "3.9.6", "scipy": "1.13.1", "statsmodels": "0.14.6"}, built_at 2026-11-29T05:11:49Z.
+
+==============================================================================================================
+4. TESTS (after the rebuild)
+==============================================================================================================
+  [PASS] V1 artifact + manifest
+  [PASS] V2 engine tables == production model_v2; artifact fit == fresh production fit
+  [PASS] V3 observed post-IA hazards reproduce the 1/2/3-year rates
+  [PASS] V4 outcome identity and monotone cumulatives (40 quarters)
+  [PASS] V5 parity gate (Monte Carlo vs exact chain, 40 quarters, 10,000 paths)
+  [PASS] V6 path consistency (no COD after withdrawal; path table exact)
+  [PASS] V7 reproducibility
+  [PASS] V8 basis, COD note, validated-horizon flags, warnings, 2021+ cohort
+  [PASS] V9 scenario / horizon separation (v1 keeps working)
+  [PASS] V10 API defaults to v2; outcomes action
+  V8 first flagged quarter (solar in studies): {"ia": 13, "withdraw_pre_ia": 5, "withdraw_post_ia": 13, "cod": 13, "still_waiting": 5}
+  V8 2021+ case PJM|PJM|AH2-066: v2 basis forecast, confidence LOW, P(IA within 3y) 0.114; v1 basis scenario_outlook
+  v1 engine.tests A-H         pass 8, fail 0, exit code 0  (outputs/engine/v1_tests_7b_log.txt)
+  v1 engine.fast_tests R1-R6  pass 6, fail 0, exit code 0  (outputs/engine/v1_fast_7b_log.txt)
+  v1 engine.sim_tests T, A-J  pass 11, fail 0, exit code 0  (outputs/engine/v1_sim_7b_log.txt)
+
+Files: engine/artifact.py (v2 horizons, policy, pins, validated_horizons), engine/forecast.py (warn-not-block for v2),
+engine/v2_tests.py (V1, V8), 22_ticket7b_checks.py (evidence), 23_ticket7b_report.py (this report),
+21_ticket7_report.py (sections 3, 5, 7 and 10 regenerated).

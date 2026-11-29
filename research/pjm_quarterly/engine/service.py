@@ -8,6 +8,7 @@ handlers as engine.api synchronously, one request at a time (standard-library HT
     POST /forecast   {"profile": {...}}
     POST /compare    {"profiles": [...]}
     POST /simulate   {"profiles": [...], "scenario", "seed", "n_paths", "horizon_quarters"}
+    POST /outcomes   {"profiles": [...], "seed", "n_paths", "horizon_quarters", "path_detail"}   (pjm_beta_v2)
 
 Every response is the engine.api envelope {ok, result} / {ok, error, index}; the X-Engine-Ms header carries the
 server-side handling time.
@@ -28,13 +29,15 @@ if __package__ in (None, ""):                       # allow `py path/to/engine/s
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from engine import api                              # noqa: E402
-from engine.artifact import MODEL_VERSION, load_artifact   # noqa: E402
+from engine.artifact import load_artifact   # noqa: E402
+
+MODEL_VERSION = api.MODEL_VERSION                  # default artifact (pjm_beta_v2 unless PJM_ENGINE_MODEL is set)
 
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("PJM_ENGINE_PORT", "8765"))
 MAX_BODY = 1 << 20
 ROUTES = {("GET", "/meta"): "meta", ("POST", "/forecast"): "forecast", ("POST", "/compare"): "compare",
-          ("POST", "/simulate"): "simulate"}
+          ("POST", "/simulate"): "simulate", ("POST", "/outcomes"): "outcomes"}
 STARTED = time.time()
 
 
@@ -47,6 +50,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
+        # single-threaded server: an idle keep-alive connection would block every other client, so close after each reply
+        self.send_header("Connection", "close")
+        self.close_connection = True
         if ms is not None:
             self.send_header("X-Engine-Ms", f"{ms:.1f}")
         self.end_headers()
@@ -95,7 +101,8 @@ class Handler(BaseHTTPRequestHandler):
 def warm():
     """Load the artifact (with hash verification) and the records snapshot once, and touch each code path."""
     t0 = time.perf_counter()
-    load_artifact(MODEL_VERSION)
+    for mv in api.MODELS:                          # both artifacts stay loaded; requests choose with "model_version"
+        load_artifact(mv)
     api.meta()
     form = dict(technology="Solar", mw=100, service_type="NRIS", current_stage="studies", queue_entry_quarter="2019Q3")
     items = [{"label": "warm A", "source": "user", "form": form}, {"label": "warm B", "source": "user", "form": {**form, "mw": 200}}]

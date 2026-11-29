@@ -47,6 +47,8 @@ The validation chain above (`00 → 01 → 04 → 05`) was re-run from this layo
 | `16_waste_scorecard_ticket6.py` | Ticket 6: COD delay shift for 2021+ signers (k by ML), post-IA fit on the extended panel, base_observed vs base_lag verdicts, observed post-IA withdrawal fallback; picks the final model | Research only |
 | `18_waste_scorecard_ticket6c.py` | Ticket 6c: hybrid and storage calibration (tech x era, tech x stage age, rolling recalibration) with solar/wind/gas and pooled guard rails; restates the final model spec | Research only |
 | `19_waste_scorecard_ticket6d.py` | Ticket 6d: storage-only era term (and storage x log MW) against the Ticket 6c guard rails; final model spec and hybrid/storage warning table | Research only |
+| `20_ticket7_port_check.py` | Ticket 7: production `pjmq.model_v2` vs Ticket 6d V1s (design columns, coefficients, every scorecard cell); writes `outputs/warnings_v2.csv` | Port check |
+| `21_ticket7_report.py` | Ticket 7: assembles `outputs/ticket7_report.txt` (V1s decision, merge notes, port check, warnings, `pjm_beta_v2` manifest, API example, UI spots) | Report |
 | `17_pjm_live_extend.py` | Ticket 6b: match PJM's live queue exports (Serial + Cycle, Nov 2026) to the panel, report disagreements, build `outputs/panel_ext2026q3.parquet` (exits through 2026Q3; git-ignored, PJM terms) | Research only; needs `data/pjm_live/*.xlsx` |
 | `beta_generator.py`, `run_examples.py` | Scratch quarterly output generator (re-fits through 2025Q4 on six IA-date variants) | **Research only. Not production; Phase 2 needs G6 agreement** |
 

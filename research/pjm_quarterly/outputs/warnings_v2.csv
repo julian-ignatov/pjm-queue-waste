@@ -1,0 +1,16 @@
+tech,output,horizon,direction,views,ratios,events,ratio_min,ratio_max
+Hybrid,A_IA,1y,over-predicted,14-origin,1.78,48,1.782,1.782
+Hybrid,A_IA,2y,over-predicted,14-origin,1.86,74,1.862,1.862
+Hybrid,A_IA,3y,over-predicted,14-origin,1.87,83,1.869,1.869
+Hybrid,B_wd_preIA,1y,under-predicted,recent; 14-origin; leave-last-year-out,0.26; 0.59; 0.20,306; 249; 73,0.1957,0.5877
+Hybrid,B_wd_preIA,2y,under-predicted,recent; 14-origin,0.23; 0.55,488; 394,0.228,0.5458
+Hybrid,B_wd_preIA,3y,under-predicted,14-origin,0.58,399,0.5786,0.5786
+Storage,A_IA,1y,under-predicted,recent,0.64,57,0.6396,0.6396
+Storage,A_IA,2y,under-predicted,recent,0.72,83,0.7249,0.7249
+Storage,B_wd_preIA,1y,under-predicted,recent; 14-origin; leave-last-year-out,0.25; 0.72; 0.21,456; 453; 96,0.2107,0.7199
+Storage,B_wd_preIA,2y,under-predicted,recent; 14-origin,0.24; 0.67,721; 732,0.2376,0.6697
+Storage,B_wd_preIA,3y,under-predicted,14-origin,0.69,799,0.6934,0.6934
+Storage,D_COD_all,1y,over-predicted,14-origin,1.65,34,1.65,1.65
+Storage,D_COD_all,2y,over-predicted,14-origin,1.57,62,1.568,1.568
+Storage,D_COD_all,3y,over-predicted,14-origin,1.65,74,1.646,1.646
+Storage,D_COD_all,5y,over-predicted,14-origin,1.90,71,1.898,1.898

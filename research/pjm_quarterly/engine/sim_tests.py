@@ -269,14 +269,15 @@ def keys(o, path=""):
 
 served = api.simulate({"profiles": [{"label": "x", "source": "user", "form": dict(technology="Solar", mw=100, service_type="NRIS",
                                                                                      current_stage="studies", queue_entry_quarter="2019Q3")}],
-                       "n_paths": 1000, "horizon_quarters": 12})
+                       "n_paths": 1000, "horizon_quarters": 12, "model_version": "pjm_beta_v1"})   # v1 safety rules (api default is v2)
 bad_keys = sorted({k for k in keys(served) if any(f in k.lower() for f in FORBIDDEN)})
 numeric_op = [k for k in keys(served) if "operation" in k and k.endswith((".simulated", ".deterministic"))]
 limits = {}
 for name, req in {"horizon 16 rejected": {"horizon_quarters": 16}, "unlisted path count rejected": {"n_paths": 12345},
                   "unknown scenario rejected": {"scenario": "pjm.policy_reform@v1"}, "negative seed rejected": {"seed": -1}}.items():
     out = api.handle({"action": "simulate", "profiles": served and [{"label": "x", "source": "user", "form": dict(
-        technology="Solar", mw=100, current_stage="studies", queue_entry_quarter="2019Q3")}], "n_paths": 1000, **req})
+        technology="Solar", mw=100, current_stage="studies", queue_entry_quarter="2019Q3")}], "n_paths": 1000,
+        "model_version": "pjm_beta_v1", **req})
     limits[name] = not out["ok"]
 no_internal = "_internal" not in served and "timings_ms" not in served
 record("I output safety and request limits", not bad_keys and not numeric_op and all(limits.values()) and no_internal,

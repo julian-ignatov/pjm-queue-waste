@@ -20,6 +20,7 @@ from engine.common import ARTIFACTS, ENGINE_DIR, RESEARCH_DIR, ROOT, SNAPSHOTS, 
 from engine import registry, support
 
 from pjmq import final_model                                             # noqa: E402
+from pjmq import model_v2                                                # noqa: E402
 from pjmq.features import tech_group                                     # noqa: E402
 from pjmq.fitting import fit_stage_ridge, intercept_shift, linear_predictor  # noqa: E402
 from pjmq.model import STAGES, outcome_index                             # noqa: E402
@@ -215,6 +216,124 @@ def build_artifact(V=None):
 
 # --- loading ------------------------------------------------------------------------------------------
 
+# --- pjm_beta_v2 (Ticket 7: final waste-estimator model, pjmq.model_v2) ----------------------------------------
+
+MODEL_VERSION_V2 = "pjm_beta_v2"
+CENTRAL_V2 = ("base", "observed")
+ENVIRONMENTS_V2 = {"default": "Long-run (trained) intercepts; historical post-IA COD pace; observed 2021+ post-IA withdrawal"}
+WARNINGS_CSV = RESEARCH_DIR / "outputs" / "warnings_v2.csv"
+MAX_HORIZON_V2 = 40
+
+CONFIG_V2 = {
+    **{k: v for k, v in CONFIG.items() if k not in ("withdrawal",)},
+    "model_version": MODEL_VERSION_V2,
+    "model_specification": "pjmq.model_v2: ridge competing-risks MNL per stage (lambda 3), production features; in-studies + TC1/TC2 "
+                           "group indicators + per-group wave-quarter dummies (fit only, 0 in forecasts) + storage x entry-2016+; "
+                           "post-IA + storage x entry-2016+, no wave dummies, no recalibration; no cohort collapse; "
+                           "post-IA withdrawal replaced by observed 2021+ signer hazards (output C)",
+    "ia_data_method": "central base/observed; the other five IA-date variants (base/lag, base/mid, redated x observed/lag/mid) "
+                      "are sensitivity only (band), never central",
+    "cohort_method": "no cohort collapse in the fit (2021+ is its own cohort level); support gating unchanged: 2021+ entrants "
+                     "in studies stay UNPROCESSED_COHORT (scenario outlook only)",
+    "environment_default": "default", "scenarios": list(ENVIRONMENTS_V2),
+    "horizon_quarters": MAX_HORIZON_V2,
+    "withdrawal": "output in v2: before IA from the in-studies model (no-wave baseline); after IA from observed 2021+ hazards",
+    "output_basis": {
+        "ia": {"basis": "validated", "validated_horizon_quarters": 12},
+        "withdraw_pre_ia": {"basis": "model, no-wave baseline", "validated_horizon_quarters": None},
+        "withdraw_post_ia": {"basis": "observed 2021+ rates", "validated_horizon_quarters": None,
+                             "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that."},
+        "cod": {"basis": "model, historical pace", "validated_horizon_quarters": None,
+                "note": "Recent projects have been slower to reach COD in their first 1-2 years after IA."},
+        "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": None},
+    },
+    "adoption_note": "Ticket 6d V1s adopted with a +0.01 tolerance on the other-technology guard rail (Ticket 7).",
+}
+
+
+def _warnings_records():
+    w = pd.read_csv(WARNINGS_CSV)
+    return json.loads(w.to_json(orient="records"))
+
+
+def build_artifact_v2(V=None):
+    """pjm_beta_v2 with artifact.py conventions: six IA-date variants (central base/observed), peers, ref_pos_v1,
+    support thresholds, deadline registry, config, observed post-IA hazards, warning table, manifest with hashes."""
+    V = V or _load_variants()
+    snap = build_snapshot(V)
+    d = ARTIFACTS / MODEL_VERSION_V2
+    d.mkdir(parents=True, exist_ok=True)
+    shifts = {}
+    for v in VARIANTS:
+        P = model_v2.prepare_panel(V[v]["panel"])
+        fits = model_v2.fit(P, TRAIN)
+        with open(d / f"fits_{_vkey(v)}.pkl", "wb") as fh:
+            pickle.dump(fits, fh, protocol=4)
+        shifts[_vkey(v)] = {"default": {st: [0.0] * (len(STAGES[st]["names"]) - 1) for st in fits}}
+        for st in STAGES:
+            _peer_table(P, st).to_csv(d / f"peers_{_vkey(v)}_{st}.csv", index=False, lineterminator="\n")
+        print(f"  fitted v2 {v}: " + "; ".join(f"{st} n={f['n']} extra={len(f['extra'])} collapse={f['collapse']}"
+                                             for st, f in fits.items()), flush=True)
+    (d / "environment_shifts.json").write_text(json.dumps(shifts, indent=2, sort_keys=True) + "\n")
+
+    P0 = V[("base", "observed")]["panel"]
+    S = P0[(P0.stage == "studies") & P0.cal_year.between(2015, 2019)]
+    ref = {"name": "ref_pos_v1", "definition": "median of mw_ahead and n_ahead over studies-stage project-quarters 2015-2019 "
+                                               "(base/observed panel)",
+           "mw_ahead": float(S.mw_ahead.median()), "n_ahead": int(S.n_ahead.median()),
+           "sensitivity_p25": {"mw_ahead": float(S.mw_ahead.quantile(.25)), "n_ahead": int(S.n_ahead.quantile(.25))},
+           "sensitivity_p75": {"mw_ahead": float(S.mw_ahead.quantile(.75)), "n_ahead": int(S.n_ahead.quantile(.75))},
+           "n_rows": int(len(S)), "interpretation": "Holding queue position constant at typical 2015-19 studies-stage congestion"}
+    assert round(ref["mw_ahead"] / 1000, 1) == APPROVED_REF["mw_ahead_gw"] and ref["n_ahead"] == APPROVED_REF["n_ahead"], ref
+    (d / "ref_pos_v1.json").write_text(json.dumps(ref, indent=2, sort_keys=True) + "\n")
+
+    first = P0.groupby("project_key").head(1).copy()
+    first["tech"] = tech_group(first.type_clean)
+    first["svc"] = first.service.where(first.service.isin(["NRIS", "ERIS"]), "unknown")
+    first["got_ia"] = first.project_key.isin(set(P0.loc[P0.outcome == 2, "project_key"]))
+    (d / "support_thresholds.json").write_text(json.dumps(support.build_thresholds(first), indent=2, sort_keys=True) + "\n")
+    (d / "deadline_registry.json").write_text(json.dumps(registry.REGISTRY, indent=2, sort_keys=True) + "\n")
+    (d / "config.json").write_text(json.dumps(CONFIG_V2, indent=2, sort_keys=True) + "\n")
+    (d / "c_hazards.json").write_text(json.dumps({"source": model_v2.C_SOURCE, "min_signers": model_v2.C_MIN_SIGNERS,
+                                                  "rule": "constant quarterly hazard within each year since signing reproducing "
+                                                          "the cumulative rate; year-3 hazard after year 3",
+                                                  "by_tech": model_v2.c_hazards()}, indent=2, sort_keys=True) + "\n")
+    (d / "warnings.json").write_text(json.dumps({"source": "research/pjm_quarterly/outputs/warnings_v2.csv",
+                                                 "rows": _warnings_records()}, indent=2, sort_keys=True) + "\n")
+
+    import scipy, statsmodels
+    files = sorted(p.name for p in d.iterdir() if p.is_file() and p.name != "manifest.json")
+    manifest = {
+        "model_version": MODEL_VERSION_V2, **{k: CONFIG_V2[k] for k in ["model_specification", "training_start", "training_end",
+                                                                         "ia_data_method", "cohort_method", "environment_default",
+                                                                         "queue_position_policy", "adoption_note"]},
+        "legacy_record_method": CONFIG["legacy_record_method"],
+        "forecast_origin_default": DATA_ASOF, "data_version": DATA_VERSION, "data_asof": DATA_ASOF,
+        "data_snapshot_hash": snap["files"]["records.csv"], "source_data_hashes": snap["source_hashes"],
+        "variants": [_vkey(v) for v in VARIANTS], "central_variant": _vkey(CENTRAL_V2),
+        "sensitivity_variants_note": "Five non-central IA-date variants are sensitivity only (min-max band); all outputs and "
+                                     "simulated paths use the central base_observed variant.",
+        "scenarios": ["pjm.v2.default"], "horizon_max_quarters": MAX_HORIZON_V2,
+        "ref_pos_v1": {"mw_ahead": ref["mw_ahead"], "n_ahead": ref["n_ahead"]},
+        "deadline_registry_version": registry.REGISTRY_VERSION,
+        "dependencies": {"python": platform.python_version(), "pandas": pd.__version__, "numpy": np.__version__,
+                         "statsmodels": statsmodels.__version__, "scipy": scipy.__version__},
+        "dependency_note": "built with the versions above; engine/requirements.txt pins the teammate's Windows environment "
+                           "(Python 3.13.7, pandas 3.0.5, statsmodels 0.15.0, numpy 2.3.4)",
+        "code_commit": _git("rev-parse", "HEAD"),
+        "code_files": {str(p.relative_to(ROOT)).replace("\\", "/"): sha256_file(p)
+                       for p in sorted(list(ENGINE_DIR.glob("*.py")) + list((ROOT / "model" / "pjmq").glob("*.py")))},
+        "files": {f: sha256_file(d / f) for f in files},
+        "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    (d / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
+def is_v2(A):
+    return A["manifest"]["model_version"] == MODEL_VERSION_V2
+
+
 @lru_cache(maxsize=4)
 def load_artifact(model_version=MODEL_VERSION, verify=True):
     d = ARTIFACTS / model_version
@@ -227,6 +346,9 @@ def load_artifact(model_version=MODEL_VERSION, verify=True):
     A = {"manifest": man, "config": rd("config.json"), "ref_pos": rd("ref_pos_v1.json"), "shifts": rd("environment_shifts.json"),
          "thresholds": rd("support_thresholds.json"), "registry": rd("deadline_registry.json"),
          "manifest_hash": sha256_file(d / "manifest.json"), "fits": {}, "peers": {}}
+    for extra in ("c_hazards.json", "warnings.json"):          # v2 only
+        if extra in man["files"]:
+            A[extra.split(".")[0]] = rd(extra)
     for v in man["variants"]:
         A["fits"][v] = pickle.load(open(d / f"fits_{v}.pkl", "rb"))
         A["peers"][v] = {st: pd.read_csv(d / f"peers_{v}_{st}.csv") for st in STAGES}
@@ -234,5 +356,5 @@ def load_artifact(model_version=MODEL_VERSION, verify=True):
 
 
 if __name__ == "__main__":
-    m = build_artifact()
+    m = build_artifact_v2() if "--v2" in sys.argv else build_artifact()
     print(json.dumps({k: m[k] for k in ["model_version", "data_version", "ref_pos_v1", "dependencies", "code_commit"]}, indent=2))

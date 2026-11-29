@@ -26,8 +26,8 @@ import numpy as np
 import pandas as pd
 
 from engine.common import dumps, q, sha256_bytes
-from engine.artifact import MODEL_VERSION, load_artifact
-from engine.forecast import _assemble, _coarse, _plan, _quantiles, _simulate_many, transition_probabilities
+from engine.artifact import MODEL_VERSION, MODEL_VERSION_V2, is_v2, load_artifact
+from engine.forecast import _assemble, _coarse, _plan, _quantiles, _simulate_many, _tables_v2, transition_probabilities
 
 from pjmq.simulate import TOP_AGE              # noqa: E402  (age states above the last bin share one state)
 
@@ -38,7 +38,9 @@ UNIFORM_RULE = "u = (random_raw >> 11) * 2**-53; draws laid out path-major (path
 DEFAULT_SCENARIO = "pjm.long_run@v1"
 DEFAULT_SEED = 12345
 DEFAULT_PATHS = 10_000
-MAX_HORIZON = 12                               # validated product window
+MAX_HORIZON = 12                               # validated product window (v1)
+MAX_HORIZON_BY_MODEL = {MODEL_VERSION: 12, MODEL_VERSION_V2: 40}
+DEFAULT_SCENARIO_BY_MODEL = {MODEL_VERSION: "pjm.long_run@v1", MODEL_VERSION_V2: "pjm.v2.default"}
 PATH_LIMITS = (100, 200_000)
 N_REPRESENTATIVE = 20
 PARITY_Z = 4.0                                 # |sim - det| <= 4 Monte Carlo standard errors (per probability)
@@ -55,6 +57,18 @@ SCENARIOS = {
     "pjm.baseline_2015_19@v1": {"environment": "baseline_2015_19", "display_name": "2015-19 environment",
                                 "description": "Intercepts matched to 2015-2019 counts."},
 }
+for _v in SCENARIOS.values():                  # SCENARIOS stays the v1 set (v1 tests and benches iterate over it)
+    _v.setdefault("model_version", MODEL_VERSION)
+SCENARIOS_V2 = {
+    "pjm.v2.default": {"environment": "default", "display_name": "Default",
+                       "description": "Long-run intercepts, historical post-IA COD pace, observed 2021+ post-IA withdrawal.",
+                       "model_version": MODEL_VERSION_V2},
+}
+ALL_SCENARIOS = {**SCENARIOS, **SCENARIOS_V2}
+
+
+def scenarios_for(model_version):
+    return {k: v for k, v in ALL_SCENARIOS.items() if v["model_version"] == model_version}
 MODE_COPY = {
     "forecast_paths": "Simulated quarter-by-quarter paths from the in-queue forecast.",
     "scenario_paths": "Scenario paths if processed like historical cohorts.",
@@ -75,10 +89,11 @@ class SimulationInvariantError(RuntimeError):
 # --- scenario + seeds -----------------------------------------------------------------------------------
 
 def scenario_object(scenario_id, horizon, A):
-    if scenario_id not in SCENARIOS:
-        raise ValueError(f"unknown scenario {scenario_id!r}; expected one of {sorted(SCENARIOS)}")
-    s = SCENARIOS[scenario_id]
-    name, version = scenario_id.split("@")
+    allowed = scenarios_for(A["manifest"]["model_version"])
+    if scenario_id not in allowed:
+        raise ValueError(f"unknown scenario {scenario_id!r} for {A['manifest']['model_version']}; expected one of {sorted(allowed)}")
+    s = ALL_SCENARIOS[scenario_id]
+    name, version = scenario_id.split("@") if "@" in scenario_id else (scenario_id, "v2")
     return {"scenario_id": scenario_id, "name": name, "version": version, "display_name": s["display_name"],
             "environment": s["environment"], "description": s["description"],
             "environment_shift_ref": f"environment_shifts.json[<variant>][{s['environment']}]",
@@ -127,6 +142,12 @@ def transition_tables(covs, variant, environment, model_version=MODEL_VERSION):
     """
     if not covs:
         return []
+    A = load_artifact(model_version)
+    if is_v2(A):    # the same tables the deterministic v2 chain propagates (observed post-IA withdrawal applied)
+        T = _tables_v2(A, variant, covs)
+        for t in T:
+            check_table(t)
+        return list(T)
     ages = np.arange(1, TOP_AGE + 1)
     rows = [{**{k: c[k] for k in ("type_clean", "service", "q_year", "mw")}, "stage": st, "age_state": int(a)}
             for c in covs for st in ("studies", "ia") for a in ages]
@@ -181,6 +202,12 @@ def run_paths(T, start_stage, start_age, start_studies_q, u):
     Returns ia_q, cod_q (int8, -1 = not reached; quarter 1..H otherwise) and the internal terminal stage.
     Only milestone quarters are kept; no per-quarter history is stored.
     """
+    ia_q, cod_q, stage, _ = run_paths_full(T, start_stage, start_age, start_studies_q, u)
+    return ia_q, cod_q, stage
+
+
+def run_paths_full(T, start_stage, start_age, start_studies_q, u):
+    """run_paths plus wd_q (int8 withdrawal quarter, -1 = none). Same uniforms, same events."""
     n, H = u.shape
     cum = np.cumsum(T, axis=-1)[:, :, :3]                  # thresholds for stay | withdraw | ia | cod
     stage = np.full(n, start_stage, np.int8)
@@ -188,6 +215,7 @@ def run_paths(T, start_stage, start_age, start_studies_q, u):
     studies_q = np.full(n, start_studies_q, np.int16)     # quarters spent in studies (internal)
     ia_q = np.full(n, -1, np.int8)
     cod_q = np.full(n, -1, np.int8)
+    wd_q = np.full(n, -1, np.int8)
     for t in range(1, H + 1):
         idx = np.flatnonzero(stage < OPERATION)
         if idx.size == 0:
@@ -204,10 +232,13 @@ def run_paths(T, start_stage, start_age, start_studies_q, u):
         new_stage[ev == EV_COD] = OPERATION
         ia_q[idx[ev == EV_IA]] = t
         cod_q[idx[ev == EV_COD]] = t
+        wd_q[idx[ev == EV_WITHDRAW]] = t
         stage[idx], age[idx] = new_stage, new_age
         check_step(before, (stage, ia_q, cod_q), idx, s, ev, age)
     check_final(stage, ia_q, cod_q, studies_q, start_stage, H)
-    return ia_q, cod_q, stage
+    if ((wd_q > 0) & (cod_q > 0)).any() or ((stage == WITHDRAWN) != (wd_q > 0)).any():
+        raise SimulationInvariantError("withdrawal and COD on the same path, or withdrawn state without a withdrawal quarter")
+    return ia_q, cod_q, stage, wd_q
 
 
 def check_step(before, after, idx, s, ev, age):
@@ -307,34 +338,93 @@ def representative_paths(ia_q, cod_q, H, label, show_ia, show_cod, k=N_REPRESENT
     return out
 
 
+# --- v2 path outputs (waste estimator) ------------------------------------------------------------------
+
+EXIT_TYPES = ("cod", "withdraw_pre_ia", "withdraw_post_ia", "still_waiting")
+
+
+def _exits(ia_q, cod_q, wd_q, stage0):
+    """Exit type and exit quarter per path (still_waiting: exit quarter -1)."""
+    signed = (ia_q > 0) | (stage0 == IA)
+    exit_type = np.where(cod_q > 0, "cod", np.where(wd_q > 0, np.where(signed, "withdraw_post_ia", "withdraw_pre_ia"), "still_waiting"))
+    exit_q = np.where(cod_q > 0, cod_q, np.where(wd_q > 0, wd_q, -1)).astype(int)
+    return exit_type, exit_q
+
+
+def path_table(ia_q, cod_q, wd_q, stage0, label, H):
+    """Path-level table compressed to distinct (exit type, exit quarter, IA quarter) rows with counts; exact."""
+    exit_type, exit_q = _exits(ia_q, cod_q, wd_q, stage0)
+    n = ia_q.size
+    df = pd.DataFrame({"exit_type": exit_type, "exit_q": exit_q, "ia_q": ia_q.astype(int)})
+    g = df.groupby(["exit_type", "exit_q", "ia_q"], sort=True).size().reset_index(name="count")
+    g["_o"] = g.exit_type.map({k: i for i, k in enumerate(EXIT_TYPES)})
+    g = g.sort_values(["_o", "exit_q", "ia_q"])
+    rows = [{"exit_type": r.exit_type, "exit_quarter_index": int(r.exit_q) if r.exit_q > 0 else None,
+             "exit_quarter": label(int(r.exit_q)) if r.exit_q > 0 else None,
+             "ia_quarter_index": int(r.ia_q) if r.ia_q > 0 else None, "ia_quarter": label(int(r.ia_q)) if r.ia_q > 0 else None,
+             "count": int(r.count), "share": float(r.count / n)} for r in g.itertuples()]
+    return {"n_paths": n, "horizon_quarters": H, "ia_before_origin": stage0 == IA,
+            "note": "Each row is a set of identical paths: exit type, exit quarter and IA quarter (if reached within the horizon). "
+                    "still_waiting = no exit by the horizon end.", "rows": rows}
+
+
+def _v2_cumulative(ia_q, cod_q, wd_q, n, H, stage0):
+    signed = (ia_q > 0) | (stage0 == IA)
+    pre = (wd_q > 0) & ~signed
+    post = (wd_q > 0) & signed
+    out = {"ia": np.cumsum(_hist(ia_q, H)) / n, "cod": np.cumsum(_hist(cod_q, H)) / n}
+    out["withdraw_pre_ia"] = np.cumsum(_hist(np.where(pre, wd_q, -1), H)) / n
+    out["withdraw_post_ia"] = np.cumsum(_hist(np.where(post, wd_q, -1), H)) / n
+    out["still_waiting"] = 1 - out["withdraw_pre_ia"] - out["withdraw_post_ia"] - out["cod"]
+    return out
+
+
+def _v2_outcomes(sim_cum, det_outcomes, label, H):
+    keys = ("ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting")
+    return {"note": "Simulated cumulative shares per quarter (Monte Carlo); the deterministic values, basis and warnings are in "
+                    "the forecast record's outcomes block.",
+            "quarters": [{"quarter_index": k, "quarter": label(k), **{o: float(sim_cum[o][k - 1]) for o in keys}}
+                         for k in range(1, H + 1)],
+            "basis": {o: {kk: vv for kk, vv in (det_outcomes or {}).get("outputs", {}).get(o, {}).items()
+                          if kk in ("basis", "validated_horizon_quarters", "note", "warnings")} for o in keys}}
+
+
 # --- main entry point ----------------------------------------------------------------------------------
 
 def _now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _validate_request(scenario, n_paths, horizon, seed):
-    if scenario not in SCENARIOS:
-        raise ValueError(f"unknown scenario {scenario!r}; expected one of {sorted(SCENARIOS)}")
+def _validate_request(scenario, n_paths, horizon, seed, model_version=MODEL_VERSION):
+    allowed = scenarios_for(model_version)
+    if scenario not in allowed:
+        raise ValueError(f"unknown scenario {scenario!r} for {model_version}; expected one of {sorted(allowed)}")
+    max_h = MAX_HORIZON_BY_MODEL[model_version]
     if not (isinstance(n_paths, int) and PATH_LIMITS[0] <= n_paths <= PATH_LIMITS[1]):
         raise ValueError(f"n_paths must be an integer between {PATH_LIMITS[0]:,} and {PATH_LIMITS[1]:,}")
-    if not (isinstance(horizon, int) and 1 <= horizon <= MAX_HORIZON):
-        raise ValueError(f"horizon_quarters must be an integer between 1 and {MAX_HORIZON} (the validated window)")
+    if not (isinstance(horizon, int) and 1 <= horizon <= max_h):
+        raise ValueError(f"horizon_quarters must be an integer between 1 and {max_h}"
+                         + (" (the validated window)" if max_h == MAX_HORIZON else ""))
     if not (isinstance(seed, int) and 0 <= seed < 2 ** 63):
         raise ValueError("seed must be a non-negative integer below 2**63")
 
 
-def simulate_projects(profiles, scenario=DEFAULT_SCENARIO, n_paths=DEFAULT_PATHS, horizon_quarters=MAX_HORIZON, seed=DEFAULT_SEED,
+def simulate_projects(profiles, scenario=None, n_paths=DEFAULT_PATHS, horizon_quarters=None, seed=DEFAULT_SEED,
                       model_version=MODEL_VERSION, forecast_origin=None, generated_at=None, include_internal=False,
-                      profile_timing=False):
+                      profile_timing=False, path_detail="table"):
     """Simulate every eligible profile. Same inputs + same seed (+ same generated_at) -> byte-identical output.
 
     include_internal adds numeric operation probabilities and terminal-stage arrays (tests only; never served).
     profile_timing adds a non-deterministic ``timings_ms`` block (benchmarks / service diagnostics).
     """
     t0 = time.perf_counter()
-    _validate_request(scenario, n_paths, horizon_quarters, seed)
+    scenario = scenario or DEFAULT_SCENARIO_BY_MODEL[model_version]
+    horizon_quarters = horizon_quarters or MAX_HORIZON_BY_MODEL[model_version]
+    _validate_request(scenario, n_paths, horizon_quarters, seed, model_version)
+    if path_detail not in ("table", "full", "none"):
+        raise ValueError("path_detail must be 'table', 'full' or 'none'")
     A = load_artifact(model_version)
+    v2 = is_v2(A)
     man, cfg = A["manifest"], A["config"]
     cv, H = man["central_variant"], horizon_quarters
     origin = q(forecast_origin or man["data_asof"])
@@ -344,7 +434,8 @@ def simulate_projects(profiles, scenario=DEFAULT_SCENARIO, n_paths=DEFAULT_PATHS
     root = root_seed(A["manifest_hash"], scenario, H, seed)
 
     # deterministic engine: plans, records and cumulative paths (source of truth, same code as Compare)
-    scens = ("long_run",) + ((env,) if env != "long_run" else ())
+    env0 = cfg["environment_default"]
+    scens = (env0,) + ((env,) if env != env0 else ())
     plans = [_plan(p, A, origin) for p in profiles]
     runs = _simulate_many(A, plans, scens)       # same batch as Compare -> the same deterministic values
     recs = [_assemble(A, pl, r, origin, scens, generated_at) for pl, r in zip(plans, runs)]
@@ -379,10 +470,10 @@ def simulate_projects(profiles, scenario=DEFAULT_SCENARIO, n_paths=DEFAULT_PATHS
         bitgen, stream_hex = project_stream(root, phash, cv, env, origin)
         u = uniforms(bitgen, n_paths, H)
         try:
-            ia_q, cod_q, term = run_paths(T, stage0, age0, (age0 - 1) if stage0 == STUDIES else 0, u)
+            ia_q, cod_q, term, wd_q = run_paths_full(T, stage0, age0, (age0 - 1) if stage0 == STUDIES else 0, u)
             invariant_error = None
         except SimulationInvariantError as e:
-            ia_q = cod_q = term = None
+            ia_q = cod_q = term = wd_q = None
             invariant_error = str(e)
         c = time.perf_counter()
         tim["simulate_ms"] += (c - b) * 1e3
@@ -422,6 +513,15 @@ def simulate_projects(profiles, scenario=DEFAULT_SCENARIO, n_paths=DEFAULT_PATHS
         dq, sq = _quantiles(det_cod[:H]), _qcounts(cod_hist)
         parity["timing"]["operation"].update(deterministic_p10_p50_p90=dq, simulated_p10_p50_p90=sq,
                                              quarter_diff=[s - d for s, d in zip(sq, dq)] if dq and sq else None)
+        if v2:
+            sim_cum = _v2_cumulative(ia_q, cod_q, wd_q, n_paths, H, stage0)
+            for o in ("withdraw_pre_ia", "withdraw_post_ia", "still_waiting"):
+                for k in [x for x in (4, 8, 12, 20, 40) if x <= H]:
+                    parity["metrics"][f"p_{o}_{k}q"] = _metric_parity(float(sim_cum[o][k - 1]), float(det[o][k - 1]), n_paths)
+            for k in [x for x in (20, 40) if x <= H]:
+                parity["metrics"][f"p_operation_{k}q"] = _metric_parity(float(cod_cum[k - 1]), float(det_cod[k - 1]), n_paths)
+                if show_ia_metrics:
+                    parity["metrics"][f"p_ia_{k}q"] = _metric_parity(float(ia_cum[k - 1]), float(det_ia[k - 1]), n_paths)
         ok = all(m["pass"] for m in parity["metrics"].values()) and all(t["pass"] for t in parity["timing"].values())
         parity["status"] = "reconciles" if ok else "failed"
         if not ok:
@@ -431,7 +531,7 @@ def simulate_projects(profiles, scenario=DEFAULT_SCENARIO, n_paths=DEFAULT_PATHS
             parity["timing"].pop("operation")
             parity["metrics"] = {k: v for k, v in parity["metrics"].items() if not k.startswith("p_operation")}
             parity["operation_checked_internally"] = True
-        else:   # numeric operation probabilities are internal: keep the pass/fail and z, drop the values
+        elif not v2:   # numeric operation probabilities are internal in v1: keep the pass/fail and z, drop the values
             for k in [k for k in parity["metrics"] if k.startswith("p_operation")]:
                 m = parity["metrics"][k]
                 parity["metrics"][k] = {"pass": m["pass"], "diff_in_se": m["diff_in_se"], "displayed_as": "coarse band"}
@@ -478,10 +578,19 @@ def simulate_projects(profiles, scenario=DEFAULT_SCENARIO, n_paths=DEFAULT_PATHS
             else:
                 out["operation_timing"] = {"shown": False, "reason": f"P(operation within {H} quarters) under 10%"}
         out["representative_paths"] = representative_paths(ia_q, cod_q, H, label, show_ia_metrics, not pre)
+        if v2:
+            out["outcomes"] = _v2_outcomes(sim_cum, rec.get("outcomes"), label, H)
+            if path_detail != "none":
+                out["path_table"] = path_table(ia_q, cod_q, wd_q, stage0, label, H)
+            if path_detail == "full":
+                exit_type, exit_q = _exits(ia_q, cod_q, wd_q, stage0)
+                out["paths"] = {"columns": ["exit_type", "exit_quarter_index", "ia_quarter_index"],
+                                "exit_type": exit_type.tolist(), "exit_quarter_index": exit_q.tolist(),
+                                "ia_quarter_index": [int(x) if x > 0 else None for x in ia_q]}
         out["parity"] = parity
         out["provenance"] = prov
         projects.append(out)
-        internal.append({"ia_q": ia_q, "cod_q": cod_q, "terminal_stage": term, "table": T,
+        internal.append({"ia_q": ia_q, "cod_q": cod_q, "wd_q": wd_q, "terminal_stage": term, "table": T, "det": det,
                          "operation_cum": cod_cum, "det_ia": det_ia, "det_cod": det_cod} if include_internal else None)
         tim["aggregate_ms"] += (time.perf_counter() - c) * 1e3
 
@@ -497,7 +606,7 @@ def simulate_projects(profiles, scenario=DEFAULT_SCENARIO, n_paths=DEFAULT_PATHS
                                                          "Simulation validation failed for this run."), "failures": failures,
                            "tolerance_mc_se": PARITY_Z},
             "parameter_uncertainty": "fixed fitted coefficients; process uncertainty only",
-            "suppressed": ["withdrawal", "probability still unresolved", "5-year outputs", "numeric operation probabilities"],
+            "suppressed": ([] if v2 else ["withdrawal", "probability still unresolved", "5-year outputs", "numeric operation probabilities"]),
             "semantics": "Simulation interprets timing distributions. Pairwise ranking stays with the deterministic comparison.",
             "projects": projects}
     body["output_sha256"] = sha256_bytes(dumps(body).encode())

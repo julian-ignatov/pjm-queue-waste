@@ -151,14 +151,14 @@ want_basis = {"ia": "validated", "withdraw_pre_ia": "model, no-wave baseline", "
               "cod": "model, historical pace"}
 b_ok = all(r["outcomes"]["outputs"][k]["basis"] == v for r in recs for k, v in want_basis.items())
 note_ok = all("slower to reach COD" in r["outcomes"]["outputs"]["cod"]["note"] for r in recs)
-WANT_VH = {"ia": 12, "withdraw_pre_ia": 4, "withdraw_post_ia": 12, "cod": 12, "still_waiting": None}
+WANT_VH = {"ia": 12, "withdraw_pre_ia": 4, "withdraw_post_ia": 12, "cod": 12, "still_waiting": 4}
 
 
 def flags_ok(r):
     qs, outs = r["outcomes"]["quarters"], r["outcomes"]["outputs"]
     ok = all(outs[o]["validated_horizon_quarters"] == h for o, h in WANT_VH.items())
     for o, h in WANT_VH.items():
-        if o == "still_waiting" or (o == "ia" and r["outcomes"]["stage_at_origin"] == "ia"):
+        if o == "ia" and r["outcomes"]["stage_at_origin"] == "ia":
             continue
         ok &= o not in qs[h - 1]["beyond_validated"] and o in qs[h]["beyond_validated"]
     return ok

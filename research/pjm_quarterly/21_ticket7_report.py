@@ -265,7 +265,7 @@ def main():
     w("10. CAVEATS")
     w("=" * 110)
     w("- Validated horizons (Ticket 7b): IA 12 quarters, withdrawal before IA 4, COD 12, withdrawal after IA 12 (observed over")
-    w("  3 years since signing, year-3 hazard held after that). Still-waiting is the remainder and has no horizon of its own.")
+    w("  3 years since signing, year-3 hazard held after that). Still-waiting (the remainder) takes the shortest, 4.")
     w("  Quarters past each horizon list that output in beyond_validated; the basis field is unchanged.")
     w("- The output-C rates come from Ticket 6's extended panel (P2, which uses PJM live exports for 2026Q1-Q3 exits); only the")
     w("  12 published rates enter the artifact, no PJM records.")

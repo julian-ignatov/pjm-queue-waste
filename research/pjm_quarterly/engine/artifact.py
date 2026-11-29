@@ -246,7 +246,7 @@ CONFIG_V2 = {
                              "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that."},
         "cod": {"basis": "model, historical pace", "validated_horizon_quarters": 12,
                 "note": "Recent projects have been slower to reach COD in their first 1-2 years after IA."},
-        "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": None},
+        "still_waiting": {"basis": "remainder (1 - withdrawals - COD)", "validated_horizon_quarters": 4},
     },
     "validated_horizon_note": "validated_horizon_quarters marks how far each output was checked against held-out outcomes "
                               "(Ticket 7b); quarters past it are flagged beyond_validated. The basis field is unchanged.",
@@ -271,7 +271,9 @@ def _validated_horizons():
         assert v["validated_horizon_quarters"] == CONFIG_V2["output_basis"][k]["validated_horizon_quarters"], (k, v)
     return {"source": "research/pjm_quarterly/outputs/ticket7b_checks.json (22_ticket7b_checks.py)",
             "pass_band": [0.8, 1.25], "min_events": 30, "by_output": h,
-            "still_waiting": "not flagged separately: it is the remainder of the flagged outputs"}
+            "still_waiting": {"validated_horizon_quarters": 4,
+                              "source": "not checked on its own: it is 1 - withdrawals - COD, so it takes the shortest "
+                                        "horizon of its parts (withdraw_pre_ia, 4 quarters)"}}
 
 
 def _warnings_records():

@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { CategoryLegend, band, pct } from "@/components/Category";
 import { EnvironmentPanel } from "@/components/outlook/EnvironmentPanel";
 import { FinancialPanel } from "@/components/outlook/FinancialPanel";
 import { ForecastPanel } from "@/components/outlook/ForecastPanel";
 import { getOutlookExample } from "@/lib/data";
+
+export const metadata: Metadata = { title: "Validated example outlook | Queue Outlook" };
 
 const STAGE_LABEL = { in_studies: "In studies", ia_signed: "IA signed" } as const;
 
@@ -17,14 +21,14 @@ function Status({ label, value, sub, tone }: { label: string; value: string; sub
   );
 }
 
-export default function OutlookPage() {
+export default function ExampleOutlookPage() {
   const data = getOutlookExample();
   const p = data.project;
   const ia3 = data.ia_by_horizon.find((h) => h.years === 3);
   return (
     <>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-widest text-muted uppercase">
-        <span>Project outlook · {p.region} calibration · forecast origin {data.as_of}</span>
+        <span><Link href="/projects" className="underline">My Projects</Link> / Validated example outlook · {p.region} calibration · forecast origin {data.as_of}</span>
         <span className="rounded-full border border-line px-2.5 py-0.5">Beta · validated example project</span>
       </div>
 
@@ -70,8 +74,8 @@ export default function OutlookPage() {
         </p>
       </div>
       <p className="mt-3 text-xs text-muted">
-        This page shows one validated example project. An interactive version for any project needs the Phase 2 data
-        export, which is pending review.
+        This page shows one hand-validated example project. For your own projects, save them in{" "}
+        <Link href="/projects" className="underline">My Projects</Link> and open their forecast there or in Compare Projects.
       </p>
     </>
   );

@@ -1,0 +1,68 @@
+delivery_year,lda_group,product,price_usd_per_mw_day_ucap,source_doc,source_location,verified
+2012/13,RTO,single RCP,16.46,S5,Table 1 p.6; Figure 2 p.18,Y
+2012/13,MAAC;SWMAAC,single RCP,133.37,S5,Figure 2 p.18,Y
+2012/13,EMAAC,single RCP,139.73,S5,Figure 2 p.18,Y
+2012/13,other sub-LDAs (DPL-SOUTH etc.),single RCP,,none,2012/13 BRA report no longer online,N
+2013/14,RTO,single RCP,27.73,S5,Table 1 p.6,Y
+2013/14,MAAC;SWMAAC,single RCP,226.15,S5,Figure 2 p.18,Y
+2013/14,EMAAC;PS-NORTH,single RCP,245.00,S5;S15,Figure 2 p.18; S15 p.26,Y
+2013/14,ATSI and other LDAs,single RCP,,none,2013/14 BRA report no longer online,N
+2014/15,RTO,Annual,125.99,S1,BRA Resource Clearing Results,Y
+2014/15,MAAC;EMAAC;SWMAAC;PS;DPL-SOUTH;PEPCO,Annual,136.50,S1,BRA Resource Clearing Results,Y
+2014/15,PS-NORTH,Annual,225.00,S1,BRA Resource Clearing Results,Y
+2015/16,RTO,Annual,136.00,S5,Table 1 p.6,Y
+2015/16,MAAC;EMAAC;SWMAAC,Annual,167.46,S5,Figure 2 p.18,Y
+2015/16,ATSI;ATSI-CLEVELAND;PSEG;PS-NORTH;DPL-SOUTH;PEPCO,Annual,,none,2015/16 BRA report no longer online (ATSI 357.00 only in a secondary copy),N
+2016/17,RTO,Annual,59.37,S2,BRA Resource Clearing Results,Y
+2016/17,MAAC;EMAAC;SWMAAC;DPL-SOUTH;PEPCO,Annual,119.13,S2,BRA Resource Clearing Results,Y
+2016/17,PS;PS-NORTH,Annual,219.00,S2,BRA Resource Clearing Results,Y
+2016/17,ATSI;ATSI-CLEVELAND,Annual,114.23,S2,BRA Resource Clearing Results,Y
+2017/18,RTO and all other modeled LDAs,Annual,120.00,S3,BRA Resource Clearing Results,Y
+2017/18,PS;PS-NORTH,Annual,215.00,S3,BRA Resource Clearing Results,Y
+2018/19,RTO;MAAC;SWMAAC;PEPCO;BGE;ATSI;ATSI-CLEVELAND,Base Capacity,149.98,S4,BRA Resource Clearing Results,Y
+2018/19,EMAAC;PS;PS-NORTH;DPL-SOUTH,Base Capacity,210.63,S4,BRA Resource Clearing Results,Y
+2018/19,COMED,Base Capacity,200.21,S4,BRA Resource Clearing Results,Y
+2018/19,PPL,Base Capacity,75.00,S4,BRA Resource Clearing Results,Y
+2018/19,RTO;MAAC;SWMAAC;PEPCO;BGE;ATSI;ATSI-CLEVELAND;PPL,Capacity Performance,164.77,S4,BRA Resource Clearing Results,Y
+2018/19,EMAAC;PS;PS-NORTH;DPL-SOUTH,Capacity Performance,225.42,S4,BRA Resource Clearing Results,Y
+2018/19,COMED,Capacity Performance,215.00,S4,BRA Resource Clearing Results,Y
+2019/20,RTO;MAAC;SWMAAC;PEPCO;ATSI;ATSI-CLEVELAND;PPL,Base Generation,80.00,S5,Table 4 p.17,Y
+2019/20,BGE,Base Generation,80.30,S5,Table 4 p.17,Y
+2019/20,EMAAC;DPL-SOUTH;PSEG;PS-NORTH,Base Generation,99.77,S5,Table 4 p.17,Y
+2019/20,COMED,Base Generation,182.77,S5,Table 4 p.17,Y
+2019/20,RTO;MAAC;SWMAAC;PEPCO;ATSI;ATSI-CLEVELAND;PPL,Capacity Performance,100.00,S5,Table 4 p.17,Y
+2019/20,BGE,Capacity Performance,100.30,S5,Table 4 p.17,Y
+2019/20,EMAAC;DPL-SOUTH;PSEG;PS-NORTH,Capacity Performance,119.77,S5,Table 4 p.17,Y
+2019/20,COMED,Capacity Performance,202.77,S5,Table 4 p.17,Y
+2020/21,RTO;ATSI;ATSI-CLEVELAND;DAY,Capacity Performance,76.53,S6,Table 4 p.14,Y
+2020/21,MAAC;SWMAAC;PEPCO;BGE;PPL,Capacity Performance,86.04,S6,Table 4 p.14,Y
+2020/21,EMAAC;DPL-SOUTH;PSEG;PS-NORTH,Capacity Performance,187.87,S6,Table 4 p.14,Y
+2020/21,COMED,Capacity Performance,188.12,S6,Table 4 p.14,Y
+2020/21,DEOK,Capacity Performance,130.00,S6,Table 4 p.14,Y
+2021/22,RTO;MAAC;SWMAAC;PEPCO;PPL;DAY;DEOK,Capacity Performance,140.00,S7,Table 4 p.15,Y
+2021/22,EMAAC;DPL-SOUTH,Capacity Performance,165.73,S7,Table 4 p.15,Y
+2021/22,PSEG;PS-NORTH,Capacity Performance,204.29,S7,Table 4 p.15,Y
+2021/22,BGE,Capacity Performance,200.30,S7,Table 4 p.15,Y
+2021/22,ATSI;ATSI-CLEVELAND,Capacity Performance,171.33,S7,Table 4 p.15,Y
+2021/22,COMED,Capacity Performance,195.55,S7,Table 4 p.15,Y
+2022/23,RTO;ATSI;ATSI-CLEVELAND;DAY,Capacity Performance,50.00,S8,Table 4 p.15,Y
+2022/23,MAAC;SWMAAC;PEPCO;PPL,Capacity Performance,95.79,S8,Table 4 p.15,Y
+2022/23,EMAAC;DPL-SOUTH;PSEG;PS-NORTH,Capacity Performance,97.86,S8,Table 4 p.15,Y
+2022/23,BGE,Capacity Performance,126.50,S8,Table 4 p.15,Y
+2022/23,COMED,Capacity Performance,68.96,S8,Table 4 p.15,Y
+2022/23,DEOK,Capacity Performance,71.69,S8,Table 4 p.15,Y
+2023/24,RTO;ATSI;ATSI-CLEVELAND;COMED;DAY;DEOK,Capacity Performance,34.13,S9,Table 4 p.15,Y
+2023/24,MAAC;SWMAAC;PEPCO;EMAAC;PSEG;PS-NORTH;PPL,Capacity Performance,49.49,S9,Table 4 p.15,Y
+2023/24,BGE;DPL-SOUTH,Capacity Performance,69.95,S9,Table 4 p.15,Y
+2024/25,RTO;ATSI;ATSI-CLEVELAND;COMED;DAY,Capacity Performance,28.92,S10,Table 3 p.8,Y
+2024/25,MAAC;SWMAAC;PEPCO;PPL,Capacity Performance,49.49,S10,Table 3 p.8,Y
+2024/25,EMAAC;PSEG;PS-NORTH,Capacity Performance,53.60,S10,Table 3 p.8,Y
+2024/25,BGE,Capacity Performance,73.00,S10,Table 3 p.8,Y
+2024/25,DPL-SOUTH,Capacity Performance,426.17,S10,Table 3 p.8,Y
+2024/25,DEOK,Capacity Performance,96.24,S10,Table 3 p.8,Y
+2025/26,RTO and all other LDAs,Capacity Performance,269.92,S11,LDA table p.9 (report text elsewhere says 269.97),Y
+2025/26,DOM,Capacity Performance,444.26,S11,LDA table p.9,Y
+2025/26,BGE,Capacity Performance,466.35,S11,LDA table p.9,Y
+2026/27,RTO and all LDAs,Capacity Performance (cap),329.17,S12,LDA table p.9,Y
+2027/28,RTO and all LDAs,Capacity Performance (cap),333.44,S13,Table 3 p.9-10,Y
+2028/29,RTO and all LDAs,Capacity Performance (cap),325.00,S14,Table 1 p.4; Table 3 p.7,Y

@@ -5,6 +5,8 @@ Research, validation and experimental work behind the Queue Outlook beta. **Noth
 | Folder | Contents | Language |
 |---|---|---|
 | `pjm_quarterly/` | Quarterly engine research: data variants, explanatory regime model, leakage-safe validation, G4/G6/G7/G8 investigations, peer benchmarks, beta generator | Python |
+| `pjm_quarterly/engine/` | `pjm_beta_v1` project-profile engine, Simulation V1, fast path and the local engine service behind `/compare` (research only; see its README for the pinned environment and artifact rebuild) | Python |
+| `financial_layer/` | Financial research layer: EIA-860/923 plant panels, PJM zone assignment, PJM DA LMP ingestion (`lmp_ingest/`), pricing-zone lookup and price access (`pjm_pricing/`), EIA x PJM matched panel. No revenue regressions | Python |
 | `national/` | *What Moved the U.S. Interconnection Queue?* national descriptive study (scripts and reports) | R |
 | `ercot/` | ERCOT Stage 1, Stage 2.5 and Confounding Variables (monthly NB2 models, ATB insight) work, plus the PDF reports | R |
 | `archive/` | Earlier exploration that is not current methodology (early regime/anchor tests, delay decomposition, static dashboard prototype) | Python / HTML |

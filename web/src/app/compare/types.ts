@@ -1,0 +1,241 @@
+// TypeScript mirror of the pjm_beta_v1 backend contract (research/pjm_quarterly/engine).
+// Display only: nothing here recomputes analytics.
+
+export type SupportLevel =
+  | "IN_SUPPORT"
+  | "LIMITED_SUPPORT"
+  | "UNPROCESSED_COHORT"
+  | "HISTORICAL_ANALOG_ONLY"
+  | "OUT_OF_SUPPORT";
+export type Basis = "forecast" | "scenario_outlook" | "historical_analog" | "not_available";
+export type PairStatus = "A_HIGHER" | "B_HIGHER" | "NOT_DISTINGUISHABLE" | "DIFFERENT_BASIS" | "NOT_COMPARABLE";
+export type Stage = "pre_queue" | "studies" | "ia_signed";
+export type Band = { central: number; lo: number; hi: number };
+export type ScenarioKey = "long_run" | "recent_processing" | "baseline_2015_19";
+
+export type ForecastRecord = {
+  output_version: string;
+  project: {
+    label: string;
+    source: "existing_queue_project" | "historical_project" | "user_defined_project";
+    project_id: string | null;
+    queue_id: string | null;
+    technology: string;
+    tech_group: string;
+    mw: number;
+    service_type: string;
+    state: string | null;
+    zone: string | null;
+    current_stage: Stage;
+    ia_status: "not_signed" | "signed_dated" | "signed_undated";
+    queue_entry_quarter: string | null;
+    expected_queue_entry_quarter: string | null;
+    quarters_in_queue: number | null;
+    quarters_in_stage: number | null;
+    mode: string;
+  };
+  support: {
+    level: SupportLevel;
+    reasons: string[];
+    checks: Record<string, { level: SupportLevel; reason: string | null }>;
+    copy: string | null;
+  };
+  forecast: {
+    basis: Basis;
+    horizon_origin: string;
+    horizon_note: string;
+    next_quarter: { quarter: string; p_ia?: Band; operation_band: string } | null;
+    p_ia: (Band & { years: number; capped: boolean; display: string })[] | null;
+    p_ia_note?: string;
+    operation: { years: number; band: string; basis?: string }[] | null;
+    scenario_note?: string;
+    note?: string;
+    suppressed: string[];
+  };
+  timing: {
+    ia: TimingBlock;
+    operation: TimingBlock;
+  };
+  peers: Peers;
+  scenarios: {
+    metric: string | null;
+    values: Partial<Record<ScenarioKey, Record<string, (Band & { display: string }) | string>>>;
+  };
+  drivers: {
+    rules_based: { deadline: Deadline };
+    held_constant: { queue_position: { note: string } };
+  };
+  confidence: { overall: "HIGH" | "MEDIUM" | "LOW" | "NOT_RATED"; flags: string[]; rule_trace: string[] };
+  currency: {
+    data_asof: string;
+    forecast_origin: string;
+    staleness_quarters: number;
+    staleness_status: "normal" | "warning" | "restricted";
+    generated_quarter: string;
+    message: string;
+  };
+  provenance: Record<string, unknown> & { model_version: string; output_sha256: string; generated_at: string };
+};
+
+export type TimingBlock =
+  | { shown: true; p10: string; p50: string; p90: string; relative_to: string; coverage?: string; basis?: Basis }
+  | { shown: false; reason?: string };
+
+export type Peers =
+  | {
+      status: "shown";
+      definition: string;
+      level_used: string;
+      fallback_used: boolean;
+      n: number;
+      events: number;
+      event: string;
+      quarters_in_stage?: number;
+      reached_by_age?: Band;
+      waited_longer_than?: Band;
+      progression?: (Band & { quarters: number })[];
+    }
+  | { status: "below_threshold" | "too_early"; reason?: string; definition?: string; n?: number };
+
+export type Deadline = {
+  state: "exposed" | "not_exposed" | "unknown" | "not_applicable";
+  group: string | null;
+  basis: string;
+  upcoming: { when: string; what: string; source: string }[];
+  registry_version: string;
+};
+
+export type ComparisonRow = Record<string, string | number | null> & {
+  label: string;
+  comparison_status: "DISTINGUISHABLE" | "NOT_DISTINGUISHABLE" | "NOT_COMPARABLE";
+};
+
+export type PairResult = {
+  a: string;
+  b: string;
+  a_index: number;
+  b_index: number;
+  metric: string;
+  basis_a: Basis;
+  basis_b: Basis;
+  comparison_status: PairStatus;
+};
+
+export type CompareResult = {
+  model_version: string;
+  forecast_origin: string;
+  projects: ForecastRecord[];
+  comparison: ComparisonRow[];
+  pairwise: PairResult[];
+  excluded_metrics: string[];
+};
+
+export type ExistingProject = {
+  project_id: string;
+  queue_id: string;
+  technology: string;
+  mw: number;
+  zone: string;
+  state: string;
+  county: string;
+  queue_entry_quarter: string;
+  ia_quarter: string | null;
+  ia_executed: boolean;
+  status: string;
+};
+
+export type EngineMeta = {
+  model_version: string;
+  data_version: string;
+  data_asof: string;
+  staleness_quarters: number;
+  staleness_status: "normal" | "warning" | "restricted";
+  generated_quarter: string;
+  training_window: [string, string];
+  options: { technologies: { label: string; value: string }[]; zones: string[]; states: string[]; services: string[] };
+  existing_projects: { available: boolean; as_of: string; items: ExistingProject[] };
+  simulation?: SimulationMeta;
+};
+
+// --- project input (UI state) ---
+export type UserForm = {
+  technology: string;
+  mw: string;
+  service_type: string;
+  state: string;
+  zone: string;
+  county: string;
+  queue_id: string;
+  current_stage: Stage;
+  expected_queue_entry_quarter: string;
+  queue_entry_quarter: string;
+  ia_quarter: string;
+  ia_date_unknown: boolean;
+  // Financial pricing location: official PJM aggregate pnode ID ("" = not selected). Separate from `zone`
+  // (the queue/model label) and never sent to the forecasting engine.
+  pricing_pnode_id: string;
+};
+
+export type ProjectInput =
+  | { id: string; label: string; source: "user"; form: UserForm }
+  // `project.zone` keeps the record's source (queue) zone; `pricing_pnode_id` is a developer confirmation.
+  | { id: string; label: string; source: "existing"; project: ExistingProject; pricing_pnode_id?: string };
+
+// --- Simulation V1 (engine.simulate.simulate_projects) ---
+export type SimulationMode = "forecast_paths" | "scenario_paths" | "historical_analog_paths";
+export type SimTiming =
+  | { shown: true; p10: string; p50: string; p90: string; quarters: [number, number, number]; event_count: number; conditioning: string;
+      histogram: { quarter_index: number; quarter: string; count: number; share: number }[] }
+  | { shown: false; reason?: string };
+export type MetricParity = { deterministic?: number; simulated?: number; abs_diff?: number; mc_se?: number; diff_in_se: number; pass: boolean };
+
+export type SimulatedProject = {
+  label: string;
+  profile_hash: string;
+  support: SupportLevel;
+  analytical_basis: Basis;
+  current_stage: Stage;
+  ia_status: string;
+  simulated: boolean;
+  simulation_mode: SimulationMode | null;
+  copy: string;
+  reason?: string;
+  status?: "ok" | "invariant_failed";
+  quarter_axis?: { first_quarter: string; labels: string[]; relative_to: string };
+  ia?: { p_ia: { years: number; simulated: number; mc_se: number; display: string; deterministic_band: Band }[]; band_note: string; display_basis: string } | null;
+  ia_timing?: SimTiming;
+  operation?: { years: number; band: string; deterministic_band: string }[] | null;
+  operation_timing?: SimTiming;
+  representative_paths?: { quantile: number; path_index: number; ia_quarter: string | null; cod_quarter: string | null; summary: string }[];
+  parity?: { status: "reconciles" | "failed"; tolerance_mc_se: number; metrics: Record<string, MetricParity>;
+             timing: Record<string, { events: number; max_abs_cdf_diff: number | null; pass: boolean }> };
+  provenance?: Record<string, string | number>;
+};
+
+export type SimulationResult = {
+  simulation_version: string;
+  simulation_id: string;
+  model_version: string;
+  scenario: { scenario_id: string; display_name: string; environment: string; description: string; assumptions: string[]; version: string };
+  seed: number;
+  n_paths: number;
+  horizon_quarters: number;
+  forecast_origin: string;
+  validation: { status: "passed" | "withheld"; message: string; failures: string[]; tolerance_mc_se: number };
+  parameter_uncertainty: string;
+  suppressed: string[];
+  semantics: string;
+  projects: SimulatedProject[];
+  output_sha256: string;
+};
+
+export type SimulationMeta = {
+  version: string;
+  default_scenario: string;
+  default_seed: number;
+  default_paths: number;
+  path_presets: number[];
+  max_horizon_quarters: number;
+  horizon_options: number[];
+  scenarios: { scenario_id: string; display_name: string; environment: string; description: string }[];
+};

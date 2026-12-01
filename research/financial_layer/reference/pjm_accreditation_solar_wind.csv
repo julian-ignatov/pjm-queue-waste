@@ -1,0 +1,22 @@
+delivery_year,technology,metric,value_pct,applies_to,source_doc,source_location,verified
+2012/13-2022/23,wind_onshore,class average capacity factor,13,immature units (<3 summers of operating data),M1;M2,M1 App. B.2(5) and B.3; revision history Rev 06; M2 fn 10,Y
+2012/13-2022/23,solar_unspecified,class average capacity factor,38,immature units (<3 summers of operating data),M1;M2,M1 revision history Rev 07; M2 fn 10,Y
+2012/13-2022/23,wind_onshore;solar,unit-specific capacity factor,,mature units: mean of 3 prior summers HE15-18 Jun-Aug capacity factor (unit data not public),M1,App. B.2(7)-(11),Y
+2023/24,wind_onshore,ELCC class rating,15,all units,E1,p.1,Y
+2023/24,solar_fixed,ELCC class rating,38,all units,E1,p.1,Y
+2023/24,solar_tracking,ELCC class rating,54,all units,E1,p.1,Y
+2024/25,wind_onshore,ELCC class rating,21,all units,E2,p.1,Y
+2024/25,solar_fixed,ELCC class rating,33,all units,E2,p.1,Y
+2024/25,solar_tracking,ELCC class rating,50,all units,E2,p.1,Y
+2025/26,wind_onshore,marginal ELCC (BRA),35,all units,E3,slides 6-7,Y
+2025/26,solar_fixed,marginal ELCC (BRA),9,all units,E3,slides 6-7,Y
+2025/26,solar_tracking,marginal ELCC (BRA),14,all units,E3,slides 6-7,Y
+2026/27,wind_onshore,marginal ELCC (BRA),41,all units,E5,p.1,Y
+2026/27,solar_fixed,marginal ELCC (BRA),8,all units,E5,p.1,Y
+2026/27,solar_tracking,marginal ELCC (BRA),11,all units,E5,p.1,Y
+2027/28,wind_onshore,marginal ELCC (BRA),41,all units,E7,p.1,Y
+2027/28,solar_fixed,marginal ELCC (BRA),7,all units,E7,p.1,Y
+2027/28,solar_tracking,marginal ELCC (BRA),8,all units,E7,p.1,Y
+2028/29,wind_onshore,marginal ELCC (BRA),34,all units,E8,p.1,Y
+2028/29,solar_fixed,marginal ELCC (BRA),7,all units,E8,p.1,Y
+2028/29,solar_tracking,marginal ELCC (BRA),10,all units,E8,p.1,Y

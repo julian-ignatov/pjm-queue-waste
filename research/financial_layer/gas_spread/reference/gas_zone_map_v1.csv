@@ -1,0 +1,22 @@
+canonical_zone_id,pricing_pnode_id,geographic_states,fallback_state,regional_hub,hub_fit,hub_note
+AECO,51291,NJ,NJ,tetco_m3,assigned,Southern NJ; TETCO-M3 is the Mid-Atlantic market-area delivered benchmark
+AEP,8445784,OH|WV|VA|IN|KY|MI|TN,OH,,none_public,Appalachian/Midwest supply (Dominion South; TETCO M2; Columbia TCO); no public daily series 2013-2025
+APS,8394954,PA|WV|MD|VA,PA,,none_public,Appalachian supply (Dominion South; TETCO M2; Columbia TCO); no public daily series
+ATSI,116013753,OH|PA,OH,,none_public,Appalachian/Ohio supply (Dominion South; Columbia TCO); no public daily series
+BGE,51292,MD,MD,tetco_m3,assigned_with_caveat,Central MD; supply also via Transco Z5 and Columbia; TETCO-M3 is the nearest public market-area hub
+COMED,33092371,IL,IL,chicago_citygates,assigned,Northern Illinois; Chicago Citygates is the local delivered benchmark
+DAY,34508503,OH,OH,,none_public,Southwest Ohio (Columbia TCO; Lebanon); no public daily series
+DEOK,124076095,OH|KY,OH,,none_public,Southwest Ohio / northern KY (Columbia TCO; TETCO M1); no public daily series
+DOM,34964545,VA|NC,VA,,none_public,Virginia (Transco Z5; Dominion South; Cove Point); no public daily series. TETCO-M3 deliberately NOT assigned
+DPL,51293,DE|MD|VA,DE,tetco_m3,assigned,Delmarva; TETCO-M3 market area
+DUQ,37737283,PA,PA,,none_public,Pittsburgh (Dominion South; Columbia TCO); no public daily series
+EKPC,970242670,KY,KY,,none_public,Eastern Kentucky (Columbia Gulf; TGP); no public daily series
+JCPL,51295,NJ,NJ,tetco_m3,assigned,Central/northern NJ; TETCO-M3 market area (Transco Z6 NNY also relevant; not public)
+METED,51296,PA,PA,tetco_m3,assigned_with_caveat,Eastern/central PA; between TETCO-M3 and Appalachian (Transco Leidy) pricing
+OVEC,1709725933,OH|IN,OH,,none_public,Ohio River valley; no public daily series
+PECO,51297,PA,PA,tetco_m3,assigned,Philadelphia area; TETCO-M3 market area
+PENELEC,51300,PA,PA,,none_public,Western/central PA (Dominion South; TETCO M2); no public daily series
+PEPCO,51298,MD|DC,MD,tetco_m3,assigned_with_caveat,DC/southern MD; supply via Transco Z5/Cove Point; TETCO-M3 is the nearest public market-area hub
+PPL,51299,PA,PA,tetco_m3,assigned_with_caveat,Eastern/central PA; many plants buy Appalachian (Transco Leidy; TETCO M2) gas below TETCO-M3
+PSEG,51301,NJ,NJ,tetco_m3,assigned,Northern NJ; TETCO-M3 market area (Transco Z6 NY also relevant; not public)
+RECO,7633629,NJ,NJ,tetco_m3,assigned,Northern NJ; TETCO-M3 market area

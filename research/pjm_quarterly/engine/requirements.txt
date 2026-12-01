@@ -1,0 +1,24 @@
+# pjm_beta_v1 engine, Simulation V1 and the local engine service: the exact environment the validation
+# suites (engine.tests A-H, engine.fast_tests R1-R6, engine.sim_tests T/A-J) passed in on 2026-11-26.
+#
+#   Python 3.13.7 (64-bit, Windows), numpy wheel BLAS: scipy-openblas 0.3.30
+#
+#   py -3.13 -m venv .venv-engine
+#   .venv-engine\Scripts\python -m pip install -r research/pjm_quarterly/engine/requirements.txt
+#
+# Notes
+# - model/requirements.txt (the production pipeline) pins older versions (pandas 2.3.3, statsmodels 0.14.6);
+#   it is left unchanged. Results are confirmed only for the versions below.
+# - engine.fast_tests R1-R6 compare the fast path with the reference path bit for bit. Matrix-product
+#   results depend on the BLAS build, so keep numpy from PyPI wheels (bundled OpenBLAS) when reproducing.
+# - Simulation V1 uses numpy's Philox bit generator; seeds reproduce byte-identically with numpy 2.3.4.
+numpy==2.3.4
+pandas==3.0.5
+scipy==1.16.3
+statsmodels==0.15.0
+patsy==1.0.3
+python-dateutil==2.9.0.post0
+tzdata==2026.3
+openpyxl==3.1.5      # reading the LBNL workbook when rebuilding caches/artifacts
+pyarrow==25.0.0      # parquet snapshots/exports
+pytest==9.1.1        # financial-layer test suites that import the engine

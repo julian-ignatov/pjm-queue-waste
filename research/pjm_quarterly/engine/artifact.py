@@ -1,0 +1,238 @@
+"""Build and load the frozen pjm_beta_v1 artifact and the records data snapshot.
+
+All fitting happens here, once. forecast_project() only loads what this module wrote.
+
+    python -m engine.artifact            # (run from research/pjm_quarterly) builds snapshot + artifact
+"""
+
+import json
+import pickle
+import platform
+import subprocess
+import sys
+from datetime import datetime, timezone
+from functools import lru_cache
+
+import numpy as np
+import pandas as pd
+
+from engine.common import ARTIFACTS, ENGINE_DIR, RESEARCH_DIR, ROOT, SNAPSHOTS, dumps, sha256_file
+from engine import registry, support
+
+from pjmq import final_model                                             # noqa: E402
+from pjmq.features import tech_group                                     # noqa: E402
+from pjmq.fitting import fit_stage_ridge, intercept_shift, linear_predictor  # noqa: E402
+from pjmq.model import STAGES, outcome_index                             # noqa: E402
+
+MODEL_VERSION = "pjm_beta_v1"
+DATA_VERSION = "pjm_lbnl_thru2025_v1"
+DATA_ASOF = "2025Q4"
+VARIANTS = [("base", "lag"), ("base", "observed"), ("base", "mid"), ("redated", "observed"), ("redated", "lag"), ("redated", "mid")]
+CENTRAL = ("base", "lag")
+TRAIN = ("2005Q1", DATA_ASOF)
+COHORT_COLLAPSE = {"cohort": {"2021+": "2016-20"}}
+DEADLINE_QUARTERS = ["2024Q4", "2025Q1"]
+ENVIRONMENTS = {
+    "long_run": "Trained intercepts, no shift (default)",
+    "recent_processing": "Intercepts matched to 2023Q3-2025Q4 counts, excluding deadline quarters 2024Q4 and 2025Q1",
+    "baseline_2015_19": "Intercepts matched to 2015-2019 counts",
+}
+APPROVED_REF = {"mw_ahead_gw": 67.6, "n_ahead": 504}
+SOURCE_PKLS = {"variants10.pkl": RESEARCH_DIR / "outputs" / "variants10.pkl", "cache.pkl": RESEARCH_DIR / "outputs" / "cache.pkl"}
+
+CONFIG = {
+    "model_version": MODEL_VERSION,
+    "model_specification": "production pjmq ridge competing-risks MNL per stage (lambda 3), production features and simulator; "
+                           "cohort 2021+ merged into 2016-20 at fit time",
+    "training_start": TRAIN[0], "training_end": TRAIN[1], "data_asof": DATA_ASOF,
+    "ia_data_method": "central base/lag; band = min-max over 6 plausible variants (observed/lag/mid x base/redated)",
+    "legacy_record_method": "base (2025 dates) central; redated TC2 legacy records inside the band; TC2 flagged legacy_dating_sensitive",
+    "cohort_method": "merged-cohort fit; entrants 2021+ classified UNPROCESSED_COHORT (scenario outlook only)",
+    "queue_position_policy": "fixed reference ref_pos_v1 for every profile; reported positions never used centrally",
+    "environment_default": "long_run", "scenarios": list(ENVIRONMENTS),
+    "probability_display_cap": 0.40, "probability_upper_range_flag_at": 0.20,
+    "ia_timing": {"conditioning_quarters": 12, "quantiles": [0.1, 0.5, 0.9], "show_if_p_ia_3y_at_least": 0.05,
+                  "validated_coverage": "89-91% of realized IAs within the nominal 80% range (scratch validation, 2026-11-23)"},
+    "operation_timing": {"conditioning_quarters": 12, "show_if_p_op_3y_at_least": 0.10},
+    "operation_bands": [[0.05, "under 5%"], [0.15, "5-15%"], [0.30, "15-30%"], [1.01, "30%+"]],
+    "peer_rules": {"min_projects": 50, "min_events": 15, "min_quarters_in_stage": 4, "studies_entry_years": [2015, 2019],
+                   "grouping": "model tech group x size band (<=50, 50-150, >150 MW), fallback tech group"},
+    "weak_technologies": {"Gas/fossil": "Gas IA ranking was weak in validation (3-year AUC about 0.58, BSS negative).",
+                          "Hybrid": "Hybrid IA probabilities were over-predicted in validation (about 2-3x).",
+                          "Wind": "Wind IA calibration was weak in validation (3-year BSS negative).",
+                          "Other": "Other technologies are heterogeneous; IA calibration was weak in validation."},
+    "staleness_rules": {"normal_max": 1, "warning_max": 3,
+                        "rationale": "share of active projects changing state within k quarters (2015-2023 origins): "
+                                     "7% (1q), 15% (2q), 21% (3q), 29% (4q); 40% within 4q in the deadline era"},
+    "withdrawal": "internal competing risk only; never output",
+    "horizon_quarters": 12,
+}
+
+
+# --- snapshot ---------------------------------------------------------------------------------------
+
+def _load_variants():
+    return pickle.load(open(SOURCE_PKLS["variants10.pkl"], "rb"))
+
+
+def build_snapshot(V):
+    """records.csv: one row per kept PJM project, observed + FERC IA dates (no imputation)."""
+    pr = V[("base", "observed")]["projects"]
+    pr = pr[pr.drop_reason.isna()].copy()
+    red = V[("redated", "observed")]["projects"].set_index("project_key")
+    red_entry = red.loc[pr.project_key, "entry_q"].astype(str).to_numpy()
+    rec = pd.DataFrame({
+        "project_key": pr.project_key, "q_id": pr.q_id.astype(str), "type_clean": pr.type_clean.astype(str),
+        "mw": pr.mw_1.astype(float), "service": pr.service.astype(str), "state": pr.state.astype(str),
+        "utility": pr.utility.astype(str), "county": pr.county.astype(str), "q_status": pr.q_status.astype(str),
+        "IA_phase_clean": pr.IA_phase_clean.astype(str), "entry_q": pr.entry_q.astype(str),
+        "ia_q": pr.ia_q_panel.map(lambda x: str(x) if pd.notna(x) else ""),
+        "end_q": pr.end_q.astype(str), "final_event": pr.final_event.astype(str), "data_asof": DATA_ASOF,
+    })
+    rec["legacy_redated_entry_q"] = np.where(red_entry != rec.entry_q.to_numpy(), red_entry, "")
+    rec = rec.sort_values("project_key").reset_index(drop=True)
+    d = SNAPSHOTS / DATA_VERSION
+    d.mkdir(parents=True, exist_ok=True)
+    rec.to_csv(d / "records.csv", index=False, lineterminator="\n")
+    files = {"records.csv": sha256_file(d / "records.csv")}
+    man = {"data_version": DATA_VERSION, "data_asof": DATA_ASOF, "n_records": len(rec),
+           "n_active": int((rec.final_event == "censored").sum()),
+           "source": "LBNL Queued Up (thru 2025) via research/pjm_quarterly cache.pkl / variants10.pkl, "
+                     "IA dates observed + FERC patch (data/pjm_ia_patch.csv); no imputation",
+           "source_hashes": {k: sha256_file(v) for k, v in SOURCE_PKLS.items()}, "files": files,
+           "licence_note": "Project-level LBNL derivative: never commit or publish."}
+    (d / "manifest.json").write_text(json.dumps(man, indent=2, sort_keys=True) + "\n")
+    return man
+
+
+def load_records(data_version=DATA_VERSION):
+    d = SNAPSHOTS / data_version
+    return pd.read_csv(d / "records.csv", dtype=str, keep_default_na=False).assign(mw=lambda x: x.mw.astype(float))
+
+
+# --- artifact ---------------------------------------------------------------------------------------
+
+def _vkey(v):
+    return f"{v[0]}_{v[1]}"
+
+
+def _peer_table(P, stage):
+    S = P[P.stage == stage]
+    first = S.groupby("project_key").head(1).set_index("project_key")
+    last = S.groupby("project_key").tail(1).set_index("project_key")
+    t = pd.DataFrame({"tech": tech_group(first.type_clean), "mw": first.mw, "q_year": first.q_year,
+                      "dur": last.loc[first.index, "age_state"], "outcome": last.loc[first.index, "outcome"]})
+    t["band"] = pd.cut(t.mw, support.SIZE_EDGES, labels=support.SIZE_LABELS).astype(str)
+    return t.sort_values(["tech", "band", "q_year", "mw", "dur", "outcome"]).reset_index(drop=True)
+
+
+def _shifts(fits, P):
+    def sh(sel):
+        out = {}
+        for st, f in fits.items():
+            r = sel(P[P.stage == st])
+            d, clipped = intercept_shift(linear_predictor(f, r), outcome_index(r, st).to_numpy())
+            if clipped:
+                raise RuntimeError(f"environment shift clipped for {st}")
+            out[st] = [float(x) for x in d]
+        return out
+    return {"long_run": {st: [0.0] * (len(STAGES[st]["names"]) - 1) for st in fits},
+            "recent_processing": sh(lambda S: S[(S.cal_q >= "2023Q3") & ~S.cal_q.isin(DEADLINE_QUARTERS)]),
+            "baseline_2015_19": sh(lambda S: S[S.cal_year.between(2015, 2019)])}
+
+
+def _git(*args):
+    try:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    except Exception as e:  # pragma: no cover
+        return f"unavailable: {e}"
+
+
+def build_artifact(V=None):
+    V = V or _load_variants()
+    snap = build_snapshot(V)
+    d = ARTIFACTS / MODEL_VERSION
+    d.mkdir(parents=True, exist_ok=True)
+    shifts = {}
+    for v in VARIANTS:
+        P = V[v]["panel"]
+        fits = {st: fit_stage_ridge(P, st, TRAIN, lam=final_model.LAM, collapse=COHORT_COLLAPSE) for st in STAGES}
+        bad = [st for st, f in fits.items() if not f["converged"]]
+        if bad:
+            raise RuntimeError(f"{v}: no convergence for {bad}")
+        with open(d / f"fits_{_vkey(v)}.pkl", "wb") as fh:
+            pickle.dump(fits, fh, protocol=4)
+        shifts[_vkey(v)] = _shifts(fits, P)
+        for st in STAGES:
+            _peer_table(P, st).to_csv(d / f"peers_{_vkey(v)}_{st}.csv", index=False, lineterminator="\n")
+        print(f"  fitted {v}: " + "; ".join(f"{st} n={f['n']} collapse={f['collapse']}" for st, f in fits.items()), flush=True)
+    (d / "environment_shifts.json").write_text(json.dumps(shifts, indent=2, sort_keys=True) + "\n")
+
+    # ref_pos_v1: pooled 2015-19 studies-stage rows, base/observed panel (observed + FERC dates)
+    P0 = V[("base", "observed")]["panel"]
+    S = P0[(P0.stage == "studies") & P0.cal_year.between(2015, 2019)]
+    ref = {"name": "ref_pos_v1", "definition": "median of mw_ahead and n_ahead over studies-stage project-quarters 2015-2019 "
+                                               "(base/observed panel)",
+           "mw_ahead": float(S.mw_ahead.median()), "n_ahead": int(S.n_ahead.median()),
+           "sensitivity_p25": {"mw_ahead": float(S.mw_ahead.quantile(.25)), "n_ahead": int(S.n_ahead.quantile(.25))},
+           "sensitivity_p75": {"mw_ahead": float(S.mw_ahead.quantile(.75)), "n_ahead": int(S.n_ahead.quantile(.75))},
+           "n_rows": int(len(S)), "interpretation": "Holding queue position constant at typical 2015-19 studies-stage congestion"}
+    assert round(ref["mw_ahead"] / 1000, 1) == APPROVED_REF["mw_ahead_gw"] and ref["n_ahead"] == APPROVED_REF["n_ahead"], ref
+    (d / "ref_pos_v1.json").write_text(json.dumps(ref, indent=2, sort_keys=True) + "\n")
+
+    first = P0.groupby("project_key").head(1).copy()
+    first["tech"] = tech_group(first.type_clean)
+    first["svc"] = first.service.where(first.service.isin(["NRIS", "ERIS"]), "unknown")
+    first["got_ia"] = first.project_key.isin(set(P0.loc[P0.outcome == 2, "project_key"]))
+    (d / "support_thresholds.json").write_text(json.dumps(support.build_thresholds(first), indent=2, sort_keys=True) + "\n")
+    (d / "deadline_registry.json").write_text(json.dumps(registry.REGISTRY, indent=2, sort_keys=True) + "\n")
+    (d / "config.json").write_text(json.dumps(CONFIG, indent=2, sort_keys=True) + "\n")
+
+    import scipy, statsmodels
+    files = sorted(p.name for p in d.iterdir() if p.is_file() and p.name != "manifest.json")
+    manifest = {
+        "model_version": MODEL_VERSION, **{k: CONFIG[k] for k in ["model_specification", "training_start", "training_end",
+                                                                  "ia_data_method", "legacy_record_method", "cohort_method",
+                                                                  "environment_default", "queue_position_policy"]},
+        "forecast_origin_default": DATA_ASOF, "data_version": DATA_VERSION, "data_asof": DATA_ASOF,
+        "data_snapshot_hash": snap["files"]["records.csv"], "source_data_hashes": snap["source_hashes"],
+        "variants": [_vkey(v) for v in VARIANTS], "central_variant": _vkey(CENTRAL),
+        "ref_pos_v1": {"mw_ahead": ref["mw_ahead"], "n_ahead": ref["n_ahead"]},
+        "deadline_registry_version": registry.REGISTRY_VERSION,
+        "dependencies": {"python": platform.python_version(), "pandas": pd.__version__, "numpy": np.__version__,
+                         "statsmodels": statsmodels.__version__, "scipy": scipy.__version__},
+        "dependency_note": "model/requirements.txt pins pandas 2.3.3 / statsmodels 0.14.6; this artifact was built with the versions above",
+        "code_commit": _git("rev-parse", "HEAD"),
+        "code_commit_note": "engine/ is untracked research code; code_files hashes identify the exact sources",
+        "code_files": {str(p.relative_to(ROOT)).replace("\\", "/"): sha256_file(p)
+                       for p in sorted(list(ENGINE_DIR.glob("*.py")) + list((ROOT / "model" / "pjmq").glob("*.py")))},
+        "files": {f: sha256_file(d / f) for f in files},
+        "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    (d / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
+# --- loading ------------------------------------------------------------------------------------------
+
+@lru_cache(maxsize=4)
+def load_artifact(model_version=MODEL_VERSION, verify=True):
+    d = ARTIFACTS / model_version
+    man = json.loads((d / "manifest.json").read_text())
+    if verify:
+        bad = [f for f, h in man["files"].items() if sha256_file(d / f) != h]
+        if bad:
+            raise RuntimeError(f"artifact files changed since build: {bad}")
+    rd = lambda f: json.loads((d / f).read_text())
+    A = {"manifest": man, "config": rd("config.json"), "ref_pos": rd("ref_pos_v1.json"), "shifts": rd("environment_shifts.json"),
+         "thresholds": rd("support_thresholds.json"), "registry": rd("deadline_registry.json"),
+         "manifest_hash": sha256_file(d / "manifest.json"), "fits": {}, "peers": {}}
+    for v in man["variants"]:
+        A["fits"][v] = pickle.load(open(d / f"fits_{v}.pkl", "rb"))
+        A["peers"][v] = {st: pd.read_csv(d / f"peers_{v}_{st}.csv") for st in STAGES}
+    return A
+
+
+if __name__ == "__main__":
+    m = build_artifact()
+    print(json.dumps({k: m[k] for k in ["model_version", "data_version", "ref_pos_v1", "dependencies", "code_commit"]}, indent=2))

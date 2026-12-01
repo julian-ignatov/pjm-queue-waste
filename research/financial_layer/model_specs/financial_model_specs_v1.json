@@ -1,0 +1,61 @@
+{
+  "registry_version": "financial_model_specs_v1",
+  "status": "pre-registered 2026-11-26; NO coefficients estimated; research only",
+  "source_report": "research/financial_layer/FINANCIAL_MODEL_FEASIBILITY.md (2026-11-26), section 7",
+  "target_rules": {
+    "solar": {"target": "log_gen_per_mw", "definition": "log(annual EIA-923 net MWh / EIA-860 AC nameplate MW)", "grain": "plant x calendar year, full operating years only"},
+    "wind_onshore": {"target": "log_gen_per_mw", "definition": "log(annual EIA-923 net MWh / EIA-860 AC nameplate MW)", "grain": "plant x calendar year, full operating years only"},
+    "gas": {"target": "none (no generation regression)", "observed_quantities": ["cf_annual", "heat_rate_mmbtu_per_mwh"]}
+  },
+  "estimation_rules": {
+    "standard_errors": "clustered by plant_id",
+    "robust_alternative": "Huber / median regression reported alongside OLS for solar (long low tail)",
+    "predictive_variance": "plant random-effects version of the chosen spec: sigma2_plant (persistent) and sigma2_year (transitory) reported separately",
+    "year_effects_for_prediction": "nuisance; integrate over the estimated year-effect distribution, never pick one year",
+    "fit_within_training_fold_only": [
+      "robust outlier screen: |log_gen_per_mw - median| > 3 * MAD, median and MAD from training rows only",
+      "any standardisation / centring of continuous predictors",
+      "degradation (age) slope if estimated",
+      "year-effect distribution used for prediction"
+    ],
+    "fixed_constant_bounds_applied_in_sample_build": "physical sanity bounds only (see financial_sample_manifest_v1.json filters); not data-derived"
+  },
+  "feature_classes": {
+    "queue_usable": "known for a queue project at entry: pricing zone, planned COD vintage, capacity MW, technology",
+    "developer_detail": "known only if the developer supplies it (or once operating): tracking, DC/AC, lat/lon, hub height, turbine count/rating, wind quality class",
+    "nuisance": "year fixed effects (weather / resource year); not a predictor at forecast time",
+    "prohibited": "same-year generation, capacity factor, months reported, respondent frequency, any PJM price column, zone x year effects"
+  },
+  "prohibited_predictors": [
+    "gen_net_mwh", "gen_per_mw", "log_gen_per_mw", "cf_annual", "cf_realized", "gen_months_reported",
+    "gen_respondent_freq", "gen_monthly_status", "gen_status", "heat_rate_mmbtu_per_mwh", "elec_fuel_mmbtu",
+    "zone_x_year", "price_avg_lmp", "price_median_lmp", "price_std_lmp", "price_negative_share"
+  ],
+  "solar": {
+    "S0": {"role": "benchmark", "class": "queue_usable", "fixed_effects": ["zone_pooled", "year"], "continuous": [], "bins": []},
+    "S1": {"role": "primary queue-usable", "class": "queue_usable", "fixed_effects": ["zone_pooled", "year"], "continuous": ["log_mw"], "bins": ["vintage_bin"]},
+    "S2": {"role": "developer-detail extension", "class": "developer_detail", "extends": "S1", "fixed_effects": ["zone_pooled", "year"], "continuous": ["log_mw", "tracking_share", "dc_ac_ratio"], "bins": ["vintage_bin"], "requires_non_missing": ["tracking_share", "dc_ac_ratio"]},
+    "S3": {"role": "location-continuous", "class": "developer_detail", "fixed_effects": ["region", "year"], "continuous": ["latitude", "longitude", "log_mw"], "bins": ["vintage_bin"]}
+  },
+  "wind_onshore": {
+    "W1": {"role": "primary queue-usable", "class": "queue_usable", "fixed_effects": ["region", "year"], "continuous": ["log_mw"], "bins": ["vintage_bin"]},
+    "W2": {"role": "physical", "class": "developer_detail", "fixed_effects": ["region", "year"], "continuous": ["hub_height_m", "log_mw"], "bins": [], "requires_non_missing": ["hub_height_m"]},
+    "W3": {"role": "conditional: only if wind-quality predictors show sufficient within-sample variation (see manifest variation check)", "class": "developer_detail", "extends": "W2", "fixed_effects": ["region", "year"], "continuous": ["hub_height_m", "log_mw", "design_wind_speed_mph"], "bins": ["wind_quality_class"], "requires_non_missing": ["hub_height_m", "design_wind_speed_mph", "wind_quality_class"]},
+    "max_slope_parameters": 6,
+    "note": "rotor diameter / specific power not registered: no verified source in EIA-860"
+  },
+  "gas": {
+    "G-dispatch": {"role": "future structural hourly dispatch model (not a regression)", "rule": "run_h = 1[LMP_zone,h > HR_class,vintage * P_gas,region,month + VOM] * availability", "blocked_on": ["regional gas price series", "VOM assumption", "hourly output for validation (EPA CAMPD, needs approval)"]},
+    "G-HR": {"role": "class/vintage heat-rate model", "sample": "hr_eligible rows only (non-CHP, NG share >= 0.95, plausible heat rate)", "target": "heat_rate_mmbtu_per_mwh", "fixed_effects": ["gas_class"], "continuous": ["cod_year_wtd", "cf_annual (part-load penalty; allowed here because HR, not CF, is the target)"], "by_class": ["CC", "CT_peaker"]},
+    "G-calibration": {"role": "dispatch-implied vs observed capacity factor", "target": "cf_annual", "regressors": ["cf_dispatch_implied (not yet built)", "gas_class", "vintage"], "by_class": ["CC", "CT_peaker"]}
+  },
+  "validation_schemes": {
+    "plant_kfold5": "5 plant-grouped folds, stratified by zone_pooled (solar) / region (wind, gas); every plant-year of a plant in one fold",
+    "vintage_holdout_2020": "solar/wind: train plants with cod_year_first <= 2019, test plants with cod_year_first >= 2020",
+    "rolling_origin": "origin T: train rows with year <= T, test rows with year == T+1",
+    "rolling_origin_newplant": "as rolling_origin, but test rows restricted to plants never observed at or before T",
+    "leave_one_zone_out": "solar: each zone_pooled; wind/gas: each region",
+    "gas_class_plant_kfold5": "plant_kfold5 run separately inside CC and CT_peaker samples"
+  },
+  "metrics": ["RMSE and MAE of log target", "bias by zone/region and vintage", "empirical coverage of 80% and 90% prediction intervals (target within +/- 5 points)"]
+}

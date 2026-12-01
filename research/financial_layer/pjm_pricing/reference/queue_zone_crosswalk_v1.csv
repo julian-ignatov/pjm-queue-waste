@@ -1,0 +1,30 @@
+queue_zone,mapping_status,canonical_zone_id,pricing_pnode_id,research_candidate,note,lookup_version
+AEC,exact_alias,AECO,51291,AECO,same transmission zone; LBNL spelling differs,pricing_zones_v1
+AEP,exact_alias,AEP,8445784,AEP,same label,pricing_zones_v1
+AMPT,confirm_required,,,,AMP Transmission is not a PJM pricing zone; facilities span more than one zone,pricing_zones_v1
+APS,exact_alias,APS,8394954,APS,same label,pricing_zones_v1
+ATSI,exact_alias,ATSI,116013753,ATSI,same label,pricing_zones_v1
+BGE,exact_alias,BGE,51292,BGE,same label,pricing_zones_v1
+ComEd,exact_alias,COMED,33092371,COMED,same transmission zone; LBNL spelling differs,pricing_zones_v1
+DEOK,exact_alias,DEOK,124076095,DEOK,same label,pricing_zones_v1
+DL,exact_alias,DUQ,37737283,DUQ,same transmission zone; LBNL spelling differs,pricing_zones_v1
+DPL,exact_alias,DPL,51293,DPL,same label,pricing_zones_v1
+Dayton,exact_alias,DAY,34508503,DAY,same transmission zone; LBNL spelling differs,pricing_zones_v1
+Dominion,exact_alias,DOM,34964545,DOM,same transmission zone; LBNL spelling differs,pricing_zones_v1
+Duke,confirm_required,,,DEOK,LBNL label 'Duke' alongside a separate 'DEOK' label; which Duke entity is meant is not documented,pricing_zones_v1
+EKPC,exact_alias,EKPC,970242670,EKPC,same label,pricing_zones_v1
+Essential Power,confirm_required,,,,Not a PJM pricing zone,pricing_zones_v1
+ITCI,confirm_required,,,,ITC Interconnection is not a PJM pricing zone,pricing_zones_v1
+JCPL,exact_alias,JCPL,51295,JCPL,same label,pricing_zones_v1
+ME,exact_alias,METED,51296,METED,same transmission zone; LBNL spelling differs,pricing_zones_v1
+ODEC,confirm_required,,,,Old Dominion Electric Cooperative is not a PJM pricing zone; members span more than one zone,pricing_zones_v1
+OVEC,exact_alias,OVEC,1709725933,OVEC,same label,pricing_zones_v1
+PECO,exact_alias,PECO,51297,PECO,same label,pricing_zones_v1
+PENELEC,exact_alias,PENELEC,51300,PENELEC,same label,pricing_zones_v1
+PEPCO,exact_alias,PEPCO,51298,PEPCO,same label,pricing_zones_v1
+PPL,exact_alias,PPL,51299,PPL,same label,pricing_zones_v1
+PSEG,exact_alias,PSEG,51301,PSEG,same label,pricing_zones_v1
+RE,confirm_required,,,,Label not documented in the LBNL data; not mapped,pricing_zones_v1
+RECO,exact_alias,RECO,7633629,RECO,same label,pricing_zones_v1
+SMECO,confirm_required,,,,Southern Maryland Electric Cooperative is not a PJM pricing zone,pricing_zones_v1
+UGI,confirm_required,,,PPL,UGI Utilities is a transmission owner but not a PJM pricing zone,pricing_zones_v1

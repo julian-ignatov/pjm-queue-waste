@@ -1,0 +1,26 @@
+{
+ "spec_version": "gas_cc_dispatch_m1m3_v1",
+ "frozen": "2026-11-30",
+ "status": "FROZEN. Validated in GAS_DISPATCH_VALIDATION.md (Phase 2). Change only by issuing a new version.",
+ "source_run": "outputs/gas_dispatch/run_new_plant_gas_delivered.pkl (variant 'M1+M2+M3'; the 12 h minimum run never binds at S = 320)",
+ "pilot_selection_fingerprint": "8be2a7089ff813f3",
+ "dispatch_rule": "hourly self-schedule maximising sum(on_t * (LMP_t - gas_t * heat_rate - vom)) - start_friction * starts, minimum up time min_run_hours; output_t = on_t * availability[month_t] (MW per MW nameplate)",
+ "availability_by_month": {"1": 0.867, "2": 0.925, "3": 0.804, "4": 0.645, "5": 0.635, "6": 0.72, "7": 0.715, "8": 0.713, "9": 0.723, "10": 0.56, "11": 0.587, "12": 0.978},
+ "availability_meaning": "fitted ratio of observed net output to modeled run hours (train plants x 2019-2022): combines planned/forced outages, part-load operation and ambient derate. Not an engineering availability.",
+ "start_friction_usd_per_mw_start": 320.0,
+ "start_friction_meaning": "effective commitment friction fitted to observed on/off behaviour. It shapes WHEN the plant runs; it is NOT a cash expense and is never subtracted in the cash flow.",
+ "min_run_hours": 12,
+ "vom_usd_per_mwh": 3.0,
+ "heat_rate_new_plant_mmbtu_per_mwh": 6.6929,
+ "heat_rate_meaning": "median EIA-923 annual operating-average heat rate of 2018+ vintage TRAIN pilot plants (includes start and part-load fuel)",
+ "gas_basis_default": "state_delivered_published (EIA monthly price of gas delivered to electric power, published months only)",
+ "lmp_basis": "PJM zonal day-ahead hourly LMP (validated local copy)",
+ "validation_out_of_sample": {
+  "plant_years": 61,
+  "cf_mae": 0.092, "cf_bias": 0.017,
+  "energy_margin_mae_usd_per_kw_yr": 8.3, "energy_margin_bias_usd_per_kw_yr": 3.7,
+  "energy_margin_residual_pred_minus_obs_quantiles": {"p05": -11.85, "p10": -6.61, "p25": -2.70, "p50": 2.05, "p75": 8.10, "p90": 18.76, "p95": 19.68},
+  "cf_residual_quantiles": {"p10": -0.138, "p50": 0.004, "p90": 0.160},
+  "hourly_balanced_accuracy": 0.53
+ }
+}

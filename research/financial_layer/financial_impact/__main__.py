@@ -19,6 +19,18 @@ PJM_PRICE_DISPLAY_CONFIRMED = True
 def handle(req: dict) -> dict:
     research = bool(req.get("research_mode"))
     project, a, sim = req.get("project") or {}, req.get("assumptions") or {}, req.get("simulation") or {}
+    if str(project.get("technology") or "") == "Gas":
+        # Combined-cycle gas: dispatch-based annual cash flows (gas_cashflow.adapter), local research mode only.
+        # Solar and wind never reach this branch, so their results are unchanged.
+        if not research:
+            return {"ok": True, "result": {"status": "unavailable", "technology": "Gas",
+                                           "reason": "Combined-cycle gas valuation uses the local validated PJM price copy "
+                                                     "and is available only in local research mode."}}
+        from gas_cashflow.adapter import compute_gas
+        try:
+            return {"ok": True, "result": compute_gas(project, a, sim, research)}
+        except FinancialInputError as e:
+            return {"ok": False, "error": str(e)}
     basis = a.get("price_basis") or "user_entered"
     if basis == "historical_zonal_da":
         # Validated zonal day-ahead average (pjm_pricing), local research mode only. Outside it (e.g. any hosted

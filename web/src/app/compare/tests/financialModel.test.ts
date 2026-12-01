@@ -1,7 +1,7 @@
 // Run: npm run test:compare
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildFinancialRequest, DEFAULT_ASSUMPTIONS, financialReadiness, fmtUSD, isResearchMode, preSimulationReason, projectMw, withPriceDefault } from "../financialModel";
+import { buildFinancialRequest, DEFAULT_ASSUMPTIONS, gasCapacityEligibility, financialReadiness, fmtUSD, isResearchMode, preSimulationReason, projectMw, withPriceDefault } from "../financialModel";
 import { EMPTY_FORM, toPayload } from "../projectModel";
 import type { ProjectInput, SimulatedProject, SimulationResult, UserForm } from "../types";
 
@@ -21,11 +21,10 @@ const simP = (patch: Partial<SimulatedProject> = {}): SimulatedProject => ({
 });
 const res = { simulation_id: "s1", scenario: { scenario_id: "pjm.long_run@v1" }, forecast_origin: "2025Q4", horizon_quarters: 12 } as unknown as SimulationResult;
 
-test("readiness: solar/wind with pricing zone and shown operation timing only", () => {
+test("readiness: solar/wind/gas with pricing zone and shown operation timing only", () => {
   assert.equal(financialReadiness(user(form()), simP()).ok, true);
   assert.equal(financialReadiness(user(form({ technology: "Wind" })), simP()).ok, true);
-  const gas = financialReadiness(user(form({ technology: "Gas" })), simP());
-  assert.ok(!gas.ok && /dispatch/.test(gas.reason));
+  assert.equal(financialReadiness(user(form({ technology: "Gas" })), simP()).ok, true); // combined-cycle gas (plant type confirmed in its panel)
   assert.equal(financialReadiness(user(form({ technology: "Battery" })), simP()).ok, false);
   const noZone = financialReadiness(user(form({ pricing_pnode_id: "" })), simP());
   assert.ok(!noZone.ok && /pricing zone/.test(noZone.reason));
@@ -71,21 +70,22 @@ test("research mode: explicit local opt-in only, never on a hosted deployment", 
 test("readiness parity: reasons and order unchanged after splitting out the project-only check", () => {
   const reason = (r: ReturnType<typeof financialReadiness>) => (r.ok ? `ok:${r.zoneId}:${r.pnodeId}` : r.reason);
   assert.equal(reason(financialReadiness(undefined, simP())), "Project not found in the simulation results.");
-  assert.equal(reason(financialReadiness(user(form({ technology: "Gas" })), simP())), "Natural-gas financial mode is disabled pending a validated dispatch model.");
-  assert.equal(reason(financialReadiness(user(form({ technology: "Battery" })), simP())), "Financial scenarios cover solar and wind only (Battery is out of scope).");
+  assert.equal(reason(financialReadiness(user(form({ technology: "Gas" })), simP())), "ok:DOM:34964545");
+  assert.equal(reason(financialReadiness(user(form({ technology: "Battery" })), simP())), "Financial scenarios cover solar, wind and combined-cycle gas only (Battery is out of scope).");
   assert.equal(reason(financialReadiness(user(form({ pricing_pnode_id: "" })), simP())), "Confirm a PJM pricing zone for this project first (edit the project).");
   assert.equal(reason(financialReadiness(user(form()), simP({ simulated: false }))), "This project was not simulated, so there is no COD distribution.");
   assert.equal(reason(financialReadiness(user(form()), simP({ current_stage: "pre_queue" }))), "Operation timing is suppressed for planned (pre-queue) projects, so there is no simulated COD to value.");
   assert.equal(reason(financialReadiness(user(form()), simP({ operation_timing: { shown: false, reason: "under 10%" } }))), "Simulated operation timing is not shown for this project (under 10%).");
   assert.equal(reason(financialReadiness(user(form()), simP())), "ok:DOM:34964545");
   // technology is checked before the pricing zone, as before
-  assert.match(reason(financialReadiness(user(form({ technology: "Gas", pricing_pnode_id: "" })), simP())), /dispatch/);
+  assert.match(reason(financialReadiness(user(form({ technology: "Battery", pricing_pnode_id: "" })), simP())), /out of scope/);
+  assert.match(reason(financialReadiness(user(form({ technology: "Gas", pricing_pnode_id: "" })), simP())), /pricing zone/);
 });
 
 test("pre-simulation check (Waste Estimator): same rules, decided from inputs alone", () => {
   assert.equal(preSimulationReason(user(form())), null);
-  assert.match(preSimulationReason(user(form({ technology: "Gas" }))) ?? "", /dispatch/);
-  assert.match(preSimulationReason(user(form({ technology: "Storage" }))) ?? "", /solar and wind only/);
+  assert.equal(preSimulationReason(user(form({ technology: "Gas" }))), null);
+  assert.match(preSimulationReason(user(form({ technology: "Storage" }))) ?? "", /out of scope/);
   assert.match(preSimulationReason(user(form({ pricing_pnode_id: "" }))) ?? "", /pricing zone/);
   assert.match(preSimulationReason(user(form({ current_stage: "pre_queue" }))) ?? "", /pre-queue/);
 });
@@ -103,4 +103,25 @@ test("price source: PJM zonal price by default; saved inputs switch once, explic
   assert.equal(r.assumptions.price_basis, "historical_zonal_da");
   assert.equal(r.assumptions.user_price_per_mwh, null);
   assert.equal(r.project.pricing_pnode_id, "34964545");
+});
+
+test("gas request: My Projects fields + gas inputs only; solar request keys unchanged", () => {
+  const solar = buildFinancialRequest(user(form()), simP(), res, { ...DEFAULT_ASSUMPTIONS, discount_rate_pct: "8", reference_cod_quarter: "2027Q2" });
+  assert.deepEqual(Object.keys(solar.assumptions).sort(),
+    ["capacity_factor_pct", "discount_rate_pct", "operating_margin_pct", "price_basis", "reference_cod_quarter", "user_price_per_mwh"]);
+  assert.equal("service_type" in solar.project, false);
+  const g = user(form({ technology: "Gas", mw: "600", service_type: "ERIS" }));
+  const r = buildFinancialRequest(g, simP(), res, { ...DEFAULT_ASSUMPTIONS, discount_rate_pct: "8", reference_cod_quarter: " 2029q1 ", gas_configuration: "combined_cycle" });
+  assert.equal(r.project.technology, "Gas");
+  assert.equal((r.project as Record<string, unknown>).service_type, "ERIS");
+  assert.deepEqual(r.assumptions, { gas_configuration: "combined_cycle", price_scenario: "average_2019_2025", long_run_capacity: "lr_cp_history",
+    capacity_eligibility: null, discount_rate_pct: "8", reference_cod_quarter: "2029Q1", escalation_pct: "2.5" });
+  assert.equal(r.simulation.operation_timing.shown, true);
+});
+
+test("gas capacity eligibility: override, else service type, else unknown", () => {
+  assert.equal(gasCapacityEligibility(user(form({ technology: "Gas", service_type: "NRIS" })), DEFAULT_ASSUMPTIONS), "capacity_rights");
+  assert.equal(gasCapacityEligibility(user(form({ technology: "Gas", service_type: "ERIS" })), DEFAULT_ASSUMPTIONS), "eris");
+  assert.equal(gasCapacityEligibility(user(form({ technology: "Gas", service_type: "ERIS" })), { ...DEFAULT_ASSUMPTIONS, gas_capacity_eligibility: "capacity_rights" }), "capacity_rights");
+  assert.equal(gasCapacityEligibility(user(form({ technology: "Gas", service_type: "unknown" })), DEFAULT_ASSUMPTIONS), "");
 });

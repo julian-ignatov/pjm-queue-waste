@@ -16,21 +16,21 @@ import type { ProjectInput, SimulationResult } from "./types";
 // Used by the Waste Estimator for one saved project and one simulation result; the page owns project selection
 // and keeps the developer's assumptions per project.
 
-type Status = "calculated" | "hypothetical" | "conditional" | "blocked";
+export type Status = "calculated" | "hypothetical" | "conditional" | "blocked";
 const BADGE: Record<Status, string> = {
   calculated: "bg-ok-bg text-ok border-ok/40",
   hypothetical: "bg-scen-bg text-scen border-scen/60 border-dashed",
   conditional: "bg-model-bg text-model border-model/40",
   blocked: "bg-warn-bg text-warn border-warn/40",
 };
-const Badge = ({ s }: { s: Status }) => (
+export const Badge = ({ s }: { s: Status }) => (
   <span className={`ml-1.5 inline-flex rounded border px-1.5 py-px text-[10.5px] font-medium align-middle ${BADGE[s]}`}>{s}</span>
 );
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type FinResult = Record<string, any>;
 
-function Stat({ label, value, sub, status }: { label: string; value: string; sub?: string; status: Status }) {
+export function Stat({ label, value, sub, status }: { label: string; value: string; sub?: string; status: Status }) {
   return (
     <div className="rounded-xl border border-line p-3">
       <p className="text-xs text-muted">{label}<Badge s={status} /></p>
@@ -40,7 +40,7 @@ function Stat({ label, value, sub, status }: { label: string; value: string; sub
   );
 }
 
-function Headline({ label, value, sub, tone, stripe, qualifier }: { label: string; value: string; sub: ReactNode; tone?: "loss" | "gain"; stripe: string; qualifier?: string }) {
+export function Headline({ label, value, sub, tone, stripe, qualifier }: { label: string; value: string; sub: ReactNode; tone?: "loss" | "gain"; stripe: string; qualifier?: string }) {
   const color = tone === "loss" ? "text-[var(--loss)]" : tone === "gain" ? "text-accent" : "";
   return (
     <section className="relative overflow-hidden rounded-2xl border border-line bg-panel p-5">
@@ -53,7 +53,7 @@ function Headline({ label, value, sub, tone, stripe, qualifier }: { label: strin
   );
 }
 
-function Field({ label, unit, children }: { label: string; unit?: string; children: ReactNode }) {
+export function Field({ label, unit, children }: { label: string; unit?: string; children: ReactNode }) {
   return (
     <label className="grid gap-1.5">
       <span className="text-xs text-muted">{label}</span>

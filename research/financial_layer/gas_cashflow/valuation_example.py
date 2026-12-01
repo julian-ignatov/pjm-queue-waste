@@ -11,7 +11,8 @@ from .adapter import compute_gas, load_energy
 from .spec import OUT, spec
 
 PROJECT = {"technology": "Gas", "mw": 600, "pricing_pnode_id": 51299, "service_type": "NRIS"}      # PPL
-BASE_INPUTS = {"price_scenario": "average_2019_2025", "discount_rate_pct": 8, "reference_cod_quarter": "2029Q1"}
+BASE_INPUTS = {"gas_configuration": "combined_cycle", "price_scenario": "average_2019_2025", "discount_rate_pct": 8,
+               "reference_cod_quarter": "2029Q1"}
 SIM = {"forecast_origin": "2025Q4", "horizon_quarters": 12,
        "operation_timing": {"shown": True, "histogram": [{"quarter": "2028Q3", "count": 10},
                                                          {"quarter": "2029Q1", "count": 20},

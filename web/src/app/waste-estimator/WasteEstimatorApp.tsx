@@ -4,12 +4,14 @@
 // It reuses a validated simulation from this browser session when one exists for exactly this project's inputs,
 // model and simulation version (e.g. from Compare Projects); otherwise it runs the existing Simulation V1 for this
 // project alone. The financial arithmetic is the existing local research prototype (FinancialImpactPanel ->
-// /api/compare/financial); nothing here forecasts, and eligibility rules are unchanged.
+// /api/compare/financial; combined-cycle gas uses GasFinancialPanel, local research mode only); nothing here
+// forecasts, and the simulation eligibility rules are unchanged.
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DEMO_ASSUMPTIONS } from "../compare/demoProjects";
 import { TechIcon } from "../compare/CompareOverview";
 import { FinancialImpactPanel } from "../compare/FinancialImpactPanel";
+import { GasFinancialPanel } from "../compare/GasFinancialPanel";
 import { DEFAULT_ASSUMPTIONS, preSimulationReason, projectTechnology, withPriceDefault, type FinancialAssumptions } from "../compare/financialModel";
 import { quarterLabel } from "../compare/format";
 import { withWorkspace } from "../compare/projectLibrary";
@@ -314,8 +316,13 @@ export function WasteEstimatorApp() {
 
       {/* financial impact */}
       {project && !blocked && run && (
-        <FinancialImpactPanel key={`${run.entry.key}|${project.id}`} result={run.entry.result} project={project}
-          assumptions={assumptions} onAssumptionsChange={setAssumptions} />
+        projectTechnology(project) === "Gas" ? (
+          <GasFinancialPanel key={`${run.entry.key}|${project.id}`} result={run.entry.result} project={project}
+            assumptions={assumptions} onAssumptionsChange={setAssumptions} />
+        ) : (
+          <FinancialImpactPanel key={`${run.entry.key}|${project.id}`} result={run.entry.result} project={project}
+            assumptions={assumptions} onAssumptionsChange={setAssumptions} />
+        )
       )}
 
       <WorkflowSteps steps={[

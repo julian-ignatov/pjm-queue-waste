@@ -41,7 +41,8 @@ SIM = {"forecast_origin": "2025Q4", "horizon_quarters": 12,
        "operation_timing": {"shown": True, "histogram": [{"quarter": "2028Q3", "count": 1}, {"quarter": "2029Q1", "count": 2},
                                                          {"quarter": "2030Q2", "count": 3}]}}
 PROJECT = {"technology": "Gas", "mw": 600, "pricing_pnode_id": PPL, "service_type": "NRIS"}
-INPUTS = {"price_scenario": "average_2019_2025", "discount_rate_pct": 8, "reference_cod_quarter": "2029Q1"}
+INPUTS = {"gas_configuration": "combined_cycle", "price_scenario": "average_2019_2025", "discount_rate_pct": 8,
+          "reference_cod_quarter": "2029Q1"}
 
 
 # ------------------------------------------------------------------ inflation and escalation
@@ -113,19 +114,19 @@ def test_adapter_end_to_end_and_reproducible():
     r1 = adapter.compute_gas(PROJECT, INPUTS, SIM, True, e)
     r2 = adapter.compute_gas(PROJECT, INPUTS, SIM, True, e)
     assert r1["status"] == "ok" and r1 == r2
-    assert r1["inputs"]["zone"] == "PPL" and r1["inputs"]["nominal_discount_rate"] == 0.08
+    assert r1["inputs"]["zone"] == "PPL" and r1["inputs"]["discount_rate"] == 0.08 and r1["inputs"]["discount_rate_basis"] == "nominal"
     loss = {q["cod_quarter"]: q["pv_loss"] for q in r1["pv_loss"]["by_quarter"]}
     assert loss["2029Q1"] == 0.0 and loss["2030Q2"] > 0 and loss["2028Q3"] < 0
-    total = sum(x["pv"] for x in r1["schedule_reference_cod_per_kw"]) * 600 * 1000
+    total = sum(x["pv"] for x in r1["schedule_reference_cod_usd"])
     assert r1["pv_reference"] == pytest.approx(total)
-    assert "not a cash expense" in r1["start_friction_note"]
+    assert "not a cash expense" in r1["dispatch"]["start_friction_note"]
 
 
 def test_adapter_respects_eris_and_service_type_default():
     e = _energy()
     eris = adapter.compute_gas(PROJECT | {"service_type": "ERIS"}, INPUTS, SIM, True, e)
     assert eris["inputs"]["capacity_eligibility"] == "eris"
-    assert all(x["capacity_revenue"] == 0.0 for x in eris["schedule_reference_cod_per_kw"])
+    assert all(x["capacity_revenue"] == 0.0 for x in eris["schedule_reference_cod_usd"])
     conflict = adapter.compute_gas(PROJECT | {"service_type": "ERIS"}, INPUTS | {"capacity_eligibility": "capacity_rights"},
                                    SIM, True, e)
     assert any("Capacity Interconnection Rights" in w for w in conflict["warnings"])
@@ -151,3 +152,42 @@ def test_existing_waste_estimator_still_disables_gas():
     assert core.technology_status("Gas")["enabled"] is False
     r = core.compute({"technology": "Gas", "mw": 100}, {}, {}, {"status": "available", "value": 40}, True)
     assert r["status"] == "disabled"
+
+
+# ------------------------------------------------------------------ Waste Estimator integration (financial_impact.__main__)
+def test_non_combined_cycle_gas_is_never_valued():
+    for conf in ("simple_cycle", "other", "", None):
+        with pytest.raises(core.FinancialInputError, match="combined-cycle"):
+            adapter.compute_gas(PROJECT, INPUTS | {"gas_configuration": conf}, SIM, True, _energy())
+
+
+def test_unknown_service_type_requires_explicit_capacity_eligibility():
+    with pytest.raises(core.FinancialInputError, match="capacity eligibility"):
+        adapter.compute_gas(PROJECT | {"service_type": None}, INPUTS, SIM, True, _energy())
+    r = adapter.compute_gas(PROJECT | {"service_type": None}, INPUTS | {"capacity_eligibility": "eris"}, SIM, True, _energy())
+    assert r["inputs"]["capacity_eligibility"] == "eris" and r["inputs"]["capacity_eligibility_source"] == "developer"
+
+
+def test_gas_result_matches_chart_contract_and_sensitivities():
+    r = adapter.compute_gas(PROJECT, INPUTS | {"escalation_pct": "2.5", "long_run_capacity": "lr_cp_history"}, SIM, True, _energy())
+    q = r["pv_loss"]["by_quarter"][0]
+    assert {"cod_quarter", "conditional_share", "delay_years", "npv_at_cod", "pv_loss"} <= set(q)
+    groups = {s["group"] for s in r["sensitivities"]}
+    assert groups == {"dispatch", "capacity"}
+    eris = next(s for s in r["sensitivities"] if "ERIS" in s["case"])
+    assert eris["pv_change"] < 0
+
+
+def test_handler_routes_gas_only_in_research_mode_and_leaves_solar_path_alone(monkeypatch):
+    from financial_impact.__main__ import handle
+    off = handle({"project": PROJECT, "assumptions": INPUTS, "simulation": SIM, "research_mode": False})
+    assert off["ok"] and off["result"]["status"] == "unavailable" and "local research mode" in off["result"]["reason"]
+    monkeypatch.setattr(adapter, "load_energy", lambda: _energy())
+    on = handle({"project": PROJECT, "assumptions": INPUTS, "simulation": SIM, "research_mode": True})
+    assert on["ok"] and on["result"]["status"] == "ok" and on["result"]["technology"] == "Gas"
+    bad = handle({"project": PROJECT, "assumptions": INPUTS | {"gas_configuration": "simple_cycle"}, "simulation": SIM, "research_mode": True})
+    assert bad["ok"] is False and "combined-cycle" in bad["error"]
+    solar = handle({"project": {"technology": "Solar", "mw": 100}, "assumptions": {"capacity_factor_pct": 22, "operating_margin_pct": 60,
+                    "discount_rate_pct": 8, "reference_cod_quarter": "2027Q1", "price_basis": "user_entered", "user_price_per_mwh": 40},
+                    "simulation": {"forecast_origin": "2025Q4"}, "research_mode": False})
+    assert solar["ok"] and solar["result"]["calc_version"] == core.CALC_VERSION

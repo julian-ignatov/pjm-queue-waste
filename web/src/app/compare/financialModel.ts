@@ -22,7 +22,49 @@ export type FinancialAssumptions = {
   user_price_per_mwh: string;
   /** true once the developer has chosen the price source explicitly (PJM zonal price or their own). */
   price_basis_set?: boolean;
+  // --- combined-cycle gas only (ignored for solar and wind) ---
+  gas_configuration?: GasConfiguration | "";
+  gas_price_scenario?: GasPriceScenario;
+  gas_long_run_capacity?: LongRunCapacity;
+  /** "" = from the project's NRIS/ERIS service type */
+  gas_capacity_eligibility?: "" | "capacity_rights" | "eris";
+  gas_escalation_pct?: string;
 };
+
+// --- combined-cycle gas inputs (labels mirror research/financial_layer/gas_cashflow) ---
+export type GasConfiguration = "combined_cycle" | "simple_cycle" | "other";
+export const GAS_CONFIGURATIONS: { value: GasConfiguration; label: string }[] = [
+  { value: "combined_cycle", label: "Combined cycle (CC)" },
+  { value: "simple_cycle", label: "Simple-cycle turbine / peaker" },
+  { value: "other", label: "Other (cogeneration, engines, repowering)" },
+];
+export type GasPriceScenario = "average_2019_2025" | "recent_2024" | "low_2020" | "high_2022";
+export const GAS_PRICE_SCENARIOS: { value: GasPriceScenario; label: string; note: string }[] = [
+  { value: "average_2019_2025", label: "Average of 2019–2025", note: "each year's result in 2025 dollars, averaged" },
+  { value: "recent_2024", label: "2024 prices", note: "recent, moderate year" },
+  { value: "low_2020", label: "2020 prices", note: "low gas and power prices" },
+  { value: "high_2022", label: "2022 prices", note: "high gas and power prices" },
+];
+export type LongRunCapacity = "lr_cp_history" | "lr_forward_cleared_level" | "lr_none";
+export const LONG_RUN_CAPACITY: { value: LongRunCapacity; label: string; note: string }[] = [
+  { value: "lr_cp_history", label: "Historical average (default)", note: "2018/19–2024/25 auction average for the zone, in 2025 dollars" },
+  { value: "lr_forward_cleared_level", label: "Recent cleared level persists", note: "the 2025/26–2028/29 cleared level continues in real terms" },
+  { value: "lr_none", label: "None after 2028/29", note: "no capacity revenue after the last cleared auction" },
+];
+export const DEFAULT_GAS_ESCALATION_PCT = "2.5";
+
+/** NRIS/ERIS from My Projects ("" when the saved record does not carry a service type). */
+export function projectServiceType(p: ProjectInput): "NRIS" | "ERIS" | "" {
+  const s = p.source === "user" ? p.form.service_type : "";
+  return s === "NRIS" || s === "ERIS" ? s : "";
+}
+
+/** Effective capacity eligibility: the developer's override, else the service type, else unknown. */
+export function gasCapacityEligibility(p: ProjectInput, a: FinancialAssumptions): "capacity_rights" | "eris" | "" {
+  if (a.gas_capacity_eligibility) return a.gas_capacity_eligibility;
+  const s = projectServiceType(p);
+  return s === "ERIS" ? "eris" : s === "NRIS" ? "capacity_rights" : "";
+}
 
 export const DEFAULT_ASSUMPTIONS: FinancialAssumptions = {
   capacity_factor_pct: "", operating_margin_pct: "", discount_rate_pct: "", reference_cod_quarter: "",
@@ -55,8 +97,10 @@ const PRE_QUEUE_REASON = "Operation timing is suppressed for planned (pre-queue)
 /** The project-only part of financialReadiness (technology and pricing zone), checked before any simulation. */
 export function projectFinancialCheck(p: ProjectInput): Readiness {
   const tech = projectTechnology(p);
-  if (tech === "Gas") return { ok: false, reason: "Natural-gas financial mode is disabled pending a validated dispatch model." };
-  if (tech !== "Solar" && tech !== "Wind") return { ok: false, reason: `Financial scenarios cover solar and wind only (${tech} is out of scope).` };
+  // Gas is valued as a combined cycle only; the plant type is confirmed in the gas panel and enforced server-side.
+  if (tech !== "Solar" && tech !== "Wind" && tech !== "Gas") {
+    return { ok: false, reason: `Financial scenarios cover solar, wind and combined-cycle gas only (${tech} is out of scope).` };
+  }
   const pr = resolvePricing(p);
   if (!financialEligible(pr)) return { ok: false, reason: "Confirm a PJM pricing zone for this project first (edit the project)." };
   return { ok: true, zoneId: pr.zone.id, pnodeId: pr.zone.pnodeId };
@@ -89,17 +133,28 @@ export function financialReadiness(p: ProjectInput | undefined, sp: SimulatedPro
 export function buildFinancialRequest(p: ProjectInput, sp: SimulatedProject, res: SimulationResult, a: FinancialAssumptions) {
   const pr = resolvePricing(p);
   const t = sp.operation_timing;
+  const tech = projectTechnology(p);
+  const ref = a.reference_cod_quarter.trim().toUpperCase();
   return {
     project: {
-      label: p.label, technology: projectTechnology(p), mw: projectMw(p),
+      label: p.label, technology: tech, mw: projectMw(p),
       pricing_pnode_id: financialEligible(pr) ? String(pr.zone.pnodeId) : null,
       pricing_zone_id: financialEligible(pr) ? pr.zone.id : null,
+      ...(tech === "Gas" ? { service_type: projectServiceType(p) || null } : {}),
     },
-    assumptions: {
-      capacity_factor_pct: a.capacity_factor_pct, operating_margin_pct: a.operating_margin_pct,
-      discount_rate_pct: a.discount_rate_pct, reference_cod_quarter: a.reference_cod_quarter.trim().toUpperCase(),
-      price_basis: a.price_basis, user_price_per_mwh: a.price_basis === "user_entered" ? a.user_price_per_mwh : null,
-    },
+    assumptions: tech === "Gas"
+      ? {
+        gas_configuration: a.gas_configuration || null, price_scenario: a.gas_price_scenario ?? "average_2019_2025",
+        long_run_capacity: a.gas_long_run_capacity ?? "lr_cp_history",
+        capacity_eligibility: a.gas_capacity_eligibility || null,
+        discount_rate_pct: a.discount_rate_pct, reference_cod_quarter: ref,
+        escalation_pct: a.gas_escalation_pct?.trim() ? a.gas_escalation_pct : DEFAULT_GAS_ESCALATION_PCT,
+      }
+      : {
+        capacity_factor_pct: a.capacity_factor_pct, operating_margin_pct: a.operating_margin_pct,
+        discount_rate_pct: a.discount_rate_pct, reference_cod_quarter: ref,
+        price_basis: a.price_basis, user_price_per_mwh: a.price_basis === "user_entered" ? a.user_price_per_mwh : null,
+      },
     simulation: {
       simulation_id: res.simulation_id, scenario_id: res.scenario.scenario_id, forecast_origin: res.forecast_origin,
       horizon_quarters: res.horizon_quarters, quarter_axis: sp.quarter_axis ?? null,

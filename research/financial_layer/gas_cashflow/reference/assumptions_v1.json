@@ -1,0 +1,31 @@
+{
+ "version": "gas_cc_cashflow_assumptions_v1",
+ "accreditation_gas_cc_elcc": {
+  "values_by_delivery_year": {"2025/26": 0.79, "2026/27": 0.74, "2027/28": 0.74, "2028/29": 0.78},
+  "sources": {"2025/26": "E3 p.6 (2025/26 ELCC Class Ratings, Gas CC 79%)", "2026/27": "E5 (Gas Combined Cycle 74%)",
+              "2027/28": "E7 (Gas Combined Cycle 74%)", "2028/29": "E8 (Gas Combined Cycle 78%)"},
+  "source_codes": "reference/SOURCES.md",
+  "base_for_historical_price_scenarios": 0.78,
+  "base_rule": "a NEW plant is accredited under current ELCC rules; historical-price scenarios use the latest published rating (2028/29) with the published 2025/26-2028/29 range as sensitivity",
+  "sensitivity": [0.74, 0.79],
+  "applies_to": "nameplate MW with Capacity Interconnection Rights; energy-only (ERIS) projects get 0 capacity revenue"
+ },
+ "fixed_om": {
+  "base_usd_per_kw_yr": 12.12, "alternative_usd_per_kw_yr": 15.51, "dollar_year": 2023,
+  "base_case": "EIA AEO2025 capital cost study (Sargent & Lundy, Dec 2023), Case 5 CC 2x2x1 H-class 1,227 MW, Table 1-2 / Table 5-2",
+  "alternative_case": "same study, Case 6 CC 1x1x1 single shaft 627 MW",
+  "url": "https://www.eia.gov/analysis/studies/powerplants/capitalcost/pdf/capital_cost_AEO2025.pdf",
+  "includes": "labor, materials, contracted services, G&A",
+  "excludes": "property taxes, insurance, firm gas transportation, major maintenance (in variable O&M)",
+  "why_assumed": "no plant-level fixed-cost data exist in the repository or in EIA-923/CAMPD; fixed O&M is an engineering-estimate assumption, reported separately"
+ },
+ "variable_om_reference": {"sl_case5_usd_per_mwh": 3.41, "dollar_year": 2023,
+  "note": "the frozen dispatch spec uses 3.00 $/MWh; 3.41 is shown as an expense-only sensitivity"},
+ "start_cost_expense": {
+  "included": false,
+  "justification": "start fuel is already inside the EIA annual operating-average heat rate; S&L place CC major maintenance in variable O&M (equivalent-operating-hours basis). The fitted 320 $/MW-start friction is behavioural and is not booked."
+ },
+ "not_included": ["RGGI CO2 cost (DE, MD, NJ from 2020, VA 2021-2023)", "ancillary-service revenue", "real-time market revenue",
+                  "capacity-performance penalties or bonuses", "property tax and insurance", "firm transport", "financing, income taxes, capex"],
+ "dollar_basis": "energy and capacity in nominal dollars of each historical price year; fixed O&M in 2023 dollars, not escalated"
+}

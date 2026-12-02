@@ -30,7 +30,7 @@ import sys
 from datetime import datetime, timezone
 from functools import lru_cache
 
-from engine.artifact import MODEL_VERSION as MODEL_V1, MODEL_VERSION_V2, load_artifact, load_records
+from engine.artifact import MODEL_VERSION as MODEL_V1, MODEL_VERSION_V2, MODEL_VERSION_V2DP, load_artifact, load_records
 from engine.forecast import _staleness, forecast_project, forecast_projects
 from engine.profile import from_lbnl_record, from_user_form
 from engine import simulate as sim
@@ -39,9 +39,11 @@ TECH_OPTIONS = [("Solar", "Solar"), ("Storage", "Battery"), ("Wind", "Wind"), ("
                 ("Gas", "Gas"), ("Offshore wind", "Offshore Wind")]
 PATH_PRESETS = (1_000, 5_000, 10_000, 50_000)
 HORIZON_OPTIONS = (4, 8, 12)
-HORIZON_OPTIONS_BY_MODEL = {MODEL_V1: (4, 8, 12), MODEL_VERSION_V2: (4, 8, 12, 20, 40)}
+HORIZON_OPTIONS_BY_MODEL = {MODEL_V1: (4, 8, 12), MODEL_VERSION_V2: (4, 8, 12, 20, 40), MODEL_VERSION_V2DP: (4, 8, 12, 20, 40)}
 MODEL_VERSION = os.environ.get("PJM_ENGINE_MODEL", MODEL_VERSION_V2)    # default artifact for the site
 MODELS = (MODEL_V1, MODEL_VERSION_V2)
+if MODEL_VERSION == MODEL_VERSION_V2DP:          # Ticket 13g: offered only behind PJM_ENGINE_MODEL=pjm_beta_v2dp
+    MODELS = MODELS + (MODEL_VERSION_V2DP,)
 
 
 class InputError(ValueError):
@@ -107,7 +109,7 @@ def meta(req=None):
                            "scenarios": [{"scenario_id": k, "display_name": v["display_name"], "environment": v["environment"],
                                           "description": v["description"]} for k, v in sim.scenarios_for(mv).items()]},
             "models_available": list(MODELS),
-            **({"outputs": cfg["output_basis"], "adoption_note": cfg.get("adoption_note")} if mv == MODEL_VERSION_V2 else {})}
+            **({"outputs": cfg["output_basis"], "adoption_note": cfg.get("adoption_note")} if mv in (MODEL_VERSION_V2, MODEL_VERSION_V2DP) else {})}
 
 
 def build_profiles(items, data_asof, data_version, min_n=2):
@@ -194,7 +196,7 @@ def simulate(req, path_detail="table"):
 def outcomes(req):
     """v2 waste-estimator outputs: deterministic outcomes block + simulated path table, one entry per project."""
     mv = _model(req)
-    if mv != MODEL_VERSION_V2:
+    if mv not in (MODEL_VERSION_V2, MODEL_VERSION_V2DP):
         raise InputError(None, "outcomes are available for pjm_beta_v2 only")
     A = load_artifact(mv)
     man = A["manifest"]
@@ -210,9 +212,17 @@ def outcomes(req):
                       "confidence": r["confidence"], "outcomes": r["outcomes"],
                       "simulation": {k: sp.get(k) for k in ("simulated", "status", "parity", "outcomes", "path_table", "paths",
                                                             "provenance") if k in sp}})
-    return {"model_version": mv, "manifest_sha256": A["manifest_hash"], "forecast_origin": man["data_asof"],
-            "scenario": s["scenario"]["scenario_id"], "n_paths": s["n_paths"], "horizon_quarters": s["horizon_quarters"],
-            "seed": s["seed"], "simulation_id": s["simulation_id"], "validation": s["validation"], "projects": items}
+        if mv == MODEL_VERSION_V2DP:             # Ticket 13g: additive fields
+            from engine import v2dp
+            items[-1].update(v2dp.api_fields(r))
+    out = {"model_version": mv, "manifest_sha256": A["manifest_hash"], "forecast_origin": man["data_asof"],
+           "scenario": s["scenario"]["scenario_id"], "n_paths": s["n_paths"], "horizon_quarters": s["horizon_quarters"],
+           "seed": s["seed"], "simulation_id": s["simulation_id"], "validation": s["validation"], "projects": items}
+    if mv == MODEL_VERSION_V2DP:
+        from engine import v2dp
+        out["as_of"] = A["config"]["as_of"]
+        out["warnings"] = v2dp.api_warnings(A)
+    return out
 
 
 ACTIONS = {"meta": meta, "compare": compare, "forecast": forecast, "simulate": simulate, "outcomes": outcomes}

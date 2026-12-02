@@ -1,0 +1,138 @@
+{
+ "_note": "Ticket 13f production fit of v2dp-B: ALL observed data, not leak-free on purpose. DP withdrawal share per DP index pooled over every observed DP of that index (excl. RRI), as in 13c: pooled counts, no per-tech split (the 13a 20-pseudo-row shrinkage is per tech and the layer applies the pooled share). DP2 includes TC2 DP2 from the PJM export (2026Q3). RRI pooled over all RRI DP events, no shrinkage toward non-RRI. Dates and DP calendar: dp_schedule.json (cycles). Population: population.json. Engine wiring is a later ticket.",
+ "model": "pjm_beta_v2dp (variant B)",
+ "fit_panel": "out/dp/panel_pjm_v2q.parquet, train to 2025Q4",
+ "dp_share": {
+  "DP0": {
+   "rate": 0.18338658146964856,
+   "withdrawn": 287,
+   "n": 1565,
+   "events": [
+    "TC1 DP0 (queue prefix AE1-AG1)",
+    "TC2 DP0 (queue prefix AG2/AH1)"
+   ],
+   "detail": {
+    "TC1 DP0": [
+     158,
+     1063
+    ],
+    "TC2 DP0": [
+     129,
+     502
+    ]
+   }
+  },
+  "DP1": {
+   "rate": 0.3688639551192146,
+   "withdrawn": 263,
+   "n": 713,
+   "events": [
+    "TC1 DP1",
+    "TC2 DP1"
+   ],
+   "detail": {
+    "TC1 DP1": [
+     99,
+     312
+    ],
+    "TC2 DP1": [
+     164,
+     401
+    ]
+   }
+  },
+  "DP2": {
+   "rate": 0.3488888888888889,
+   "withdrawn": 157,
+   "n": 450,
+   "events": [
+    "TC1 DP2",
+    "TC2 DP2"
+   ],
+   "detail": {
+    "TC1 DP2": [
+     83,
+     213
+    ],
+    "TC2 DP2": [
+     74,
+     237
+    ]
+   }
+  },
+  "DP3": {
+   "rate": 0.33076923076923076,
+   "withdrawn": 43,
+   "n": 130,
+   "events": [
+    "TC1 DP3"
+   ],
+   "detail": {
+    "TC1 DP3": [
+     43,
+     130
+    ]
+   }
+  }
+ },
+ "rri_share": {
+  "rate": 0.1,
+  "withdrawn": 9,
+  "n": 90,
+  "events": [
+   "RRI TC2 DP1",
+   "RRI TC2 DP2"
+  ],
+  "detail": {
+   "RRI DP1": [
+    8,
+    49
+   ],
+   "RRI DP2": [
+    1,
+    41
+   ]
+  },
+  "shrinkage": "none (Ticket 13c cleanup)"
+ },
+ "ia_floor_before_final_dp": {
+  "rate": 0.0005692329585883023,
+  "ia": 4,
+  "project_quarters": 7027,
+  "definition": "IAs per project-quarter, TC1/TC2 projects in studies, 2023Q3-2025Q4 (all panel quarters), at or before their cycle's final DP"
+ },
+ "ia_lag_after_final_dp": {
+  "start_lag": 0,
+  "weights": [
+   0.12941176470588234,
+   0.7529411764705883,
+   0.11764705882352933,
+   0.0,
+   0.0
+  ],
+  "after_window": "floor",
+  "share_unsigned_at_last_k": 0.0,
+  "n_at_risk": [
+   85,
+   74,
+   6,
+   0,
+   0
+  ],
+  "signed": [
+   11,
+   64,
+   6,
+   0,
+   0
+  ],
+  "last_k_partial": true,
+  "basis": "main: unexecuted GIAs count from their FERC effective date",
+  "source": "dp_schedule.json ia_lag_after_final_dp.default (Ticket 13d, measured from TC1 DP3 survivors; GIAs filed unexecuted count as IA)"
+ },
+ "keys_untouched": [
+  "dp_schedule.json variant_B_ia_lag_weights (13b)",
+  "ia_lag_after_final_dp_13c (13c)",
+  "ia_lag_after_final_dp (13d)"
+ ]
+}

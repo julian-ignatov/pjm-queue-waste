@@ -365,8 +365,16 @@ def build_artifact_v2(V=None):
     return manifest
 
 
+# pjm_beta_v2dp (Ticket 13g, engine/v2dp.py) runs the v2 code paths plus its own hooks.
+MODEL_VERSION_V2DP = "pjm_beta_v2dp"
+
+
 def is_v2(A):
-    return A["manifest"]["model_version"] == MODEL_VERSION_V2
+    return A["manifest"]["model_version"] in (MODEL_VERSION_V2, MODEL_VERSION_V2DP)
+
+
+def is_v2dp(A):
+    return A["manifest"]["model_version"] == MODEL_VERSION_V2DP
 
 
 @lru_cache(maxsize=4)
@@ -384,6 +392,9 @@ def load_artifact(model_version=MODEL_VERSION, verify=True):
     for extra in ("c_hazards.json", "warnings.json"):          # v2 only
         if extra in man["files"]:
             A[extra.split(".")[0]] = rd(extra)
+    if man["model_version"] == MODEL_VERSION_V2DP:              # Ticket 13g: DP layer + known-status files
+        from engine import v2dp
+        A["dp"] = v2dp.load_extras(d)
     for v in man["variants"]:
         A["fits"][v] = pickle.load(open(d / f"fits_{v}.pkl", "rb"))
         A["peers"][v] = {st: pd.read_csv(d / f"peers_{v}_{st}.csv") for st in STAGES}

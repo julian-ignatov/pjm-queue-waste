@@ -1,0 +1,136 @@
+{
+ "_note": "Decision-point schedule for the v2dp layer (out/dp/ticket13b.py). Edit dates here; no code change needed. 'quarter' = the calendar quarter the DP withdrawal share is applied in; 'window' = a date range whose share is spread over the overlapping quarters by days. 'final' marks the last DP before agreements (variant B releases IA after it). backtest_only DPs are used in the 2024Q4 backtest and skipped in forward forecasts.",
+ "shrink_m": 20,
+ "cycles": {
+  "TC1": {
+   "DP0": {
+    "window": [
+     "2023-06-21",
+     "2024-01-21"
+    ],
+    "backtest_only": true,
+    "note": "application screen: 6 months before Phase 1 started"
+   },
+   "DP1": {
+    "quarter": "2024Q2",
+    "note": "bulk withdrawals 2024-06-21/24"
+   },
+   "DP2": {
+    "quarter": "2025Q1",
+    "note": "bulk withdrawal 2025-01-22"
+   },
+   "DP3": {
+    "quarter": "2025Q4",
+    "final": true,
+    "note": "bulk withdrawal 2025-11-03"
+   }
+  },
+  "TC2": {
+   "DP0": {
+    "window": [
+     "2025-01-06",
+     "2025-07-06"
+    ],
+    "backtest_only": true,
+    "note": "pre-Phase-1 window"
+   },
+   "DP1": {
+    "quarter": "2025Q4",
+    "note": "window Nov 3 - Dec 2, 2025"
+   },
+   "DP2": {
+    "quarter": "2026Q3",
+    "note": "window Jun 8 - Jul 8, 2026; withdrawals recorded 2026-09-30"
+   },
+   "DP3": {
+    "quarter": "2027Q1",
+    "final": true,
+    "note": "opens after Phase III ends Mar 5, 2027"
+   }
+  }
+ },
+ "variant_B_ia_lag_weights": {
+  "weights": [
+   0.5,
+   0.5
+  ],
+  "note": "share of final-DP survivors signing IA 1 and 2 quarters after the final DP. Assumption: TC1's DP3 -> agreement lag is not observable (28 TC1 'IA Executed' in LBNL, 4 with dates, LBNL ends at DP3's quarter 2025Q4), so the ticket's 1-2 quarters is split evenly."
+ },
+ "ia_lag_after_final_dp": {
+  "_note": "Ticket 13d: measured from TC1. Share of final-DP survivors signing k quarters after the final DP (k=0 is the final DP's own quarter), Kaplan-Meier, withdrawals before signing and projects unsigned at the export (2026-11-23) censored. weights[k] = increment of the signed share, so they sum to the share signed by the last k, not 1; after the last k the pre-final-DP IA floor applies (after_window = floor), so the unsigned share stays in studies. The last k is a partial quarter. Source: FERC effective dates in the agreement PDFs linked from the PJM Cycle export (out/dp/ticket13d_gia_pdf_dates.csv, tc1_gia_lookup.csv).",
+  "default": {
+   "start_lag": 0,
+   "weights": [
+    0.12941176470588234,
+    0.7529411764705883,
+    0.11764705882352933,
+    0.0,
+    0.0
+   ],
+   "after_window": "floor",
+   "share_unsigned_at_last_k": 0.0,
+   "n_at_risk": [
+    85,
+    74,
+    6,
+    0,
+    0
+   ],
+   "signed": [
+    11,
+    64,
+    6,
+    0,
+    0
+   ],
+   "last_k_partial": true,
+   "basis": "main: unexecuted GIAs count from their FERC effective date"
+  },
+  "unexecuted_as_unsigned": {
+   "start_lag": 0,
+   "weights": [
+    0.12941176470588234,
+    0.7529411764705883,
+    0.019607843137254832,
+    0.0,
+    0.0
+   ],
+   "after_window": "floor",
+   "share_unsigned_at_last_k": 0.09803921568627448,
+   "n_at_risk": [
+    85,
+    74,
+    6,
+    5,
+    5
+   ],
+   "signed": [
+    11,
+    64,
+    1,
+    0,
+    0
+   ],
+   "last_k_partial": true,
+   "basis": "sensitivity: unexecuted GIAs treated as unsigned"
+  }
+ },
+ "ia_lag_after_final_dp_13c": {
+  "_note": "Ticket 13c's variant B lags (default 1-2q 50/50, sensitivity 2-4q), kept so Ticket 13c reproduces (ticket13c.py reads this key).",
+  "default": {
+   "start_lag": 1,
+   "weights": [
+    0.5,
+    0.5
+   ]
+  },
+  "lag_sensitivity": {
+   "start_lag": 2,
+   "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333334
+   ]
+  }
+ }
+}

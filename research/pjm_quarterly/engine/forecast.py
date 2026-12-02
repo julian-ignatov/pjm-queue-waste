@@ -12,7 +12,8 @@ import pandas as pd
 
 from engine.common import dumps, q, sha256_bytes
 from engine import fastpath, profile as prof_mod, registry, support
-from engine.artifact import is_v2, load_artifact
+from engine.artifact import is_v2, is_v2dp, load_artifact
+from engine import v2dp                          # Ticket 13g: pjm_beta_v2dp hooks (inactive for v1 / v2)
 
 from pjmq import simulate                       # noqa: E402  (production simulator, unchanged)
 from pjmq import model_v2                       # noqa: E402  (pjm_beta_v2 tables + exact chain)
@@ -229,7 +230,10 @@ def _plan(profile, A, origin):
             covs[v] = _covariates(p, st_v, ref)
             if is_v2(A):
                 covs[v]["tc_group"] = str(model_v2.tc_group([p.queue_id or ""])[0])
-    return {"p": p, "st": st, "sup": sup, "model_ok": model_ok, "covs": covs}
+    plan = {"p": p, "st": st, "sup": sup, "model_ok": model_ok, "covs": covs}
+    if is_v2dp(A):
+        v2dp.attach(plan, A, origin)
+    return plan
 
 
 def _simulate_many(A, plans, scenarios):
@@ -245,6 +249,8 @@ def _simulate_many_v2(A, plans, scenarios, horizon=H_V2):
     """v2: exact probability-mass chain over the same one-quarter tables the Monte Carlo layer samples."""
     for env in scenarios:
         _check_env_v2(A, env)
+    if is_v2dp(A):
+        return v2dp.simulate_many(A, plans, scenarios, horizon)
     idx = [i for i, pl in enumerate(plans) if pl["model_ok"]]
     runs = [dict() for _ in plans]
     for v in A["manifest"]["variants"]:
@@ -330,7 +336,8 @@ def outcome_warnings(A, tech_group, stage_model):
 def outcomes_v2(A, plan, runs, env0):
     """Per-quarter cumulative IA / withdraw before IA / withdraw after IA / COD / still waiting from the origin."""
     if not plan["model_ok"]:
-        return {"available": False, "reason": "not modelled (out of support or IA signed with unknown date)"}
+        out = {"available": False, "reason": "not modelled (out of support or IA signed with unknown date)"}
+        return v2dp.decorate(A, plan, runs, out) if is_v2dp(A) else out
     cfg, man = A["config"], A["manifest"]
     cv, st, p = man["central_variant"], plan["st"], plan["p"]
     c = runs[(cv, env0)]
@@ -366,7 +373,7 @@ def outcomes_v2(A, plan, runs, env0):
                       "warnings": warns.get(o, []), "ia_date_sensitivity": sens}
     if holder:
         outputs["ia"]["status"] = "not applicable: IA already signed (cumulative new IA stays 0)"
-    return {"available": True, "origin": str(first_q - 1), "horizon_anchor": st["horizon_anchor"], "horizon_quarters": Hq,
+    out = {"available": True, "origin": str(first_q - 1), "horizon_anchor": st["horizon_anchor"], "horizon_quarters": Hq,
             "analytical_basis": ("historical_analog" if p.current_stage == "pre_queue" else
                                  "scenario_outlook" if cohort == "block" else "forecast"),
             **({"cohort_warning": cfg["unprocessed_cohort_warning"]} if cohort == "warn" else {}),
@@ -378,6 +385,7 @@ def outcomes_v2(A, plan, runs, env0):
                             "still_waiting": "probability still in studies or holding an IA at the end of the quarter"},
             "identity": "withdraw_pre_ia + withdraw_post_ia + cod + still_waiting = 1 in every quarter",
             "outputs": outputs, "quarters": per_q}
+    return v2dp.decorate(A, plan, runs, out) if is_v2dp(A) else out
 
 
 def _assemble(A, plan, runs, origin, scenarios, generated_at):
@@ -577,6 +585,8 @@ def _assemble(A, plan, runs, origin, scenarios, generated_at):
         drivers["integrated_model_traits"] = [("cohort (entry year; 2021+ its own level)" if x.startswith("cohort") else x)
                                               for x in drivers["integrated_model_traits"]]
         body["outcomes"] = outcomes_v2(A, plan, runs, env0)
+        if is_v2dp(A):
+            v2dp.patch_record(A, plan, body, forecast, timing, flags)
     blob = dumps(body)
     body["provenance"]["output_sha256"] = sha256_bytes(blob.encode())
     body["provenance"]["generated_at"] = generated_at

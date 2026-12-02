@@ -26,7 +26,8 @@ import numpy as np
 import pandas as pd
 
 from engine.common import dumps, q, sha256_bytes
-from engine.artifact import MODEL_VERSION, MODEL_VERSION_V2, is_v2, load_artifact
+from engine.artifact import MODEL_VERSION, MODEL_VERSION_V2, MODEL_VERSION_V2DP, is_v2, is_v2dp, load_artifact
+from engine import v2dp                        # Ticket 13g: per-quarter tables for pjm_beta_v2dp
 from engine.forecast import _assemble, _coarse, _plan, _quantiles, _simulate_many, _tables_v2, transition_probabilities
 
 from pjmq.simulate import TOP_AGE              # noqa: E402  (age states above the last bin share one state)
@@ -39,8 +40,9 @@ DEFAULT_SCENARIO = "pjm.long_run@v1"
 DEFAULT_SEED = 12345
 DEFAULT_PATHS = 10_000
 MAX_HORIZON = 12                               # validated product window (v1)
-MAX_HORIZON_BY_MODEL = {MODEL_VERSION: 12, MODEL_VERSION_V2: 40}
-DEFAULT_SCENARIO_BY_MODEL = {MODEL_VERSION: "pjm.long_run@v1", MODEL_VERSION_V2: "pjm.v2.default"}
+MAX_HORIZON_BY_MODEL = {MODEL_VERSION: 12, MODEL_VERSION_V2: 40, MODEL_VERSION_V2DP: 40}
+DEFAULT_SCENARIO_BY_MODEL = {MODEL_VERSION: "pjm.long_run@v1", MODEL_VERSION_V2: "pjm.v2.default",
+                             MODEL_VERSION_V2DP: v2dp.SCENARIO_V2DP}
 PATH_LIMITS = (100, 200_000)
 N_REPRESENTATIVE = 20
 PARITY_Z = 4.0                                 # |sim - det| <= 4 Monte Carlo standard errors (per probability)
@@ -64,7 +66,13 @@ SCENARIOS_V2 = {
                        "description": "Long-run intercepts, historical post-IA COD pace, observed 2021+ post-IA withdrawal.",
                        "model_version": MODEL_VERSION_V2},
 }
-ALL_SCENARIOS = {**SCENARIOS, **SCENARIOS_V2}
+SCENARIOS_V2DP = {
+    v2dp.SCENARIO_V2DP: {"environment": "default", "display_name": "Default (decision points, known status 2026Q3)",
+                         "description": "pjm.v2.default tables refit on the v2q panel, with the cycle decision-point layer "
+                                        "(variant B) and the PJM export's 2026Q3 status.",
+                         "model_version": MODEL_VERSION_V2DP},
+}
+ALL_SCENARIOS = {**SCENARIOS, **SCENARIOS_V2, **SCENARIOS_V2DP}
 
 
 def scenarios_for(model_version):
@@ -79,6 +87,7 @@ NOT_SIMULATED_COPY = {
     "OUT_OF_SUPPORT": "No simulation: outside the historical support of the PJM model.",
     "signed_undated": "No simulation: IA already executed (date unknown), so there is no IA path to simulate, and the "
                       "deterministic engine has no operation context for this project.",
+    "queue_closed": "No simulation: queue closed (moved to Cycle 1).",
 }
 
 
@@ -453,7 +462,7 @@ def simulate_projects(profiles, scenario=None, n_paths=DEFAULT_PATHS, horizon_qu
         ident = {"label": rec["project"]["label"], "profile_hash": phash, "support": level, "analytical_basis": basis,
                  "current_stage": p.current_stage, "ia_status": p.ia_status}
         if not pl["model_ok"]:
-            why = "signed_undated" if p.ia_status == "signed_undated" else "OUT_OF_SUPPORT"
+            why = pl.get("not_modelled_reason") or ("signed_undated" if p.ia_status == "signed_undated" else "OUT_OF_SUPPORT")
             projects.append({**ident, "simulated": False, "simulation_mode": None, "reason": why, "copy": NOT_SIMULATED_COPY[why]})
             internal.append(None)
             continue
@@ -470,7 +479,10 @@ def simulate_projects(profiles, scenario=None, n_paths=DEFAULT_PATHS, horizon_qu
         bitgen, stream_hex = project_stream(root, phash, cv, env, origin)
         u = uniforms(bitgen, n_paths, H)
         try:
-            ia_q, cod_q, term, wd_q = run_paths_full(T, stage0, age0, (age0 - 1) if stage0 == STUDIES else 0, u)
+            if is_v2dp(A):   # per-quarter tables (DP layer + known status), the same ones the exact chain used
+                ia_q, cod_q, term, wd_q = v2dp.run_paths_tv(pl["dp_tables"], stage0, age0, (age0 - 1) if stage0 == STUDIES else 0, u)
+            else:
+                ia_q, cod_q, term, wd_q = run_paths_full(T, stage0, age0, (age0 - 1) if stage0 == STUDIES else 0, u)
             invariant_error = None
         except SimulationInvariantError as e:
             ia_q = cod_q = term = wd_q = None

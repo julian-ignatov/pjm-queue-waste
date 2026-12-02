@@ -1,0 +1,224 @@
+TICKET 6c SCORECARD: hybrid and storage calibration
+Baseline V0 = Ticket 6 final model, post-IA on P1, base_observed IA dates, historical COD pace.
+Technology groups (pjmq.features.TECH_MAP): Hybrid = Solar+Battery, Solar+Wind+Battery, Wind+Battery; Storage = Battery.
+Share of projects active at 2025Q4: hybrid 12% (148), storage 20% (250) of 1259; all-time hybrid 517, storage 911 of 7522.
+Measure: mean |ln(pred/obs)| over hybrid + storage cells (A, B, D outputs; pooled origins) with >= 30 events.
+
+==============================================================================================================
+STEP 0. WHERE IS IT OFF (baseline V0)
+==============================================================================================================
+Hybrid and storage cells: ratio pred/obs (events); * = fewer than 30 events
+view                             14-origin leave-last-year-out       recent
+cell    output        horizon                                              
+Hybrid  A_IA          1y         1.83 (48)         0.91 (11) *    1.08 (47)
+                      2y         1.91 (74)                 NaN    1.13 (72)
+                      3y         1.91 (83)                 NaN          NaN
+                      5y         1.20 (62)                 NaN          NaN
+        B_wd_preIA    1y        0.60 (249)           0.20 (73)   0.26 (306)
+                      2y        0.56 (394)                 NaN   0.23 (488)
+                      3y        0.59 (399)                 NaN          NaN
+                      5y        0.93 (143)                 NaN          NaN
+        D_COD_all     1y        3.67 (6) *           inf (0) *   9.51 (1) *
+                      2y        4.77 (9) *                 NaN  15.85 (1) *
+                      3y       5.40 (11) *                 NaN          NaN
+                      5y        6.17 (9) *                 NaN          NaN
+        D_COD_holders 1y       12.48 (1) *           inf (0) *   5.87 (1) *
+                      2y       10.53 (2) *                 NaN   9.65 (1) *
+                      3y       13.21 (2) *                 NaN          NaN
+        D_COD_signers 1y       17.45 (1) *           nan (0) *    inf (0) *
+                      2y        8.45 (2) *                 NaN    inf (0) *
+                      3y       11.61 (2) *                 NaN          NaN
+Storage A_IA          1y         0.81 (91)         0.26 (17) *    0.32 (57)
+                      2y        0.86 (134)                 NaN    0.37 (83)
+                      3y        0.81 (163)                 NaN          NaN
+                      5y        0.81 (144)                 NaN          NaN
+        B_wd_preIA    1y        0.62 (453)           0.19 (96)   0.22 (456)
+                      2y        0.59 (732)                 NaN   0.21 (721)
+                      3y        0.63 (799)                 NaN          NaN
+                      5y        0.93 (420)                 NaN          NaN
+        D_COD_all     1y         1.93 (34)           inf (0) *  1.05 (15) *
+                      2y         1.80 (62)                 NaN  1.25 (18) *
+                      3y         1.86 (74)                 NaN          NaN
+                      5y         2.09 (71)                 NaN          NaN
+        D_COD_holders 1y       1.67 (19) *           inf (0) *  1.20 (11) *
+                      2y         1.51 (30)                 NaN  1.35 (13) *
+                      3y         1.51 (32)                 NaN          NaN
+        D_COD_signers 1y       3.60 (14) *           nan (0) *    inf (0) *
+                      2y       2.68 (25) *                 NaN   5.80 (1) *
+                      3y         2.31 (31)                 NaN          NaN
+
+By entry cohort, 14-origin view, 2-year horizon: pred/obs = ratio (events/projects)
+output                                    A_IA                    B_wd_preIA                    D_COD_all
+tech    cohort3                                                                                          
+Hybrid  2016-20    0.236/0.145 = 1.63 (74/510)  0.289/0.318 = 0.91 (162/510)   0.063/0.008 = 8.05 (5/637)
+        2021+        0.035/0.000 = nan (0/555)  0.128/0.418 = 0.31 (232/555)    0.002/0.000 = nan (0/562)
+        pre-2016       0.303/0.000 = nan (0/5)       0.217/0.000 = nan (0/5)     0.311/0.800 = 0.39 (4/5)
+Storage 2016-20   0.051/0.121 = 0.42 (107/881)  0.272/0.326 = 0.83 (287/881)  0.035/0.019 = 1.89 (18/963)
+        2021+        0.005/0.000 = nan (0/791)  0.108/0.402 = 0.27 (318/791)    0.001/0.000 = nan (0/792)
+        pre-2016   0.249/0.102 = 2.45 (27/265)  0.411/0.479 = 0.86 (127/265)  0.249/0.142 = 1.75 (44/309)
+
+By stage at origin, 14-origin view, 2-year horizon: pred/obs = ratio (events/projects)
+output                                      D_COD_all
+tech    stage_at_origin                              
+Hybrid  holds IA          0.157/0.015 = 10.53 (2/134)
+        in studies        0.020/0.007 = 3.12 (7/1070)
+Storage holds IA          0.357/0.236 = 1.51 (30/127)
+        in studies       0.034/0.017 = 2.07 (32/1937)
+
+By size, 14-origin view, 2-year horizon: pred/obs = ratio (events/projects)
+output                                    A_IA                    B_wd_preIA                    D_COD_all
+tech    size                                                                                             
+Hybrid  20-100 MW  0.098/0.044 = 2.21 (20/453)  0.184/0.389 = 0.47 (176/453)    0.014/0.000 = nan (0/459)
+        <=20 MW    0.193/0.129 = 1.49 (43/333)  0.219/0.378 = 0.58 (126/333)   0.070/0.020 = 3.59 (9/460)
+        >100 MW    0.116/0.039 = 2.99 (11/284)   0.221/0.324 = 0.68 (92/284)    0.015/0.000 = nan (0/285)
+Storage 20-100 MW  0.027/0.037 = 0.73 (33/881)  0.184/0.370 = 0.50 (326/881)    0.008/0.000 = nan (0/890)
+        <=20 MW    0.133/0.128 = 1.04 (83/646)  0.330/0.427 = 0.77 (276/646)  0.135/0.082 = 1.66 (62/760)
+        >100 MW    0.014/0.044 = 0.31 (18/410)  0.143/0.317 = 0.45 (130/410)    0.004/0.000 = nan (0/414)
+
+By entry cohort, recent view, 1-year horizon: ratio (events/projects)
+output                     A_IA       B_wd_preIA      D_COD_all
+tech    cohort3                                                
+Hybrid  2016-20   0.88 (47/337)    0.30 (99/337)   9.17 (1/450)
+        2021+       nan (0/907)   0.24 (207/907)    nan (0/913)
+Storage 2016-20   0.28 (57/558)   0.26 (180/558)  1.43 (10/658)
+        2021+      nan (0/1254)  0.19 (276/1254)   nan (0/1254)
+        pre-2016      nan (0/4)        nan (0/4)     0.26 (5/9)
+
+PATTERN (plain words)
+- Hybrid IA (A): over-predicted historically (14-origin 1.83-1.91 at 1-3y) but about right in the recent view (1.08, 1.13). All hybrid IA events come from the
+  2016-20 cohort (1.63 (74 ev) at 2y); the miss is across sizes (<=20 MW 1.49 (43 ev), >100 MW 2.99 (11 ev)).
+  -> a historical-level problem for 2016-20 hybrids that the recent origins no longer show; no single era,
+     stage or size split explains it.
+- Storage IA (A): fine historically (0.86 at 2y) but under-predicted in the recent view (0.32, 0.37). The pooled 14-origin
+  figure averages two eras: pre-2016 storage 2.45 (27 ev) vs 2016-20 0.42 (107 ev); by size <=20 MW 1.04 (83 ev) vs >100 MW 0.31 (18 ev).
+  -> an era effect, and era and size coincide: early storage was small (frequency-regulation batteries) and
+     moved fast; recent storage is large and is signing faster than the pooled history implies.
+- Storage COD (D): over-predicted (1.93-2.09 14-origin), in both stages (in studies 2.07 (32 ev), holds IA 1.51 (30 ev))
+  and both judged cohorts (pre-2016 1.75 (44 ev), 2016-20 1.89 (18 ev)). -> a level effect, not era or stage. Hybrid COD has too few
+  events to judge anywhere.
+- Withdrawal before IA (B): hybrid and storage are under-predicted in every view, but so is everyone in the recent
+  view (pooled 0.28 at 1y: the deadline waves). The technology-specific part is the
+  14-origin gap: hybrid 0.56 and storage 0.59 vs pooled 0.88 at 2y.
+
+==============================================================================================================
+RUNS: mean |log ratio| per view (hybrid+storage = main measure; pooled and solar/wind/gas = guard rails)
+==============================================================================================================
+                                             V0     V1     V2     V3     V4
+recent              hybrid+storage        1.024  0.846  1.015  0.976  0.909
+                    hybrid                0.752  0.789  0.798  0.877  0.888
+                    storage               1.297  0.903  1.231  1.075  0.930
+                    pooled (all outputs)  0.477  0.473  0.465  0.483  0.483
+                    solar+wind+gas        0.619  0.610  0.625  0.619  0.610
+                    Solar                 0.538  0.508  0.545  0.538  0.508
+                    Wind                  1.095  1.148  1.090  1.095  1.148
+                    Gas/fossil            0.317  0.350  0.334  0.317  0.350
+14-origin           hybrid+storage        0.451  0.362  0.376  0.443  0.368
+                    hybrid                0.472  0.527  0.163  0.534  0.559
+                    storage               0.439  0.274  0.489  0.395  0.266
+                    pooled (all outputs)  0.181  0.180  0.185  0.177  0.181
+                    solar+wind+gas        0.279  0.294  0.276  0.279  0.294
+                    Solar                 0.191  0.211  0.187  0.191  0.211
+                    Wind                  0.429  0.449  0.427  0.429  0.449
+                    Gas/fossil            0.227  0.231  0.223  0.227  0.231
+leave-last-year-out hybrid+storage        1.651  1.586  1.362  1.708  1.697
+                    hybrid                1.627  1.613  1.352  1.732  1.725
+                    storage               1.674  1.559  1.372  1.683  1.668
+                    pooled (all outputs)  0.365  0.357  0.334  0.359  0.364
+                    solar+wind+gas        0.403  0.404  0.410  0.403  0.404
+                    Solar                 0.403  0.404  0.410  0.403  0.404
+                    Wind                    NaN    NaN    NaN    NaN    NaN
+                    Gas/fossil              NaN    NaN    NaN    NaN    NaN
+
+     recent   llyo  llyo_ok  pooled_guard  other_tech_guard  qualifies
+run                                                                   
+V0    1.024  1.651     True          True              True      False
+V1    0.846  1.586     True          True             False      False
+V2    1.015  1.362     True          True             False      False
+V3    0.976  1.708    False          True              True      False
+V4    0.909  1.697    False          True             False      False
+V4 = V1+V3 (V3 and V1 both lowered the recent-view measure).
+V3 recalibration at 2024Q4 (shrunk log-odds shift per outcome, events in 12 quarters):
+   studies  Hybrid  : withdraw -0.12 (145), ia -0.24 (24), cod -0.00 (0)
+   studies  Storage : withdraw +0.00 (235), ia +0.43 (32), cod +0.01 (2)
+   ia       Hybrid  : withdraw +0.17 (40), cod -0.07 (1)
+   ia       Storage : withdraw +0.09 (16), cod -0.12 (7)
+V4 recalibration at 2024Q4 (shrunk log-odds shift per outcome, events in 12 quarters):
+   studies  Hybrid  : withdraw -0.13 (145), ia -0.28 (24), cod -0.00 (0)
+   studies  Storage : withdraw -0.11 (235), ia +0.06 (32), cod +0.08 (2)
+   ia       Hybrid  : withdraw +0.15 (40), cod -0.03 (1)
+   ia       Storage : withdraw +0.06 (16), cod -0.05 (7)
+
+==============================================================================================================
+DECISION
+==============================================================================================================
+No run qualifies (lower recent-view measure + no worse leave-last-year-out + both guard rails). Keep V0.
+  V1: recent 0.846; fails: solar/wind/gas worse in 14-origin (0.294 vs 0.279), leave-last-year-out (0.404 vs 0.403)
+  V2: recent 1.015; fails: solar/wind/gas worse in recent (0.625 vs 0.619), leave-last-year-out (0.410 vs 0.403)
+  V3: recent 0.976; fails: leave-last-year-out worse (1.708 vs 1.651)
+  V4 (V1+V3): recent 0.909; fails: leave-last-year-out worse (1.697 vs 1.651); solar/wind/gas worse in 14-origin (0.294 vs 0.279), leave-last-year-out (0.404 vs 0.403)
+  Where the gains are: V0 hybrid 0.752 / storage 1.297; V1 hybrid 0.789 / storage 0.903; V2 hybrid 0.798 / storage 1.231; V3 hybrid 0.877 / storage 1.075; V4 hybrid 0.888 / storage 0.930 (recent view).
+  -> Keep V0. The tool shows a warning for hybrid and storage projects covering the cells listed under the
+     verdict table (judged and failing for hybrid or storage in any view).
+
+==============================================================================================================
+FINAL VERDICT TABLE (V0): A, B, D x horizon; all techs pooled, hybrid, storage (C uses observed rates)
+==============================================================================================================
+view                           14-origin                                      leave-last-year-out                                                 recent                                      
+group                             Hybrid            Storage         all techs              Hybrid            Storage        all techs             Hybrid            Storage          all techs
+output        horizon                                                                                                                                                                         
+A_IA          1y          1.83 (48) fail     0.81 (91) pass  0.98 (1106) pass   0.91 (11) too few  0.26 (17) too few   0.80 (96) pass     1.08 (47) pass     0.32 (57) fail    0.92 (435) pass
+              2y          1.91 (74) fail    0.86 (134) pass  0.96 (1785) pass                 NaN                NaN              NaN     1.13 (72) pass     0.37 (83) fail    1.00 (608) pass
+              3y          1.91 (83) fail    0.81 (163) pass  0.89 (2199) pass                 NaN                NaN              NaN                NaN                NaN                NaN
+              5y          1.20 (62) pass    0.81 (144) pass  0.71 (2139) fail                 NaN                NaN              NaN                NaN                NaN                NaN
+B_wd_preIA    1y         0.60 (249) fail    0.62 (453) fail  0.89 (2884) pass      0.20 (73) fail     0.19 (96) fail  0.26 (388) fail    0.26 (306) fail    0.22 (456) fail   0.28 (2175) fail
+              2y         0.56 (394) fail    0.59 (732) fail  0.88 (4489) pass                 NaN                NaN              NaN    0.23 (488) fail    0.21 (721) fail   0.27 (3322) fail
+              3y         0.59 (399) fail    0.63 (799) fail  0.93 (4923) pass                 NaN                NaN              NaN                NaN                NaN                NaN
+              5y         0.93 (143) pass    0.93 (420) pass  1.27 (3300) fail                 NaN                NaN              NaN                NaN                NaN                NaN
+D_COD_all     1y        3.67 (6) too few     1.93 (34) fail   1.03 (767) pass     nan (0) too few    nan (0) too few   1.08 (47) pass   9.51 (1) too few  1.05 (15) too few    0.80 (244) pass
+              2y        4.77 (9) too few     1.80 (62) fail  1.02 (1335) pass                 NaN                NaN              NaN  15.85 (1) too few  1.25 (18) too few    0.80 (351) pass
+              3y       5.40 (11) too few     1.86 (74) fail  1.00 (1725) pass                 NaN                NaN              NaN                NaN                NaN                NaN
+              5y        6.17 (9) too few     2.09 (71) fail  0.94 (2041) pass                 NaN                NaN              NaN                NaN                NaN                NaN
+D_COD_holders 1y       12.48 (1) too few  1.67 (19) too few   1.23 (386) pass     nan (0) too few    nan (0) too few   1.08 (38) pass   5.87 (1) too few  1.20 (11) too few    0.80 (188) pass
+              2y       10.53 (2) too few     1.51 (30) fail   1.15 (652) pass                 NaN                NaN              NaN   9.65 (1) too few  1.35 (13) too few    0.75 (272) fail
+              3y       13.21 (2) too few     1.51 (32) fail   1.14 (762) pass                 NaN                NaN              NaN                NaN                NaN                NaN
+D_COD_signers 1y       17.45 (1) too few  3.60 (14) too few   2.42 (192) fail     nan (0) too few    nan (0) too few  nan (0) too few    nan (0) too few    nan (0) too few   6.85 (7) too few
+              2y        8.45 (2) too few  2.68 (25) too few   1.94 (357) fail                 NaN                NaN              NaN    nan (0) too few   5.80 (1) too few  4.55 (11) too few
+              3y       11.61 (2) too few     2.31 (31) fail   1.25 (626) pass                 NaN                NaN              NaN                NaN                NaN                NaN
+
+Cells the hybrid/storage warning should cover (judged and failing, any view):
+  group        output horizon                view  ratio  events
+ Hybrid          A_IA      1y           14-origin   1.83      48
+ Hybrid          A_IA      2y           14-origin   1.91      74
+ Hybrid          A_IA      3y           14-origin   1.91      83
+ Hybrid    B_wd_preIA      1y              recent   0.26     306
+ Hybrid    B_wd_preIA      1y           14-origin   0.60     249
+ Hybrid    B_wd_preIA      1y leave-last-year-out   0.20      73
+ Hybrid    B_wd_preIA      2y              recent   0.23     488
+ Hybrid    B_wd_preIA      2y           14-origin   0.56     394
+ Hybrid    B_wd_preIA      3y           14-origin   0.59     399
+Storage          A_IA      1y              recent   0.32      57
+Storage          A_IA      2y              recent   0.37      83
+Storage    B_wd_preIA      1y              recent   0.22     456
+Storage    B_wd_preIA      1y           14-origin   0.62     453
+Storage    B_wd_preIA      1y leave-last-year-out   0.19      96
+Storage    B_wd_preIA      2y              recent   0.21     721
+Storage    B_wd_preIA      2y           14-origin   0.59     732
+Storage    B_wd_preIA      3y           14-origin   0.63     799
+Storage     D_COD_all      1y           14-origin   1.93      34
+Storage     D_COD_all      2y           14-origin   1.80      62
+Storage     D_COD_all      3y           14-origin   1.86      74
+Storage     D_COD_all      5y           14-origin   2.09      71
+Storage D_COD_holders      2y           14-origin   1.51      30
+Storage D_COD_holders      3y           14-origin   1.51      32
+Storage D_COD_signers      3y           14-origin   2.31      31
+
+FINAL MODEL SPEC (for Ticket 7)
+  in-studies : production ridge MNL (lambda 3.0) + TC1/TC2 group terms + per-group wave-quarter dummies (fit
+               only, 0 in forecasts); trained 2005Q1-2025Q4.
+  post-IA    : production ridge MNL (lambda 3.0), no wave dummies, no recalibration; trained 2005Q1-2025Q4.
+  panel      : current panel P1 (LBNL through 2025Q4 + FERC IA repair) for both stages.
+  IA dates   : base_observed.
+  scenario   : long-run intercepts; historical post-IA COD pace (default, no alternative from Ticket 6).
+  output C   : observed post-IA withdrawal rates for 2021+ signers by technology (Ticket 6 C-fallback table).
+
+Runtime 295s.

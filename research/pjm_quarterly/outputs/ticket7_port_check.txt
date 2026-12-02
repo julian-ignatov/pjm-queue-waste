@@ -1,0 +1,58 @@
+TICKET 7 PORT CHECK: production pjmq.model_v2 vs Ticket 6d V1s (research)
+
+1. Design columns identical: True (10 columns)
+2. Coefficients (max |production - research| over every parameter)
+origin   stage     n                                                                                                                            extra  same_design  max_abs_diff                    sto_2016
+2024Q4 studies 73167                                                                 tc1,tc2,wave_TC1_2023Q3,wave_TC1_2024Q2,wave_TC2_2024Q4,sto_2016         True           0.0 +0.2185 / +0.5349 / -0.3239
+2024Q4      ia 11571                                                                                                                         sto_2016         True           0.0           +0.0479 / -0.1426
+2025Q4 studies 78307 tc1,tc2,wave_TC1_2023Q3,wave_TC1_2024Q2,wave_TC1_2025Q1,wave_TC1_2025Q4,wave_TC2_2024Q4,wave_TC2_2025Q1,wave_TC2_2025Q4,sto_2016         True           0.0 +0.2652 / +0.5652 / -0.3621
+2025Q4      ia 13118                                                                                                                         sto_2016         True           0.0           +0.0624 / -0.2085
+   (sto_2016 = standardized coefficient per non-stay outcome: studies withdraw / ia / cod; ia withdraw / cod)
+
+3. Scorecard cells: 6362 of 6362 Ticket 6d V1s cells matched; max |pred diff| 4.95e-03, max relative 4.88e-05; events identical: True
+   Runs-table measures (mean |log ratio|):
+                                          ticket6d_V1s  production_v2  diff
+14-origin           Gas/fossil                  0.2301         0.2301  -0.0
+                    Solar                       0.2026         0.2026   0.0
+                    Wind                        0.4428         0.4428  -0.0
+                    hybrid                      0.4720         0.4720  -0.0
+                    hybrid+storage              0.3418         0.3418  -0.0
+                    pooled (all outputs)        0.1781         0.1781   0.0
+                    solar+wind+gas              0.2890         0.2890  -0.0
+                    storage                     0.2724         0.2723  -0.0
+leave-last-year-out Solar                       0.4069         0.4069   0.0
+                    hybrid                      1.6310         1.6310  -0.0
+                    hybrid+storage              1.5941         1.5941  -0.0
+                    pooled (all outputs)        0.3581         0.3581  -0.0
+                    solar+wind+gas              0.4069         0.4069   0.0
+                    storage                     1.5572         1.5572  -0.0
+recent              Gas/fossil                  0.3439         0.3439   0.0
+                    Solar                       0.5215         0.5215  -0.0
+                    Wind                        1.1393         1.1393  -0.0
+                    hybrid                      0.7429         0.7429  -0.0
+                    hybrid+storage              0.8190         0.8190  -0.0
+                    pooled (all outputs)        0.4731         0.4731   0.0
+                    solar+wind+gas              0.6177         0.6177  -0.0
+                    storage                     0.8951         0.8951   0.0
+   max |diff| 2.27e-05; identical to 3 decimals: True
+
+4. WARNING TABLE (V1s, production fit): hybrid and storage cells failing (>= 30 events) in any view
+   tech     output horizon       direction                                  views           ratios       events
+ Hybrid       A_IA      1y  over-predicted                              14-origin             1.78           48
+ Hybrid       A_IA      2y  over-predicted                              14-origin             1.86           74
+ Hybrid       A_IA      3y  over-predicted                              14-origin             1.87           83
+ Hybrid B_wd_preIA      1y under-predicted recent; 14-origin; leave-last-year-out 0.26; 0.59; 0.20 306; 249; 73
+ Hybrid B_wd_preIA      2y under-predicted                      recent; 14-origin       0.23; 0.55     488; 394
+ Hybrid B_wd_preIA      3y under-predicted                              14-origin             0.58          399
+Storage       A_IA      1y under-predicted                                 recent             0.64           57
+Storage       A_IA      2y under-predicted                                 recent             0.72           83
+Storage B_wd_preIA      1y under-predicted recent; 14-origin; leave-last-year-out 0.25; 0.72; 0.21 456; 453; 96
+Storage B_wd_preIA      2y under-predicted                      recent; 14-origin       0.24; 0.67     721; 732
+Storage B_wd_preIA      3y under-predicted                              14-origin             0.69          799
+Storage  D_COD_all      1y  over-predicted                              14-origin             1.65           34
+Storage  D_COD_all      2y  over-predicted                              14-origin             1.57           62
+Storage  D_COD_all      3y  over-predicted                              14-origin             1.65           74
+Storage  D_COD_all      5y  over-predicted                              14-origin             1.90           71
+   -> outputs/warnings_v2.csv (15 rows)
+
+Runtime 112s.

@@ -1,0 +1,84 @@
+{
+ "_note": "Queues treated as closed for the forecast population (Ticket 13f). Projects in these queues that are not active in the export at 2026Q3 are kept in the population file with population_flag = closed_queue and are not forecast. Set 'manual_override' to a list of prefixes to replace the rule's list without a code change.",
+ "origin": "2025Q4",
+ "export_asof": "PJM Serial + Cycle exports, Nov 2026 (data/pjm_live)",
+ "closed_queue_prefixes": [
+  "AH2",
+  "AI1",
+  "AI2",
+  "AJ1"
+ ],
+ "manual_override": null,
+ "rule": {
+  "min_active_at_origin": 5,
+  "min_share_gone_by_2026Q3": 0.95,
+  "min_share_withdrawals_undated": 0.5,
+  "min_share_dated_on_one_day": 0.4,
+  "borderline_share_gone": 0.8,
+  "text": "closed if >= 5 projects active at 2025Q4, >= 95% of them not active in the export at 2026Q3, and >= 50% of their withdrawals undated or >= 40% of the dated ones on a single day (bulk withdrawal); borderline if >= 80% gone or gone but failing the size/undated test"
+ },
+ "reason": "inferred from export pattern: every request in these queues is Withdrawn in the Serial export, most with no withdrawal date or on one bulk date, none carries a 'moved to TC1/TC2' tag, and the export has no field stating a closure. Consistent with FERC ER22-2110 transition rules (AE1-AG1 -> TC1, AG2/AH1 -> TC2; later queues not transitioned) and with new C01 requests in the Cycle export.",
+ "evidence": {
+  "AH2": {
+   "n_active_2025Q4": 224,
+   "n_in_studies": 224,
+   "gw": 22.125418399999997,
+   "n_active_2026Q3": 0,
+   "n_withdrawn_dated": 25,
+   "n_withdrawn_undated": 199,
+   "n_cod": 0,
+   "n_missing_from_export": 0,
+   "n_other_unresolved": 0,
+   "share_gone": 1.0,
+   "share_withdrawals_undated": 0.8883928571428571,
+   "share_dated_on_top_day": 0.28,
+   "top_day": "2026-04-08"
+  },
+  "AI1": {
+   "n_active_2025Q4": 111,
+   "n_in_studies": 111,
+   "gw": 17.021639999999998,
+   "n_active_2026Q3": 0,
+   "n_withdrawn_dated": 10,
+   "n_withdrawn_undated": 101,
+   "n_cod": 0,
+   "n_missing_from_export": 0,
+   "n_other_unresolved": 0,
+   "share_gone": 1.0,
+   "share_withdrawals_undated": 0.9099099099099099,
+   "share_dated_on_top_day": 0.5,
+   "top_day": "2026-04-03"
+  },
+  "AI2": {
+   "n_active_2025Q4": 156,
+   "n_in_studies": 156,
+   "gw": 11.473454,
+   "n_active_2026Q3": 0,
+   "n_withdrawn_dated": 110,
+   "n_withdrawn_undated": 46,
+   "n_cod": 0,
+   "n_missing_from_export": 0,
+   "n_other_unresolved": 0,
+   "share_gone": 1.0,
+   "share_withdrawals_undated": 0.2948717948717949,
+   "share_dated_on_top_day": 0.5909090909090909,
+   "top_day": "2026-03-11"
+  },
+  "AJ1": {
+   "n_active_2025Q4": 18,
+   "n_in_studies": 18,
+   "gw": 4.112979999999999,
+   "n_active_2026Q3": 0,
+   "n_withdrawn_dated": 2,
+   "n_withdrawn_undated": 16,
+   "n_cod": 0,
+   "n_missing_from_export": 0,
+   "n_other_unresolved": 0,
+   "share_gone": 1.0,
+   "share_withdrawals_undated": 0.8888888888888888,
+   "share_dated_on_top_day": 0.5,
+   "top_day": "2026-01-06"
+  }
+ },
+ "borderline": []
+}

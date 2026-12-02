@@ -9,6 +9,13 @@ Two transports share the same handlers (``handle``):
   {"action": "forecast", "profile": {...}}  -> forecast_project() output for one profile
   {"action": "simulate", "profiles": [...], "scenario", "seed", "n_paths", "horizon_quarters"}
                                             -> simulate_projects() output (Simulation V1)
+  {"action": "outcomes", "profiles": [...], "seed", "n_paths", "horizon_quarters", "path_detail"}
+                                            -> v2 waste-estimator outputs per project: cumulative IA / withdraw before IA /
+                                               withdraw after IA / COD / still waiting per quarter, basis, warnings,
+                                               validated-horizon flags, and the simulated path table
+
+Every request may carry "model_version" ("pjm_beta_v2" default, or "pjm_beta_v1"); the default can be changed with the
+PJM_ENGINE_MODEL environment variable. v1 scenarios are offered for v1 only; v2 has one scenario, pjm.v2.default.
 
 Profile items:
   {"label": "Virginia Solar", "source": "user", "form": {...from_user_form fields...}}
@@ -18,11 +25,12 @@ Run from research/pjm_quarterly:  py -m engine.api < request.json
 """
 
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from functools import lru_cache
 
-from engine.artifact import MODEL_VERSION, load_artifact, load_records
+from engine.artifact import MODEL_VERSION as MODEL_V1, MODEL_VERSION_V2, MODEL_VERSION_V2DP, load_artifact, load_records
 from engine.forecast import _staleness, forecast_project, forecast_projects
 from engine.profile import from_lbnl_record, from_user_form
 from engine import simulate as sim
@@ -31,6 +39,11 @@ TECH_OPTIONS = [("Solar", "Solar"), ("Storage", "Battery"), ("Wind", "Wind"), ("
                 ("Gas", "Gas"), ("Offshore wind", "Offshore Wind")]
 PATH_PRESETS = (1_000, 5_000, 10_000, 50_000)
 HORIZON_OPTIONS = (4, 8, 12)
+HORIZON_OPTIONS_BY_MODEL = {MODEL_V1: (4, 8, 12), MODEL_VERSION_V2: (4, 8, 12, 20, 40), MODEL_VERSION_V2DP: (4, 8, 12, 20, 40)}
+MODEL_VERSION = os.environ.get("PJM_ENGINE_MODEL", MODEL_VERSION_V2)    # default artifact for the site
+MODELS = (MODEL_V1, MODEL_VERSION_V2)
+if MODEL_VERSION == MODEL_VERSION_V2DP:          # Ticket 13g: offered only behind PJM_ENGINE_MODEL=pjm_beta_v2dp
+    MODELS = MODELS + (MODEL_VERSION_V2DP,)
 
 
 class InputError(ValueError):
@@ -59,8 +72,16 @@ def _existing_projects(data_version):
             for r in act.itertuples()]
 
 
-def meta():
-    A = load_artifact(MODEL_VERSION)
+def _model(req):
+    mv = (req or {}).get("model_version") or MODEL_VERSION
+    if mv not in MODELS:
+        raise InputError(None, f"model_version must be one of {', '.join(MODELS)}")
+    return mv
+
+
+def meta(req=None):
+    mv = _model(req)
+    A = load_artifact(mv)
     man, th, cfg = A["manifest"], A["thresholds"], A["config"]
     gen = _now()
     stale, gen_q = _staleness(man["data_asof"], gen)
@@ -79,11 +100,16 @@ def meta():
                         "states": sorted(th["states"]),
                         "services": ["NRIS", "ERIS", "unknown"]},
             "existing_projects": {"available": available, "as_of": man["data_asof"], "items": projects},
-            "simulation": {"version": sim.SIM_VERSION, "default_scenario": sim.DEFAULT_SCENARIO, "default_seed": sim.DEFAULT_SEED,
+            "simulation": {"version": sim.SIM_VERSION, "default_scenario": sim.DEFAULT_SCENARIO_BY_MODEL[mv],
+                           "default_seed": sim.DEFAULT_SEED,
                            "default_paths": sim.DEFAULT_PATHS, "path_presets": list(PATH_PRESETS),
-                           "max_horizon_quarters": sim.MAX_HORIZON, "horizon_options": list(HORIZON_OPTIONS),
+                           "max_horizon_quarters": sim.MAX_HORIZON_BY_MODEL[mv],
+                           "validated_horizon_quarters": sim.MAX_HORIZON,
+                           "horizon_options": list(HORIZON_OPTIONS_BY_MODEL[mv]),
                            "scenarios": [{"scenario_id": k, "display_name": v["display_name"], "environment": v["environment"],
-                                          "description": v["description"]} for k, v in sim.SCENARIOS.items()]}}
+                                          "description": v["description"]} for k, v in sim.scenarios_for(mv).items()]},
+            "models_available": list(MODELS),
+            **({"outputs": cfg["output_basis"], "adoption_note": cfg.get("adoption_note")} if mv in (MODEL_VERSION_V2, MODEL_VERSION_V2DP) else {})}
 
 
 def build_profiles(items, data_asof, data_version, min_n=2):
@@ -115,22 +141,24 @@ def build_profiles(items, data_asof, data_version, min_n=2):
 
 
 def compare(req):
-    A = load_artifact(MODEL_VERSION)
+    mv = _model(req)
+    A = load_artifact(mv)
     man = A["manifest"]
     profiles = build_profiles(req.get("profiles") or [], man["data_asof"], man["data_version"])
-    res = forecast_projects(profiles, model_version=MODEL_VERSION, forecast_origin=man["data_asof"], generated_at=_now())
+    res = forecast_projects(profiles, model_version=mv, forecast_origin=man["data_asof"], generated_at=_now())
     n = len(profiles)
     order = [(i, j) for i in range(n) for j in range(i + 1, n)]     # same enumeration as engine.forecast.compare
     for pr, (i, j) in zip(res["pairwise"], order):
         pr["a_index"], pr["b_index"] = i, j
-    return {"model_version": MODEL_VERSION, "forecast_origin": man["data_asof"], **res}
+    return {"model_version": mv, "forecast_origin": man["data_asof"], **res}
 
 
 def forecast(req):
-    A = load_artifact(MODEL_VERSION)
+    mv = _model(req)
+    A = load_artifact(mv)
     man = A["manifest"]
     p = build_profiles([req.get("profile") or {}], man["data_asof"], man["data_version"], min_n=1)[0]
-    return forecast_project(p, model_version=MODEL_VERSION, forecast_origin=man["data_asof"], generated_at=_now())
+    return forecast_project(p, model_version=mv, forecast_origin=man["data_asof"], generated_at=_now())
 
 
 def _int(req, key, default):
@@ -146,23 +174,58 @@ def _int(req, key, default):
     return int(f)
 
 
-def simulate(req):
-    """Simulation V1 over the same profiles as Compare. Ranking stays with the deterministic comparison."""
-    A = load_artifact(MODEL_VERSION)
+def simulate(req, path_detail="table"):
+    """Simulation over the same profiles as Compare. Ranking stays with the deterministic comparison."""
+    mv = _model(req)
+    A = load_artifact(mv)
     man = A["manifest"]
     profiles = build_profiles(req.get("profiles") or [], man["data_asof"], man["data_version"], min_n=1)
     n_paths = _int(req, "n_paths", sim.DEFAULT_PATHS)
-    horizon = _int(req, "horizon_quarters", sim.MAX_HORIZON)
+    horizon = _int(req, "horizon_quarters", sim.MAX_HORIZON_BY_MODEL[mv])
+    opts = HORIZON_OPTIONS_BY_MODEL[mv]
     if n_paths not in PATH_PRESETS:
         raise InputError(None, f"n_paths must be one of {', '.join(f'{x:,}' for x in PATH_PRESETS)}")
-    if horizon not in HORIZON_OPTIONS:
-        raise InputError(None, f"horizon_quarters must be one of {HORIZON_OPTIONS} (12 is the validated maximum)")
-    return sim.simulate_projects(profiles, scenario=str(req.get("scenario") or sim.DEFAULT_SCENARIO), n_paths=n_paths,
-                                 horizon_quarters=horizon, seed=_int(req, "seed", sim.DEFAULT_SEED), model_version=MODEL_VERSION,
-                                 forecast_origin=man["data_asof"], generated_at=_now(), profile_timing=bool(req.get("timing")))
+    if horizon not in opts:
+        raise InputError(None, f"horizon_quarters must be one of {opts} (12 is the validated IA horizon)")
+    return sim.simulate_projects(profiles, scenario=str(req.get("scenario") or sim.DEFAULT_SCENARIO_BY_MODEL[mv]), n_paths=n_paths,
+                                 horizon_quarters=horizon, seed=_int(req, "seed", sim.DEFAULT_SEED), model_version=mv,
+                                 forecast_origin=man["data_asof"], generated_at=_now(), profile_timing=bool(req.get("timing")),
+                                 path_detail=str(req.get("path_detail") or path_detail))
 
 
-ACTIONS = {"meta": lambda req: meta(), "compare": compare, "forecast": forecast, "simulate": simulate}
+def outcomes(req):
+    """v2 waste-estimator outputs: deterministic outcomes block + simulated path table, one entry per project."""
+    mv = _model(req)
+    if mv not in (MODEL_VERSION_V2, MODEL_VERSION_V2DP):
+        raise InputError(None, "outcomes are available for pjm_beta_v2 only")
+    A = load_artifact(mv)
+    man = A["manifest"]
+    profiles = build_profiles(req.get("profiles") or [], man["data_asof"], man["data_version"], min_n=1)
+    gen = _now()
+    recs = [forecast_project(p, model_version=mv, forecast_origin=man["data_asof"], generated_at=gen) for p in profiles]
+    s = simulate({**req, "model_version": mv})
+    by_label = {x["label"]: x for x in s["projects"]}
+    items = []
+    for r in recs:
+        sp = by_label.get(r["project"]["label"], {})
+        items.append({"label": r["project"]["label"], "project": r["project"], "support": r["support"]["level"],
+                      "confidence": r["confidence"], "outcomes": r["outcomes"],
+                      "simulation": {k: sp.get(k) for k in ("simulated", "status", "parity", "outcomes", "path_table", "paths",
+                                                            "provenance") if k in sp}})
+        if mv == MODEL_VERSION_V2DP:             # Ticket 13g: additive fields
+            from engine import v2dp
+            items[-1].update(v2dp.api_fields(r))
+    out = {"model_version": mv, "manifest_sha256": A["manifest_hash"], "forecast_origin": man["data_asof"],
+           "scenario": s["scenario"]["scenario_id"], "n_paths": s["n_paths"], "horizon_quarters": s["horizon_quarters"],
+           "seed": s["seed"], "simulation_id": s["simulation_id"], "validation": s["validation"], "projects": items}
+    if mv == MODEL_VERSION_V2DP:
+        from engine import v2dp
+        out["as_of"] = A["config"]["as_of"]
+        out["warnings"] = v2dp.api_warnings(A)
+    return out
+
+
+ACTIONS = {"meta": meta, "compare": compare, "forecast": forecast, "simulate": simulate, "outcomes": outcomes}
 
 
 def handle(req):

@@ -8,7 +8,8 @@ What lives in `data/`, where everything else comes from, and what must never be 
 |---|---|---|---|
 | `realized_waste.json` | Realized withdrawal history (Queue history page) | `model/run.py` export | Aggregates only |
 | `drivers.json` | Withdrawal-equation odds ratios and descriptive shares | `model/run.py` export | Associations in 2005–2020 training data; queue-position rows under review (G6) |
-| `estimator_lookup.json` | Profile grid for the research waste estimator | `model/run.py` export | Research view; not part of the validated beta |
+| `estimator_lookup.json` | Earlier profile grid for the waste estimator | `model/run.py` export | No longer read by the site; still written by the production pipeline |
+| `estimator_track.json` | Waste estimator by process track: per-track IA odds (serial, TC1), cost if it fails, era and deadline history, Manual 14H deposits | `research/export_estimator_track.py` (research export, not production) | Aggregates and profile grid only |
 | `forecast.json` | Aggregate queue forecast 2026–27 | `model/run.py` export | Aggregate forecast, under validation |
 | `outlook_example.json` | Validated example project for the Project Outlook page | Beta generator (`research/pjm_quarterly/beta_generator.py`), values fixed by hand | Replaced by a generated export in Phase 2 (pending G6 review) |
 | `pjm_ia_patch.csv` | IA execution dates recovered from FERC eLibrary for PJM projects with blank LBNL IA dates | Manually assembled from public FERC filings (docket and accession number per row) | 1,228 rows, day precision; WMPAs included; window estimates excluded |

@@ -23,7 +23,8 @@
     "history": [
       { "label": "TC1 affected group, 2023Q3", "share": 0.11 },
       { "label": "TC2 affected group, 2024Q4", "share": 0.77 },
-      { "label": "Projects not exposed", "share": 0.035 }
+      { "label": "Neither transition cycle, 2023Q3", "share": 0.029 },
+      { "label": "Neither transition cycle, 2024Q4", "share": 0.008 }
     ]
   },
   "queue_position": { "sensitive": true, "ia_3y_reported": 0.30, "ia_3y_neutral": 0.37 },

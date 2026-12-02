@@ -1,0 +1,223 @@
+TICKET 6 SCORECARD: COD delay shift for 2021+ signers, post-IA fit on the extended panel, final model
+Baseline V0 = Ticket 5 V3 without post-IA wave dummies and without the 2021+ recalibration: in-studies TC groups
++ wave dummies (0 in forecasts), training 2005Q1 to each origin, long-run intercepts, ridge lambda 3.0,
+historical post-IA COD pace. V1 = Ticket 5 V1a (2021+ early-COD recalibration, <= 8 quarters). V2 = delay shift
+(2021+ signers: COD prob at a = historical at a-k, 0 for a <= k; withdrawal unchanged), k in 0..8 by ML.
+V2s = sensitivity outside the ticket: soft start (COD prob for a <= k = historical at a = 1).
+Main measure: mean |ln(pred/obs)| over pooled checks with >= 30 events.
+
+==============================================================================================================
+0. P2 = P1 + 2026Q1-Q3 post-IA rows (projects holding an IA at 2025Q4, known 2026 status)
+==============================================================================================================
+            rows  projects  withdrawals  cods
+tech                                         
+Gas/fossil    20         7            0     1
+Hybrid        68        25            4     0
+Solar        747       262           35     7
+Storage      107        37            3     1
+Wind          67        23            1     0
+total       1009       354           43     9
+of which 2021+ signers: 937 rows, 42 withdrawals, 5 CODs.
+Excluded by construction: the 162 agreement-but-no-IA-date projects (in studies in 2026) and IA dates after
+2025Q4 (none in the extended panel). IA holders whose 2026 status is unknown have no 2026 rows.
+
+==============================================================================================================
+1. DELAY k BY MAXIMUM LIKELIHOOD (2021+ signers' post-IA rows; historical fit fixed)
+==============================================================================================================
+log-likelihood by k (-inf = a COD observed at a quarter the shift sets to 0):
+  cutoff 2024Q4 (P1)        cutoff 2025Q4 (P1)         cutoff 2026Q3 (P2)        
+                  V2    V2s                 V2     V2s                 V2     V2s
+0             -626.7 -626.7             -988.7  -988.7            -1201.2 -1201.2
+1               -inf -629.6               -inf  -991.5               -inf -1204.2
+2               -inf -633.1               -inf  -995.8               -inf -1208.7
+3               -inf -640.5               -inf -1003.8               -inf -1216.6
+4               -inf -643.9               -inf -1006.8               -inf -1219.2
+5               -inf -646.6               -inf -1010.1               -inf -1222.6
+6               -inf -648.5               -inf -1012.6               -inf -1225.0
+7               -inf -647.6               -inf -1010.7               -inf -1223.5
+8               -inf -647.2               -inf -1012.1               -inf -1224.4
+  cutoff 2024Q4 (P1) V2: k = 0  (3252 rows, 66 COD events, earliest COD at quarter 1 after IA)
+  cutoff 2024Q4 (P1) V2s: k = 0  (3252 rows, 66 COD events, earliest COD at quarter 1 after IA)
+  cutoff 2025Q4 (P1) V2: k = 0  (4657 rows, 89 COD events, earliest COD at quarter 1 after IA)
+  cutoff 2025Q4 (P1) V2s: k = 0  (4657 rows, 89 COD events, earliest COD at quarter 1 after IA)
+  cutoff 2026Q3 (P2) V2: k = 0  (5594 rows, 94 COD events, earliest COD at quarter 1 after IA)
+  cutoff 2026Q3 (P2) V2s: k = 0  (5594 rows, 94 COD events, earliest COD at quarter 1 after IA)
+
+==============================================================================================================
+a) LEAVE-LAST-YEAR-OUT (P1): fit + k through 2024Q4; 2025 events of IA holders at 2024Q4 (pred/actual)
+==============================================================================================================
+run                                                      V0                        V1                        V2                       V2s
+group                    outcome                                                                                                         
+2021-2023 signers        cod       28.7/21 = 1.37 (too few)  27.4/21 = 1.31 (too few)  28.7/21 = 1.37 (too few)  28.7/21 = 1.37 (too few)
+                         withdraw            32.3/32 = 1.01            32.4/32 = 1.01            32.3/32 = 1.01            32.3/32 = 1.01
+all IA holders at 2024Q4 cod                 40.9/38 = 1.08            37.0/38 = 0.97            40.9/38 = 1.08            40.9/38 = 1.08
+                         withdraw            46.1/52 = 0.89            46.3/52 = 0.89            46.1/52 = 0.89            46.1/52 = 0.89
+mean |log ratio| over judged rows: V0 0.067, V1 0.051, V2 0.067, V2s 0.067
+all-holder COD ratio (the judged COD row): V0 1.08, V1 0.97, V2 1.08, V2s 1.08
+
+==============================================================================================================
+b) FORWARD CHECK: fit through 2025Q4 (P1) or post-IA side through 2026Q3 (P2: in-sample for 2026, NOT a
+   validation); 2026Q1-Q3 events of IA holders at 2025Q4. Withdrawal judged; COD too few to judge.
+==============================================================================================================
+run                                                     V0                                                V1                                                V2                                               V2s                         
+panel                                                   P1                       P2                       P1                       P2                       P1                       P2                       P1                       P2
+group                    outcome                                                                                                                                                                                                         
+2021-2024 signers        cod       22.0/5 = 4.40 (too few)  19.4/5 = 3.89 (too few)  21.2/5 = 4.25 (too few)  18.7/5 = 3.73 (too few)  22.0/5 = 4.40 (too few)  19.4/5 = 3.89 (too few)  22.0/5 = 4.40 (too few)  19.4/5 = 3.89 (too few)
+                         withdraw           28.6/32 = 0.89           29.0/32 = 0.90           28.7/32 = 0.90           29.0/32 = 0.91           28.6/32 = 0.89           29.0/32 = 0.90           28.6/32 = 0.89           29.0/32 = 0.90
+all IA holders at 2025Q4 cod       29.9/9 = 3.33 (too few)  26.7/9 = 2.97 (too few)  27.5/9 = 3.06 (too few)  24.3/9 = 2.70 (too few)  29.9/9 = 3.33 (too few)  26.7/9 = 2.97 (too few)  29.9/9 = 3.33 (too few)  26.7/9 = 2.97 (too few)
+                         withdraw           36.6/43 = 0.85           37.0/43 = 0.86           36.7/43 = 0.85           37.1/43 = 0.86           36.6/43 = 0.85           37.0/43 = 0.86           36.6/43 = 0.85           37.0/43 = 0.86
+all-holder withdrawal ratio: V0/P1 0.85, V0/P2 0.86, V1/P1 0.85, V1/P2 0.86, V2/P1 0.85, V2/P2 0.86, V2s/P1 0.85, V2s/P2 0.86
+
+==============================================================================================================
+c) RECENT-ORIGIN VIEW and d) 14-ORIGIN VIEW: mean |log ratio| by output (origins <= 2024Q4: P1 = P2)
+==============================================================================================================
+-- recent
+                       V0     V1     V2    V2s
+A                   0.045  0.045  0.045  0.045
+B                   1.293  1.293  1.293  1.293
+C                   0.524  0.505  0.524  0.524
+D                   0.237  0.339  0.237  0.237
+all (main measure)  0.477  0.504  0.477  0.477
+D_COD_all ratios by horizon: V0 [0.8, 0.8]; V1 [0.72, 0.72]; V2 [0.8, 0.8]; V2s [0.8, 0.8]
+k per origin: V2 [0, 0, 0, 0]; V2s [0, 0, 0, 0]
+
+-- 14-origin
+                       V0     V1     V2    V2s
+A                   0.129  0.129  0.129  0.129
+B                   0.140  0.140  0.140  0.140
+C                   0.152  0.145  0.152  0.152
+D                   0.235  0.206  0.235  0.235
+all (main measure)  0.181  0.167  0.181  0.181
+D_COD_all ratios by horizon: V0 [1.03, 1.02, 1.0, 0.94]; V1 [1.0, 0.99, 0.98, 0.94]; V2 [1.03, 1.02, 1.0, 0.94]; V2s [1.03, 1.02, 1.0, 0.94]
+change vs V0 (limit +0.02): V0 +0.000, V1 -0.014, V2 +0.000, V2s +0.000
+k per origin: V2 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; V2s [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+==============================================================================================================
+e) IN-SAMPLE FIT CHECK (NOT VALIDATION): 2021-23 signers, cumulative COD after signing, fit through 2025Q4 (P1)
+==============================================================================================================
+            observed (AJ)     V0     V1     V2    V2s
+q2 (0.5y)           0.013  0.042  0.020  0.042  0.042
+q4 (1y)             0.029  0.075  0.035  0.075  0.075
+q6 (1.5y)           0.042  0.104  0.057  0.104  0.104
+q8 (2y)             0.081  0.130  0.078  0.130  0.130
+q10 (2.5y)          0.134  0.168  0.118  0.168  0.168
+q12 (3y)            0.211  0.201  0.154  0.201  0.201
+events by q12: 70
+pred/obs at 1y, 2y, 3y: V0 [2.63, 1.61, 0.96]; V1 [1.23, 0.96, 0.73]; V2 [2.63, 1.61, 0.96]; V2s [2.63, 1.61, 0.96]
+
+==============================================================================================================
+DECISIONS
+==============================================================================================================
+COD. V2 (delay shift, k fitted): k = 0 at 2024Q4, so V2 equals V0 there. (a) score V2 0.067 vs V0 0.067; (c) D_COD_all >= 0.80: True; (d) within +0.02: True.
+  -> V2 does not beat V0 on (a): V0 is the default. (e) for V2: does not capture the slow start (k = 0 is V0) -> no V2 scenario.
+  V2s (soft start, sensitivity only): k = 0 at 2024Q4; (a) 0.067; (c) True; (d) True; (e) shape ok False. Not part of the decision rule.
+  V1 (Ticket 5 recalibration) for comparison: (a) 0.051; (c) False; (d) True.
+  Why k = 0: 2021-23 signers start slower than the historical curve and catch up by year 3 (V0 pred/obs 2.63, 1.61, 0.96
+  at 1/2/3 years). A pure delay moves the whole curve later, so it also lowers years 2-3, where V0 already fits;
+  the likelihood falls for every k >= 1 (strict shift: -inf, since a 2021 signer reached COD in its first
+  quarter after IA). V1 fits the slow start but then under-predicts year 3 (1.23, 0.96, 0.73) and fails (c).
+  -> No run meets the slower-start rule. V1 stays available only as Ticket 5's recent-pace scenario, with its
+     known (c) failure (recent-view D_COD_all below 0.80).
+Post-IA panel. (b) all-holder withdrawal, V0: P1 0.85, P2 0.86 (P2 is in-sample for 2026). (c)/(d) cannot
+  differ (every origin <= 2024Q4 trains on <= 2024Q4 rows, identical in P1 and P2), so they are not hurt.
+  -> P2 improves (b): use P2 for the post-IA fit. Caveat: the (b) gain for P2 comes from
+     fitting on the 2026 rows it is scored on; it is not out-of-sample evidence.
+
+FINAL MODEL
+  in-studies: production ridge MNL (lambda 3.0) + TC1/TC2 group terms + per-group wave-quarter dummies (fit only,
+              0 in forecasts); training 2005Q1-2025Q4 on the current panel (P1); long-run intercepts.
+  post-IA:    production ridge MNL (lambda 3.0), no wave dummies, no recalibration; training 2005Q1-2026Q3 on P2.
+  COD default: V0 (historical pace); alternative scenario: none from V2.
+  C (withdrawal after IA): model C if its verdict holds, else the observed table in section C-FALLBACK.
+
+==============================================================================================================
+FINAL VERDICT TABLE (chosen model = V0 spec): base_observed vs base_lag IA-date variant
+==============================================================================================================
+view                                14-origin                               recent                   
+variant                              base_lag     base_observed           base_lag      base_observed
+output              horizon                                                                          
+A_IA                1y       0.85 (1599) pass  0.98 (1106) pass    1.09 (449) pass    0.92 (435) pass
+                    2y       0.80 (2658) pass  0.96 (1785) pass    1.18 (622) pass    1.00 (608) pass
+                    3y       0.75 (3271) fail  0.89 (2199) pass                NaN                NaN
+                    5y       0.61 (3247) fail  0.71 (2139) fail                NaN                NaN
+B_wd_preIA          1y       0.90 (2557) pass  0.89 (2884) pass   0.24 (2045) fail   0.28 (2175) fail
+                    2y       0.88 (3885) pass  0.88 (4489) pass   0.22 (3132) fail   0.27 (3322) fail
+                    3y       0.94 (4114) pass  0.93 (4923) pass                NaN                NaN
+                    5y       1.43 (2367) fail  1.27 (3300) fail                NaN                NaN
+C_wd_postIA_holders 1y        1.07 (771) pass   0.81 (444) pass    0.99 (384) pass    0.73 (254) fail
+                    2y       1.09 (1316) pass   0.80 (712) fail    1.09 (522) pass    0.81 (332) pass
+                    3y       1.05 (1534) pass   0.74 (862) fail                NaN                NaN
+C_wd_postIA_signers 1y        1.08 (225) pass   1.01 (225) pass     0.30 (88) fail     0.47 (88) fail
+                    2y        1.04 (434) pass   0.92 (434) pass    0.30 (132) fail    0.44 (132) fail
+                    3y       1.34 (1134) fail   0.93 (567) pass                NaN                NaN
+D_COD_all           1y        1.12 (767) pass   1.03 (767) pass    0.89 (244) pass    0.80 (244) pass
+                    2y       1.09 (1335) pass  1.02 (1335) pass    0.87 (351) pass    0.80 (351) pass
+                    3y       1.04 (1725) pass  1.00 (1725) pass                NaN                NaN
+                    5y       0.90 (2041) pass  0.94 (2041) pass                NaN                NaN
+D_COD_holders       1y        1.20 (595) pass   1.23 (386) pass    0.86 (237) pass    0.80 (188) pass
+                    2y        1.12 (941) pass   1.15 (652) pass    0.79 (337) fail    0.75 (272) fail
+                    3y       1.07 (1053) pass   1.14 (762) pass                NaN                NaN
+D_COD_signers       1y        2.07 (261) fail   2.42 (192) fail   4.29 (7) too few   6.85 (7) too few
+                    2y        1.51 (700) fail   1.94 (357) fail  4.34 (11) too few  4.55 (11) too few
+                    3y       1.07 (1082) pass   1.25 (626) pass                NaN                NaN
+
+(b) forward, V0 / P2, base_observed: all IA holders at 2025Q4 cod 2.97 (9) too few; all IA holders at 2025Q4 withdraw 0.86 (43) pass; 2021-2024 signers cod 3.89 (5) too few; 2021-2024 signers withdraw 0.90 (32) pass
+(b) is not available for base_lag: the extended panel is built on base_observed IA dates.
+
+Cells where base_lag and base_observed ratios differ by more than 0.10: 21 of 38
+     view              output horizon  ratio_obs  events_obs  ratio_lag  events_lag   diff status_obs status_lag
+   recent                A_IA      1y      0.916         435      1.087         449  0.171       pass       pass
+   recent                A_IA      2y      1.003         608      1.183         622  0.180       pass       pass
+   recent C_wd_postIA_holders      1y      0.734         254      0.991         384  0.256       fail       pass
+   recent C_wd_postIA_holders      2y      0.814         332      1.092         522  0.278       pass       pass
+   recent C_wd_postIA_signers      1y      0.465          88      0.299          88 -0.166       fail       fail
+   recent C_wd_postIA_signers      2y      0.443         132      0.303         132 -0.140       fail       fail
+   recent       D_COD_signers      1y      6.854           7      4.295           7 -2.559    too few    too few
+   recent       D_COD_signers      2y      4.550          11      4.342          11 -0.208    too few    too few
+14-origin                A_IA      1y      0.982        1106      0.851        1599 -0.131       pass       pass
+14-origin                A_IA      2y      0.961        1785      0.803        2658 -0.159       pass       pass
+14-origin                A_IA      3y      0.889        2199      0.747        3271 -0.142       pass       fail
+14-origin                A_IA      5y      0.710        2139      0.607        3247 -0.104       fail       fail
+14-origin          B_wd_preIA      5y      1.267        3300      1.434        2367  0.166       fail       fail
+14-origin C_wd_postIA_holders      1y      0.807         444      1.067         771  0.260       pass       pass
+14-origin C_wd_postIA_holders      2y      0.796         712      1.093        1316  0.297       fail       pass
+14-origin C_wd_postIA_holders      3y      0.735         862      1.054        1534  0.319       fail       pass
+14-origin C_wd_postIA_signers      2y      0.922         434      1.038         434  0.115       pass       pass
+14-origin C_wd_postIA_signers      3y      0.932         567      1.344        1134  0.412       pass       fail
+14-origin       D_COD_signers      1y      2.423         192      2.067         261 -0.356       fail       fail
+14-origin       D_COD_signers      2y      1.938         357      1.507         700 -0.432       fail       fail
+14-origin       D_COD_signers      3y      1.246         626      1.066        1082 -0.180       pass       pass
+Status changes (pass/fail/too few): 5: recent C_wd_postIA_holders 1y fail->pass; 14-origin A_IA 3y pass->fail; 14-origin C_wd_postIA_holders 2y fail->pass; 14-origin C_wd_postIA_holders 3y fail->pass; 14-origin C_wd_postIA_signers 3y pass->fail
+main measure: recent observed 0.477 / lag 0.530; 14-origin observed 0.181 / lag 0.181
+
+Verdict per output (rule as Ticket 5: validated = every judged recent-view check passes and >= 75% of judged
+14-origin checks pass; too few excluded):
+  base_observed A IA timing             : validated  (recent 2/2, 14-origin 3/4 pass)
+  base_observed B withdrawal before IA  : scenario-based (holds historically, fails recent view)  (recent 0/2, 14-origin 3/4 pass)
+  base_observed C withdrawal after IA   : not usable  (recent 1/4, 14-origin 4/6 pass)
+  base_observed D COD                   : scenario-based (holds historically, fails recent view)  (recent 3/4, 14-origin 8/10 pass)
+  base_lag      A IA timing             : not usable  (recent 2/2, 14-origin 2/4 pass)
+  base_lag      B withdrawal before IA  : scenario-based (holds historically, fails recent view)  (recent 0/2, 14-origin 3/4 pass)
+  base_lag      C withdrawal after IA   : scenario-based (holds historically, fails recent view)  (recent 2/4, 14-origin 5/6 pass)
+  base_lag      D COD                   : scenario-based (holds historically, fails recent view)  (recent 3/4, 14-origin 8/10 pass)
+  B plain -> wave quarters censored (base_observed): recent 1y 0.28 -> 0.96; recent 2y 0.27 -> 0.77; 14-origin 1y 0.89 -> 1.27; 14-origin 2y 0.88 -> 1.31; 14-origin 3y 0.93 -> 1.36; 14-origin 5y 1.27 -> 1.45
+IA-variant recommendation: verdicts agree on 2/4 outputs; lower main measure summed over both views: base_observed.
+  -> use base_observed for the final model (it is also the variant every earlier scorecard used).
+
+==============================================================================================================
+C-FALLBACK: observed post-IA withdrawal, 2021+ signers, extended panel (P2 post-IA rows), Aalen-Johansen
+(withdrawal with COD competing), by technology
+==============================================================================================================
+            signers  1y rate  1y wd events  1y at risk  2y rate  2y wd events  2y at risk  3y rate  3y wd events  3y at risk
+tech                                                                                                                        
+Gas/fossil       13    0.000             0          12    0.385             5           4    0.385             5           0
+Hybrid           50    0.220            11          40    0.446            20          21    0.677            27          10
+Other             5    0.200             1           3    0.200             1           3    0.200             1           3
+Solar           401    0.058            23         373    0.152            57         266    0.229            80         184
+Storage          64    0.156            10          56    0.261            16          32    0.362            20          22
+Wind             24    0.042             1          24    0.172             4          18    0.172             4          18
+all             557    0.083            46         508    0.197           103         344    0.281           137         237
+(rate = cumulative probability of withdrawal within 1/2/3 years of signing; wd events = withdrawals by then;
+ at risk = signers still holding the IA in the last quarter of that year)
+
+Runtime 415s.

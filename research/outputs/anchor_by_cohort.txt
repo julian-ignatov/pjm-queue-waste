@@ -1,0 +1,112 @@
+ANCHOR BY COHORT: IA re-anchoring, studies stage, production fit 2005Q1-2020Q4 (lambda 3)
+reproduces production: ia_ratio() = 470.7 / 307 = 1.533x (run_report: 470.7 / 307 = 1.533x)
+cohort = queue year < 2021 ('pre-2021') or >= 2021 ('2021+'); anchor = all studies rows of the prior year
+
+====================================================================================================
+1. BASELINE: one shared anchor per stage (production)
+====================================================================================================
+         all pred  all actual  all ratio  pre-2021 pred  pre-2021 actual  pre-2021 ratio  2021+ pred  2021+ actual  2021+ ratio
+years                                                                                                                          
+2022        232.7         106       2.20          112.2              101            1.11       120.5             5        24.09
+2023        128.8         124       1.04           44.3              124            0.36        84.5             0          NaN
+2024        109.1          77       1.42           29.2               77            0.38        79.9             0          NaN
+2022-24     470.7         307       1.53          185.8              302            0.62       284.9             5        56.98
+
+====================================================================================================
+2. SEPARATE ANCHORS: each cohort's shifts solved on its own prior-year rows (zero-event fallback)
+====================================================================================================
+         all pred  all actual  all ratio  pre-2021 pred  pre-2021 actual  pre-2021 ratio  2021+ pred  2021+ actual  2021+ ratio
+years                                                                                                                          
+2022        162.9         106       1.54          126.0              101            1.25        36.9             5         7.38
+2023         95.7         124       0.77           88.0              124            0.71         7.7             0          NaN
+2024        166.0          77       2.16           85.1               77            1.10        80.9             0          NaN
+2022-24     424.6         307       1.38          299.0              302            0.99       125.5             5        25.10
+
+anchor shifts (IA component) and anchor-year IA counts:
+           anchor year  shared IA shift  pre-2021 IA shift  2021+ IA shift  pre-2021 anchor IAs  2021+ anchor IAs  pre-2021 anchor rows  2021+ anchor rows
+test year                                                                                                                                                 
+2021              2020             0.13               0.13            0.13                  136                 0                  6096                  0
+2022              2021            -0.24              -0.12           -1.46                  147                 7                  5548               2354
+2023              2022            -1.07              -0.37           -3.50                  101                 5                  4530               4583
+2024              2023            -1.09               0.03           -1.09                  124                 0                  3645               5357
+2025              2024            -1.36              -0.04           -1.36                   77                 0                  2536               4982
+
+zero-event fallbacks applied:
+  2021 studies 2021+: no rows in anchor year -> shared shift
+  2022 studies 2021+: zero cod in anchor year (n rows 2354) -> shared shift for that outcome
+  2023 studies 2021+: zero cod in anchor year (n rows 4583) -> shared shift for that outcome
+  2024 studies 2021+: zero ia, cod in anchor year (n rows 5357) -> shared shift for that outcome
+  2025 studies 2021+: zero ia, cod in anchor year (n rows 4982) -> shared shift for that outcome
+
+sensitivity, no fallback (zero-event shifts left at the -5 clip):
+         all pred  all actual  all ratio  pre-2021 pred  pre-2021 actual  pre-2021 ratio  2021+ pred  2021+ actual  2021+ ratio
+years                                                                                                                          
+2022        162.9         106       1.54          126.0              101            1.25        36.9             5         7.38
+2023         95.7         124       0.77           88.0              124            0.71         7.7             0          NaN
+2024         86.7          77       1.13           85.1               77            1.10         1.7             0          NaN
+2022-24     345.3         307       1.12          299.0              302            0.99        46.2             5         9.25
+
+====================================================================================================
+3. RANKING: AUC of P(IA within 1y), studies-stage projects active after each Q4 origin
+   production spec re-fit on 2005Q1..origin; env A (shift on the origin's calendar year)
+====================================================================================================
+             n    IAs  n 2021+  AUC shared  AUC separate  pred/actual shared  pred/actual separate
+origin                                                                                            
+2011Q4   692.0  104.0      0.0       0.734         0.734               0.960                 0.960
+2012Q4   458.0   53.0      0.0       0.683         0.683               1.093                 1.093
+2013Q4   358.0   40.0      0.0       0.503         0.503               1.089                 1.089
+2014Q4   346.0   39.0      0.0       0.637         0.637               1.213                 1.213
+2015Q4   455.0   42.0      0.0       0.657         0.657               1.458                 1.458
+2016Q4   582.0   56.0      0.0       0.692         0.692               0.853                 0.853
+2017Q4   635.0   57.0      0.0       0.648         0.648               1.167                 1.167
+2018Q4   749.0   66.0      0.0       0.563         0.563               0.900                 0.900
+2019Q4  1053.0   99.0      0.0       0.677         0.677               0.808                 0.808
+2020Q4  1537.0  147.0      0.0       0.598         0.598               1.288                 1.288
+2021Q4  1987.0  106.0    788.0       0.838         0.840               1.459                 1.415
+2022Q4  2222.0  124.0   1200.0       0.870         0.872               0.843                 0.841
+2023Q4  2008.0   77.0   1287.0       0.883         0.883               1.421                 1.491
+2024Q4  1162.0   96.0    735.0       0.834         0.835               0.553                 0.617
+
+pooled all origins: n 14244, IAs 1106 | AUC shared 0.7530 | separate 0.7566 | change +0.0036
+origins 2021Q4-2024Q4 only (where the 2021+ cohort exists): AUC shared 0.8478 | separate 0.8532 | change +0.0054
+(05_validation_eval.py recorded IA 1y AUC 0.753 for env A on the research base/observed panel, which also requires >= 4 quarters of follow-up; this reproduction uses the production panel)
+zero-event fallbacks at origins:
+  2011Q4 ia 2021+: no rows in anchor year -> shared shift
+  2011Q4 studies 2021+: no rows in anchor year -> shared shift
+  2012Q4 ia 2021+: no rows in anchor year -> shared shift
+  2012Q4 studies 2021+: no rows in anchor year -> shared shift
+  2013Q4 ia 2021+: no rows in anchor year -> shared shift
+  2013Q4 studies 2021+: no rows in anchor year -> shared shift
+  2014Q4 ia 2021+: no rows in anchor year -> shared shift
+  2014Q4 studies 2021+: no rows in anchor year -> shared shift
+  2015Q4 ia 2021+: no rows in anchor year -> shared shift
+  2015Q4 studies 2021+: no rows in anchor year -> shared shift
+  2016Q4 ia 2021+: no rows in anchor year -> shared shift
+  2016Q4 studies 2021+: no rows in anchor year -> shared shift
+  2017Q4 ia 2021+: no rows in anchor year -> shared shift
+  2017Q4 studies 2021+: no rows in anchor year -> shared shift
+  2018Q4 ia 2021+: no rows in anchor year -> shared shift
+  2018Q4 studies 2021+: no rows in anchor year -> shared shift
+  2019Q4 ia 2021+: no rows in anchor year -> shared shift
+  2019Q4 studies 2021+: no rows in anchor year -> shared shift
+  2020Q4 ia 2021+: no rows in anchor year -> shared shift
+  2020Q4 studies 2021+: no rows in anchor year -> shared shift
+  2021Q4 ia 2021+: no rows in anchor year -> shared shift
+  2021Q4 studies 2021+: zero cod in anchor year (n rows 2354) -> shared shift for that outcome
+  2022Q4 ia 2021+: zero cod in anchor year (n rows 32) -> shared shift for that outcome
+  2022Q4 studies 2021+: zero cod in anchor year (n rows 4583) -> shared shift for that outcome
+  2023Q4 ia 2021+: zero cod in anchor year (n rows 36) -> shared shift for that outcome
+  2023Q4 studies 2021+: zero ia, cod in anchor year (n rows 5357) -> shared shift for that outcome
+  2024Q4 ia 2021+: zero cod in anchor year (n rows 1) -> shared shift for that outcome
+  2024Q4 studies 2021+: zero ia, cod in anchor year (n rows 4982) -> shared shift for that outcome
+
+====================================================================================================
+4. VERDICT LINES
+====================================================================================================
+  2022: separate-anchor ratio 1.54x -> within 0.8-1.25x: no (shared 2.20x)
+  2023: separate-anchor ratio 0.77x -> within 0.8-1.25x: no (shared 1.04x)
+  2024: separate-anchor ratio 2.16x -> within 0.8-1.25x: no (shared 1.42x)
+  2022-24 total: separate 1.38x vs shared 1.53x
+  pre-2021 cohort 2022-24: separate 0.99x (shared 0.62x)
+  2021+ cohort 2022-24: separate 25.10x (shared 56.98x)
+  AUC change (pooled origins): +0.0036; 2021Q4-2024Q4 origins: +0.0054

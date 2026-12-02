@@ -35,6 +35,21 @@ Artifacts, data snapshots and exports go to `outputs/engine/`. That folder has i
 | `service.py` | Persistent localhost HTTP service (stdlib), loads the artifact once |
 | `sim_tests.py`, `sim_replay.py`, `sim_bench.py` | Simulation validation, historical replay, benchmarks |
 
+## pjm_beta_v2 (Ticket 7)
+
+`pjm_beta_v2` is the final waste-estimator model (`model/pjmq/model_v2.py`): v1 production features plus TC1/TC2 group terms, wave-quarter dummies (fit only) and a storage x entry-2016+ term, trained 2005Q1-2025Q4 without cohort collapse; post-IA withdrawal replaced by observed 2021+ signer hazards. v1 is unchanged and still selectable.
+
+```
+py -m engine.artifact --v2   # builds outputs/engine/artifacts/pjm_beta_v2 (needs outputs/warnings_v2.csv from 20_ticket7_port_check.py)
+py -m engine.v2_tests        # V1-V10: tables == production, hazards, identity, parity gate at 40 quarters, path consistency, API
+```
+
+- Central IA-date variant `base_observed`; the other five variants are a sensitivity band only.
+- One scenario, `pjm.v2.default`; horizon up to 40 quarters. v1 scenarios are rejected for v2 and vice versa.
+- Every request may pass `model_version`; the API/service default is `pjm_beta_v2` (`PJM_ENGINE_MODEL=pjm_beta_v1` switches back). The service loads both artifacts.
+- New action `outcomes` (`POST /outcomes`, site `POST /api/compare/outcomes`): per quarter cumulative IA, withdraw before IA, withdraw after IA, COD and still waiting; per-output basis, validated horizon, warnings from `warnings_v2.csv`; and the simulated path table (exit type, exit quarter, IA quarter, count). `path_detail: "full"` returns per-path arrays.
+- v2 forecast records are `forecast_v2` (forecast_v1 fields plus `outcomes`); v2 simulations add `outcomes` and `path_table`.
+
 ## Environment and local artifacts (required)
 
 Install the pinned environment the validation suites passed in: `research/pjm_quarterly/engine/requirements.txt` (Python 3.13.7, pandas 3.0.5, statsmodels 0.15.0, numpy 2.3.4). `model/requirements.txt` pins older versions and is left unchanged; results are confirmed only for the engine pin.

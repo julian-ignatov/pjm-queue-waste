@@ -1,0 +1,20 @@
+anchor serial/legacy: widened to 3 years (2023-2025), studies IAs 24; 1-year IAs 1
+anchor TC1: 1-year (2025), studies IAs 95
+
+serial/legacy IA odds: 1-year anchor (2025 only) vs the anchor actually used
+                    anchor  IA shift  grid mean 1y  grid mean 2y  grid mean 3y  active (29) mean 1y  active 2y  active 3y
+      1-year anchor (2025)     -1.87        0.0106        0.0224        0.0340               0.0274     0.0509     0.0712
+widened anchor (2023-2025)     -0.19        0.0492        0.0931        0.1285               0.1234     0.2036     0.2561
+  shared shift (2025, all)      0.34        0.0761        0.1353        0.1773               0.1866     0.2856     0.3388
+calibration serial/legacy 1y: 12 origins, ratio IQR 0.81-1.18 -> range x0.85 to x1.23
+calibration serial/legacy 2y: 12 origins, ratio IQR 0.82-1.16 -> range x0.86 to x1.21
+calibration serial/legacy 3y: 12 origins, ratio IQR 0.71-1.17 -> range x0.85 to x1.40
+calibration TC1 1y: 6 origins, ratio IQR 0.74-1.14 -> range x0.88 to x1.35
+calibration TC1 2y: 6 origins, ratio IQR 0.72-0.95 -> range x1.06 to x1.40
+calibration TC1 3y: 5 origins, ratio IQR 0.55-0.90 -> range x1.11 to x1.82
+
+cost if it fails (studies): {"Solar": {"median_q": 7.0, "p25_q": 3.0, "p75_q": 14.0, "n_withdrawn": 1189, "source": "technology"}, "Wind": {"median_q": 6.0, "p25_q": 3.0, "p75_q": 12.0, "n_withdrawn": 305, "source": "technology"}, "Storage": {"median_q": 10.0, "p25_q": 4.0, "p75_q": 14.0, "n_withdrawn": 288, "source": "technology"}, "Hybrid": {"median_q": 13.0, "p25_q": 5.0, "p75_q": 17.0, "n_withdrawn": 129, "source": "technology"}, "Gas/fossil": {"median_q": 6.0, "p25_q": 3.0, "p75_q": 10.0, "n_withdrawn": 300, "source": "technology"}, "Other": {"median_q": 5.0, "p25_q": 2.0, "p75_q": 8.0, "n_withdrawn": 131, "source": "technology"}}
+era: {"1y": {"origins": "2005Q4-2022Q4", "mean": 0.192, "min": 0.044, "min_origin": "2021Q4", "max": 0.325, "max_origin": "2011Q4"}, "3y": {"origins": "2005Q4-2022Q4", "mean": 0.419, "min": 0.217, "min_origin": "2005Q4", "max": 0.64, "max_origin": "2022Q4"}, "5y": {"origins": "2005Q4-2020Q4", "mean": 0.531, "min": 0.304, "min_origin": "2005Q4", "max": 0.707, "max_origin": "2011Q4"}} 
+deadline: {'TC1 2023Q3|TC1': {'n': 1059, 'share': 0.112}, 'TC1 2023Q3|other': {'n': 868, 'share': 0.029}, 'TC2 2024Q4|TC2': {'n': 632, 'share': 0.769}, 'TC2 2024Q4|other': {'n': 742, 'share': 0.008}}
+
+wrote data/estimator_track.json: 1008 rows, 0.43 MB

@@ -1,0 +1,123 @@
+WASTE-ESTIMATOR SCORECARD, PJM stage model (baseline, no model changes)
+Data: variant base/observed, training 2005Q1 to each origin, ridge lambda 3.0.
+Origins: 14 (2011Q4-2024Q4); outcomes censored at 2025Q4.
+Simulation: exact probability propagation (pjmq.simulate), 0 random draws.
+Pass rule: pred/obs in [0.80, 1.25] pooled, and in every pooled breakdown cell with >= 30 events. Cells below that are 'too few to judge'.
+Size terciles: <= 20 MW, 20-85 MW, > 85 MW.
+Horizons pooled over origins with full follow-up (5y: origins 2011Q4-2020Q4). Signer outputs use AJ with censoring.
+
+==============================================================================================================
+ENVIRONMENT: long-run
+==============================================================================================================
+output                 hzn      n events   pred    obs  ratio  worst judged cell (ratio, events)                cells fail  result
+A_IA                    1y  14244   1106  0.079  0.078   1.01  tech=Hybrid (1.80, 48)                              4/15     FAIL
+A_IA                    2y  13082   1785  0.136  0.136   0.99  tech=Hybrid (1.90, 74)                              6/15     FAIL
+A_IA                    3y  11074   2199  0.181  0.199   0.91  tech=Hybrid (1.86, 83)                              6/15     FAIL
+A_IA                    5y   6865   2139  0.231  0.312   0.74  tech=Other (1.94, 43)                               9/15     FAIL
+B_wd_preIA              1y  14244   2884  0.194  0.202   0.96  age=2-4y (0.63, 1297)                               8/15     FAIL
+B_wd_preIA              2y  13082   4489  0.303  0.343   0.88  tech=Hybrid (0.53, 394)                             6/15     FAIL
+B_wd_preIA              3y  11074   4923  0.409  0.445   0.92  tech=Hybrid (0.54, 399)                             4/15     FAIL
+B_wd_preIA              5y   6865   3300  0.604  0.481   1.26  tech=Solar (1.51, 1370)                             8/15     FAIL
+C_wd_postIA_holders     1y   3026    444  0.118  0.147   0.81  tech=Hybrid (0.43, 49)                              6/12     FAIL
+C_wd_postIA_holders     2y   2663    712  0.213  0.267   0.80  tech=Hybrid (0.40, 77)                             11/14     FAIL
+C_wd_postIA_holders     3y   2267    862  0.279  0.380   0.74  tech=Hybrid (0.32, 90)                             11/14     FAIL
+C_wd_postIA_signers     1y   3108    225  0.076  0.076   1.01  tech=Hybrid (0.28, 33)                              5/11     FAIL
+C_wd_postIA_signers     2y   3108    434  0.151  0.163   0.92  tech=Hybrid (0.35, 46)                              7/14     FAIL
+C_wd_postIA_signers     3y   3108    567  0.219  0.235   0.93  tech=Hybrid (0.33, 57)                              8/14     FAIL
+D_COD_all               1y  17270    767  0.046  0.044   1.03  tech=Storage (1.92, 34)                             4/15     FAIL
+D_COD_all               2y  15745   1335  0.086  0.085   1.01  tech=Storage (1.79, 62)                             4/15     FAIL
+D_COD_all               3y  13341   1725  0.129  0.129   1.00  tech=Storage (1.85, 74)                             4/15     FAIL
+D_COD_all               5y   8435   2041  0.229  0.242   0.95  tech=Storage (2.08, 71)                             7/15     FAIL
+D_COD_holders           1y   3026    386  0.158  0.128   1.23  tech=Wind (1.77, 33)                                5/11     FAIL
+D_COD_holders           2y   2663    652  0.280  0.245   1.15  age=<2y (2.02, 44)                                  7/14     FAIL
+D_COD_holders           3y   2267    762  0.385  0.336   1.14  age=<2y (1.91, 60)                                  7/14     FAIL
+D_COD_signers           1y   3108    192  0.155  0.064   2.42  size=large (>85 MW) (4.81, 30)                     10/10     FAIL
+D_COD_signers           2y   3108    357  0.260  0.134   1.94  tech=Wind (2.41, 38)                               12/12     FAIL
+D_COD_signers           3y   3108    626  0.342  0.274   1.25  tech=Storage (2.31, 31)                             5/13     FAIL
+
+Ranking (cumulative/dynamic AUC; cases = event by h, controls = everyone else):
+    output horizon  auc_pooled  auc_origin_median  auc_origin_min  auc_origin_max     n  events  origins
+      A_IA      2y       0.731              0.631           0.554           0.867 13082    1785       13
+      A_IA      3y       0.680              0.609           0.528           0.840 11074    2199       12
+B_wd_preIA      2y       0.428              0.537           0.394           0.584 13082    4489       13
+B_wd_preIA      3y       0.380              0.490           0.331           0.603 11074    4923       12
+
+Calendar year of the outcome: predicted events / observed events (pooled origins, t <= follow-up):
+output        A_IA   B_wd_preIA C_wd_postIA_holders   D_COD_all
+cell                                                           
+2012    0.65 (104)   0.76 (223)          0.08 (18)*   1.23 (59)
+2013     0.93 (85)   0.79 (251)          0.59 (29)*   1.75 (74)
+2014     0.93 (86)   0.78 (261)           0.69 (42)    1.8 (90)
+2015     1.12 (77)   1.83 (126)           0.43 (83)  0.98 (183)
+2016     1.51 (76)   1.32 (206)           0.4 (111)  0.73 (264)
+2017    1.19 (100)   1.73 (193)           0.85 (51)  0.95 (192)
+2018    1.11 (111)   1.18 (294)           0.54 (83)  0.89 (201)
+2019    0.82 (156)   1.36 (298)           0.53 (99)  1.03 (162)
+2020    0.64 (233)   1.63 (318)           1.14 (52)  0.65 (232)
+2021    0.65 (385)   2.09 (295)           0.99 (72)  1.02 (160)
+2022    0.87 (353)   2.63 (247)           1.59 (55)  1.35 (139)
+2023    0.65 (522)   0.87 (706)          0.71 (159)  0.71 (280)
+2024    1.09 (340)  0.25 (2496)          0.75 (193)  0.74 (294)
+2025    0.76 (480)  0.47 (1621)          1.34 (120)  0.96 (235)
+  * fewer than 30 observed events: too few to judge
+
+==============================================================================================================
+ENVIRONMENT: anchor
+==============================================================================================================
+output                 hzn      n events   pred    obs  ratio  worst judged cell (ratio, events)                cells fail  result
+A_IA                    1y  14244   1106  0.082  0.078   1.06  tech=Hybrid (1.87, 48)                              5/15     FAIL
+A_IA                    2y  13082   1785  0.146  0.136   1.07  tech=Hybrid (2.06, 74)                              4/15     FAIL
+A_IA                    3y  11074   2199  0.198  0.199   1.00  tech=Hybrid (2.05, 83)                              5/15     FAIL
+A_IA                    5y   6865   2139  0.255  0.312   0.82  tech=Other (2.17, 43)                               8/15     FAIL
+B_wd_preIA              1y  14244   2884  0.183  0.202   0.90  age=2-4y (0.61, 1297)                               7/15     FAIL
+B_wd_preIA              2y  13082   4489  0.269  0.343   0.78  tech=Hybrid (0.43, 394)                            10/15     FAIL
+B_wd_preIA              3y  11074   4923  0.357  0.445   0.80  tech=Hybrid (0.41, 399)                             7/15     FAIL
+B_wd_preIA              5y   6865   3300  0.567  0.481   1.18  tech=Gas/fossil (1.43, 528)                         6/15     FAIL
+C_wd_postIA_holders     1y   3026    444  0.129  0.147   0.88  tech=Hybrid (0.42, 49)                              4/12     FAIL
+C_wd_postIA_holders     2y   2663    712  0.228  0.267   0.85  tech=Hybrid (0.36, 77)                              9/14     FAIL
+C_wd_postIA_holders     3y   2267    862  0.294  0.380   0.77  tech=Hybrid (0.25, 90)                             11/14     FAIL
+C_wd_postIA_signers     1y   3108    225  0.085  0.076   1.12  tech=Hybrid (0.27, 33)                              7/11     FAIL
+C_wd_postIA_signers     2y   3108    434  0.165  0.163   1.01  tech=Hybrid (0.34, 46)                              7/14     FAIL
+C_wd_postIA_signers     3y   3108    567  0.237  0.235   1.01  tech=Hybrid (0.32, 57)                              8/14     FAIL
+D_COD_all               1y  17270    767  0.042  0.044   0.95  tech=Storage (1.75, 34)                             3/15     FAIL
+D_COD_all               2y  15745   1335  0.080  0.085   0.94  tech=Storage (1.63, 62)                             3/15     FAIL
+D_COD_all               3y  13341   1725  0.120  0.129   0.93  tech=Storage (1.69, 74)                             3/15     FAIL
+D_COD_all               5y   8435   2041  0.226  0.242   0.93  tech=Storage (2.01, 71)                             3/15     FAIL
+D_COD_holders           1y   3026    386  0.137  0.128   1.07  tech=Wind (1.56, 33)                                2/11     FAIL
+D_COD_holders           2y   2663    652  0.239  0.245   0.98  age=<2y (1.91, 44)                                  6/14     FAIL
+D_COD_holders           3y   2267    762  0.328  0.336   0.98  age=<2y (1.81, 60)                                  7/14     FAIL
+D_COD_signers           1y   3108    192  0.140  0.064   2.19  size=large (>85 MW) (4.26, 30)                      9/10     FAIL
+D_COD_signers           2y   3108    357  0.235  0.134   1.75  tech=Wind (2.13, 38)                               11/12     FAIL
+D_COD_signers           3y   3108    626  0.309  0.274   1.13  tech=Storage (2.10, 31)                             4/13     FAIL
+
+Ranking (cumulative/dynamic AUC; cases = event by h, controls = everyone else):
+    output horizon  auc_pooled  auc_origin_median  auc_origin_min  auc_origin_max     n  events  origins
+      A_IA      2y       0.729              0.633           0.547           0.868 13082    1785       13
+      A_IA      3y       0.675              0.604           0.524           0.841 11074    2199       12
+B_wd_preIA      2y       0.458              0.542           0.395           0.583 13082    4489       13
+B_wd_preIA      3y       0.394              0.492           0.332           0.603 11074    4923       12
+
+Calendar year of the outcome: predicted events / observed events (pooled origins, t <= follow-up):
+output        A_IA   B_wd_preIA C_wd_postIA_holders   D_COD_all
+cell                                                           
+2012    0.96 (104)   0.75 (223)          0.11 (18)*   1.33 (59)
+2013     1.18 (85)   0.84 (251)          0.79 (29)*   1.79 (74)
+2014     1.06 (86)   0.82 (261)           0.85 (42)   1.63 (90)
+2015     1.21 (77)   1.89 (126)           0.51 (83)  0.83 (183)
+2016     1.41 (76)   1.21 (206)          0.51 (111)  0.67 (264)
+2017    1.02 (100)   1.63 (193)           1.09 (51)  0.88 (192)
+2018    1.08 (111)    1.1 (294)           0.68 (83)  0.81 (201)
+2019    0.82 (156)   1.31 (298)           0.68 (99)  0.94 (162)
+2020    0.66 (233)    1.5 (318)           1.38 (52)  0.58 (232)
+2021    0.74 (385)   1.81 (295)           1.02 (72)  1.06 (160)
+2022    1.01 (353)   2.18 (247)           1.46 (55)  1.35 (139)
+2023    0.73 (522)   0.66 (706)           0.6 (159)  0.67 (280)
+2024    1.23 (340)  0.21 (2496)          0.74 (193)  0.74 (294)
+2025    0.81 (480)  0.51 (1621)          1.41 (120)  0.99 (235)
+  * fewer than 30 observed events: too few to judge
+
+==============================================================================================================
+BOTTOM LINE
+  long-run : 0 of 24 output x horizon checks pass (pooled ratio in band: 18 of 24).
+  anchor   : 0 of 24 output x horizon checks pass (pooled ratio in band: 20 of 24).
+Runtime 56s.

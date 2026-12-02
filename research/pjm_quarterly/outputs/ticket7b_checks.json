@@ -1,0 +1,368 @@
+{
+ "horizons": {
+  "ia": {
+   "validated_horizon_quarters": 12,
+   "source": "Ticket 6 verdict: A validated to 3 years (kept)"
+  },
+  "withdraw_pre_ia": {
+   "validated_horizon_quarters": 4,
+   "source_view": "recent",
+   "rule": "pooled pred/obs within 0.80-1.25 (>= 30 events) at every horizon up to this one, wave-quarter withdrawals censored; recent-origin view, else 14-origin",
+   "ratio_at_horizon": 0.9590889659014659,
+   "events_at_horizon": 603
+  },
+  "cod": {
+   "validated_horizon_quarters": 12,
+   "validated_horizon_quarters_all_active": 20,
+   "validated_horizon_quarters_ia_holders": 12,
+   "source_view": "14-origin",
+   "rule": "pooled pred/obs within 0.80-1.25 (>= 30 events) at every horizon up to this one",
+   "ratio_at_horizon_all_active": 0.949079932161739,
+   "ratio_at_horizon_ia_holders": 1.1473122766037849
+  },
+  "withdraw_post_ia": {
+   "validated_horizon_quarters": 12,
+   "source": "observed 2021+ signer rates cover 3 years after signing"
+  }
+ },
+ "evidence": {
+  "B_recent_nowave": {
+   "4": {
+    "n": 8314,
+    "events": 603,
+    "pred": 0.07400151975548337,
+    "obs": 0.07715813901156494,
+    "ratio": 0.9590889659014659,
+    "passes": true
+   },
+   "8": {
+    "n": 6494,
+    "events": 957,
+    "pred": 0.13725582083379476,
+    "obs": 0.17824218576499745,
+    "ratio": 0.7700523882419117,
+    "passes": false
+   }
+  },
+  "B_recent_plain": {
+   "4": {
+    "n": 8314,
+    "events": 2175,
+    "pred": 0.07400151975548337,
+    "obs": 0.2616069280731297,
+    "ratio": 0.2828729357457879,
+    "passes": false
+   },
+   "8": {
+    "n": 6494,
+    "events": 3322,
+    "pred": 0.13725582083379476,
+    "obs": 0.5115491222667077,
+    "ratio": 0.26831405794541335,
+    "passes": false
+   }
+  },
+  "B_14_nowave": {
+   "4": {
+    "n": 14244,
+    "events": 1982,
+    "pred": 0.17918974241556151,
+    "obs": 0.14120285921144587,
+    "ratio": 1.2690234703196182,
+    "passes": false
+   },
+   "8": {
+    "n": 13082,
+    "events": 2881,
+    "pred": 0.29976570383628515,
+    "obs": 0.2294783044997992,
+    "ratio": 1.306292132886782,
+    "passes": false
+   },
+   "12": {
+    "n": 11074,
+    "events": 3206,
+    "pred": 0.4124496850421431,
+    "obs": 0.3032219737725445,
+    "ratio": 1.360223600917305,
+    "passes": false
+   },
+   "20": {
+    "n": 6865,
+    "events": 2815,
+    "pred": 0.6069836025653078,
+    "obs": 0.419893074160929,
+    "ratio": 1.44556707389909,
+    "passes": false
+   }
+  },
+  "B_14_plain": {
+   "4": {
+    "n": 14244,
+    "events": 2884,
+    "pred": 0.17918974241556151,
+    "obs": 0.2024712159505757,
+    "ratio": 0.8850134157306719,
+    "passes": true
+   },
+   "8": {
+    "n": 13082,
+    "events": 4489,
+    "pred": 0.29976570383628515,
+    "obs": 0.34314325026754333,
+    "ratio": 0.8735876448176165,
+    "passes": true
+   },
+   "12": {
+    "n": 11074,
+    "events": 4923,
+    "pred": 0.4124496850421431,
+    "obs": 0.44455481307567274,
+    "ratio": 0.9277813959286395,
+    "passes": true
+   },
+   "20": {
+    "n": 6865,
+    "events": 3300,
+    "pred": 0.6069836025653078,
+    "obs": 0.48069919883466866,
+    "ratio": 1.26270982776086,
+    "passes": false
+   }
+  },
+  "D_all_14": {
+   "4": {
+    "n": 17270,
+    "events": 767,
+    "pred": 0.04589740553775302,
+    "obs": 0.044412275622466704,
+    "ratio": 1.0334396266453645,
+    "passes": true
+   },
+   "8": {
+    "n": 15745,
+    "events": 1335,
+    "pred": 0.08652712347609935,
+    "obs": 0.08478882184820577,
+    "ratio": 1.020501542420363,
+    "passes": true
+   },
+   "12": {
+    "n": 13341,
+    "events": 1725,
+    "pred": 0.12971587550499938,
+    "obs": 0.12930065212502811,
+    "ratio": 1.003211301514317,
+    "passes": true
+   },
+   "20": {
+    "n": 8435,
+    "events": 2041,
+    "pred": 0.2296469640239608,
+    "obs": 0.24196799051570833,
+    "ratio": 0.949079932161739,
+    "passes": true
+   }
+  },
+  "D_holders_14": {
+   "4": {
+    "n": 3026,
+    "events": 386,
+    "pred": 0.15758869672012812,
+    "obs": 0.12756113681427628,
+    "ratio": 1.2353973996764447,
+    "passes": true
+   },
+   "8": {
+    "n": 2663,
+    "events": 652,
+    "pred": 0.2808221393274014,
+    "obs": 0.2448366503942922,
+    "ratio": 1.1469775414553218,
+    "passes": true
+   },
+   "12": {
+    "n": 2267,
+    "events": 762,
+    "pred": 0.3856426796524411,
+    "obs": 0.3361270401411557,
+    "ratio": 1.1473122766037849,
+    "passes": true
+   }
+  },
+  "A_recent_all": {
+   "4": {
+    "n": 8314,
+    "events": 435,
+    "pred": 0.048328739280969354,
+    "obs": 0.052321385614625925,
+    "ratio": 0.9236899732919064,
+    "passes": true
+   },
+   "8": {
+    "n": 6494,
+    "events": 608,
+    "pred": 0.0948338406859865,
+    "obs": 0.09362488450877733,
+    "ratio": 1.0129127654848624,
+    "passes": true
+   }
+  },
+  "A_recent_2021": {
+   "4": {
+    "n": 5083,
+    "events": 0,
+    "pred": 0.007996742188719326,
+    "obs": 0.0,
+    "ratio": NaN,
+    "passes": false
+   },
+   "8": {
+    "n": 3838,
+    "events": 0,
+    "pred": 0.018061376373917023,
+    "obs": 0.0,
+    "ratio": NaN,
+    "passes": false
+   }
+  },
+  "B_recent_2021_plain": {
+   "4": {
+    "n": 5083,
+    "events": 1368,
+    "pred": 0.05336488302574759,
+    "obs": 0.2691324021247295,
+    "ratio": 0.19828486872797882,
+    "passes": false
+   },
+   "8": {
+    "n": 3838,
+    "events": 2144,
+    "pred": 0.09705601673855585,
+    "obs": 0.5586242834809797,
+    "ratio": 0.17374113444150063,
+    "passes": false
+   }
+  },
+  "B_recent_2021_nowave": {
+   "4": {
+    "n": 5083,
+    "events": 415,
+    "pred": 0.05336488302574759,
+    "obs": 0.08655393981807347,
+    "ratio": 0.6165505942065087,
+    "passes": false
+   },
+   "8": {
+    "n": 3838,
+    "events": 692,
+    "pred": 0.09705601673855585,
+    "obs": 0.21113807254185873,
+    "ratio": 0.4596803199447329,
+    "passes": false
+   }
+  }
+ },
+ "gate_rows": [
+  {
+   "output": "A_IA",
+   "horizon": "1y",
+   "events": 0,
+   "n": 5083,
+   "ratio_2021": NaN,
+   "ratio_all": 0.9236899732919064,
+   "relative": NaN,
+   "passes_band": false,
+   "within_band_of_all": false,
+   "judged": false
+  },
+  {
+   "output": "A_IA",
+   "horizon": "2y",
+   "events": 0,
+   "n": 3838,
+   "ratio_2021": NaN,
+   "ratio_all": 1.0129127654848624,
+   "relative": NaN,
+   "passes_band": false,
+   "within_band_of_all": false,
+   "judged": false
+  },
+  {
+   "output": "B_wd_preIA",
+   "horizon": "1y",
+   "events": 1368,
+   "n": 5083,
+   "ratio_2021": 0.19828486872797882,
+   "ratio_all": 0.2828729357457879,
+   "relative": 0.7009679742079438,
+   "passes_band": false,
+   "within_band_of_all": false,
+   "judged": true
+  },
+  {
+   "output": "B_wd_preIA",
+   "horizon": "2y",
+   "events": 2144,
+   "n": 3838,
+   "ratio_2021": 0.17374113444150063,
+   "ratio_all": 0.26831405794541335,
+   "relative": 0.6475290030343736,
+   "passes_band": false,
+   "within_band_of_all": false,
+   "judged": true
+  },
+  {
+   "output": "B_wd_preIA (waves censored)",
+   "horizon": "1y",
+   "events": 415,
+   "n": 5083,
+   "ratio_2021": 0.6165505942065087,
+   "ratio_all": 0.9590889659014659,
+   "relative": 0.6428502632464352,
+   "passes_band": false,
+   "within_band_of_all": false,
+   "judged": true
+  },
+  {
+   "output": "B_wd_preIA (waves censored)",
+   "horizon": "2y",
+   "events": 692,
+   "n": 3838,
+   "ratio_2021": 0.4596803199447329,
+   "ratio_all": 0.7700523882419117,
+   "relative": 0.5969468142215858,
+   "passes_band": false,
+   "within_band_of_all": false,
+   "judged": true
+  }
+ ],
+ "gate_remove_for_v2": false,
+ "gate_counts": {
+  "active_records": 1259,
+  "marked_unprocessed": 740,
+  "by_stage": [
+   {
+    "stage": "studies",
+    "ia_status": "not_signed",
+    "n": 740
+   }
+  ],
+  "level_without_gate": {
+   "IN_SUPPORT": 432,
+   "LIMITED_SUPPORT": 285,
+   "OUT_OF_SUPPORT": 23
+  },
+  "by_tech": {
+   "Solar": 367,
+   "Battery": 189,
+   "Solar+Battery": 117,
+   "Gas": 29,
+   "Wind": 20,
+   "Other": 6,
+   "Offshore Wind": 6,
+   "Nuclear": 5,
+   "Solar+Diesel": 1
+  }
+ }
+}

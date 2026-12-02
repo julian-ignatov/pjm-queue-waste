@@ -1,0 +1,82 @@
+TICKET 6d SCORECARD: storage-only era term
+Baseline V0 = Ticket 6c V0. V1s = storage x entry-2016+ (all outcomes, both stages). V1z = V1s + storage x log(MW)
+(in-studies only). No hybrid terms. Measure: mean |ln(pred/obs)| over cells with >= 30 events (A, B, D outputs,
+pooled origins); main measure = storage cells.
+
+====================================================================================================
+RUNS: mean |log ratio| per view
+====================================================================================================
+                                             V0    V1s    V1z
+recent              hybrid+storage        1.024  0.819  0.831
+                    hybrid                0.752  0.743  0.745
+                    storage               1.297  0.895  0.916
+                    pooled (all outputs)  0.477  0.473  0.473
+                    solar+wind+gas        0.619  0.618  0.618
+                    Solar                 0.538  0.522  0.522
+                    Wind                  1.095  1.139  1.140
+                    Gas/fossil            0.317  0.344  0.343
+14-origin           hybrid+storage        0.451  0.342  0.347
+                    hybrid                0.472  0.472  0.472
+                    storage               0.439  0.272  0.281
+                    pooled (all outputs)  0.181  0.178  0.178
+                    solar+wind+gas        0.279  0.289  0.289
+                    Solar                 0.191  0.203  0.203
+                    Wind                  0.429  0.443  0.442
+                    Gas/fossil            0.227  0.230  0.231
+leave-last-year-out hybrid+storage        1.651  1.594  1.591
+                    hybrid                1.627  1.631  1.632
+                    storage               1.674  1.557  1.549
+                    pooled (all outputs)  0.365  0.358  0.358
+                    solar+wind+gas        0.403  0.407  0.408
+                    Solar                 0.403  0.407  0.408
+                    Wind                    NaN    NaN    NaN
+                    Gas/fossil              NaN    NaN    NaN
+
+     recent_storage  llyo_storage  llyo_ok  hybrid_not_worse  pooled_guard  other_tech_guard  qualifies
+run                                                                                                    
+V0            1.297         1.674     True              True          True              True      False
+V1s           0.895         1.557     True             False          True             False      False
+V1z           0.916         1.549     True             False          True             False      False
+  V1s: hybrid worse in leave-last-year-out, solar+wind+gas worse in 14-origin, solar+wind+gas worse in leave-last-year-out
+  V1z: hybrid worse in 14-origin, hybrid worse in leave-last-year-out, solar+wind+gas worse in 14-origin, solar+wind+gas worse in leave-last-year-out
+
+====================================================================================================
+DECISION
+====================================================================================================
+No run qualifies. Keep V0.
+
+FINAL MODEL SPEC (Ticket 7)
+  in-studies : production ridge MNL (lambda 3.0) + TC1/TC2 group terms + per-group wave-quarter dummies (fit only,
+               0 in forecasts); trained 2005Q1-2025Q4.
+  post-IA    : production ridge MNL (lambda 3.0), no wave dummies, no recalibration; trained 2005Q1-2025Q4.
+  panel      : current panel P1 (LBNL through 2025Q4 + FERC IA repair) for both stages.
+  IA dates   : base_observed.
+  scenario   : long-run intercepts; historical post-IA COD pace.
+  output C   : observed post-IA withdrawal rates for 2021+ signers by technology (Ticket 6 C-fallback table).
+
+====================================================================================================
+WARNING TABLE (V0): hybrid and storage cells that fail (judged, >= 30 events) in any view
+====================================================================================================
+   tech        output horizon       direction                                                          failing_views
+ Hybrid          A_IA      1y  over-predicted                                                    14-origin 1.83 (48)
+ Hybrid          A_IA      2y  over-predicted                                                    14-origin 1.91 (74)
+ Hybrid          A_IA      3y  over-predicted                                                    14-origin 1.91 (83)
+ Hybrid    B_wd_preIA      1y under-predicted recent 0.26 (306); 14-origin 0.60 (249); leave-last-year-out 0.20 (73)
+ Hybrid    B_wd_preIA      2y under-predicted                                recent 0.23 (488); 14-origin 0.56 (394)
+ Hybrid    B_wd_preIA      3y under-predicted                                                   14-origin 0.59 (399)
+Storage          A_IA      1y under-predicted                                                       recent 0.32 (57)
+Storage          A_IA      2y under-predicted                                                       recent 0.37 (83)
+Storage    B_wd_preIA      1y under-predicted recent 0.22 (456); 14-origin 0.62 (453); leave-last-year-out 0.19 (96)
+Storage    B_wd_preIA      2y under-predicted                                recent 0.21 (721); 14-origin 0.59 (732)
+Storage    B_wd_preIA      3y under-predicted                                                   14-origin 0.63 (799)
+Storage     D_COD_all      1y  over-predicted                                                    14-origin 1.93 (34)
+Storage     D_COD_all      2y  over-predicted                                                    14-origin 1.80 (62)
+Storage     D_COD_all      3y  over-predicted                                                    14-origin 1.86 (74)
+Storage     D_COD_all      5y  over-predicted                                                    14-origin 2.09 (71)
+Storage D_COD_holders      2y  over-predicted                                                    14-origin 1.51 (30)
+Storage D_COD_holders      3y  over-predicted                                                    14-origin 1.51 (32)
+Storage D_COD_signers      3y  over-predicted                                                    14-origin 2.31 (31)
+Note: B (withdrawal before IA) also fails for every technology in the recent view (deadline waves); the
+hybrid/storage-specific part of B is the 14-origin gap.
+
+Runtime 172s.

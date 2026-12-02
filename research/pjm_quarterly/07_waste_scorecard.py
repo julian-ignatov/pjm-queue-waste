@@ -40,10 +40,15 @@ Pass rule (proposed in the ticket, to confirm): predicted/observed within 0.80-1
 every horizon and in every pooled breakdown cell with >= 30 events. Calendar-year calibration
 is reported separately and does not enter pass/fail.
 
+Views (--view, Ticket 12): "all" (default) scores the 14 origins pooled, as above. "present" keeps the origins
+from 2021Q1 on (2021Q4-2024Q4) and scores only projects active at those origins; a horizon is scored on the
+present origins with full follow-up (12q: 2021Q4-2022Q4). Later tickets select origins with view_origins(view).
+
 Inputs:  outputs/variants10.pkl (01_data_variants.py), central variant base/observed.
 Outputs: outputs/scorecard_baseline.csv, outputs/scorecard_baseline.txt,
-         outputs/scorecard_baseline.png
+         outputs/scorecard_baseline.png  (--view present: scorecard_baseline_present.*)
 """
+import argparse
 import pickle
 import time
 import warnings
@@ -64,6 +69,14 @@ pd.set_option("display.width", 250)
 # --- harness settings (04_validation_snapshots.py) ---------------------------------------------
 END = pd.Period("2025Q4", freq="Q")
 ORIGINS = [pd.Period(f"{y}Q4", freq="Q") for y in range(2011, 2025)]
+PRESENT_START = pd.Period("2021Q1", freq="Q")
+VIEWS = {"all": ORIGINS, "present": [o for o in ORIGINS if o >= PRESENT_START]}
+
+
+def view_origins(view="all"):
+    """Harness origins for a view: 'all' = the 14 origins, 'present' = origins from 2021Q1 on."""
+    return list(VIEWS[view])
+
 TRAIN_START = "2005Q1"
 VARIANT = ("base", "observed")
 SIM_H = 20                     # simulate the full 5 years from every origin
@@ -399,22 +412,33 @@ def inband(x):
     return PASS_LO <= x <= PASS_HI
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--view", choices=sorted(VIEWS), default="all",
+                    help="all = 14 origins 2011Q4-2024Q4 (default); present = origins from 2021Q1 on")
+    view = ap.parse_args(argv).view
+    origins = view_origins(view)
+    stem = "scorecard_baseline" + ("" if view == "all" else f"_{view}")
     P, pr = load_panel()
-    per_env = collect(P, pr, ORIGINS)
+    if view != "all":   # active at a present origin; signers and observed outcomes as in the full view
+        print(f"view {view}: origins {', '.join(map(str, origins))}", flush=True)
+    per_env = collect(P, pr, origins)
     R, CAL, AUC, CURVES, mw_cuts, out_csv = score(per_env)
-    out_csv.to_csv(OUT / "scorecard_baseline.csv", index=False, float_format="%.5g")
+    out_csv.to_csv(OUT / f"{stem}.csv", index=False, float_format="%.5g")
     lines = []
 
     w = lines.append
-    w("WASTE-ESTIMATOR SCORECARD, PJM stage model (baseline, no model changes)")
+    w("WASTE-ESTIMATOR SCORECARD, PJM stage model (baseline, no model changes)"
+      + ("" if view == "all" else f"  [view: {view}]"))
     w(f"Data: variant {'/'.join(VARIANT)}, training {TRAIN_START} to each origin, ridge lambda {final_model.LAM}.")
-    w(f"Origins: {len(ORIGINS)} ({ORIGINS[0]}-{ORIGINS[-1]}); outcomes censored at {END}.")
+    w(f"Origins: {len(origins)} ({origins[0]}-{origins[-1]}); outcomes censored at {END}.")
     w("Simulation: exact probability propagation (pjmq.simulate), 0 random draws.")
     w(f"Pass rule: pred/obs in [{PASS_LO:.2f}, {PASS_HI:.2f}] pooled, and in every pooled breakdown cell "
       f"with >= {MIN_EVENTS} events. Cells below that are 'too few to judge'.")
     w(f"Size terciles: <= {mw_cuts[0]:.0f} MW, {mw_cuts[0]:.0f}-{mw_cuts[1]:.0f} MW, > {mw_cuts[1]:.0f} MW.")
-    w("Horizons pooled over origins with full follow-up (5y: origins 2011Q4-2020Q4). Signer outputs use AJ with censoring.")
+    w("Horizons pooled over origins with full follow-up ("
+      + ("5y: origins 2011Q4-2020Q4" if view == "all" else "no 5y; 3y: 2021Q4-2022Q4, 2y: 2021Q4-2023Q4")
+      + "). Signer outputs use AJ with censoring.")
     w("")
     summ = []
     for env in per_env:
@@ -426,6 +450,9 @@ def main():
         for name, (pop, hs, label) in OUTPUTS.items():
             for h in hs:
                 g = R[(R.env == env) & (R.output == name) & (R.horizon_q == h) & (R.origin == "pooled")]
+                if not (g.breakdown == "pooled").any():   # no origin in this view has h quarters of follow-up
+                    w(f"{name:22s} {YEARS[h]:>3s}  no origin with {h} quarters of follow-up in this view")
+                    continue
                 p0 = g[g.breakdown == "pooled"].iloc[0]
                 cells = g[(g.breakdown != "pooled") & (g.events >= MIN_EVENTS)].copy()
                 cells["dev"] = np.abs(np.log(cells.ratio))
@@ -465,7 +492,7 @@ def main():
           f"(pooled ratio in band: {int(s.pooled_ratio.apply(inband).sum())} of {len(s)}).")
     w(f"Runtime {time.time() - T0:.0f}s.")
     txt = "\n".join(lines)
-    (OUT / "scorecard_baseline.txt").write_text(txt + "\n")
+    (OUT / f"{stem}.txt").write_text(txt + "\n")
     print(txt)
 
     # --- figure -----------------------------------------------------------------------------------
@@ -497,9 +524,10 @@ def main():
             ax.grid(alpha=.3)
             ax.legend(fontsize=7, frameon=False, loc="upper left")
         fig.suptitle("PJM stage model: predicted vs observed cumulative incidence, pooled over origins "
-                     "(5y uses origins 2011Q4-2020Q4)", fontsize=11)
+                     + ("(5y uses origins 2011Q4-2020Q4)" if view == "all" else f"({view} view: {origins[0]}-{origins[-1]})"),
+                     fontsize=11)
         fig.tight_layout()
-        fig.savefig(OUT / "scorecard_baseline.png", dpi=150)
+        fig.savefig(OUT / f"{stem}.png", dpi=150)
         print("figure written")
     except ImportError:
         print("matplotlib not installed: figure skipped")

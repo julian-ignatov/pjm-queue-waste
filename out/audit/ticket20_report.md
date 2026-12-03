@@ -147,9 +147,10 @@ No browser console errors on any page. `scripts/demo_v2dp.sh` started cleanly, `
 ## Things to know, and what was skipped or changed from the ticket
 
 - **`/usr/local/bin/bash` on this Mac is an empty 0-byte file (dated 2021).** Any `#!/usr/bin/env bash` script silently does nothing. The demo script uses `#!/bin/bash` (macOS bash 3.2, and it is compatible). Deleting that stray file would fix other scripts too; I didn't touch it.
-- **Dev-server reload loop (seen once).** During testing, failed Playwright runs left 8 orphan headless Chromes connected to `next dev`.
-  - After that, every open page reloaded several times a second ("Compiled in 2 ms" plus a server-component refresh, with no file changes).
-  - Killing the orphans and restarting `next dev` cleared it, and it didn't come back: 1 load in 15 s on `/queue` and `/methodology`. Browser-log forwarding was not the cause, and `next.config.ts` is unchanged for this.
+- **Dev-server reload loop (fixed).** Under `next dev`, every page reloaded several times a second ("Compiled in 1 ms" followed by a server-component refresh, on every page including the old ones).
+  - Cause: Next 16 turns on its dev MCP server by default. That makes `next dev` write `web/.next/dev/logs/next-development.log` on every request, and each write set off a recompile and refresh, so the next request wrote again.
+  - Fix: `experimental: { mcpServer: false }` in `web/next.config.ts`. Measured from a cold start: `/queue` went from 169 navigations in 20 s to 1 page load in 25 s, with 0 recompiles. `/projects`, `/waste-estimator`, `/methodology` and `/` each load once.
+  - The earlier explanation (orphan headless Chromes) was wrong: restarting only hid the loop sometimes. Pinning `turbopack.root` to `web/` did not fix it either.
   - **If a page keeps flashing during the demo, Ctrl-C and rerun the script.**
 - **No project names.** The records snapshot has no name column, so the picker searches queue ID, zone, state and county, and the card shows the queue ID.
 - **Operation band.** The Monte Carlo summary and the Cost chip used to show the coarse v1 operation band ("under 5%") under a "within 40q" label. That band is the 12-quarter value, while 19% of AG2-411's paths reach COD by 40 quarters. On the Project screen's Monte Carlo and on Cost I now show the simulated share (COD paths ÷ paths). Compare (hidden) is unchanged.

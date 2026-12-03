@@ -29,7 +29,7 @@ Run on 2026-12-03 from `main` @ b06f67b. There are 8 commits on `demo-simplify`.
 | 43c96ff | Financial: clean "PJM price data isn't on this machine" + 1 pytest (step 5) |
 | e8b4793 | Cost screen: `?queue_id=`, no-forecast message, own-price default, header copy (step 5) |
 | 5c91a94 | Copy fixes: `api.py` outcomes error text, `outcomes/route.ts`, `pjmEngine.ts` header (step 6) |
-| (this commit) | `out/audit/ticket20_report.md`, `out/audit/demo_walkthrough.md` (steps 8 and report) |
+| 0233589 | `out/audit/ticket20_report.md`, `out/audit/demo_walkthrough.md` (steps 8 and report) |
 
 ## Files changed
 

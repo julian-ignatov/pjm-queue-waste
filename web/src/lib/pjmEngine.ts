@@ -3,9 +3,11 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 
 // The smallest boundary between the site and the canonical Python engine (research/pjm_quarterly/engine).
-// Primary transport: the persistent local engine service (engine.service), which loads pjm_beta_v1 once.
-// Fallback (developer convenience): spawn `py -m engine.api` for one request, as before. Set
-// PJM_ENGINE_FALLBACK=off to disable it. No analytical logic lives on this side.
+// Primary transport: the persistent local engine service (engine.service), which loads every artifact in api.MODELS
+// once (pjm_beta_v1, pjm_beta_v2, and pjm_beta_v2dp when the service runs with PJM_ENGINE_MODEL=pjm_beta_v2dp; that
+// flag also sets the site's default model). The demo starts it with scripts/demo_v2dp.sh.
+// Fallback (developer convenience): spawn `<PJM_PYTHON> -m engine.api` for one request, as before (it inherits
+// PJM_ENGINE_MODEL from next's environment). Set PJM_ENGINE_FALLBACK=off to disable it. No analytical logic lives here.
 
 export type EngineAction = "meta" | "compare" | "forecast" | "simulate" | "outcomes";
 export type EngineResponse<T> = { ok: true; result: T } | { ok: false; error: string; index: number | null };

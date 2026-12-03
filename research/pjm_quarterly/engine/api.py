@@ -197,7 +197,7 @@ def outcomes(req):
     """v2 waste-estimator outputs: deterministic outcomes block + simulated path table, one entry per project."""
     mv = _model(req)
     if mv not in (MODEL_VERSION_V2, MODEL_VERSION_V2DP):
-        raise InputError(None, "outcomes are available for pjm_beta_v2 only")
+        raise InputError(None, "outcomes are available for pjm_beta_v2 and pjm_beta_v2dp only")
     A = load_artifact(mv)
     man = A["manifest"]
     profiles = build_profiles(req.get("profiles") or [], man["data_asof"], man["data_version"], min_n=1)

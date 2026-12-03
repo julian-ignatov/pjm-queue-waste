@@ -1,6 +1,7 @@
 import { callEngine } from "@/lib/pjmEngine";
 
-// POST /api/compare/outcomes { profiles, seed, n_paths, horizon_quarters, path_detail } -> engine.api.outcomes() (pjm_beta_v2):
+// POST /api/compare/outcomes { profiles, seed, n_paths, horizon_quarters, path_detail } -> engine.api.outcomes() (pjm_beta_v2 or
+// pjm_beta_v2dp; v2dp adds cycle_group, rri, population_flag, known_status_2026q3, next_dp, status and top-level warnings):
 // per-quarter cumulative IA / withdraw before IA / withdraw after IA / COD / still waiting, basis, warnings and the path table.
 export async function POST(request: Request) {
   let body: Record<string, unknown>;

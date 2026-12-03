@@ -156,8 +156,10 @@ export function Wave() {
   );
 }
 
-export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref, onResult, onRefresh }: {
+export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref, onResult, onRefresh, variant = "compare" }: {
   payload: string; meta?: SimulationMeta; modelVersion?: string; stale: boolean; wasteHref?: string;
+  /** "project" (Ticket 20 Project screen): one project, no comparison wording, whole-number P(IA) without the 40%+ cap. */
+  variant?: "compare" | "project";
   onResult?: (validated: boolean) => void;
   /** Re-run the deterministic comparison for the current projects (Compare owns it); shown when this panel is stale. */
   onRefresh?: () => void;
@@ -210,7 +212,7 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
         if (modelVersion && meta) {
           putSimulation(sessionStorage, {
             profiles: JSON.parse(payload), scenario, seed: Number(seed), n_paths: paths, horizon_quarters: horizon,
-            model_version: modelVersion, simulation_version: meta.version, source: "compare",
+            model_version: modelVersion, simulation_version: meta.version, source: variant,
           }, d.result);
         }
       } else setErr(d.error);
@@ -235,8 +237,11 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
             <div>
               <h3 id="mc-cta-title" className="text-2xl font-semibold tracking-tight">Explore possible timelines</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                Run a Monte Carlo simulation of how these projects could move through interconnection milestones over the next {m.max_horizon_quarters} quarters,
-                drawn from the same fitted model as the comparison above.
+                {variant === "project"
+                  ? <>Run a Monte Carlo simulation of how this project could move through interconnection milestones over the next {m.max_horizon_quarters} quarters,
+                    drawn from the same model as the outlook above.</>
+                  : <>Run a Monte Carlo simulation of how these projects could move through interconnection milestones over the next {m.max_horizon_quarters} quarters,
+                    drawn from the same fitted model as the comparison above.</>}
               </p>
               <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-background/40 px-3 py-1 text-xs text-muted">
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 13V8M8 13V3M13 13V6" /></svg>
@@ -286,9 +291,11 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
         <button type="button" className="text-xs text-muted underline" onClick={() => setOpen(false)}>Hide</button>
       </div>
       <p className="mt-1 max-w-3xl text-xs text-muted">
-        Paths are drawn from the same fitted quarterly transition probabilities as the comparison above, so they add timing detail, not new
-        predictive skill. Coefficients are fixed (path randomness only); the IA-date data-sensitivity range stays with the deterministic bands.
-        Pairwise statuses above are unchanged by simulation.
+        {variant === "project"
+          ? <>Paths are drawn from the same quarterly probabilities as the outlook above, so they add timing detail, not new predictive skill.</>
+          : <>Paths are drawn from the same fitted quarterly transition probabilities as the comparison above, so they add timing detail, not new
+            predictive skill. Coefficients are fixed (path randomness only); the IA-date data-sensitivity range stays with the deterministic bands.
+            Pairwise statuses above are unchanged by simulation.</>}
       </p>
 
       <div className="mt-3 flex flex-wrap items-end gap-3 text-sm">
@@ -367,7 +374,7 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
                           </td>
                           <td className="py-2 pr-3">{p.ia ? timingText(p.ia_timing) : <span className="text-muted">IA already signed</span>}</td>
                           <td className="py-2 pr-3 tabular-nums">
-                            {last ? <><b>{last.display}</b>
+                            {last ? <><b>{variant === "project" ? `${Math.round(last.simulated * 100)}%` : last.display}</b>
                               <span className="block text-[11px] text-muted">{p.simulation_mode === "forecast_paths" ? "share of simulated paths" : `scenario value (${res.scenario.display_name.toLowerCase()}), not a headline forecast`}</span></> : "—"}
                           </td>
                           <td className="py-2 pr-3">{p.operation ? timingText(p.operation_timing) : <span className="text-muted">Suppressed for planned projects</span>}</td>
@@ -405,8 +412,8 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
               {wasteHref && (
                 <p className="mt-6 rounded-lg border border-line px-3 py-2.5 text-sm">
                   <b>Financial impact of COD delay</b> is in the{" "}
-                  <Link href={wasteHref} className="text-model underline">Waste Estimator</Link>. This simulation is reused there for any of these
-                  projects (same scenario, seed, paths and horizon), so it does not need to run again.
+                  <Link href={wasteHref} className="text-model underline">{variant === "project" ? "Cost screen" : "Waste Estimator"}</Link>. This simulation is reused there for
+                  {variant === "project" ? " this project" : " any of these projects"} (same scenario, seed, paths and horizon), so it does not need to run again.
                 </p>
               )}
             </>

@@ -8,8 +8,9 @@ import {
 import type { Band, CompareResult, ForecastRecord } from "./types";
 
 const BAR_MAX = 0.6;
-const TIMING_REASON: Record<string, string> = {
+export const TIMING_REASON: Record<string, string> = {
   signed_undated: "IA executed, date unknown",
+  queue_closed: "queue closed (moved to Cycle 1), not forecast",
   "out of support": "outside historical model support",
   "IA already signed": "IA already signed",
 };

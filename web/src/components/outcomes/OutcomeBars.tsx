@@ -31,7 +31,8 @@ export type OutcomeRow = {
   sublabel?: string;          // "by 2026Q4"
   values: Record<OutcomeKey, number>;
   detail?: Partial<Record<OutcomeKey, string>>; // e.g. GW, shown in the tooltip and the table
-  note?: string;              // e.g. "beyond validated horizon"
+  note?: string;              // short, e.g. "beyond validated horizon"
+  noteDetail?: string;        // hover text for the note
 };
 
 export function OutcomeLegend() {
@@ -47,22 +48,29 @@ export function OutcomeLegend() {
   );
 }
 
-export function OutcomeBars({ rows, format, total, unitWord }: {
+const FORMAT = {
+  count: (v: number) => Math.round(v).toLocaleString("en-US"),
+  pct: (v: number) => `${Math.round(v * 100)}%`,
+};
+
+export function OutcomeBars({ rows, kind, total, unitWord, legend = true }: {
   rows: OutcomeRow[];
-  format: (v: number) => string;     // segment label / tooltip value
+  kind: keyof typeof FORMAT;         // "count" (expected projects) or "pct" (probabilities); plain data so a server page can pass it
   total: number;                     // bar length = total (1 for probabilities, N for counts)
   unitWord?: string;                 // "projects" in the tooltip
+  legend?: boolean;                  // false when one shared legend sits above several charts
 }) {
+  const format = FORMAT[kind];
   const [hover, setHover] = useState<{ row: number; k: OutcomeKey } | null>(null);
   return (
     <div className="grid gap-4">
-      <OutcomeLegend />
+      {legend && <OutcomeLegend />}
       {rows.map((r, i) => (
         <div key={r.label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-4">
           <div>
             <p className="text-lg font-semibold leading-tight">{r.label}</p>
             {r.sublabel && <p className="text-xs text-muted">{r.sublabel}</p>}
-            {r.note && <p className="text-[11px] text-warn">{r.note}</p>}
+            {r.note && <p className="text-[11px] text-warn" title={r.noteDetail}>{r.note}</p>}
           </div>
           <div>
             <div className="flex h-11 w-full gap-[2px]" role="img"
@@ -78,7 +86,7 @@ export function OutcomeBars({ rows, format, total, unitWord }: {
                   <div key={k} style={{ width: `${w}%` }}
                     className={`relative flex min-w-[2px] items-center justify-center overflow-hidden ${FILL[k]} ${first ? "rounded-l-[4px]" : ""} ${last ? "rounded-r-[4px]" : ""} ${on ? "outline-2 outline-foreground" : ""}`}
                     onMouseEnter={() => setHover({ row: i, k })} onMouseLeave={() => setHover(null)}>
-                    {w >= 9 && <span className={`px-1 text-sm font-semibold tabular-nums ${INK[k]}`}>{format(v)}</span>}
+                    {w >= 6 && <span className={`px-1 text-sm font-semibold tabular-nums ${INK[k]}`}>{format(v)}</span>}
                   </div>
                 );
               })}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OutcomeBars, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
+import { OutcomeBars, OutcomeLegend, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
 import { getQueueOverview, type OutcomeHorizon } from "@/lib/queueOverview";
 
 export const metadata: Metadata = { title: "Queue | Queue Outlook" };
@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Queue | Queue Outlook" };
 
 const n0 = (x: number) => Math.round(x).toLocaleString("en-US");
 const gw1 = (x: number) => `${x.toFixed(1)} GW`;
-const OUTCOME_WORD: Record<string, string> = { withdraw_pre_ia: "withdrawal before IA", withdraw_post_ia: "withdrawal after IA", cod: "COD", ia: "IA" };
+const OUTCOME_WORD: Record<string, string> = { withdraw_pre_ia: "withdrawal before IA", withdraw_post_ia: "withdrawal after IA", cod: "COD", ia: "IA", still_waiting: "still waiting" };
 
 function rows(o: OutcomeHorizon[]): OutcomeRow[] {
   return o.map((h) => ({
@@ -18,11 +18,20 @@ function rows(o: OutcomeHorizon[]): OutcomeRow[] {
     sublabel: `by ${h.quarter.replace("Q", " Q")}`,
     values: { withdraw_pre_ia: h.withdraw_pre_ia.n, withdraw_post_ia: h.withdraw_post_ia.n, cod: h.cod.n, still_waiting: h.still_waiting.n },
     detail: { withdraw_pre_ia: gw1(h.withdraw_pre_ia.gw), withdraw_post_ia: gw1(h.withdraw_post_ia.gw), cod: gw1(h.cod.gw), still_waiting: gw1(h.still_waiting.gw) },
-    note: h.beyond_validated.length ? `beyond validated horizon: ${h.beyond_validated.map((b) => OUTCOME_WORD[b] ?? b).join(", ")}` : undefined,
+    note: h.beyond_validated.length ? "beyond validated horizon" : undefined,
+    noteDetail: h.beyond_validated.length ? `Beyond the backtested horizon for: ${h.beyond_validated.map((b) => OUTCOME_WORD[b] ?? b).join(", ")}` : undefined,
   }));
 }
 
-function IALine({ o }: { o: OutcomeHorizon[] }) {
+function IALine({ o, allSigned }: { o: OutcomeHorizon[]; allSigned?: boolean }) {
+  if (allSigned) {
+    return (
+      <p className="text-sm">
+        <span className="mr-2 inline-block h-0.5 w-4 bg-model align-middle" aria-hidden="true" />
+        <b>Signed IA:</b> <span className="text-muted">all of these projects already hold one.</span>
+      </p>
+    );
+  }
   return (
     <p className="text-sm">
       <span className="mr-2 inline-block h-0.5 w-4 bg-model align-middle" aria-hidden="true" />
@@ -66,7 +75,7 @@ export default function QueuePage() {
       <header>
         <h2 className="text-3xl font-semibold tracking-tight">PJM&apos;s active queue</h2>
         <p className="mt-1.5 max-w-3xl text-muted">
-          What the model expects for the {n0(p.active.n)} projects active at the end of {d.provenance.forecast_origin}. Withdrawals and
+          What the model expects for the {n0(p.active.n)} projects active at the end of {d.provenance.forecast_origin.replace("Q", " Q")}. Withdrawals and
           in-service dates are known through 2026 Q3 from PJM&apos;s export.
         </p>
       </header>
@@ -86,13 +95,16 @@ export default function QueuePage() {
       <section aria-labelledby="q-out" className="rounded-2xl border border-line p-6">
         <h3 id="q-out" className="text-xl font-semibold">What happens to the {n0(p.forecast.n)} forecast projects</h3>
         <p className="mt-1 mb-5 text-sm text-muted">Expected number of projects, counted from the end of {d.provenance.forecast_origin}. Each bar adds up to {n0(p.forecast.n)}.</p>
-        <OutcomeBars rows={rows(d.outcomes)} format={n0} total={p.forecast.n} unitWord="projects" />
+        <OutcomeBars rows={rows(d.outcomes)} kind="count" total={p.forecast.n} unitWord="projects" />
         <div className="mt-4"><IALine o={d.outcomes} /></div>
       </section>
 
       {/* c) by group */}
       <section aria-labelledby="q-grp">
-        <h3 id="q-grp" className="text-xl font-semibold">By group</h3>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h3 id="q-grp" className="text-xl font-semibold">By group</h3>
+          <OutcomeLegend />
+        </div>
         <div className="mt-4 grid gap-5 lg:grid-cols-2">
           {d.groups.map((g) => (
             <div key={g.key} className="rounded-2xl border border-line p-5">
@@ -100,8 +112,8 @@ export default function QueuePage() {
                 <p className="text-lg font-semibold">{g.label}</p>
                 <p className="text-sm text-muted tabular-nums">{n0(g.n)} projects · {gw1(g.gw)}</p>
               </div>
-              <OutcomeBars rows={rows(g.outcomes)} format={n0} total={g.n} unitWord="projects" />
-              <div className="mt-3"><IALine o={g.outcomes} /></div>
+              <OutcomeBars rows={rows(g.outcomes)} kind="count" total={g.n} unitWord="projects" legend={false} />
+              <div className="mt-3"><IALine o={g.outcomes} allSigned={!g.by_stage.studies} /></div>
             </div>
           ))}
         </div>

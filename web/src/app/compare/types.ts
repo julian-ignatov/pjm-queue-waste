@@ -75,6 +75,45 @@ export type ForecastRecord = {
     message: string;
   };
   provenance: Record<string, unknown> & { model_version: string; output_sha256: string; generated_at: string };
+  /** v2 / v2dp only: exact outcome probabilities and (v2dp) decision-point / known-status fields. */
+  outcomes?: Outcomes | null;
+};
+
+// --- v2 / v2dp outcomes block (engine.forecast.outcomes_v2 + engine.v2dp.decorate) ---
+export type OutcomeQuarter = {
+  quarter_index: number;
+  quarter: string;
+  ia: number;                 // cumulative new IA
+  withdraw_pre_ia: number;    // cumulative
+  withdraw_post_ia: number;   // cumulative
+  cod: number;                // cumulative
+  still_waiting: number;      // wd_pre + wd_post + cod + still_waiting = 1
+  beyond_validated: string[];
+};
+export type NextDp = {
+  name: string;
+  quarter: string;
+  withdrawal_share: number;
+  n_exposed: number | null;
+  p_exposed: number;
+  p_withdraw_at_dp: number;   // unconditional: p_exposed x withdrawal_share
+  n_exposed_note?: string;
+};
+export type Outcomes = {
+  available: boolean;
+  reason?: string | null;
+  status?: string | null;
+  as_of?: string;
+  cycle_group?: string;
+  rri?: boolean;
+  population_flag?: "forecast" | "closed_queue" | "not_in_population";
+  known_status_2026q3?: string;
+  known_status_note?: string;
+  ia_undated_note?: string;
+  next_dp?: NextDp | null;
+  dp_warnings?: { code: string; text: string; applies_to: string[] }[];
+  quarters?: OutcomeQuarter[];
+  outputs?: Record<string, { validated_horizon_quarters?: number | null; first_quarter_beyond_validated?: number; basis?: string }>;
 };
 
 export type TimingBlock =

@@ -14,7 +14,7 @@ export const COMPARE_CACHE_KEY = "pjm-compare-result-cache-v1";
 export const SIM_CACHE_MAX = 6;
 
 export type SimSettings = { scenario: string; seed: number; n_paths: number; horizon_quarters: number };
-export type SimIdentity = SimSettings & { profiles: unknown[]; model_version: string; simulation_version: string; source: "compare" | "waste_estimator" };
+export type SimIdentity = SimSettings & { profiles: unknown[]; model_version: string; simulation_version: string; source: "compare" | "project" | "waste_estimator" };
 export type SimEntry = { key: string; identity: SimIdentity; result: SimulationResult; saved_at: number };
 
 const canon = (x: unknown) => JSON.stringify(x);

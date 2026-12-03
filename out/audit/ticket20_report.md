@@ -15,7 +15,7 @@ The script does the following:
 - Starts `next dev`, then confirms that `/api/compare/meta` reports `pjm_beta_v2dp`.
 - Refuses to start if port 8765 or 3000 is already taken, because an engine started without the flag would serve the wrong model.
 
-Run on 2026-12-03 from `main` @ b06f67b. There are 8 commits on `demo-simplify`. **Nothing was pushed or merged.** The engine default (`engine/api.py:43`) is unchanged: `engine.v2_tests` V10 still passes, with the default `pjm_beta_v2`.
+Run on 2026-12-03 from `main` @ b06f67b. There are 11 commits on `demo-simplify` (8 code commits, then 3 for these docs). **Nothing was pushed or merged.** The engine default (`engine/api.py:43`) is unchanged: `engine.v2_tests` V10 still passes, with the default `pjm_beta_v2`.
 
 ## Commits on demo-simplify
 

@@ -31,6 +31,11 @@
   --proj-4: #a8722a;
   --proj-5: #b0566c;
   --loss: #a95c43;
+  /* Ticket 20 outcome segments (validated: dataviz validate_palette.js, light + dark). Still waiting is a neutral remainder. */
+  --o-wdpre: #b3412a;
+  --o-wdpost: #d99a2b;
+  --o-cod: #1b8a5a;
+  --o-wait: #c9ccd3;
 }
 
 @theme inline {
@@ -53,6 +58,10 @@
   --color-surface: var(--surface);
   --color-warn: var(--warn);
   --color-warn-bg: var(--warn-bg);
+  --color-o-wdpre: var(--o-wdpre);
+  --color-o-wdpost: var(--o-wdpost);
+  --color-o-cod: var(--o-cod);
+  --color-o-wait: var(--o-wait);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -87,6 +96,10 @@
     --proj-4: #d2ad72;
     --proj-5: #d68e9f;
     --loss: #d39580;
+    --o-wdpre: #c4402e;
+    --o-wdpost: #c0922c;
+    --o-cod: #2f9e74;
+    --o-wait: #3a3c43;
   }
 }
 

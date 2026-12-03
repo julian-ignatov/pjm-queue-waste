@@ -39,3 +39,6 @@ research/pjm_quarterly/outputs/*_log.txt
 *.sqlite
 *.db
 .ipynb_checkpoints/
+
+# Ticket 20: per-project picker tags derived from LBNL rows (regenerate with research/export_queue_overview_v2dp.py)
+web/data/project_tags_v2dp.json

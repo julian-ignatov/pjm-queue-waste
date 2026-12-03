@@ -7,7 +7,7 @@ Response: {"ok": true, "result": {...}} or {"ok": false, "error": "..."}
 import json
 import sys
 
-from .benchmark import user_price, zonal_benchmark
+from .benchmark import NO_LOCAL_PRICES, local_prices_available, user_price, zonal_benchmark
 from .core import FinancialInputError, compute
 
 # PJM Data Miner usage rights for displaying the derived zonal benchmark: confirmed by the project owner on 2026-11-27.
@@ -43,6 +43,9 @@ def handle(req: dict) -> dict:
             price = {"basis": basis, "status": "unavailable",
                      "reason": "Historical PJM prices are available only in local research mode, where the validated price copy is stored. "
                                "Use your own price instead."}
+        elif not local_prices_available():
+            # Ticket 20: a machine without data/raw/pjm_lmp gets a clean message instead of FileNotFoundError
+            price = {"basis": basis, "status": "unavailable", "reason": NO_LOCAL_PRICES}
         else:
             price = zonal_benchmark(project.get("pricing_pnode_id"))
     else:

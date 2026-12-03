@@ -261,3 +261,16 @@ def test_npv_by_quarter_and_per_quarter_delay_cost():
     t_ref = core.years_between("2026Q1", ASSUME["reference_cod_quarter"])
     expect = core.pv_loss(r["revenue"]["annual_operating_cash_flow"], 0.08, t_ref, t_ref + 0.25)
     assert d["loss_per_quarter_of_delay"] == pytest.approx(expect)
+
+
+def test_missing_local_price_copy_gives_clean_message(monkeypatch, tmp_path):
+    # Ticket 20: without data/raw/pjm_lmp the PJM price basis is "unavailable" with a plain reason, never an exception
+    from pjm_pricing import prices
+    monkeypatch.setattr(prices, "DEFAULT_DATA", tmp_path / "no_pjm_lmp_here")
+    assert not bm.local_prices_available()
+    out = handle({"project": PROJECT, "assumptions": {**ASSUME, "price_basis": "historical_zonal_da"},
+                  "simulation": sim([("2028Q1", 3)]), "research_mode": True})
+    assert out["ok"], out
+    p = out["result"]["price"]
+    assert p["status"] == "unavailable" and "value" not in p
+    assert p["reason"] == "PJM price data isn't on this machine. Use your own price."

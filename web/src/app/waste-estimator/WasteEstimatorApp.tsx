@@ -14,7 +14,6 @@ import { FinancialImpactPanel } from "../compare/FinancialImpactPanel";
 import { GasFinancialPanel } from "../compare/GasFinancialPanel";
 import { DEFAULT_ASSUMPTIONS, preSimulationReason, projectTechnology, withPriceDefault, type FinancialAssumptions } from "../compare/financialModel";
 import { quarterLabel } from "../compare/format";
-import { withWorkspace } from "../compare/projectLibrary";
 import { toPayload } from "../compare/projectModel";
 import { PricingBadge, SourceTag, describe } from "../compare/ProjectSummary";
 import { Wave } from "../compare/SimulationPanel";
@@ -22,7 +21,9 @@ import { putSimulation, reusableForProject, type Reusable } from "../compare/sim
 import { useEngineMeta } from "../compare/useEngineMeta";
 import { useProjectLibrary } from "../compare/useProjectLibrary";
 import { WorkflowSteps } from "../compare/WorkflowSteps";
-import type { SimulationResult } from "../compare/types";
+import type { ProjectInput, SimulationResult } from "../compare/types";
+import { existingInput, ProjectPicker } from "../projects/ProjectScreen";
+import type { ProjectTag } from "@/lib/queueOverview";
 
 const ASSUMPTIONS_KEY = "pjm-waste-assumptions-v1"; // developer financial inputs per project id (not project data)
 const DEMO_ASSUMPTIONS_KEY = "pjm-waste-assumptions-demo-financial-v1";
@@ -39,29 +40,68 @@ function loadAssumptions(key: string): Record<string, FinancialAssumptions> {
 
 const sel = "rounded-lg border border-line bg-background px-2.5 py-1.5 text-sm";
 
-export function WasteEstimatorApp() {
-  const { meta, error: metaError } = useEngineMeta();
-  const { ready, workspace, projects } = useProjectLibrary();
-  const sm = meta?.simulation;
-  const href = (h: string) => withWorkspace(h, workspace);
+// Ticket 20: closed-queue and not-supported projects have no forecast, so no cost of delay.
+const NO_FORECAST: Partial<Record<ProjectTag["tag"], string>> = {
+  closed_queue: "Queue closed (moved to Cycle 1). No forecast, so there is no cost of delay to compute.",
+  not_supported: "Outside model support. No forecast, so there is no cost of delay to compute.",
+};
 
-  // --- project selection (?project=<id> from My Projects, else the last one chosen this session, else the first) ---
+export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, ProjectTag> }) {
+  const { meta, error: metaError } = useEngineMeta();
+  const { ready, workspace, projects: saved } = useProjectLibrary();
+  const sm = meta?.simulation;
+
+  // --- project selection: ?queue_id=<PJM queue ID> from the Project screen (a transient PJM record, not saved), or
+  // ?project=<id> / the last one chosen this session / the first saved project from My Projects ---
   const [projectId, setProjectId] = useState<string | null>(null);
+  const [queueId, setQueueId] = useState<string | null>(null);
   useEffect(() => {
-    const linked = new URLSearchParams(window.location.search).get("project");
+    const sp = new URLSearchParams(window.location.search);
+    const qid = sp.get("queue_id");
+    const linked = qid ? `pjm:${qid}` : sp.get("project");
     if (linked) sessionStorage.setItem(LAST_PROJECT_KEY, linked);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- read the deep-link once after mount
+    /* eslint-disable react-hooks/set-state-in-effect -- read the deep-link once after mount */
+    setQueueId(qid ?? sessionStorage.getItem(LAST_PROJECT_KEY)?.replace(/^pjm:/, "") ?? null);
     setProjectId(linked ?? sessionStorage.getItem(LAST_PROJECT_KEY));
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
+  const pjmRecord = queueId && meta ? meta.existing_projects.items.find((e) => e.queue_id === queueId) : undefined;
+  const transient: ProjectInput | null = pjmRecord ? existingInput(pjmRecord) : null;
+  const projects = transient ? [transient, ...saved.filter((p) => p.id !== transient.id)] : saved;
   const project = projects.find((p) => p.id === projectId) ?? projects[0] ?? null;
-  const blocked = project ? preSimulationReason(project) : null;
+  const tag = project?.source === "existing" ? tags[project.project.queue_id] : undefined;
+  const noForecast = tag ? NO_FORECAST[tag.tag] ?? null : null;
+  const blocked = project ? noForecast ?? preSimulationReason(project) : null;
+
+  // --- PJM price copy present on this machine? If not, default to "my own price" (Ticket 20) ---
+  const [pjmPrices, setPjmPrices] = useState<boolean | null>(null);
+  useEffect(() => {
+    fetch("/api/compare/financial").then((r) => r.json()).then((d) => setPjmPrices(d.pjm_prices_available !== false)).catch(() => setPjmPrices(true));
+  }, []);
+
+  function pickPjm(e: { queue_id: string }) {
+    const id = `pjm:${e.queue_id}`;
+    setQueueId(e.queue_id);
+    setProjectId(id);
+    sessionStorage.setItem(LAST_PROJECT_KEY, id);
+    const u = new URL(window.location.href);
+    u.searchParams.delete("project");
+    u.searchParams.set("queue_id", e.queue_id);
+    window.history.replaceState(null, "", u);
+  }
   const profileJson = project ? JSON.stringify(toPayload(project)) : "";
 
   function choose(id: string) {
     setProjectId(id);
     sessionStorage.setItem(LAST_PROJECT_KEY, id);
     const u = new URL(window.location.href);
-    u.searchParams.set("project", id);
+    if (id.startsWith("pjm:")) {
+      u.searchParams.delete("project");
+      u.searchParams.set("queue_id", id.slice(4));
+    } else {
+      u.searchParams.delete("queue_id");
+      u.searchParams.set("project", id);
+    }
     window.history.replaceState(null, "", u);
   }
 
@@ -72,9 +112,12 @@ export function WasteEstimatorApp() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- restore saved inputs once the workspace is known
     if (workspace) setById(loadAssumptions(aKey));
   }, [workspace, aKey]);
-  const assumptions = project
+  const base = project
     ? (byId[project.id] ? withPriceDefault(byId[project.id]) : undefined) ?? (workspace?.demo ? DEMO_ASSUMPTIONS[project.label] : undefined) ?? DEFAULT_ASSUMPTIONS
     : DEFAULT_ASSUMPTIONS;
+  // no local PJM price copy: own price is the default unless the developer explicitly picked the PJM price
+  const assumptions = pjmPrices === false && base.price_basis === "historical_zonal_da" && !base.price_basis_set
+    ? { ...base, price_basis: "user_entered" as const } : base;
   const setAssumptions = (a: FinancialAssumptions) => {
     if (!project) return;
     const next = { ...byId, [project.id]: a };
@@ -139,13 +182,16 @@ export function WasteEstimatorApp() {
 
 
   if (metaError) return <p className="rounded-md bg-warn-bg p-3 text-sm text-warn">The forecasting engine is not available: {metaError}</p>;
-  if (!ready) return <p className="text-sm text-muted">Loading saved projects…</p>;
+  if (!ready || !meta) return <p className="text-sm text-muted">Loading…</p>;
   if (!projects.length) {
     return (
-      <p className="rounded-2xl border border-dashed border-line bg-panel px-5 py-8 text-sm text-muted">
-        No saved projects yet. <Link href={href("/projects")} className="text-accent underline">Open My Projects</Link> to create one; it will be available
-        here without re-entry.
-      </p>
+      <div className="grid gap-3 rounded-2xl border border-dashed border-line bg-panel px-5 py-8">
+        <p className="text-sm text-muted">
+          Pick a PJM project, or open one on the <Link href="/projects" className="text-accent underline">Project screen</Link> and use &ldquo;See the cost
+          for this project&rdquo;.
+        </p>
+        <ProjectPicker meta={meta} tags={tags} onPick={pickPjm} />
+      </div>
     );
   }
 
@@ -208,18 +254,24 @@ export function WasteEstimatorApp() {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <label className="sr-only" htmlFor="we-project-select">Saved project</label>
-              <select id="we-project-select" aria-label="Saved project" className={`${sel} max-w-56`} value={project.id} onChange={(e) => choose(e.target.value)}>
-                {projects.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+              <label className="sr-only" htmlFor="we-project-select">Project</label>
+              <select id="we-project-select" aria-label="Project" className={`${sel} max-w-56`} value={project.id} onChange={(e) => choose(e.target.value)}>
+                {projects.map((p) => <option key={p.id} value={p.id}>{p.id.startsWith("pjm:") ? `${p.label} (PJM project)` : `${p.label} (saved)`}</option>)}
               </select>
-              <Link href={href("/projects")} className="text-xs text-muted underline-offset-2 hover:text-foreground hover:underline">Edit in My Projects</Link>
+              {project.source === "existing" && (
+                <Link href={`/projects?queue_id=${encodeURIComponent(project.project.queue_id)}`} className="text-xs text-muted underline-offset-2 hover:text-foreground hover:underline">Back to the project</Link>
+              )}
             </div>
           </div>
           {blocked && (
-            <p className="mt-4 rounded-xl border border-line bg-background/40 px-4 py-3 text-sm text-muted" role="status">
-              {blocked} <Link href={href("/projects")} className="text-accent underline">Open My Projects</Link>
+            <p className={`mt-4 rounded-xl border px-4 py-3 ${noForecast ? "border-line bg-surface text-base font-medium" : "border-line bg-background/40 text-sm text-muted"}`} role="status">
+              {blocked}
             </p>
           )}
+          <div className="mt-4 border-t border-line pt-4">
+            <p className="mb-1.5 text-xs text-muted">Another PJM project:</p>
+            <ProjectPicker meta={meta} tags={tags} onPick={pickPjm} placeholder="Search by queue ID, zone, state or county" />
+          </div>
         </section>
       )}
 
@@ -235,7 +287,7 @@ export function WasteEstimatorApp() {
                 <div>
                   <h3 id="we-sim" className="text-[15px] font-semibold">COD distribution ready</h3>
                   <p className="mt-0.5 text-sm text-muted" role="status">
-                    Validated simulation for this project&apos;s current inputs · {run.entry.identity.source === "compare" ? `reused from Compare Projects (run with ${run.batch_size} projects)` : "run here this session"}
+                    Validated simulation for this project&apos;s current inputs · {run.entry.identity.source === "compare" ? `reused from Compare Projects (run with ${run.batch_size} projects)` : run.entry.identity.source === "project" ? "reused from the Project screen's Monte Carlo run" : "run here this session"}
                   </p>
                 </div>
               </div>
@@ -244,7 +296,8 @@ export function WasteEstimatorApp() {
                 <p className="text-lg font-semibold tabular-nums">{opT?.shown ? quarterLabel(opT.p50) : "—"}</p>
                 <p className="text-[11px] text-muted tabular-nums">
                   {opT?.shown ? `${quarterLabel(opT.p10)} – ${quarterLabel(opT.p90)}` : opT && !opT.shown ? opT.reason ?? "not shown" : ""}
-                  {sp?.operation?.at(-1) && ` · ${sp.operation.at(-1)!.band} within ${res.horizon_quarters}q`}
+                  {/* Ticket 20: simulated share of paths reaching COD (the coarse v1 band read as the 12-quarter value) */}
+                  {opT?.shown && ` · ${Math.round((opT.event_count / res.n_paths) * 100)}% of paths reach COD within ${res.horizon_quarters}q`}
                 </p>
               </div>
             </div>
@@ -284,7 +337,7 @@ export function WasteEstimatorApp() {
                   <h3 id="we-sim" className="text-2xl font-semibold tracking-tight">Simulate when this project could operate</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">
                     The cost of delay is valued over simulated commercial-operation quarters. No validated simulation exists for this project&apos;s current
-                    inputs in this session; a Compare Projects run that includes it would be reused automatically.
+                    inputs in this session; a Monte Carlo run on the Project screen would be reused automatically.
                   </p>
                   {sm && (
                     <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-background/40 px-3 py-1 text-xs text-muted">
@@ -326,10 +379,10 @@ export function WasteEstimatorApp() {
       )}
 
       <WorkflowSteps steps={[
-        { label: "My Projects", state: "done", href: href("/projects") },
-        { label: "Compare Projects", state: run?.entry.identity.source === "compare" ? "done" : "todo", href: href("/compare") },
+        { label: "Queue", state: "done", href: "/queue" },
+        { label: "Project", state: "done", href: project?.source === "existing" ? `/projects?queue_id=${encodeURIComponent(project.project.queue_id)}` : "/projects" },
         { label: "Simulation", state: run ? "done" : "todo" },
-        { label: "Waste Estimator", state: "current" },
+        { label: "Cost", state: "current" },
       ]} />
     </div>
   );

@@ -378,7 +378,10 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
                               <span className="block text-[11px] text-muted">{p.simulation_mode === "forecast_paths" ? "share of simulated paths" : `scenario value (${res.scenario.display_name.toLowerCase()}), not a headline forecast`}</span></> : "—"}
                           </td>
                           <td className="py-2 pr-3">{p.operation ? timingText(p.operation_timing) : <span className="text-muted">Suppressed for planned projects</span>}</td>
-                          <td className="py-2">{op ? <>{op.band}{op.band !== op.deterministic_band && <span className="block text-[11px] text-muted">deterministic: {op.deterministic_band}</span>}</> : "—"}</td>
+                          <td className="py-2">{variant === "project" && p.operation_timing
+                            ? <><b>{Math.round(((p.operation_timing.shown ? p.operation_timing.event_count : 0) / res.n_paths) * 100)}%</b>
+                              <span className="block text-[11px] text-muted">share of simulated paths</span></>
+                            : op ? <>{op.band}{op.band !== op.deterministic_band && <span className="block text-[11px] text-muted">deterministic: {op.deterministic_band}</span>}</> : "—"}</td>
                         </tr>
                       );
                     })}

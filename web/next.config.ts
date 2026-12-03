@@ -9,7 +9,8 @@ const nextConfig: NextConfig = {
   // /projects/example. /estimator stays the legacy research view (not redirected) so its bookmarks keep meaning.
   async redirects() {
     return [
-      { source: "/", destination: "/projects", permanent: false },
+      // Ticket 20 (demo-simplify): "/" opens the Queue screen (was My Projects)
+      { source: "/", destination: "/queue", permanent: false },
       { source: "/outlook", destination: "/projects", permanent: false },
       { source: "/project-outlook", destination: "/projects", permanent: false },
       { source: "/my-projects", destination: "/projects", permanent: false },

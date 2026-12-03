@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { LegacyBanner } from "@/components/LegacyBanner";
 import { Sidebar } from "@/components/Sidebar";
 import "./globals.css";
 
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <div className="flex flex-1 flex-col md:flex-row">
           <Sidebar />
-          <main className="min-w-0 flex-1 p-4 md:p-6">{children}</main>
+          <main className="min-w-0 flex-1 p-4 md:p-6">
+            <LegacyBanner />
+            {children}
+          </main>
         </div>
       </body>
     </html>

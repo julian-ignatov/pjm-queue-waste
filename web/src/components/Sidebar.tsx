@@ -7,7 +7,23 @@ import { useState } from "react";
 type NavLink = { href: string; label: string };
 type NavSection = { id: string; title: string; defaultOpen: boolean; links: NavLink[] };
 
+// Ticket 20 (demo-simplify): the nav shows only the three demo screens. The earlier sections are kept below as
+// LEGACY_NAV (unused) so restoring them is a one-line change; their pages and routes still exist and show a banner
+// (components/LegacyBanner.tsx).
 export const NAV: NavSection[] = [
+  {
+    id: "demo",
+    title: "PJM queue · v2dp",
+    defaultOpen: true,
+    links: [
+      { href: "/queue", label: "Queue" },
+      { href: "/projects", label: "Project" },
+      { href: "/waste-estimator", label: "Cost" },
+    ],
+  },
+];
+
+export const LEGACY_NAV: NavSection[] = [
   {
     id: "developer-tools",
     title: "Developer Tools",

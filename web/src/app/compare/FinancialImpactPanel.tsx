@@ -193,7 +193,7 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
               <Field label="Discount rate" unit="%">
                 <input className={input} inputMode="decimal" value={a.discount_rate_pct} placeholder="e.g. 8" onChange={(e) => set({ discount_rate_pct: e.target.value })} />
               </Field>
-              <Field label="Reference COD">
+              <Field label="Your reference COD (assumption)">
                 <input className={`${input} font-mono`} value={a.reference_cod_quarter} placeholder="e.g. 2027Q2" onChange={(e) => set({ reference_cod_quarter: e.target.value })} />
               </Field>
             </div>

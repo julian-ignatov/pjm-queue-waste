@@ -11,6 +11,7 @@ import type { ProjectTag } from "@/lib/queueOverview";
 import { quarterLabel } from "../compare/format";
 import { toPayload } from "../compare/projectModel";
 import { techLabel } from "../compare/ProjectSummary";
+import { ProjectFinder } from "./ProjectFinder";
 import { SimulationPanel } from "../compare/SimulationPanel";
 import { useEngineMeta } from "../compare/useEngineMeta";
 import type { EngineMeta, ExistingProject, ForecastRecord, OutcomeQuarter, ProjectInput } from "../compare/types";
@@ -18,29 +19,6 @@ import type { EngineMeta, ExistingProject, ForecastRecord, OutcomeQuarter, Proje
 const HORIZONS = [4, 8, 12];
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const OUTCOME_WORD: Record<string, string> = { ia: "IA", withdraw_pre_ia: "withdrawal before IA", withdraw_post_ia: "withdrawal after IA", cod: "COD", still_waiting: "still waiting" };
-
-export const TAG_LABEL: Record<ProjectTag["tag"], string | null> = {
-  forecast: null,
-  closed_queue: "Queue closed",
-  not_supported: "Not supported",
-  withdrawn_2026q3: "Withdrawn by 2026 Q3",
-  in_service_2026q3: "In service by 2026 Q3",
-  not_forecast: "Not forecast",
-};
-const TAG_STYLE: Record<ProjectTag["tag"], string> = {
-  forecast: "",
-  closed_queue: "border-line bg-surface text-muted",
-  not_supported: "border-warn/40 bg-warn-bg text-warn",
-  withdrawn_2026q3: "border-o-wdpre/40 bg-surface text-foreground",
-  in_service_2026q3: "border-ok/40 bg-ok-bg text-ok",
-  not_forecast: "border-line bg-surface text-muted",
-};
-
-export function TagChip({ tag }: { tag?: ProjectTag }) {
-  const label = tag ? TAG_LABEL[tag.tag] : null;
-  if (!tag || !label) return null;
-  return <span className={`ml-2 inline-flex rounded border px-1.5 py-px text-[11px] font-medium ${TAG_STYLE[tag.tag]}`}>{label}</span>;
-}
 
 /** Transient project input for one PJM record (not saved in My Projects). Same engine payload as the Cost screen. */
 export function existingInput(e: ExistingProject): ProjectInput {
@@ -59,46 +37,6 @@ function stageLabel(r: ForecastRecord) {
   if (r.project.ia_status === "signed_undated") return "IA signed (date unknown)";
   if (r.project.current_stage === "ia_signed") return "IA signed";
   return "Planned";
-}
-
-export function ProjectPicker({ meta, tags, onPick, placeholder }: {
-  meta: EngineMeta; tags: Record<string, ProjectTag>; onPick: (e: ExistingProject) => void; placeholder?: string;
-}) {
-  const [query, setQuery] = useState("");
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) return [];
-    const items = meta.existing_projects.items;
-    const exact = items.filter((e) => e.queue_id.toLowerCase().startsWith(q));
-    const rest = items.filter((e) => !e.queue_id.toLowerCase().startsWith(q)
-      && [e.queue_id, e.zone, e.state, e.county].some((v) => String(v ?? "").toLowerCase().includes(q)));
-    return [...exact, ...rest].slice(0, 10);
-  }, [meta, query]);
-  return (
-    <div className="relative w-full max-w-xl">
-      <input
-        className="w-full rounded-xl border border-line bg-background px-4 py-3 text-base"
-        placeholder={placeholder ?? `Search ${meta.existing_projects.items.length.toLocaleString("en-US")} active PJM projects by queue ID (e.g. AG2-411), zone, state or county`}
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        aria-label="Search PJM projects"
-      />
-      {matches.length > 0 && (
-        <ul className="absolute z-10 mt-1 w-full divide-y divide-line rounded-xl border border-line bg-background shadow-sm">
-          {matches.map((e) => (
-            <li key={e.project_id}>
-              <button type="button" className="w-full px-4 py-2.5 text-left text-sm hover:bg-surface"
-                onClick={() => { setQuery(""); onPick(e); }}>
-                <b>{e.queue_id}</b>
-                <span className="text-muted"> · {techLabel(meta, e.technology)} · {e.mw} MW · {e.zone} / {e.state}</span>
-                <TagChip tag={tags[e.queue_id]} />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
 }
 
 function Fact({ label, value }: { label: string; value: string }) {
@@ -274,11 +212,6 @@ export function ProjectScreen({ tags }: { tags: Record<string, ProjectTag> }) {
   }, []);
   const byQid = useMemo(() => new Map((meta?.existing_projects.items ?? []).map((e) => [e.queue_id, e])), [meta]);
   const selected = qid ? byQid.get(qid) ?? null : null;
-  const examples = useMemo(() => {
-    const wd = Object.entries(tags).find(([, t]) => t.tag === "withdrawn_2026q3")?.[0];
-    return ["AG2-411", "AC2-186", "AH2-010", "AC1-164", wd].filter((x): x is string => !!x && byQid.has(x));
-  }, [tags, byQid]);
-
   function pick(e: ExistingProject) {
     setQid(e.queue_id);
     const u = new URL(window.location.href);
@@ -290,20 +223,7 @@ export function ProjectScreen({ tags }: { tags: Record<string, ProjectTag> }) {
   if (!meta) return <p className="text-sm text-muted">Loading the forecasting engine…</p>;
   return (
     <div className="grid gap-6">
-      <div className="grid gap-2">
-        <ProjectPicker meta={meta} tags={tags} onPick={pick} />
-        {examples.length > 0 && (
-          <p className="text-xs text-muted">
-            Examples:{" "}
-            {examples.map((q, i) => (
-              <span key={q}>{i > 0 && " · "}
-                <button type="button" className="underline-offset-2 hover:text-foreground hover:underline" onClick={() => pick(byQid.get(q)!)}>{q}</button>
-                <TagChip tag={tags[q]} />
-              </span>
-            ))}
-          </p>
-        )}
-      </div>
+      <ProjectFinder meta={meta} tags={tags} onPick={pick} />
       {qid && !selected && <p className="text-sm text-warn">{qid} is not an active PJM queue record in the model data ({meta.data_asof}).</p>}
       {selected && <ProjectView key={selected.queue_id} e={selected} meta={meta} tag={tags[selected.queue_id]} />}
       {!selected && !qid && <p className="text-sm text-muted">Pick a project to see its outlook.</p>}

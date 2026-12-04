@@ -22,7 +22,8 @@ import { useEngineMeta } from "../compare/useEngineMeta";
 import { useProjectLibrary } from "../compare/useProjectLibrary";
 import { WorkflowSteps } from "../compare/WorkflowSteps";
 import type { ProjectInput, SimulationResult } from "../compare/types";
-import { existingInput, ProjectPicker } from "../projects/ProjectScreen";
+import { ProjectFinder } from "../projects/ProjectFinder";
+import { existingInput } from "../projects/ProjectScreen";
 import type { ProjectTag } from "@/lib/queueOverview";
 
 const ASSUMPTIONS_KEY = "pjm-waste-assumptions-v1"; // developer financial inputs per project id (not project data)
@@ -190,7 +191,7 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
           Pick a PJM project, or open one on the <Link href="/projects" className="text-accent underline">Project screen</Link> and use &ldquo;See the cost
           for this project&rdquo;.
         </p>
-        <ProjectPicker meta={meta} tags={tags} onPick={pickPjm} />
+        <ProjectFinder meta={meta} tags={tags} onPick={pickPjm} />
       </div>
     );
   }
@@ -270,7 +271,7 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
           )}
           <div className="mt-4 border-t border-line pt-4">
             <p className="mb-1.5 text-xs text-muted">Another PJM project:</p>
-            <ProjectPicker meta={meta} tags={tags} onPick={pickPjm} placeholder="Search by queue ID, zone, state or county" />
+            <ProjectFinder meta={meta} tags={tags} onPick={pickPjm} />
           </div>
         </section>
       )}

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:compare": "tsc --outDir node_modules/.cache/compare-tests --rootDir src/app/compare --module commonjs --target es2022 --moduleResolution node --esModuleInterop --skipLibCheck --strict src/app/compare/tests/projectModel.test.ts src/app/compare/tests/financialModel.test.ts src/app/compare/tests/projectLibrary.test.ts src/app/compare/tests/simulationCache.test.ts && node node_modules/.cache/compare-tests/tests/projectModel.test.js && node node_modules/.cache/compare-tests/tests/financialModel.test.js && node node_modules/.cache/compare-tests/tests/projectLibrary.test.js && node node_modules/.cache/compare-tests/tests/simulationCache.test.js"
+    "test:compare": "tsc --outDir node_modules/.cache/compare-tests --rootDir src/app/compare --module commonjs --target es2022 --moduleResolution node --esModuleInterop --skipLibCheck --strict src/app/compare/tests/projectModel.test.ts src/app/compare/tests/financialModel.test.ts src/app/compare/tests/projectLibrary.test.ts src/app/compare/tests/simulationCache.test.ts src/app/compare/tests/pathSample.test.ts && node node_modules/.cache/compare-tests/tests/projectModel.test.js && node node_modules/.cache/compare-tests/tests/financialModel.test.js && node node_modules/.cache/compare-tests/tests/projectLibrary.test.js && node node_modules/.cache/compare-tests/tests/simulationCache.test.js && node node_modules/.cache/compare-tests/tests/pathSample.test.js"
   },
   "dependencies": {
     "next": "16.4.5",

@@ -5,7 +5,8 @@
 import { useEffect, useState } from "react";
 import { DEADLINE_LABEL, SUPPORT_LABEL, quarterLabel } from "../compare/format";
 import { toPayload } from "../compare/projectModel";
-import { BasisBadge, IACell, Trust } from "../compare/Results";
+import { NativeOutcomes } from "../compare/NativeOutcomes";
+import { BasisBadge, IACell, TIMING_REASON, Trust } from "../compare/Results";
 import type { ForecastRecord, ProjectInput } from "../compare/types";
 
 export function ProjectForecast({ project }: { project: ProjectInput }) {
@@ -43,7 +44,7 @@ export function ProjectForecast({ project }: { project: ProjectInput }) {
       <div className="grid content-start gap-2 text-sm">
         <p>
           <span className="text-xs text-muted">IA timing, if it signs: </span>
-          {ia.shown ? <>{quarterLabel(ia.p10)} – {quarterLabel(ia.p90)}, central <b>{quarterLabel(ia.p50)}</b></> : <span className="text-muted">{ia.reason ?? "not shown"}</span>}
+          {ia.shown ? <>{quarterLabel(ia.p10)} – {quarterLabel(ia.p90)}, central <b>{quarterLabel(ia.p50)}</b></> : <span className="text-muted">{ia.reason ? TIMING_REASON[ia.reason] ?? ia.reason : "not shown"}</span>}
         </p>
         <p>
           <span className="text-xs text-muted">Reach operation (1, 2, 3 years): </span>
@@ -56,6 +57,12 @@ export function ProjectForecast({ project }: { project: ProjectInput }) {
         </p>
         <Trust r={r} />
       </div>
+      {r.outcomes && (
+        <div className="md:col-span-2">
+          <p className="mb-2 text-xs font-medium text-muted">All outcomes over time ({r.provenance.model_version}): withdrawal, COD or still waiting</p>
+          <NativeOutcomes r={r} years={[1, 2, 3, 5, 10]} />
+        </div>
+      )}
     </div>
   );
 }

@@ -8,6 +8,15 @@ covered makes the benchmark unavailable. PJM Data Miner-derived: local research 
 from __future__ import annotations
 
 BENCHMARK_YEARS = tuple(range(2019, 2026))
+NO_LOCAL_PRICES = "PJM price data isn't on this machine. Use your own price."
+
+
+def local_prices_available(data_dir=None) -> bool:
+    """True if the local validated PJM price copy (data/raw/pjm_lmp, git-ignored) is on this machine."""
+    from pathlib import Path
+
+    from pjm_pricing import prices
+    return Path(data_dir or prices.DEFAULT_DATA).is_dir()
 
 
 def zonal_benchmark(pricing_pnode_id, store=None, years=BENCHMARK_YEARS) -> dict:

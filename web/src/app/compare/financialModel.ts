@@ -80,6 +80,14 @@ export function withPriceDefault(a: FinancialAssumptions): FinancialAssumptions 
   return a.price_basis_set ? a : { ...a, price_basis: "historical_zonal_da" };
 }
 
+/** How the project's pricing zone was set, in words (shown next to the historical price benchmark). */
+export function pricingProvenance(p: ProjectInput): string {
+  const s = resolvePricing(p);
+  if (s.status === "selected") return "pricing zone selected by the developer";
+  if (s.status === "from_queue_zone") return `pricing zone matched from the queue zone ${s.queueZone} (exact alias)`;
+  return "pricing zone not set";
+}
+
 export function projectTechnology(p: ProjectInput): string {
   return p.source === "user" ? p.form.technology : p.project.technology;
 }

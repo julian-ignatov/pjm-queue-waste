@@ -236,8 +236,10 @@ def compute(project: dict, assumptions: dict, simulation: dict, price: dict, res
     res["censoring"] = {
         "horizon_quarters": simulation.get("horizon_quarters"),
         "operation_band": band,
-        "note": "Simulation V1 follows each path for at most 12 quarters. Paths that do not reach operation in that window "
-                "are censored: no completion date is invented and they are excluded from the dollar distribution. Their share "
-                "is shown only as the coarse operation band.",
+        # Text only: the horizon is the run's own (12 quarters for pjm_beta_v1, up to 40 for v2 / v2dp); at 12 the note
+        # is unchanged. Censored paths (withdrawn or unresolved) are never valued.
+        "note": f"Simulation V1 follows each path for at most {int(simulation.get('horizon_quarters') or 12)} quarters. Paths that "
+                "do not reach operation in that window are censored: no completion date is invented and they are excluded from "
+                "the dollar distribution. Their share is shown only as the coarse operation band.",
     }
     return res

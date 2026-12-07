@@ -58,19 +58,18 @@ function PricingZonePicker({ value, onChange, queueZone }: { value: string; onCh
             <button type="button" className="underline" onClick={() => onChange("")}>Clear</button>
           </p>
         ) : (
-          <p>
-            Not selected. The queue forecast still runs; financial analysis needs a confirmed pricing zone.
-            {suggestion && (
-              <>
-                {" "}Queue zone <b className="text-foreground">{queueZone}</b> is the same transmission zone:{" "}
-                <button type="button" className="text-model underline" onClick={() => onChange(String(suggestion.pnodeId))}>
-                  use {suggestion.name}
-                </button>
-                .
-              </>
-            )}
-            {!suggestion && queueZone && <> Queue zone {queueZone} has no one-to-one pricing zone, so choose one explicitly.</>}
-          </p>
+          suggestion ? (
+            <p>
+              Matched automatically: queue zone <b className="text-foreground">{queueZone}</b> is the same transmission zone as{" "}
+              <b className="text-foreground">{suggestion.name}</b> (pnode {suggestion.pnodeId}), so its validated prices are used. Choose another zone above to
+              override.
+            </p>
+          ) : (
+            <p>
+              Not selected. The queue forecast still runs; financial analysis needs a confirmed pricing zone.
+              {queueZone && <> Queue zone {queueZone} has no one-to-one pricing zone, so choose one explicitly (no zone is substituted).</>}
+            </p>
+          )
         )}
       </div>
     </div>

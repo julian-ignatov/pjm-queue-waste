@@ -1,5 +1,5 @@
-// TypeScript mirror of the pjm_beta_v1 backend contract (research/pjm_quarterly/engine).
-// Display only: nothing here recomputes analytics.
+// TypeScript mirror of the engine contract (research/pjm_quarterly/engine): pjm_beta_v1, pjm_beta_v2 and pjm_beta_v2dp.
+// v2 / v2dp responses are supersets of v1 (optional fields below). Display only: nothing here recomputes analytics.
 
 export type SupportLevel =
   | "IN_SUPPORT"
@@ -75,6 +75,61 @@ export type ForecastRecord = {
     message: string;
   };
   provenance: Record<string, unknown> & { model_version: string; output_sha256: string; generated_at: string };
+  /** v2 / v2dp only: exact outcome probabilities and (v2dp) decision-point / known-status fields. */
+  outcomes?: Outcomes | null;
+};
+
+// --- v2 / v2dp outcomes block (engine.forecast.outcomes_v2 + engine.v2dp.decorate); ported from demo-simplify ---
+export type OutcomeQuarter = {
+  quarter_index: number;
+  quarter: string;
+  ia: number;                 // cumulative new IA
+  withdraw_pre_ia: number;    // cumulative
+  withdraw_post_ia: number;   // cumulative
+  cod: number;                // cumulative
+  still_waiting: number;      // wd_pre + wd_post + cod + still_waiting = 1
+  beyond_validated: string[];
+};
+export type NextDp = {
+  name: string;
+  quarter: string;
+  withdrawal_share: number;
+  n_exposed: number | null;
+  p_exposed: number;
+  p_withdraw_at_dp: number;   // unconditional: p_exposed x withdrawal_share
+  n_exposed_note?: string;
+};
+export type Outcomes = {
+  available: boolean;
+  reason?: string | null;
+  status?: string | null;
+  as_of?: string;
+  cycle_group?: string;
+  rri?: boolean;
+  population_flag?: "forecast" | "closed_queue" | "not_in_population";
+  known_status_2026q3?: string;
+  known_status_note?: string;
+  ia_undated_note?: string;
+  next_dp?: NextDp | null;
+  dp_warnings?: { code: string; text: string; applies_to: string[] }[];
+  quarters?: OutcomeQuarter[];
+  outputs?: Record<string, { validated_horizon_quarters?: number | null; first_quarter_beyond_validated?: number; basis?: string;
+    ia_date_sensitivity?: { quarters: number; central: number; lo: number | null; hi: number | null }[] }>;
+};
+
+/** v2 / v2dp simulation: exact path table (engine.simulate.path_table), compressed to identical-path rows. */
+export type ExitType = "cod" | "withdraw_pre_ia" | "withdraw_post_ia" | "still_waiting";
+export type PathTable = {
+  n_paths: number;
+  horizon_quarters: number;
+  ia_before_origin: boolean;
+  rows: { exit_type: ExitType; exit_quarter_index: number | null; exit_quarter: string | null;
+          ia_quarter_index: number | null; ia_quarter: string | null; count: number; share: number }[];
+};
+/** v2 / v2dp simulation: simulated cumulative outcome shares per quarter (engine.simulate._v2_outcomes). */
+export type SimOutcomes = {
+  quarters: { quarter_index: number; quarter: string; ia: number; withdraw_pre_ia: number; withdraw_post_ia: number; cod: number; still_waiting: number }[];
+  basis: Record<string, { basis?: string; validated_horizon_quarters?: number | null; note?: string }>;
 };
 
 export type TimingBlock =
@@ -155,6 +210,7 @@ export type EngineMeta = {
   options: { technologies: { label: string; value: string }[]; zones: string[]; states: string[]; services: string[] };
   existing_projects: { available: boolean; as_of: string; items: ExistingProject[] };
   simulation?: SimulationMeta;
+  models_available?: string[];
 };
 
 // --- project input (UI state) ---
@@ -210,6 +266,9 @@ export type SimulatedProject = {
   parity?: { status: "reconciles" | "failed"; tolerance_mc_se: number; metrics: Record<string, MetricParity>;
              timing: Record<string, { events: number; max_abs_cdf_diff: number | null; pass: boolean }> };
   provenance?: Record<string, string | number>;
+  /** v2 / v2dp only (absent for v1, whose simulation suppresses withdrawal). */
+  outcomes?: SimOutcomes;
+  path_table?: PathTable;
 };
 
 export type SimulationResult = {

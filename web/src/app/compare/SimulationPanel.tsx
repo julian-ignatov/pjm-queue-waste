@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { quarterIndex, quarterLabel } from "./format";
+import { OutcomeBars, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
 import { MilestoneExplorer } from "./MilestoneExplorer";
+import { iaBandAvailable, simulatedOutcomeRows } from "./modelDisplay";
 import { codEligible, OperationResults } from "./OperationDistribution";
 import { latestForProfiles, putSimulation } from "./simulationCache";
 import type { SimTiming, SimulatedProject, SimulationMeta, SimulationMode, SimulationResult } from "./types";
@@ -87,6 +89,28 @@ function Histograms({ projects, n }: { projects: SimulatedProject[]; n: number }
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+// v2 / v2dp: simulated cumulative outcome shares (withdraw before IA / after IA / COD / still waiting), all paths.
+function SimulatedOutcomes({ projects, H }: { projects: SimulatedProject[]; H: number }) {
+  const rows = projects.filter((p) => p.simulated && p.outcomes);
+  if (!rows.length) return null;
+  return (
+    <div className="grid gap-5">
+      {rows.map((p, j) => {
+        const data: OutcomeRow[] = simulatedOutcomeRows(p.outcomes!, H).map((h) => ({
+          label: `${h!.quarter_index / 4} yr`, sublabel: `by ${quarterLabel(h!.quarter)}`,
+          values: { withdraw_pre_ia: h!.withdraw_pre_ia, withdraw_post_ia: h!.withdraw_post_ia, cod: h!.cod, still_waiting: h!.still_waiting },
+        }));
+        return (
+          <div key={p.label}>
+            <p className="mb-2 text-sm font-medium">{p.label}</p>
+            <OutcomeBars rows={data} kind="pct" total={1} legend={j === 0} />
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -240,8 +264,9 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
       </div>
       <p className="mt-1 max-w-3xl text-xs text-muted">
         Paths are drawn from the same fitted quarterly transition probabilities as the comparison above, so they add timing detail, not new
-        predictive skill. Coefficients are fixed (path randomness only); the IA-date data-sensitivity range stays with the deterministic bands.
-        Pairwise statuses above are unchanged by simulation.
+        predictive skill. Coefficients are fixed (path randomness only);{" "}
+        {iaBandAvailable(modelVersion) ? "the IA-date data-sensitivity range stays with the deterministic bands." : `an IA-date sensitivity range is not available for ${modelVersion}.`}
+        {" "}Pairwise statuses above are unchanged by simulation.
       </p>
 
       <div className="mt-3 flex flex-wrap items-end gap-3 text-sm">
@@ -303,7 +328,7 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
               <details className="group mt-5 rounded-xl border border-line">
                 <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-2.5 text-sm font-medium [&::-webkit-details-marker]:hidden">
                   <span className="text-muted transition group-open:rotate-90" aria-hidden="true">›</span>
-                  Detailed analysis <span className="font-normal text-muted">· quarterly IA and COD distributions</span>
+                  Detailed analysis <span className="font-normal text-muted">· quarterly IA and COD distributions{sim.some((p) => p.outcomes) ? ", withdrawals" : ""}</span>
                 </summary>
                 <div className="border-t border-line px-4 pb-4">
               <h4 className="mt-4 text-sm font-semibold">When simulated paths sign the IA</h4>
@@ -318,6 +343,17 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
                     {" "}{res.horizon_quarters} quarters. Projects without eligible COD timing are not listed.
                   </p>
                   <OperationResults res={res} />
+                </>
+              )}
+
+              {sim.some((p) => p.outcomes) && (
+                <>
+                  <h4 className="mt-6 text-sm font-semibold">All simulated outcomes, including withdrawals</h4>
+                  <p className="mb-2.5 text-xs text-muted">
+                    Share of all {res.n_paths.toLocaleString("en-US")} paths that have withdrawn before IA, withdrawn after IA, reached COD, or are still
+                    waiting at each horizon ({res.model_version}; simulated, cumulative). Withdrawn and unresolved paths are never counted as completed projects.
+                  </p>
+                  <SimulatedOutcomes projects={sim} H={res.horizon_quarters} />
                 </>
               )}
 
@@ -344,7 +380,9 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
                 </p>
               ))}
               <p>Scenario assumptions: {res.scenario.assumptions.join("; ")}.</p>
-              <p>Never shown: {res.suppressed.join(", ")}.</p>
+              {res.suppressed.length > 0
+                ? <p>Never shown: {res.suppressed.join(", ")}.</p>
+                : <p>Nothing suppressed by {res.model_version}: withdrawal and horizons up to {res.horizon_quarters} quarters are native outputs of this model.</p>}
               <p className="font-mono text-[10.5px]">
                 {res.simulation_version} · {res.model_version} · simulation {res.simulation_id} · output {res.output_sha256.slice(0, 12)}
                 {sim[0]?.provenance && ` · ${sim[0].provenance.bit_generator} · numpy ${sim[0].provenance.numpy_version}`}

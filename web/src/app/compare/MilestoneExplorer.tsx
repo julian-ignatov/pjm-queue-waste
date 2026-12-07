@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { quarterLabel, STAGE_LABEL } from "./format";
-import { iaCapApplies, iaPct, isV1, pathOutcomes, pathTableOk, sampleOutcomes, validatedHorizon, countsByQuarter, type PathOutcome } from "./modelDisplay";
+import { axisTicks, iaCapApplies, iaPct, isV1, pathOutcomes, pathTableOk, sampleOutcomes, validatedHorizon, countsByQuarter, type PathOutcome } from "./modelDisplay";
 import { sampleEvents } from "./pathSample";
 import type { SimulatedProject, SimulationResult } from "./types";
 
@@ -243,6 +243,15 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<number>(1);
+  const axisRef = useRef<HTMLDivElement>(null);
+  const [axisW, setAxisW] = useState(600);
+  useEffect(() => {
+    const el = axisRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setAxisW(Math.floor(el.clientWidth)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const [colors, setColors] = useState<Colors>({ gray: "#8a8a90", ia: "#2a78d6", cod: "#1baf7a", wd: "#b3412a", wdPost: "#d99a2b", line: "#2a2a2e", fg: "#e5e5e5" });
   const anyPaths = rows.some((r) => r.withPaths);
 
@@ -320,16 +329,14 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
           className="ml-1 h-1.5 min-w-40 flex-1 cursor-pointer accent-[var(--accent)]" />
       </div>
 
-      {/* shared quarterly axis */}
+      {/* shared quarterly axis: label frequency follows the measured axis width (no overlapping labels) */}
       <div className="mt-3 grid grid-cols-[8.5rem_minmax(0,1fr)_8.5rem] gap-3">
         <span />
-        <div className="relative h-4">
-          {labels.map((l, i) => (
-            <span key={l} className="absolute -translate-x-1/2 font-mono text-[10px] text-muted"
+        <div ref={axisRef} className="relative h-4">
+          {axisTicks(labels, H, axisW).map(({ i, text }) => (
+            <span key={labels[i]} className="absolute -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-muted"
               style={{ left: `calc(4px + ${((i + 0.5) / H) * 100}% - ${((i + 0.5) / H) * 8}px)` }}>
-              {H <= 12 ? ((i % 2 === 0 || H <= 8) ? l.replace("Q", " Q").slice(2) : "")
-                : H <= 16 ? (i % 2 === 0 ? l.replace("Q", " Q").slice(2) : "")
-                  : (l.endsWith("Q1") ? l.slice(0, 4) : "")}
+              {text}
             </span>
           ))}
         </div>

@@ -135,3 +135,38 @@ export function validatedHorizon(p: SimulatedProject, output: "ia" | "cod", H: n
   const v = p.outcomes?.basis?.[output]?.validated_horizon_quarters;
   return typeof v === "number" && v > 0 && v < H ? v : null;
 }
+
+// --- responsive timeline axis -------------------------------------------------------------------------------
+
+/** Approximate rendered width of one axis label (10px monospace ≈ 6.2px per character) plus a minimum gap. */
+const AXIS_CHAR_PX = 6.2;
+const AXIS_GAP_PX = 10;
+const labelPx = (chars: number) => chars * AXIS_CHAR_PX + AXIS_GAP_PX;
+
+/**
+ * Axis ticks for a quarterly timeline (labels "2026Q1", ...) that fit in `widthPx`. Display only.
+ * Short horizons (<= 16 quarters) label quarters ("26 Q1"): every quarter up to 8, at most every other quarter
+ * beyond (the original layout), thinned further when narrow. Longer horizons label years at each Q1, every 1, 2,
+ * 5 or 10 years, as "2026" or "’26" when four digits would not fit at that spacing. The densest layout whose
+ * labels do not overlap is chosen; if even that cannot fit, only the first label is kept.
+ */
+export function axisTicks(labels: string[], H: number, widthPx: number): { i: number; text: string }[] {
+  const n = Math.min(H, labels.length);
+  const fits = (count: number, chars: number) => count * labelPx(chars) <= widthPx;
+  const pick = (idx: number[], text: (l: string) => string) => idx.map((i) => ({ i, text: text(labels[i]) }));
+  if (H <= 16) {
+    const quarterText = (l: string) => l.replace("Q", " Q").slice(2);
+    for (const s of (H <= 8 ? [1, 2, 4] : [2, 4])) {
+      const idx = Array.from({ length: n }, (_, i) => i).filter((i) => i % s === 0);
+      if (fits(idx.length, 5)) return pick(idx, quarterText);
+    }
+  }
+  const q1 = Array.from({ length: n }, (_, i) => i).filter((i) => labels[i].endsWith("Q1"));
+  for (const s of [1, 2, 5, 10]) {                        // densest year spacing first; short "’26" before thinning
+    const idx = q1.filter((_, k) => k % s === 0);
+    for (const [chars, text] of [[4, (l: string) => l.slice(0, 4)], [3, (l: string) => `’${l.slice(2, 4)}`]] as const) {
+      if (idx.length && fits(idx.length, chars)) return pick(idx, text);
+    }
+  }
+  return q1.length ? pick(q1.slice(0, 1), (l) => `’${l.slice(2, 4)}`) : [];
+}

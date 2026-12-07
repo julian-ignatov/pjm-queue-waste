@@ -8,7 +8,7 @@ import { test } from "node:test";
 import { buildFinancialRequest, DEFAULT_ASSUMPTIONS } from "../financialModel";
 import {
   horizonSplit, iaAxisMax, iaBandAvailable, iaPct, iaRangeText, iaValueText, IA_BAND_NOT_AVAILABLE, MODEL_V1, MODEL_V2,
-  MODEL_V2DP, pathOutcomes, pathTableOk, sampleOutcomes, simulatedOutcomeRows, validatedHorizon, countsByQuarter,
+  MODEL_V2DP, pathOutcomes, pathTableOk, sampleOutcomes, simulatedOutcomeRows, validatedHorizon, countsByQuarter, axisTicks,
 } from "../modelDisplay";
 import { sampleEvents } from "../pathSample";
 import { EMPTY_FORM } from "../projectModel";
@@ -118,4 +118,32 @@ test("financial request is identical for identical timing inputs regardless of m
     assert.equal((b.simulation.operation_timing.histogram ?? []).reduce((s, h) => s + h.count, 0), 1600);
   }
   assert.ok(!("path_table" in b.simulation) && !("outcomes" in b.simulation));
+});
+
+// --- responsive timeline axis (display only) ------------------------------------------------------------------
+const qLabels = (H: number) => Array.from({ length: H }, (_, i) => `${2026 + Math.floor(i / 4)}Q${(i % 4) + 1}`);
+const noOverlap = (ticks: { i: number; text: string }[], H: number, w: number) =>
+  ticks.every((t, k) => k === 0 || ((t.i - ticks[k - 1].i) / H) * w >= (t.text.length + ticks[k - 1].text.length) / 2 * 6.2);
+
+test("axis: 12-quarter layout unchanged when wide (every other quarter), thinned when narrow", () => {
+  const L = qLabels(12);
+  assert.deepEqual(axisTicks(L, 12, 600).map((t) => t.text), ["26 Q1", "26 Q3", "27 Q1", "27 Q3", "28 Q1", "28 Q3"]);
+  assert.deepEqual(axisTicks(qLabels(8), 8, 600).length, 8);
+  const narrow = axisTicks(L, 12, 150);
+  assert.ok(narrow.length < 6 && noOverlap(narrow, 12, 150));
+});
+
+test("axis: 40 quarters labels years and reduces frequency with width, never overlapping", () => {
+  const L = qLabels(40);
+  const wide = axisTicks(L, 40, 900);
+  assert.deepEqual(wide.map((t) => t.text), ["2026", "2027", "2028", "2029", "2030", "2031", "2032", "2033", "2034", "2035"]);
+  let prev = Infinity;
+  for (const w of [900, 500, 300, 200, 120, 60]) {
+    const t = axisTicks(L, 40, w);
+    assert.ok(t.length >= 1 && t.length <= prev, `width ${w}`);
+    assert.ok(t.every((x) => L[x.i].endsWith("Q1")), `width ${w}: ticks on year starts`);
+    assert.ok(noOverlap(t, 40, w), `width ${w}: no overlap`);
+    prev = t.length;
+  }
+  assert.ok(axisTicks(L, 40, 300).some((t) => t.text.startsWith("’")), "short year labels when narrow");
 });

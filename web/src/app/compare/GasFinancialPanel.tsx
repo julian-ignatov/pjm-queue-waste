@@ -9,6 +9,7 @@ import {
   gasCapacityEligibility, LONG_RUN_CAPACITY, projectMw, projectServiceType, type FinancialAssumptions,
 } from "./financialModel";
 import type { ProjectInput, SimulationResult } from "./types";
+import { UnvaluedPaths } from "./UnvaluedPaths";
 
 // Combined-cycle gas: Financial Impact of COD delay (local research mode only). Display only: the dispatch-based annual
 // cash flows and the nominal year-by-year discounting run in research/financial_layer/gas_cashflow (adapter) via
@@ -152,7 +153,7 @@ export function GasFinancialPanel({ result, project, assumptions: a, onAssumptio
               <Field label="Nominal discount rate" unit="%">
                 <input className={input} inputMode="decimal" value={a.discount_rate_pct} placeholder="e.g. 8" onChange={(e) => set({ discount_rate_pct: e.target.value })} />
               </Field>
-              <Field label="Reference COD">
+              <Field label="Your reference COD (assumption)">
                 <input className={`${input} font-mono`} value={a.reference_cod_quarter} placeholder="e.g. 2029Q1" onChange={(e) => set({ reference_cod_quarter: e.target.value })} />
               </Field>
             </div>
@@ -208,9 +209,10 @@ export function GasFinancialPanel({ result, project, assumptions: a, onAssumptio
               tone={shown ? (pv.mean < 0 ? "gain" : "loss") : undefined} value={shown ? fmtUSD(pv.mean) : "—"}
               sub={shown ? (
                 <>Average over the {valuedPaths != null ? <b className="text-foreground">{valuedPaths.toLocaleString("en-US")} of {result.n_paths.toLocaleString("en-US")}</b> : "simulated"} paths
-                  that reach COD within the simulation horizon; later paths are not valued.{pv.mean < 0 && " Negative: COD is, on average, earlier than your reference."}</>
+                  {valuedPaths != null && ` (${((valuedPaths / result.n_paths) * 100).toFixed(1)}%)`} that reach COD within the {result.horizon_quarters}-quarter simulation horizon; later paths are not valued, so this is not an unconditional expected loss.{pv.mean < 0 && " Negative: COD is, on average, earlier than your reference."}</>
               ) : pv?.reason ?? "Not available"} />
           </div>
+          {shown && sp && <UnvaluedPaths sp={sp} res={result} />}
 
           {/* components */}
           <section className="rounded-2xl border border-line bg-panel p-5" aria-labelledby="gas-components">

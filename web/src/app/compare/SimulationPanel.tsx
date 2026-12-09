@@ -3,26 +3,20 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { quarterIndex, quarterLabel } from "./format";
+import { OutcomeBars, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
+import { MilestoneExplorer } from "./MilestoneExplorer";
+import { iaBandAvailable, simulatedOutcomeRows } from "./modelDisplay";
+import { codEligible, OperationResults } from "./OperationDistribution";
 import { latestForProfiles, putSimulation } from "./simulationCache";
 import type { SimTiming, SimulatedProject, SimulationMeta, SimulationMode, SimulationResult } from "./types";
 
 // Simulation V1: reproducible quarter-by-quarter paths from the same fitted model as the deterministic comparison.
 // Display only. Ranking stays with the deterministic pairwise statuses above; nothing here declares a winner.
 
-const MODE_LABEL: Record<SimulationMode, string> = {
-  forecast_paths: "Forecast paths",
-  scenario_paths: "Scenario paths",
-  historical_analog_paths: "Historical analog paths",
-};
 const MODE_BAR: Record<SimulationMode, string> = {
   forecast_paths: "bg-model",
   scenario_paths: "bg-scen",
   historical_analog_paths: "bg-bench",
-};
-const MODE_BADGE: Record<SimulationMode, string> = {
-  forecast_paths: "bg-model-bg text-model border-model/40",
-  scenario_paths: "bg-scen-bg text-scen border-scen/60 border-dashed",
-  historical_analog_paths: "bg-bench-bg text-bench border-bench/40",
 };
 const FALLBACK_META: SimulationMeta = {
   version: "pjm_sim_v1", default_scenario: "pjm.long_run@v1", default_seed: 12345, default_paths: 10000,
@@ -35,12 +29,6 @@ const FALLBACK_META: SimulationMeta = {
 };
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`; // per-quarter shares only; cumulative P(IA) uses the engine's capped display
 type Shown = Extract<SimTiming, { shown: true }>;
-
-function timingText(t: SimTiming | undefined) {
-  if (!t) return "—";
-  if (!t.shown) return `Not shown${t.reason ? `: ${t.reason}` : ""}`;
-  return `${quarterLabel(t.p10)} – ${quarterLabel(t.p90)} · median ${quarterLabel(t.p50)}`;
-}
 
 function Histograms({ projects, n }: { projects: SimulatedProject[]; n: number }) {
   const rows = projects.filter((p) => p.simulated && p.ia_timing?.shown) as (SimulatedProject & { ia_timing: Shown })[];
@@ -105,35 +93,24 @@ function Histograms({ projects, n }: { projects: SimulatedProject[]; n: number }
   );
 }
 
-function PathStrip({ p }: { p: SimulatedProject }) {
-  const paths = p.representative_paths ?? [];
-  const labels = p.quarter_axis?.labels ?? [];
+// v2 / v2dp: simulated cumulative outcome shares (withdraw before IA / after IA / COD / still waiting), all paths.
+function SimulatedOutcomes({ projects, H }: { projects: SimulatedProject[]; H: number }) {
+  const rows = projects.filter((p) => p.simulated && p.outcomes);
+  if (!rows.length) return null;
   return (
-    <div className="overflow-x-auto">
-      <table className="text-[11px]">
-        <thead>
-          <tr>
-            <th className="pr-2 text-left font-normal text-muted">Quantile</th>
-            {labels.map((l) => <th key={l} className="w-9 px-0.5 text-center font-mono font-normal text-muted">{l.slice(2)}</th>)}
-            <th className="pl-3 text-left font-normal text-muted">Path</th>
-          </tr>
-        </thead>
-        <tbody>
-          {paths.map((r) => (
-            <tr key={r.quantile}>
-              <td className="pr-2 font-mono text-muted">{Math.round(r.quantile * 1000) / 10}%</td>
-              {labels.map((l) => (
-                <td key={l} className="px-0.5 py-px text-center">
-                  {r.ia_quarter === l ? <span className="inline-block size-2.5 rounded-full bg-model" title={`IA ${l}`} />
-                    : r.cod_quarter === l ? <span className="inline-block size-2.5 rounded-[2px] bg-ok" title={`Operation ${l}`} />
-                      : <span className="inline-block h-px w-3 bg-line align-middle" />}
-                </td>
-              ))}
-              <td className="pl-3 whitespace-nowrap text-muted">{r.summary}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="grid gap-5">
+      {rows.map((p, j) => {
+        const data: OutcomeRow[] = simulatedOutcomeRows(p.outcomes!, H).map((h) => ({
+          label: `${h!.quarter_index / 4} yr`, sublabel: `by ${quarterLabel(h!.quarter)}`,
+          values: { withdraw_pre_ia: h!.withdraw_pre_ia, withdraw_post_ia: h!.withdraw_post_ia, cod: h!.cod, still_waiting: h!.still_waiting },
+        }));
+        return (
+          <div key={p.label}>
+            <p className="mb-2 text-sm font-medium">{p.label}</p>
+            <OutcomeBars rows={data} kind="pct" total={1} legend={j === 0} />
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -294,8 +271,9 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
         {variant === "project"
           ? <>Paths are drawn from the same quarterly probabilities as the outlook above, so they add timing detail, not new predictive skill.</>
           : <>Paths are drawn from the same fitted quarterly transition probabilities as the comparison above, so they add timing detail, not new
-            predictive skill. Coefficients are fixed (path randomness only); the IA-date data-sensitivity range stays with the deterministic bands.
-            Pairwise statuses above are unchanged by simulation.</>}
+            predictive skill. Coefficients are fixed (path randomness only);{" "}
+            {iaBandAvailable(modelVersion) ? "the IA-date data-sensitivity range stays with the deterministic bands." : `an IA-date sensitivity range is not available for ${modelVersion}.`}
+            {" "}Pairwise statuses above are unchanged by simulation.</>}
       </p>
 
       <div className="mt-3 flex flex-wrap items-end gap-3 text-sm">
@@ -348,67 +326,44 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
 
           {passed && (
             <>
-              <h4 className="mt-5 text-sm font-semibold">Distribution summary</h4>
-              <div className="mt-2 overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead className="text-left text-xs text-muted">
-                    <tr className="border-b border-line">
-                      <th className="py-1.5 pr-3 font-medium">Project</th>
-                      <th className="py-1.5 pr-3 font-medium">Paths</th>
-                      <th className="py-1.5 pr-3 font-medium">IA timing (80% range of IA paths)</th>
-                      <th className="py-1.5 pr-3 font-medium">Reach IA within {res.horizon_quarters}q</th>
-                      <th className="py-1.5 pr-3 font-medium">Operation timing</th>
-                      <th className="py-1.5 font-medium">Operation within {res.horizon_quarters}q</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sim.map((p) => {
-                      const last = p.ia?.p_ia.at(-1);
-                      const op = p.operation?.at(-1);
-                      return (
-                        <tr key={p.label} className="border-b border-line align-top">
-                          <td className="py-2 pr-3 font-medium">{p.label}</td>
-                          <td className="py-2 pr-3">
-                            <span className={`inline-flex rounded border px-1.5 py-0.5 text-[11px] font-medium ${MODE_BADGE[p.simulation_mode as SimulationMode]}`}>{MODE_LABEL[p.simulation_mode as SimulationMode]}</span>
-                            {p.simulation_mode !== "forecast_paths" && <p className="mt-1 max-w-56 text-[11px] text-muted">{p.copy}</p>}
-                          </td>
-                          <td className="py-2 pr-3">{p.ia ? timingText(p.ia_timing) : <span className="text-muted">IA already signed</span>}</td>
-                          <td className="py-2 pr-3 tabular-nums">
-                            {last ? <><b>{variant === "project" ? `${Math.round(last.simulated * 100)}%` : last.display}</b>
-                              <span className="block text-[11px] text-muted">{p.simulation_mode === "forecast_paths" ? "share of simulated paths" : `scenario value (${res.scenario.display_name.toLowerCase()}), not a headline forecast`}</span></> : "—"}
-                          </td>
-                          <td className="py-2 pr-3">{p.operation ? timingText(p.operation_timing) : <span className="text-muted">Suppressed for planned projects</span>}</td>
-                          <td className="py-2">{variant === "project" && p.operation_timing
-                            ? <><b>{Math.round(((p.operation_timing.shown ? p.operation_timing.event_count : 0) / res.n_paths) * 100)}%</b>
-                              <span className="block text-[11px] text-muted">share of simulated paths</span></>
-                            : op ? <>{op.band}{op.band !== op.deterministic_band && <span className="block text-[11px] text-muted">deterministic: {op.deterministic_band}</span>}</> : "—"}</td>
-                        </tr>
-                      );
-                    })}
-                    {notSim.map((p) => (
-                      <tr key={p.label} className="border-b border-line align-top">
-                        <td className="py-2 pr-3 font-medium">{p.label}</td>
-                        <td className="py-2 text-sm text-muted" colSpan={5}>{p.copy}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <div className="mt-4"><MilestoneExplorer res={res} /></div>
 
-              <h4 className="mt-6 text-sm font-semibold">When simulated paths sign the IA</h4>
+              {notSim.length > 0 && (
+                <p className="mt-2 text-xs text-muted">Not simulated: {notSim.map((p) => `${p.label} (${p.copy})`).join("; ")}</p>
+              )}
+
+              <details className="group mt-5 rounded-xl border border-line">
+                <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-2.5 text-sm font-medium [&::-webkit-details-marker]:hidden">
+                  <span className="text-muted transition group-open:rotate-90" aria-hidden="true">›</span>
+                  Detailed analysis <span className="font-normal text-muted">· quarterly IA and COD distributions{sim.some((p) => p.outcomes) ? ", withdrawals" : ""}</span>
+                </summary>
+                <div className="border-t border-line px-4 pb-4">
+              <h4 className="mt-4 text-sm font-semibold">When simulated paths sign the IA</h4>
               <p className="mb-3 text-xs text-muted">Share of all paths whose IA falls in each quarter, on one calendar axis. For planned projects the paths start at the expected queue-entry quarter.</p>
               <Histograms projects={sim} n={res.n_paths} />
 
-              <details className="mt-6">
-                <summary className="cursor-pointer text-sm font-medium">Representative paths ({sim[0]?.representative_paths?.length ?? 0} per project)</summary>
-                <p className="mt-1 text-xs text-muted">Paths picked at evenly spaced quantiles of milestone timing (not at random). ● IA signed · ■ operation. Paths without a marker had no milestone within the horizon.</p>
-                <div className="mt-3 grid gap-5">
-                  {sim.map((p) => (
-                    <div key={p.label}>
-                      <p className="mb-1 text-sm font-medium">{p.label}</p>
-                      <PathStrip p={p} />
-                    </div>
-                  ))}
+              {codEligible(res).length > 0 && (
+                <>
+                  <h4 className="mt-6 text-sm font-semibold">When simulated paths reach commercial operation (COD)</h4>
+                  <p className="mb-2.5 text-xs text-muted">
+                    COD probabilities, not IA probabilities. Bands describe all paths; the median and 80% range describe only paths reaching COD within
+                    {" "}{res.horizon_quarters} quarters. Projects without eligible COD timing are not listed.
+                  </p>
+                  <OperationResults res={res} />
+                </>
+              )}
+
+              {sim.some((p) => p.outcomes) && (
+                <>
+                  <h4 className="mt-6 text-sm font-semibold">All simulated outcomes, including withdrawals</h4>
+                  <p className="mb-2.5 text-xs text-muted">
+                    Share of all {res.n_paths.toLocaleString("en-US")} paths that have withdrawn before IA, withdrawn after IA, reached COD, or are still
+                    waiting at each horizon ({res.model_version}; simulated, cumulative). Withdrawn and unresolved paths are never counted as completed projects.
+                  </p>
+                  <SimulatedOutcomes projects={sim} H={res.horizon_quarters} />
+                </>
+              )}
+
                 </div>
               </details>
 
@@ -432,7 +387,9 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
                 </p>
               ))}
               <p>Scenario assumptions: {res.scenario.assumptions.join("; ")}.</p>
-              <p>Never shown: {res.suppressed.join(", ")}.</p>
+              {res.suppressed.length > 0
+                ? <p>Never shown: {res.suppressed.join(", ")}.</p>
+                : <p>Nothing suppressed by {res.model_version}: withdrawal and horizons up to {res.horizon_quarters} quarters are native outputs of this model.</p>}
               <p className="font-mono text-[10.5px]">
                 {res.simulation_version} · {res.model_version} · simulation {res.simulation_id} · output {res.output_sha256.slice(0, 12)}
                 {sim[0]?.provenance && ` · ${sim[0].provenance.bit_generator} · numpy ${sim[0].provenance.numpy_version}`}

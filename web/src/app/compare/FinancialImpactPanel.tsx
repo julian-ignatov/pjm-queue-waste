@@ -5,9 +5,10 @@ import { useEffect, useState } from "react";
 import { NpvByCodChart, PvLossChart, type QuarterRow } from "./FinancialCharts";
 import { quarterLabel } from "./format";
 import {
-  buildFinancialRequest, fmtUSD, financialReadiness, OPERATING_LIFE_YEARS, type FinancialAssumptions,
+  BENCHMARK_YEARS, buildFinancialRequest, fmtUSD, financialReadiness, OPERATING_LIFE_YEARS, pricingProvenance, type FinancialAssumptions,
 } from "./financialModel";
 import type { ProjectInput, SimulationResult } from "./types";
+import { UnvaluedPaths } from "./UnvaluedPaths";
 
 // Financial Impact of COD delay (local research prototype). Display only: the arithmetic runs in
 // research/financial_layer/financial_impact. Forecasts and simulation outputs are not changed by anything here.
@@ -70,12 +71,15 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
 }) {
   const label = project.label;
   const [research, setResearch] = useState(false);
+  const [pjmPrices, setPjmPrices] = useState(true);   // is the local validated PJM price copy on this machine?
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [out, setOut] = useState<FinResult | null>(null);
 
   useEffect(() => {
-    fetch("/api/compare/financial").then((r) => r.json()).then((d) => setResearch(!!d.research_mode)).catch(() => setResearch(false));
+    fetch("/api/compare/financial").then((r) => r.json())
+      .then((d) => { setResearch(!!d.research_mode); setPjmPrices(d.pjm_prices_available !== false); })
+      .catch(() => setResearch(false));
   }, []);
 
   const sp = result.projects.find((p) => p.label === label);
@@ -165,10 +169,15 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
               </div>
               <span className="text-xs text-muted">
                 {pjmPrice
-                  ? <>PJM day-ahead LMP for <b className="text-foreground">{ready.zoneId}</b>, hour-weighted average 2019–2025 (validated zonal aggregate pricing node). Not a forecast or a captured price.</>
+                  ? <>PJM day-ahead LMP for <b className="text-foreground">{ready.zoneId}</b>, hour-weighted average {BENCHMARK_YEARS} (validated zonal aggregate pricing node, {pricingProvenance(project)}). Not a forecast or a captured price.</>
                   : "A flat price you choose, applied to every operating year."}
               </span>
             </div>
+            {pjmPrice && (!pjmPrices || !research) && (
+              <p className="mt-2 text-xs text-warn" role="status">
+                {!pjmPrices ? "PJM price data isn't on this machine. Use your own price." : "Historical PJM prices are available only in local research mode. Use your own price."}
+              </p>
+            )}
             <div className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
               <Field label="Capacity factor" unit="%">
                 <input className={input} inputMode="decimal" value={a.capacity_factor_pct} placeholder="e.g. 22" onChange={(e) => set({ capacity_factor_pct: e.target.value })} />
@@ -193,7 +202,7 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
               <Field label="Discount rate" unit="%">
                 <input className={input} inputMode="decimal" value={a.discount_rate_pct} placeholder="e.g. 8" onChange={(e) => set({ discount_rate_pct: e.target.value })} />
               </Field>
-              <Field label="Reference COD">
+              <Field label="Your reference COD (assumption)">
                 <input className={`${input} font-mono`} value={a.reference_cod_quarter} placeholder="e.g. 2027Q2" onChange={(e) => set({ reference_cod_quarter: e.target.value })} />
               </Field>
             </div>
@@ -235,6 +244,7 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
                 </>
               ) : "Not available"} />
           </div>
+          {shown && sp && <UnvaluedPaths sp={sp} res={result} />}
           {r.revenue.sign_note && <p className="text-xs text-warn">{r.revenue.sign_note}</p>}
 
           {shown && (
@@ -329,11 +339,11 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
                 <Stat label="Annual generation" status="calculated" value={`${Math.round(r.generation.annual_mwh).toLocaleString("en-US")} MWh`}
                   sub="MW × 8,760 × capacity factor" />
                 {r.revenue.status === "calculated" && <Stat label="Annual market revenue" status="hypothetical"
-                  value={fmtUSD(r.revenue.annual_gross_revenue)} sub="flat hypothetical price" />}
+                  value={fmtUSD(r.revenue.annual_gross_revenue)} sub={priceUsed?.basis === "historical_zonal_da" ? "flat historical zonal price" : "flat hypothetical price"} />}
               </div>
               <ul className="grid gap-1 text-xs text-muted">
                 <li>Valuation date: {r.timing.valuation_date}. Both streams discounted to it; COD at the start of its quarter; cash flows at the end of each operating year.</li>
-                <li>Simulation V1 follows paths for 12 quarters; paths without COD in that window are excluded (not zero loss, no invented dates).</li>
+                <li>The simulation ({result.model_version}) follows paths for {result.horizon_quarters} quarters; paths without COD in that window (withdrawn or still unresolved) are excluded (not zero loss, no invented dates).</li>
                 <li>Price: {priceUsed?.basis === "historical_zonal_da" ? `${priceUsed.source}; ${priceUsed.definition}; pricing node ${priceUsed.pnode_name} (${priceUsed.pricing_pnode_id}), ${Number(priceUsed.hours).toLocaleString("en-US")} hours. ${priceUsed.label}.` : "your own flat price."} Not modeled: RECs, nodal and real-time prices, the technology&apos;s generation-weighted (captured) price, curtailment, future price changes.</li>
                 <li className="font-mono text-[10.5px]">{r.calc_version}{research ? " · local research mode" : ""}</li>
               </ul>

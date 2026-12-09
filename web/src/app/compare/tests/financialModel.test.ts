@@ -26,7 +26,10 @@ test("readiness: solar/wind/gas with pricing zone and shown operation timing onl
   assert.equal(financialReadiness(user(form({ technology: "Wind" })), simP()).ok, true);
   assert.equal(financialReadiness(user(form({ technology: "Gas" })), simP()).ok, true); // combined-cycle gas (plant type confirmed in its panel)
   assert.equal(financialReadiness(user(form({ technology: "Battery" })), simP()).ok, false);
-  const noZone = financialReadiness(user(form({ pricing_pnode_id: "" })), simP());
+  // no developer selection: an exact-alias queue zone (Dominion -> DOM) is matched automatically; a label without a
+  // one-to-one pricing zone (ODEC) is never substituted and blocks finance
+  assert.equal(financialReadiness(user(form({ pricing_pnode_id: "" })), simP()).ok, true);
+  const noZone = financialReadiness(user(form({ pricing_pnode_id: "", zone: "ODEC" })), simP());
   assert.ok(!noZone.ok && /pricing zone/.test(noZone.reason));
   assert.equal(financialReadiness(user(form({ pricing_pnode_id: "1" })), simP()).ok, false); // PJM-RTO is not a pricing zone
   assert.equal(financialReadiness(user(form()), simP({ operation_timing: { shown: false, reason: "under 10%" } })).ok, false);
@@ -72,21 +75,21 @@ test("readiness parity: reasons and order unchanged after splitting out the proj
   assert.equal(reason(financialReadiness(undefined, simP())), "Project not found in the simulation results.");
   assert.equal(reason(financialReadiness(user(form({ technology: "Gas" })), simP())), "ok:DOM:34964545");
   assert.equal(reason(financialReadiness(user(form({ technology: "Battery" })), simP())), "Financial scenarios cover solar, wind and combined-cycle gas only (Battery is out of scope).");
-  assert.equal(reason(financialReadiness(user(form({ pricing_pnode_id: "" })), simP())), "Confirm a PJM pricing zone for this project first (edit the project).");
+  assert.equal(reason(financialReadiness(user(form({ pricing_pnode_id: "", zone: "ODEC" })), simP())), "Confirm a PJM pricing zone for this project first (edit the project).");
   assert.equal(reason(financialReadiness(user(form()), simP({ simulated: false }))), "This project was not simulated, so there is no COD distribution.");
   assert.equal(reason(financialReadiness(user(form()), simP({ current_stage: "pre_queue" }))), "Operation timing is suppressed for planned (pre-queue) projects, so there is no simulated COD to value.");
   assert.equal(reason(financialReadiness(user(form()), simP({ operation_timing: { shown: false, reason: "under 10%" } }))), "Simulated operation timing is not shown for this project (under 10%).");
   assert.equal(reason(financialReadiness(user(form()), simP())), "ok:DOM:34964545");
   // technology is checked before the pricing zone, as before
-  assert.match(reason(financialReadiness(user(form({ technology: "Battery", pricing_pnode_id: "" })), simP())), /out of scope/);
-  assert.match(reason(financialReadiness(user(form({ technology: "Gas", pricing_pnode_id: "" })), simP())), /pricing zone/);
+  assert.match(reason(financialReadiness(user(form({ technology: "Battery", pricing_pnode_id: "", zone: "ODEC" })), simP())), /out of scope/);
+  assert.match(reason(financialReadiness(user(form({ technology: "Gas", pricing_pnode_id: "", zone: "ODEC" })), simP())), /pricing zone/);
 });
 
 test("pre-simulation check (Waste Estimator): same rules, decided from inputs alone", () => {
   assert.equal(preSimulationReason(user(form())), null);
   assert.equal(preSimulationReason(user(form({ technology: "Gas" }))), null);
   assert.match(preSimulationReason(user(form({ technology: "Storage" }))) ?? "", /out of scope/);
-  assert.match(preSimulationReason(user(form({ pricing_pnode_id: "" }))) ?? "", /pricing zone/);
+  assert.match(preSimulationReason(user(form({ pricing_pnode_id: "", zone: "ODEC" }))) ?? "", /pricing zone/);
   assert.match(preSimulationReason(user(form({ current_stage: "pre_queue" }))) ?? "", /pre-queue/);
 });
 

@@ -2,6 +2,7 @@ node_modules/
 .next/
 .vercel/
 .venv/
+.venv-v2dp/
 __pycache__/
 *.pyc
 .env*

@@ -5,9 +5,11 @@ import {
   BASIS_LABEL, BASIS_STYLE, CONFIDENCE_STYLE, DEADLINE_LABEL, FLAG_COPY, PAIR_BADGE, SCENARIOS, SCENARIO_LABEL, STAGE_LABEL,
   SUPPORT_LABEL, flagLabel, pairSentence, peerSentence, quarterIndex, quarterLabel, summarize,
 } from "./format";
+import { IA_BAND_NOT_AVAILABLE, iaBandAvailable, iaCapApplies, iaValueText, isV1 } from "./modelDisplay";
+import { NativeOutcomes } from "./NativeOutcomes";
 import type { Band, CompareResult, ForecastRecord } from "./types";
 
-const BAR_MAX = 0.6;
+const BAR_MAX = 0.6;   // v1 (values at or above the 40% display cap are drawn at the cap); v2 / v2dp use the full 0-1 range
 export const TIMING_REASON: Record<string, string> = {
   signed_undated: "IA executed, date unknown",
   queue_closed: "queue closed (moved to Cycle 1), not forecast",
@@ -28,8 +30,10 @@ export function BasisBadge({ r }: { r: ForecastRecord }) {
   );
 }
 
-function BandBar({ b, label, display }: { b: Band; label: string; display: string }) {
-  const x = (v: number) => `${(Math.min(v, BAR_MAX) / BAR_MAX) * 100}%`;
+function BandBar({ b, label, display, model }: { b: Band; label: string; display: string; model?: string }) {
+  const max = isV1(model) ? BAR_MAX : 1;
+  const x = (v: number) => `${(Math.min(v, max) / max) * 100}%`;
+  const band = iaBandAvailable(model, b);
   return (
     <div className="text-sm">
       <div className="flex items-baseline justify-between gap-2">
@@ -38,7 +42,7 @@ function BandBar({ b, label, display }: { b: Band; label: string; display: strin
       </div>
       <span className="relative mt-0.5 block h-4" aria-hidden="true">
         <span className="absolute inset-x-0 top-[7px] h-0.5 rounded bg-surface" />
-        <span className="absolute top-[3px] h-2.5 rounded-full border border-model/40 bg-model-bg" style={{ left: x(b.lo), width: `calc(${x(b.hi)} - ${x(b.lo)})` }} />
+        {band && <span className="absolute top-[3px] h-2.5 rounded-full border border-model/40 bg-model-bg" style={{ left: x(b.lo), width: `calc(${x(b.hi)} - ${x(b.lo)})` }} />}
         <span className="absolute top-[2px] -ml-1.5 size-3 rounded-full border-2 border-background bg-model" style={{ left: x(b.central) }} />
       </span>
     </div>
@@ -47,6 +51,8 @@ function BandBar({ b, label, display }: { b: Band; label: string; display: strin
 
 export function IACell({ r }: { r: ForecastRecord }) {
   const f = r.forecast;
+  const model = r.provenance.model_version;
+  const noBand = !iaBandAvailable(model);
   if (f.basis === "not_available") {
     const out = r.support.level === "OUT_OF_SUPPORT";
     return (
@@ -63,18 +69,20 @@ export function IACell({ r }: { r: ForecastRecord }) {
     return (
       <div className="grid gap-1.5">
         {f.p_ia.map((p) => (
-          <BandBar key={p.years} b={p} label={`${p.years} yr`} display={p.display} />
+          <BandBar key={p.years} b={p} label={`${p.years} yr`} display={iaValueText(p, model)} model={model} />
         ))}
+        {noBand && <p className="text-[11px] text-muted">IA-date sensitivity range: {IA_BAND_NOT_AVAILABLE} for {model}</p>}
       </div>
     );
   }
+  const envs = isV1(model) ? SCENARIOS : (Object.keys(r.scenarios.values) as (keyof typeof r.scenarios.values)[]);
   // scenario outlook (2021+ entrants) or historical analog (pre-queue): three environments, no headline
   return (
     <div>
       <div className="grid gap-1.5">
-        {SCENARIOS.map((env) => {
+        {envs.map((env) => {
           const v = r.scenarios.values[env]?.p_ia_3y;
-          return v && typeof v !== "string" ? <BandBar key={env} b={v} label={SCENARIO_SHORT[env]} display={v.display} /> : null;
+          return v && typeof v !== "string" ? <BandBar key={env} b={v} label={SCENARIO_SHORT[env] ?? env} display={iaValueText(v, model)} model={model} /> : null;
         })}
       </div>
       <p className="mt-2 text-xs text-muted">
@@ -196,7 +204,9 @@ export function Trust({ r }: { r: ForecastRecord }) {
           {r.confidence.flags.length > 0 && (
             <ul className="grid gap-1">
               {r.confidence.flags.map((f) => (
-                <li key={f}><b className="text-foreground">{flagLabel(f)}:</b> {FLAG_COPY[f] ?? ""}</li>
+                <li key={f}><b className="text-foreground">{flagLabel(f)}:</b> {f === "probability_capped" && !iaCapApplies(r.provenance.model_version)
+                  ? "At least one IA probability is 40% or higher. The 40%+ display cap was a pjm_beta_v1 convention; this model's value is shown as is."
+                  : FLAG_COPY[f] ?? ""}</li>
               ))}
             </ul>
           )}
@@ -214,6 +224,10 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
   const recs = result.projects;
   const n = recs.length;
   const summary = summarize(result.pairwise, recs);
+  const model = result.model_version;
+  const v1 = isV1(model);
+  const scenarioEnvs = v1 ? SCENARIOS : [...new Set(recs.flatMap((r) => Object.keys(r.scenarios.values)))] as (keyof ForecastRecord["scenarios"]["values"])[];
+  const native = recs.some((r) => r.outcomes);
   const cols: CSSProperties = { gridTemplateColumns: `10.5rem repeat(${n}, minmax(12rem, 1fr))` };
   return (
     <div className={stale ? "opacity-50" : ""}>
@@ -260,7 +274,9 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
           ))} />
 
           {/* IA outlook */}
-          <Section n={n} title="Interconnection Agreement outlook" note="Probability of signing an IA. Bars show the central estimate and the IA-date data-sensitivity range (not statistical confidence). Values of 40% or more display as “40%+”." />
+          <Section n={n} title="Interconnection Agreement outlook" note={v1
+            ? "Probability of signing an IA. Bars show the central estimate and the IA-date data-sensitivity range (not statistical confidence). Values of 40% or more display as “40%+”."
+            : `Probability of signing an IA (${model}, native values on a 0–100% scale). ${iaBandAvailable(model) ? "Bars show the central estimate and the IA-date data-sensitivity range (not statistical confidence)." : "The IA-date sensitivity range is not available for this model; the dot is the central estimate."}`} />
           <Row label="Chance of reaching IA" sub="within 1, 2, 3 years" cells={recs.map((r) => <IACell key="ia" r={r} />)} />
           <Wide n={n}>
             <p className="mb-2 text-xs font-medium text-muted">How meaningful are the differences?</p>
@@ -278,17 +294,28 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
             })()}
           </Wide>
 
+          {native && (
+            <>
+              <Section n={n} title="Outcomes over time" note={`${model}: chance of withdrawing before IA, withdrawing after IA, reaching COD, or still waiting, at each horizon. The model's own probabilities (they add to 100%); horizons past the backtested window are flagged.`} />
+              <Row label="All outcomes" sub="cumulative, 1–3 years" cells={recs.map((r) => (r.outcomes
+                ? <NativeOutcomes key="no" r={r} legend={false} />
+                : <span key="no" className="text-muted">—</span>))} />
+              <Wide n={n}><OutcomeLegendRow /></Wide>
+            </>
+          )}
+
           {/* timing */}
           <Section n={n} title="Expected IA timing" note="Timing among modeled paths reaching IA within 3 years: 80% range with the central quarter. For planned projects the range counts from the expected queue-entry quarter (green tick). Not a predicted date." />
           <Wide n={n}><TimingChart recs={recs} /></Wide>
 
           {/* scenarios */}
-          <Section n={n} title="Scenario robustness" note="The same project under three processing environments. These are scenario conditions, not policy forecasts. Pairwise statuses above use the long-run row." />
-          {SCENARIOS.map((env) => (
-            <Row key={env} label={SCENARIO_LABEL[env]} sub={env === "long_run" ? "default · P(IA within 3 years)" : "P(IA within 3 years)"} cells={recs.map((r) => {
+          <Section n={n} title="Scenario robustness" note={v1 ? "The same project under three processing environments. These are scenario conditions, not policy forecasts. Pairwise statuses above use the long-run row."
+            : `${model} has a single scenario (its default environment); there are no alternative processing environments to compare.`} />
+          {scenarioEnvs.map((env) => (
+            <Row key={env} label={SCENARIO_LABEL[env] ?? ((env as string) === "default" ? "Default" : env)} sub={env === "long_run" || (env as string) === "default" ? "default · P(IA within 3 years)" : "P(IA within 3 years)"} cells={recs.map((r) => {
               const v = r.scenarios.values[env];
               if (!v) return <span key={env} className="text-muted">—</span>;
-              if (v.p_ia_3y && typeof v.p_ia_3y !== "string") return <b key={env} className="tabular-nums">{v.p_ia_3y.display}</b>;
+              if (v.p_ia_3y && typeof v.p_ia_3y !== "string") return <b key={env} className="tabular-nums">{iaValueText(v.p_ia_3y, model)}</b>;
               if (typeof v.operation_3y === "string") return <span key={env}><b>{v.operation_3y}</b> <span className="block text-xs text-muted">operation within 3 years (IA signed)</span></span>;
               return <span key={env} className="text-muted">—</span>;
             })} />
@@ -309,7 +336,8 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
           ))} />
 
           {/* operation */}
-          <Section n={n} title="Operation outlook" note="Coarse bands only: operation forecasts are less precise than IA forecasts." />
+          <Section n={n} title="Operation outlook" note={v1 ? "Coarse bands only: operation forecasts are less precise than IA forecasts."
+            : "The engine's coarse operation bands; the exact COD probabilities are in “Outcomes over time” above."} />
           <Row label="Reach operation" sub="within 1, 2, 3 years" cells={recs.map((r) => (
             r.forecast.operation ? (
               <div key="o">
@@ -346,5 +374,15 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
         </p>
       </div>
     </div>
+  );
+}
+
+function OutcomeLegendRow() {
+  return (
+    <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted" aria-label="Outcome legend">
+      {[["bg-o-wdpre", "Withdraw before IA"], ["bg-o-wdpost", "Withdraw after IA"], ["bg-o-cod", "Reach COD"], ["bg-o-wait", "Still waiting"]].map(([c, l]) => (
+        <li key={l} className="flex items-center gap-2"><span className={`inline-block size-3 rounded-[3px] ${c}`} aria-hidden="true" />{l}</li>
+      ))}
+    </ul>
   );
 }

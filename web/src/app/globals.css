@@ -31,7 +31,7 @@
   --proj-4: #a8722a;
   --proj-5: #b0566c;
   --loss: #a95c43;
-  /* Ticket 20 outcome segments (validated: dataviz validate_palette.js, light + dark). Still waiting is a neutral remainder. */
+  /* Outcome segments (ported from demo-simplify Ticket 20; validated light + dark). Still waiting is a neutral remainder. */
   --o-wdpre: #b3412a;
   --o-wdpost: #d99a2b;
   --o-cod: #1b8a5a;

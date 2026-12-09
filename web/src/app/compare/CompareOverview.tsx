@@ -3,16 +3,20 @@
 // First screen of a comparison: project cards, IA probability by horizon, expected IA timing and the takeaway.
 // Display only. Every number is the engine's own value (central, sensitivity range, capped "40%+" display);
 // the takeaway is the existing summarize() of backend pairwise statuses. Probabilities at or above the 40%
-// display cap are drawn AT the cap and labelled "40%+", never at their uncapped position.
+// display cap are drawn AT the cap and labelled "40%+", never at their uncapped position. The cap is a pjm_beta_v1
+// convention: v2 / v2dp values are drawn and labelled at their native value, and where the model has no IA-date
+// sensitivity range (v2dp) it reads "Not available" instead of a zero-width range.
 import type { ReactNode } from "react";
 import { BASIS_LABEL, SUPPORT_LABEL, quarterIndex, quarterLabel, summarize } from "./format";
+import { iaAxisMax, iaBandAvailable, iaCapApplies, iaPct, iaRangeText } from "./modelDisplay";
 import type { CompareResult, ForecastRecord } from "./types";
 
 const CAP = 0.4;
 type PIA = { central: number; lo: number; hi: number; capped: boolean };
-/** Short form of the engine value: "40%+" at or above the display cap, else the rounded central estimate. */
-const short = (p: PIA) => (p.capped || p.central >= CAP ? "40%+" : `${Math.round(p.central * 100)}%`);
-const range = (p: PIA) => `${Math.round(p.lo * 100)}–${p.capped || p.hi >= CAP ? "40%+" : `${Math.round(p.hi * 100)}%`}`;
+const modelOf = (r: ForecastRecord) => r.provenance.model_version;
+/** Short form of the engine value: v1 "40%+" at or above the display cap, else the rounded central estimate. */
+const short = (p: PIA, model: string) => (iaCapApplies(model) && (p.capped || p.central >= CAP) ? "40%+" : iaPct(p.central, model));
+const range = (p: PIA, model: string) => iaRangeText(p, model);
 export const projColor = (i: number) => `var(--proj-${(i % 5) + 1})`;
 
 const SUPPORT_TONE: Record<string, string> = {
@@ -67,7 +71,7 @@ function headline(r: ForecastRecord): { value: string; label: string; sub?: stri
   }
   if (f.basis === "forecast" && f.p_ia) {
     const p3 = f.p_ia.find((p) => p.years === 3);
-    if (p3) return { value: short(p3), label: "IA within 3 years", sub: `IA-date sensitivity range ${range(p3)}` };
+    if (p3) return { value: short(p3, modelOf(r)), label: "IA within 3 years", sub: `IA-date sensitivity range ${range(p3, modelOf(r))}` };
   }
   return { value: BASIS_LABEL[f.basis], label: "No headline probability; scenario values in Detailed Analysis", muted: true };
 }
@@ -103,36 +107,42 @@ function IAChart({ recs }: { recs: ForecastRecord[] }) {
   const rows = recs.map((r, i) => ({ r, i })).filter(({ r }) => r.forecast.basis === "forecast" && r.forecast.p_ia && r.project.current_stage !== "ia_signed");
   const skipped = recs.filter((r) => !rows.some((x) => x.r === r));
   if (!rows.length) return <p className="mt-3 text-sm text-muted">No project has a modeled IA probability to chart. See Detailed Analysis.</p>;
+  const model = modelOf(rows[0].r);
+  const capped = iaCapApplies(model);
+  const band = iaBandAvailable(model);
+  const top = capped ? 0.5 : iaAxisMax(model, rows.flatMap(({ r }) => r.forecast.p_ia!.map((p) => Math.max(p.central, band ? p.hi : p.central))));
+  const grid = capped ? [0, 0.1, 0.2, 0.3, 0.4] : Array.from({ length: Math.round(top / 0.1) + 1 }, (_, k) => Math.round(k * 10) / 100).filter((g) => g <= top + 1e-9);
   const W = 460, H = 250, L = 40, R = 66, T = 14, B = 30;
   const x = (yrs: number) => L + ((yrs - 1) / 2) * (W - L - R);
-  const yRaw = (v: number) => T + (1 - v / 0.5) * (H - T - B);
-  const y = (v: number) => yRaw(Math.min(v, CAP)); // data never drawn above the display cap
+  const yRaw = (v: number) => T + (1 - v / top) * (H - T - B);
+  const y = (v: number) => yRaw(capped ? Math.min(v, CAP) : v); // v1: data never drawn above the display cap
   // end-of-line value labels, pushed apart so close values stay readable
   const endLabels = rows
-    .map(({ r, i }) => { const last = r.forecast.p_ia!.reduce((a, b) => (b.years > a.years ? b : a)); return { i, ly: y(last.central), text: short(last) }; })
+    .map(({ r, i }) => { const last = r.forecast.p_ia!.reduce((a, b) => (b.years > a.years ? b : a)); return { i, ly: y(last.central), text: short(last, model) }; })
     .sort((a, b) => a.ly - b.ly);
   for (let k = 1; k < endLabels.length; k++) endLabels[k].ly = Math.max(endLabels[k].ly, endLabels[k - 1].ly + 21);
   return (
     <>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 w-full" role="img"
-        aria-label={`Probability of reaching an IA within 1, 2 and 3 years: ${rows.map(({ r }) => `${r.project.label} ${r.forecast.p_ia!.map((p) => p.display).join(", ")}`).join("; ")}`}>
-        {[0, 0.1, 0.2, 0.3, 0.4].map((g) => (
+        aria-label={`Probability of reaching an IA within 1, 2 and 3 years: ${rows.map(({ r }) => `${r.project.label} ${r.forecast.p_ia!.map((p) => (capped ? p.display : short(p, model))).join(", ")}`).join("; ")}`}>
+        {grid.map((g) => (
           <g key={g}>
-            <line x1={L} x2={W - R + 8} y1={yRaw(g)} y2={yRaw(g)} stroke="var(--line)" strokeDasharray={g === CAP ? "0" : "2 4"} />
-            <text x={L - 8} y={yRaw(g) + 3.5} textAnchor="end" fontSize="10.5" fill="var(--muted)">{g === CAP ? "40%+" : `${Math.round(g * 100)}%`}</text>
+            <line x1={L} x2={W - R + 8} y1={yRaw(g)} y2={yRaw(g)} stroke="var(--line)" strokeDasharray={capped && g === CAP ? "0" : "2 4"} />
+            <text x={L - 8} y={yRaw(g) + 3.5} textAnchor="end" fontSize="10.5" fill="var(--muted)">{capped && g === CAP ? "40%+" : `${Math.round(g * 100)}%`}</text>
           </g>
         ))}
-        <rect x={L} y={yRaw(0.5)} width={W - L - R + 8} height={yRaw(CAP) - yRaw(0.5)} fill="var(--surface)" opacity="0.5" />
-        <text x={L + 4} y={T + 11} fontSize="9.5" fill="var(--muted)">values of 40% or more display as 40%+</text>
+        {capped && <rect x={L} y={yRaw(0.5)} width={W - L - R + 8} height={yRaw(CAP) - yRaw(0.5)} fill="var(--surface)" opacity="0.5" />}
+        {capped && <text x={L + 4} y={T + 11} fontSize="9.5" fill="var(--muted)">values of 40% or more display as 40%+</text>}
         {[1, 2, 3].map((yr) => <text key={yr} x={x(yr)} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--muted)">{yr} year{yr > 1 ? "s" : ""}</text>)}
         {rows.map(({ r, i }) => {
           const pts = r.forecast.p_ia!.slice().sort((a, b) => a.years - b.years);
           const c = projColor(i);
           return (
             <g key={r.project.label}>
-              {pts.map((p) => <line key={p.years} x1={x(p.years)} x2={x(p.years)} y1={y(p.lo)} y2={y(p.hi)} stroke={c} strokeOpacity="0.35" strokeWidth="5" strokeLinecap="round" />)}
+              {band && pts.map((p) => <line key={p.years} x1={x(p.years)} x2={x(p.years)} y1={y(p.lo)} y2={y(p.hi)} stroke={c} strokeOpacity="0.35" strokeWidth="5" strokeLinecap="round" />)}
               <polyline points={pts.map((p) => `${x(p.years)},${y(p.central)}`).join(" ")} fill="none" stroke={c} strokeWidth="2" />
-              {pts.map((p) => <circle key={p.years} cx={x(p.years)} cy={y(p.central)} r="4" fill={c} stroke="var(--panel)" strokeWidth="1.5"><title>{`${r.project.label}: ${p.display} within ${p.years} year${p.years > 1 ? "s" : ""} (sensitivity ${Math.round(p.lo * 100)}–${Math.round(p.hi * 100)}%)`}</title></circle>)}
+              {pts.map((p) => <circle key={p.years} cx={x(p.years)} cy={y(p.central)} r="4" fill={c} stroke="var(--panel)" strokeWidth="1.5"><title>{capped ? `${r.project.label}: ${p.display} within ${p.years} year${p.years > 1 ? "s" : ""} (sensitivity ${Math.round(p.lo * 100)}–${Math.round(p.hi * 100)}%)`
+                : `${r.project.label}: ${short(p, model)} within ${p.years} year${p.years > 1 ? "s" : ""} (IA-date sensitivity ${range(p, model)})`}</title></circle>)}
             </g>
           );
         })}
@@ -147,7 +157,8 @@ function IAChart({ recs }: { recs: ForecastRecord[] }) {
         {rows.map(({ r, i }) => (
           <span key={r.project.label} className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ background: projColor(i) }} />{r.project.label}</span>
         ))}
-        <span className="inline-flex items-center gap-1.5"><span className="h-2 w-1.5 rounded-full bg-muted/40" />shaded bar: IA-date sensitivity range</span>
+        {band ? <span className="inline-flex items-center gap-1.5"><span className="h-2 w-1.5 rounded-full bg-muted/40" />shaded bar: IA-date sensitivity range</span>
+          : <span>IA-date sensitivity range: Not available for {model}</span>}
       </div>
       {skipped.length > 0 && (
         <p className="mt-2 text-[11px] text-muted">Not charted: {skipped.map((r) => `${r.project.label} (${r.project.current_stage === "ia_signed" ? "IA signed" : BASIS_LABEL[r.forecast.basis].toLowerCase()})`).join(", ")}.</p>

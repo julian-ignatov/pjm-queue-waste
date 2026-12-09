@@ -12,6 +12,7 @@ import { DEMO_ASSUMPTIONS } from "../compare/demoProjects";
 import { TechIcon } from "../compare/CompareOverview";
 import { FinancialImpactPanel } from "../compare/FinancialImpactPanel";
 import { GasFinancialPanel } from "../compare/GasFinancialPanel";
+import { OperationCard } from "../compare/OperationDistribution";
 import { DEFAULT_ASSUMPTIONS, preSimulationReason, projectTechnology, withPriceDefault, type FinancialAssumptions } from "../compare/financialModel";
 import { quarterLabel } from "../compare/format";
 import { toPayload } from "../compare/projectModel";
@@ -293,12 +294,11 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-xs text-muted">Simulated operation timing</p>
+                <p className="text-xs text-muted">Model-estimated COD (median of paths reaching COD)</p>
                 <p className="text-lg font-semibold tabular-nums">{opT?.shown ? quarterLabel(opT.p50) : "—"}</p>
                 <p className="text-[11px] text-muted tabular-nums">
-                  {opT?.shown ? `${quarterLabel(opT.p10)} – ${quarterLabel(opT.p90)}` : opT && !opT.shown ? opT.reason ?? "not shown" : ""}
-                  {/* Ticket 20: simulated share of paths reaching COD (the coarse v1 band read as the 12-quarter value) */}
-                  {opT?.shown && ` · ${Math.round((opT.event_count / res.n_paths) * 100)}% of paths reach COD within ${res.horizon_quarters}q`}
+                  {opT?.shown ? `80% of COD paths ${quarterLabel(opT.p10)} – ${quarterLabel(opT.p90)} · ${opT.event_count.toLocaleString("en-US")} of ${res.n_paths.toLocaleString("en-US")} paths (${((opT.event_count / res.n_paths) * 100).toFixed(1)}%) reach COD within ${res.horizon_quarters}q`
+                    : opT && !opT.shown ? opT.reason ?? "not shown" : ""}
                 </p>
               </div>
             </div>
@@ -321,6 +321,12 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
               </button>
             </div>
             {showRun && <div className="mt-4 border-t border-line pt-4">{settingsForm}</div>}
+            {sp && (
+              <details className="mt-4 rounded-xl border border-line px-4 py-2.5">
+                <summary className="cursor-pointer text-sm font-medium">Simulated COD distribution <span className="font-normal text-muted">· the same result shown in Compare Projects</span></summary>
+                <OperationCard p={sp} res={res} referenceCod={assumptions.reference_cod_quarter.trim().toUpperCase() || null} compact />
+              </details>
+            )}
             <p className="mt-3 font-mono text-[10.5px] text-muted">
               {res.model_version} · {run.entry.identity.simulation_version} · simulation {res.simulation_id}
               {run.batch_size > 1 && " · each project's paths come from its own random stream, so they equal a solo run with the same settings"}

@@ -50,11 +50,14 @@ test("engine payload is identical when only the pricing zone changes", () => {
   assert.deepEqual(toPayload(rec("ODEC", String(DOM.pnodeId))), toPayload(rec("ODEC")));
 });
 
-test("user projects: missing selection blocks finance only, with a crosswalk suggestion", () => {
+test("user projects: an exact-alias queue zone is associated automatically; other labels still need a choice", () => {
   const s = resolvePricing(user(form()));
-  assert.equal(s.status, "missing");
-  assert.equal(financialEligible(s), false);
-  assert.equal(s.status === "missing" && s.suggestion?.id, "DOM");
+  assert.equal(s.status, "from_queue_zone");
+  assert.ok(financialEligible(s) && s.zone.id === "DOM" && s.provenance === "queue_zone_crosswalk");
+  const none = resolvePricing(user(form({ zone: "ODEC" })));   // confirm_required label: never substituted
+  assert.equal(none.status, "missing");
+  assert.equal(financialEligible(none), false);
+  assert.equal(resolvePricing(user(form({ zone: "" }))).status, "missing");
   const sel = resolvePricing(user(form({ pricing_pnode_id: String(PSEG.pnodeId) })));
   assert.equal(sel.status, "selected"); // explicit choice wins, even if it differs from the queue zone
   assert.ok(financialEligible(sel) && sel.zone.id === "PSEG");

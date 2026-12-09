@@ -57,7 +57,13 @@ export function resolvePricing(p: ProjectInput): PricingStatus {
     const z = pricingZoneByPnode(chosen);
     return z ? { status: "selected", zone: z, provenance: "developer_selected" } : { status: "invalid", value: chosen };
   }
-  if (p.source === "user") return { status: "missing", suggestion: crosswalkZone(p.form.zone) };
+  if (p.source === "user") {
+    // Automatic association only when the crosswalk documents the queue zone as the same transmission zone (exact
+    // alias); every other label still needs the developer's choice. A developer selection (above) always wins.
+    const z = crosswalkZone(p.form.zone);
+    return z ? { status: "from_queue_zone", zone: z, provenance: "queue_zone_crosswalk", queueZone: p.form.zone }
+      : { status: "missing", suggestion: null };
+  }
   // PJM record: keep its source (queue) zone; derive pricing only for an exact alias, else ask.
   const qz = p.project.zone;
   const z = crosswalkZone(qz);

@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   experimental: { mcpServer: false },
   // Navigation reorganisation: keep old and alternative URLs working (temporary redirects; query strings such as
   // ?demo=financial are passed through). "/" was Project Outlook, now My Projects; its validated example lives at
-  // /projects/example. /estimator stays the legacy research view (not redirected) so its bookmarks keep meaning.
+  // /projects/example. (Ticket 25: /estimator and the other earlier pages now redirect to the demo screens; see below.)
   async redirects() {
     return [
       // Ticket 20 (demo-simplify): "/" opens the Queue screen (was My Projects)
@@ -17,7 +17,17 @@ const nextConfig: NextConfig = {
       { source: "/outlook", destination: "/projects", permanent: false },
       { source: "/project-outlook", destination: "/projects", permanent: false },
       { source: "/my-projects", destination: "/projects", permanent: false },
-      { source: "/waste", destination: "/waste-estimator", permanent: false },
+      // Ticket 25: the Cost screen lives at /cost (same page; query strings such as ?ids= / ?queue_id= pass through).
+      { source: "/waste", destination: "/cost", permanent: false },
+      { source: "/waste-estimator", destination: "/cost", permanent: false },
+      // Ticket 25: earlier pages are off the demo path. Their code is kept; remove a line here to bring a page back.
+      { source: "/compare", destination: "/projects", permanent: false },
+      { source: "/projects/example", destination: "/queue", permanent: false },
+      { source: "/drivers", destination: "/queue", permanent: false },
+      { source: "/forecast", destination: "/queue", permanent: false },
+      { source: "/history", destination: "/queue", permanent: false },
+      { source: "/methodology", destination: "/queue", permanent: false },
+      { source: "/estimator", destination: "/queue", permanent: false },
     ];
   },
   turbopack: {

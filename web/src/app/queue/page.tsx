@@ -10,7 +10,6 @@ export const metadata: Metadata = { title: "Queue | Queue Outlook" };
 
 const n0 = (x: number) => Math.round(x).toLocaleString("en-US");
 const gw1 = (x: number) => `${x.toFixed(1)} GW`;
-const OUTCOME_WORD: Record<string, string> = { withdraw_pre_ia: "withdrawal before IA", withdraw_post_ia: "withdrawal after IA", cod: "COD", ia: "IA", still_waiting: "still waiting" };
 
 function rows(o: OutcomeHorizon[]): OutcomeRow[] {
   return o.map((h) => ({
@@ -18,8 +17,6 @@ function rows(o: OutcomeHorizon[]): OutcomeRow[] {
     sublabel: `by ${h.quarter.replace("Q", " Q")}`,
     values: { withdraw_pre_ia: h.withdraw_pre_ia.n, withdraw_post_ia: h.withdraw_post_ia.n, cod: h.cod.n, still_waiting: h.still_waiting.n },
     detail: { withdraw_pre_ia: gw1(h.withdraw_pre_ia.gw), withdraw_post_ia: gw1(h.withdraw_post_ia.gw), cod: gw1(h.cod.gw), still_waiting: gw1(h.still_waiting.gw) },
-    note: h.beyond_validated.length ? "beyond validated horizon" : undefined,
-    noteDetail: h.beyond_validated.length ? `Beyond the backtested horizon for: ${h.beyond_validated.map((b) => OUTCOME_WORD[b] ?? b).join(", ")}` : undefined,
   }));
 }
 

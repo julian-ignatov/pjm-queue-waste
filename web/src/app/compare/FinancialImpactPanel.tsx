@@ -29,7 +29,7 @@ export const Badge = ({ s }: { s: Status }) => (
 );
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-type FinResult = Record<string, any>;
+export type FinResult = Record<string, any>;
 
 export function Stat({ label, value, sub, status }: { label: string; value: string; sub?: string; status: Status }) {
   return (
@@ -66,8 +66,10 @@ export function Field({ label, unit, children }: { label: string; unit?: string;
   );
 }
 
-export function FinancialImpactPanel({ result, project, assumptions: a, onAssumptionsChange }: {
+export function FinancialImpactPanel({ result, project, assumptions: a, onAssumptionsChange, onResult }: {
   result: SimulationResult; project: ProjectInput; assumptions: FinancialAssumptions; onAssumptionsChange: (a: FinancialAssumptions) => void;
+  /** Ticket 25: the Cost screen's two-project summary reads each panel's latest result (null when cleared). */
+  onResult?: (r: FinResult | null) => void;
 }) {
   const label = project.label;
   const [research, setResearch] = useState(false);
@@ -75,6 +77,7 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [out, setOut] = useState<FinResult | null>(null);
+  useEffect(() => { onResult?.(out); }, [out, onResult]);
 
   useEffect(() => {
     fetch("/api/compare/financial").then((r) => r.json())

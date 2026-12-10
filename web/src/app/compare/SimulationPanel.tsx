@@ -136,7 +136,7 @@ export function Wave() {
 export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref, onResult, onRefresh, variant = "compare" }: {
   payload: string; meta?: SimulationMeta; modelVersion?: string; stale: boolean; wasteHref?: string;
   /** "project" (Ticket 20 Project screen): one project, no comparison wording, whole-number P(IA) without the 40%+ cap. */
-  variant?: "compare" | "project";
+  variant?: "compare" | "project" | "pair";
   onResult?: (validated: boolean) => void;
   /** Re-run the deterministic comparison for the current projects (Compare owns it); shown when this panel is stale. */
   onRefresh?: () => void;
@@ -370,8 +370,8 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
               {wasteHref && (
                 <p className="mt-6 rounded-lg border border-line px-3 py-2.5 text-sm">
                   <b>Financial impact of COD delay</b> is in the{" "}
-                  <Link href={wasteHref} className="text-model underline">{variant === "project" ? "Cost screen" : "Waste Estimator"}</Link>. This simulation is reused there for
-                  {variant === "project" ? " this project" : " any of these projects"} (same scenario, seed, paths and horizon), so it does not need to run again.
+                  <Link href={wasteHref} className="text-model underline">{variant === "compare" ? "Waste Estimator" : "Cost screen"}</Link>. This simulation is reused there for
+                  {variant === "project" ? " this project" : variant === "pair" ? " both projects" : " any of these projects"} (same scenario, seed, paths and horizon), so it does not need to run again.
                 </p>
               )}
             </>

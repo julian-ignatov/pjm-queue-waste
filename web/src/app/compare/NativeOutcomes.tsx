@@ -8,9 +8,6 @@ import { OutcomeBars, type OutcomeRow } from "@/components/outcomes/OutcomeBars"
 import { quarterLabel } from "./format";
 import type { ForecastRecord } from "./types";
 
-const OUTPUT_WORD: Record<string, string> = {
-  ia: "IA", withdraw_pre_ia: "withdrawal before IA", withdraw_post_ia: "withdrawal after IA", cod: "COD", still_waiting: "still waiting",
-};
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 export function hasNativeOutcomes(r: ForecastRecord) {
@@ -31,8 +28,6 @@ export function NativeOutcomes({ r, years = [1, 2, 3], legend = true }: { r: For
       label: `${y} year${y > 1 ? "s" : ""}`,
       sublabel: `by ${quarterLabel(h.quarter)}`,
       values: { withdraw_pre_ia: h.withdraw_pre_ia, withdraw_post_ia: h.withdraw_post_ia, cod: h.cod, still_waiting: h.still_waiting },
-      note: h.beyond_validated.length ? "beyond validated horizon" : undefined,
-      noteDetail: h.beyond_validated.length ? `Beyond the backtested horizon for: ${h.beyond_validated.map((b) => OUTPUT_WORD[b] ?? b).join(", ")}` : undefined,
     }));
   const iaLine = years
     .map((y) => qs.find((x) => x.quarter_index === y * 4))

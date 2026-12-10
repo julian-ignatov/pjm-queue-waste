@@ -18,7 +18,7 @@ export const NAV: NavSection[] = [
     links: [
       { href: "/queue", label: "Queue" },
       { href: "/projects", label: "Project" },
-      { href: "/waste-estimator", label: "Cost" },
+      { href: "/cost", label: "Cost" },
     ],
   },
 ];

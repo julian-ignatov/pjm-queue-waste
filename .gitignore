@@ -43,3 +43,7 @@ research/pjm_quarterly/outputs/*_log.txt
 
 # Ticket 20: per-project picker tags derived from LBNL rows (regenerate with research/export_queue_overview_v2dp.py)
 web/data/project_tags_v2dp.json
+
+# Ticket 26: out/ tables may hold LBNL-derived project rows; keep them local
+out/**/*.csv
+out/**/*.parquet

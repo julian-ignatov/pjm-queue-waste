@@ -233,9 +233,9 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
             <Headline label={`Operating cash-flow PV at reference COD (${quarterLabel(r.timing.reference_cod)})`} stripe="var(--proj-2)"
               value={shown ? fmtUSD(pv.pv_reference) : "—"}
               sub={shown ? `${r.timing.operating_life_years} years of operating cash flow discounted at ${(r.inputs.discount_rate * 100).toFixed(1)}%. Excludes construction costs, financing, taxes and other project cash flows, so it is not a project NPV.` : pv?.reason ?? ""} />
-            <Headline label={valuedPaths != null ? "Expected PV loss if built" : "Expected PV loss from delay"}
+            <Headline label={valuedPaths != null ? "Expected loss if built" : "Expected PV loss from delay"}
               qualifier={valuedPaths != null
-                ? `${Math.round((valuedPaths / result.n_paths) * 100)}% of simulated futures reach COD within ${result.horizon_quarters} quarters`
+                ? `Share of paths reaching COD: ${Math.round((valuedPaths / result.n_paths) * 100)}% within ${result.horizon_quarters} quarters`
                 : `Conditional on COD by ${byText}`} stripe="var(--loss)" tone={shown ? (pv.mean < 0 ? "gain" : "loss") : undefined}
               value={shown ? fmtUSD(pv.mean) : "—"}
               sub={shown ? (

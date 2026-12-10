@@ -316,8 +316,6 @@ function CompareSummary({ projects, states, assumptionsOf, meta }: {
     { label: "Model-estimated COD (median of paths reaching COD)", cell: (c) => !c.res ? noSim : c.opT?.shown
       ? <><b className="tabular-nums">{quarterLabel(c.opT.p50)}</b> <span className="text-xs text-muted">80% {quarterLabel(c.opT.p10)} – {quarterLabel(c.opT.p90)}</span></>
       : <span className="text-muted">{c.opT && !c.opT.shown ? c.opT.reason ?? "not shown" : "—"}</span> },
-    { label: "Paths reaching COD", cell: (c) => !c.res ? noSim : c.opT?.shown
-      ? <span className="tabular-nums">{((c.opT.event_count / c.res.n_paths) * 100).toFixed(1)}% within {c.res.horizon_quarters}q</span> : "—" },
     { label: "Your target COD", cell: (c) => c.target ? <b className="tabular-nums">{quarterLabel(c.target)}</b> : <span className="text-muted">set below</span> },
     { label: "Model COD vs target", cell: (c) => {
       if (!c.target || !c.opT?.shown) return <span className="text-muted">—</span>;
@@ -326,8 +324,10 @@ function CompareSummary({ projects, states, assumptionsOf, meta }: {
     } },
     { label: "Annual operating cash flow", cell: (c) => c.fin?.revenue?.status === "calculated" ? <span className="tabular-nums">{fmtUSD(c.fin.revenue.annual_operating_cash_flow)}</span> : noFin(c.gas) },
     { label: "Operating cash-flow PV at target COD", cell: (c) => c.pv ? <span className="tabular-nums">{fmtUSD(c.pv.pv_reference)}</span> : noFin(c.gas) },
-    { label: "Expected PV loss if built", cell: (c) => c.pv
+    { label: "Expected loss if built", cell: (c) => c.pv
       ? <b className={`text-lg tabular-nums ${c.pv.mean < 0 ? "text-accent" : "text-[var(--loss)]"}`}>{fmtUSD(c.pv.mean)}</b> : noFin(c.gas) },
+    { label: "Share of paths reaching COD", cell: (c) => !c.res ? noSim : c.opT?.shown
+      ? <span className="tabular-nums">{((c.opT.event_count / c.res.n_paths) * 100).toFixed(1)}% within {c.res.horizon_quarters}q</span> : "—" },
     { label: "Each quarter of delay costs about", cell: (c) => c.pv ? <span className="tabular-nums">{fmtUSD(c.pv.loss_per_quarter_of_delay)}</span> : noFin(c.gas) },
   ];
   return (

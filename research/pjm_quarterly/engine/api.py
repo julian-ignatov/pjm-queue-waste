@@ -40,7 +40,7 @@ TECH_OPTIONS = [("Solar", "Solar"), ("Storage", "Battery"), ("Wind", "Wind"), ("
 PATH_PRESETS = (1_000, 5_000, 10_000, 50_000)
 HORIZON_OPTIONS = (4, 8, 12)
 HORIZON_OPTIONS_BY_MODEL = {MODEL_V1: (4, 8, 12), MODEL_VERSION_V2: (4, 8, 12, 20, 40), MODEL_VERSION_V2DP: (4, 8, 12, 20, 40)}
-MODEL_VERSION = os.environ.get("PJM_ENGINE_MODEL", MODEL_VERSION_V2)    # default artifact for the site
+MODEL_VERSION = os.environ.get("PJM_ENGINE_MODEL", MODEL_VERSION_V2DP)  # default artifact for the site
 MODELS = (MODEL_V1, MODEL_VERSION_V2)
 if MODEL_VERSION == MODEL_VERSION_V2DP:          # Ticket 13g: offered only behind PJM_ENGINE_MODEL=pjm_beta_v2dp
     MODELS = MODELS + (MODEL_VERSION_V2DP,)

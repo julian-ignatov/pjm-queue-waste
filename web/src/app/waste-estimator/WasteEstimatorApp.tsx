@@ -11,6 +11,7 @@
 // combined-cycle gas uses GasFinancialPanel, local research mode only); nothing here forecasts, and the simulation
 // eligibility rules are unchanged.
 import Link from "next/link";
+import { ArrowRight } from "@/components/ArrowRight";
 import { useCallback, useEffect, useState } from "react";
 import { DEMO_ASSUMPTIONS } from "../compare/demoProjects";
 import { TechIcon } from "../compare/CompareOverview";
@@ -261,7 +262,7 @@ function CostProject({ project, meta, assumptions, setAssumptions, refresh, onSt
             <div className="grid justify-items-end gap-2">
               <button type="button" disabled={running || !seedOk} onClick={simulate}
                 className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-background shadow-sm transition hover:brightness-110 disabled:opacity-40">
-                {running ? "Simulating…" : <>Run simulation <span aria-hidden="true">→</span></>}
+                {running ? "Simulating…" : <>Run simulation <ArrowRight /></>}
               </button>
               <button type="button" onClick={() => setShowRun((v) => !v)} className="text-xs text-muted underline-offset-2 hover:underline">
                 {showRun ? "Hide settings" : "Choose scenario, seed and paths first"}
@@ -508,8 +509,8 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
           {live.length > 0 && missingRun && (
             <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
               <button type="button" disabled={bothRunning} onClick={() => simulateBoth(live)}
-                className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-background disabled:opacity-40">
-                {bothRunning ? "Simulating…" : live.length === 2 ? "Run the simulation for both →" : `Run the simulation for ${live[0].label} →`}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-background disabled:opacity-40">
+                {bothRunning ? "Simulating…" : <>{live.length === 2 ? "Run the simulation for both" : `Run the simulation for ${live[0].label}`} <ArrowRight /></>}
               </button>
               <span className="text-xs text-muted">{sm ? `${sm.default_paths.toLocaleString("en-US")} paths · ${sm.max_horizon_quarters} quarters · default scenario · one batch; each project keeps its own random stream` : ""}</span>
               {bothErr && <span className="text-sm text-warn" role="alert">{bothErr}</span>}

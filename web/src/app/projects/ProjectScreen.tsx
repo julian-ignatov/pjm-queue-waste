@@ -10,6 +10,7 @@
 // The earlier My Projects view (saved projects, hand-entry form) is kept in ProjectsApp.tsx, unused here.
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { ArrowRight } from "@/components/ArrowRight";
 import { OutcomeBars, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
 import type { ProjectTag } from "@/lib/queueOverview";
 import { quarterLabel } from "../compare/format";
@@ -117,13 +118,27 @@ function describeRecord(r: ForecastRecord) {
     knownCod: known.startsWith("in service"),
     canSign: r.project.current_stage === "studies",
     qs: o?.quarters ?? [],
-    notes: [o?.ia_undated_note, ...(o?.dp_warnings ?? []).map((w) => w.text)].filter(Boolean) as string[],
   };
 }
 
+/** Status notes shown under the project card (queue closed, outside support, known 2026 Q3 status). */
+function hasStatusNote(f: Forecast | null | undefined) {
+  if (!f?.rec) return false;
+  const d = describeRecord(f.rec);
+  return d.closed || d.unsupported || ((d.knownWd || d.knownCod) && !!d.o?.known_status_note);
+}
+
+/** Compare layout: which card rows the two columns share (header, then status notes and outlook when either has one). */
+type Rows = { note?: number; outlook?: number; span: number };
+
+/** Row placement inside the shared compare grid (lg and up); nothing when the column is on its own. */
+const rowStyle = (row?: number) => (row ? ({ "--row": row } as React.CSSProperties) : undefined);
+const ROW = "lg:row-start-(--row)";
+
 /** One project: card, status notes and outcome outlook. `slot` ("A" / "B") and `onRemove` only in compare mode. */
-function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove }: {
+function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove, rows }: {
   e: ExistingProject; f: Forecast | null; meta: EngineMeta; tag?: ProjectTag; compact?: boolean; slot?: string; onRemove?: () => void;
+  rows?: Rows; // compare: place the cards on rows shared with the other column (CSS subgrid)
 }) {
   const remove = onRemove && (
     <button type="button" onClick={onRemove} aria-label={`Remove ${e.queue_id}`}
@@ -135,9 +150,11 @@ function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove }: {
   const d = describeRecord(r);
   const { o, qs } = d;
   const ia = r.timing.ia;
+  const notes = hasStatusNote(f);
 
   return (
-    <div className="grid content-start gap-6">
+    <div className={`grid content-start gap-6 ${rows ? "lg:row-span-(--span) lg:grid-rows-subgrid" : ""}`}
+      style={rows ? ({ "--span": rows.span } as React.CSSProperties) : undefined}>
       <section aria-label={`Project ${r.project.queue_id}`} className={`relative overflow-hidden rounded-2xl border border-line bg-panel ${compact ? "p-5" : "p-6"}`}>
         <span className="absolute inset-x-0 top-0 h-0.5 bg-accent" aria-hidden="true" />
         <div className="flex flex-wrap items-center gap-3">
@@ -160,6 +177,8 @@ function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove }: {
         <p className="mt-3 text-xs text-muted">State as of {r.currency.forecast_origin}; entered the queue {quarterLabel(r.project.queue_entry_quarter ?? "")}.</p>
       </section>
 
+      {notes && (
+      <div className={`grid content-start gap-6 ${rows ? ROW : ""}`} style={rowStyle(rows?.note)}>
       {d.closed && (
         <StatusNote tone="muted" title="Queue closed (moved to Cycle 1). Not forecast.">
           PJM closed this queue and moved its projects to Cycle 1, so the model makes no forecast for it.
@@ -175,9 +194,12 @@ function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove }: {
           {o.known_status_note[0].toUpperCase() + o.known_status_note.slice(1)}.
         </StatusNote>
       )}
+      </div>
+      )}
 
       {d.forecastable && (
-        <section aria-label={`Outcome outlook ${r.project.queue_id}`} className={`rounded-2xl border border-line ${compact ? "p-5" : "p-6"}`}>
+        <section aria-label={`Outcome outlook ${r.project.queue_id}`} className={`rounded-2xl border border-line ${compact ? "p-5" : "p-6"} ${rows ? ROW : ""}`}
+          style={rowStyle(rows?.outlook)}>
           <h3 className="text-xl font-semibold">Outcome outlook</h3>
           <p className="mt-1 mb-5 text-sm text-muted">Chance of each outcome by each horizon, counted from the end of {r.currency.forecast_origin}. Each bar adds up to 100%.</p>
           <OutcomeBars rows={outlookRows(qs)} kind="pct" total={1} />
@@ -212,11 +234,6 @@ function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove }: {
               </p>
             )}
           </div>
-          {d.notes.length > 0 && (
-            <ul className="mt-4 grid gap-1 text-xs text-muted">
-              {d.notes.map((n) => <li key={n}>Note: {n}</li>)}
-            </ul>
-          )}
         </section>
       )}
     </div>
@@ -270,8 +287,11 @@ export function ProjectScreen({ tags }: { tags: Record<string, ProjectTag> }) {
   });
   const payload = JSON.stringify(forecastable.map((s) => JSON.parse(profileOf(s.e))));
   const allLoaded = found.every((s) => forecastOf(s));
-  const prov = found.map(forecastOf).find((f) => f?.rec)?.rec;
   const selectedIds = found.map((s) => s.qid);
+  // side by side: header cards on row 1, then status notes and outlooks on shared rows when either column has one
+  const anyNote = found.some((s) => hasStatusNote(forecastOf(s)));
+  const anyOutlook = found.some((s) => { const f = forecastOf(s); return !!f?.rec && describeRecord(f.rec).forecastable; });
+  const compareRows: Rows = { note: anyNote ? 2 : undefined, outlook: anyOutlook ? (anyNote ? 3 : 2) : undefined, span: 1 + +anyNote + +anyOutlook };
 
   return (
     <div className="grid gap-6">
@@ -286,7 +306,8 @@ export function ProjectScreen({ tags }: { tags: Record<string, ProjectTag> }) {
           <p className="text-sm text-muted">Comparing <b className="text-foreground">{found[0].qid}</b> and <b className="text-foreground">{found[1].qid}</b> side by side.</p>
           <div className="grid gap-6 lg:grid-cols-2">
             {found.map((s, i) => (
-              <ProjectColumn key={s.qid} e={s.e} f={forecastOf(s)} meta={meta} tag={tags[s.qid]} compact slot={i === 0 ? "A" : "B"} onRemove={() => remove(i)} />
+              <ProjectColumn key={s.qid} e={s.e} f={forecastOf(s)} meta={meta} tag={tags[s.qid]} compact slot={i === 0 ? "A" : "B"} onRemove={() => remove(i)}
+                rows={compareRows} />
             ))}
           </div>
         </>
@@ -301,7 +322,7 @@ export function ProjectScreen({ tags }: { tags: Record<string, ProjectTag> }) {
               <p className="text-sm font-medium">Compare {found[0].qid} with another project</p>
               <button type="button" className="text-xs text-muted underline-offset-2 hover:underline" onClick={() => setAdding(false)}>Cancel</button>
             </div>
-            <ProjectFinder meta={meta} tags={tags} onPick={add} />
+            <ProjectFinder meta={meta} tags={tags} onPick={add} exclude={[found[0].qid]} />
           </section>
         ) : (
           <div>
@@ -326,15 +347,10 @@ export function ProjectScreen({ tags }: { tags: Record<string, ProjectTag> }) {
       )}
       {allLoaded && selectedIds.length > 0 && (
         <div className="flex justify-end">
-          <Link href={costHref(selectedIds)} className="rounded-xl bg-foreground px-5 py-2.5 text-sm font-semibold text-background">
-            Estimate cost{selectedIds.length === 2 ? " for both" : ""} →
+          <Link href={costHref(selectedIds)} className="inline-flex items-center gap-1.5 rounded-xl bg-foreground px-5 py-2.5 text-sm font-semibold text-background">
+            Estimate cost{selectedIds.length === 2 ? " for both" : ""} <ArrowRight />
           </Link>
         </div>
-      )}
-      {prov && (
-        <p className="font-mono text-[10.5px] text-muted">
-          {prov.provenance.model_version} · origin {prov.currency.forecast_origin}{prov.outcomes?.as_of ? ` · known status ${prov.outcomes.as_of}` : ""}
-        </p>
       )}
     </div>
   );

@@ -7,6 +7,7 @@
 // convention: v2 / v2dp values are drawn and labelled at their native value, and where the model has no IA-date
 // sensitivity range (v2dp) it reads "Not available" instead of a zero-width range.
 import type { ReactNode } from "react";
+import { ArrowRight } from "@/components/ArrowRight";
 import { BASIS_LABEL, SUPPORT_LABEL, quarterIndex, quarterLabel, summarize } from "./format";
 import { iaAxisMax, iaBandAvailable, iaCapApplies, iaPct, iaRangeText } from "./modelDisplay";
 import type { CompareResult, ForecastRecord } from "./types";
@@ -224,8 +225,8 @@ export function CompareOverview({ result, stale, onShowDetail }: { result: Compa
           </svg>
           <h3 className="mt-3 text-[15px] font-semibold">Comparison takeaway</h3>
           <p className="mt-2 text-sm leading-relaxed">{summary.headline}</p>
-          <button type="button" onClick={onShowDetail} className="mt-auto pt-4 text-left text-xs text-accent underline-offset-2 hover:underline">
-            See pairwise detail →
+          <button type="button" onClick={onShowDetail} className="mt-auto inline-flex items-center gap-1 self-start pt-4 text-left text-xs text-accent underline-offset-2 hover:underline">
+            See pairwise detail <ArrowRight className="size-3" />
           </button>
         </section>
       </div>

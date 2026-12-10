@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "@/components/ArrowRight";
 import { useEffect, useState } from "react";
 import { quarterIndex, quarterLabel } from "./format";
 import { OutcomeBars, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
@@ -229,7 +230,7 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
           <div className="grid justify-items-end gap-2">
             <button type="button" disabled={stale || running} onClick={() => { setOpen(true); run(); }}
               className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-background shadow-sm transition hover:brightness-110 disabled:opacity-40">
-              Run simulation <span aria-hidden="true">→</span>
+              Run simulation <ArrowRight />
             </button>
             <button type="button" disabled={stale} onClick={() => setOpen(true)} className="text-xs text-muted underline-offset-2 hover:underline disabled:opacity-40">
               Choose scenario, seed and paths first

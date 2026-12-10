@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OutcomeBars, OutcomeLegend, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
+import { ArrowRight } from "@/components/ArrowRight";
+import { OutcomeBars, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
 import { getQueueOverview, type OutcomeHorizon } from "@/lib/queueOverview";
 
 export const metadata: Metadata = { title: "Queue | Queue Outlook" };
@@ -20,15 +21,7 @@ function rows(o: OutcomeHorizon[]): OutcomeRow[] {
   }));
 }
 
-function IALine({ o, allSigned }: { o: OutcomeHorizon[]; allSigned?: boolean }) {
-  if (allSigned) {
-    return (
-      <p className="text-sm">
-        <span className="mr-2 inline-block h-0.5 w-4 bg-model align-middle" aria-hidden="true" />
-        <b>Signed IA:</b> <span className="text-muted">all of these projects already hold one.</span>
-      </p>
-    );
-  }
+function IALine({ o }: { o: OutcomeHorizon[] }) {
   return (
     <p className="text-sm">
       <span className="mr-2 inline-block h-0.5 w-4 bg-model align-middle" aria-hidden="true" />
@@ -71,10 +64,6 @@ export default function QueuePage() {
     <div className="mx-auto grid max-w-[1200px] gap-8">
       <header>
         <h2 className="text-3xl font-semibold tracking-tight">PJM&apos;s active queue</h2>
-        <p className="mt-1.5 max-w-3xl text-muted">
-          What the model expects for the {n0(p.active.n)} projects active at the end of {d.provenance.forecast_origin.replace("Q", " Q")}. Withdrawals and
-          in-service dates are known through 2026 Q3 from PJM&apos;s export.
-        </p>
       </header>
 
       {/* a) population */}
@@ -90,33 +79,12 @@ export default function QueuePage() {
 
       {/* b) expected outcomes */}
       <section aria-labelledby="q-out" className="rounded-2xl border border-line p-6">
-        <h3 id="q-out" className="text-xl font-semibold">What happens to the {n0(p.forecast.n)} forecast projects</h3>
-        <p className="mt-1 mb-5 text-sm text-muted">Expected number of projects, counted from the end of {d.provenance.forecast_origin}. Each bar adds up to {n0(p.forecast.n)}.</p>
+        <h3 id="q-out" className="mb-5 text-xl font-semibold">What happens to the {n0(p.forecast.n)} forecast projects</h3>
         <OutcomeBars rows={rows(d.outcomes)} kind="count" total={p.forecast.n} unitWord="projects" />
         <div className="mt-4"><IALine o={d.outcomes} /></div>
       </section>
 
-      {/* c) by group */}
-      <section aria-labelledby="q-grp">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h3 id="q-grp" className="text-xl font-semibold">By group</h3>
-          <OutcomeLegend />
-        </div>
-        <div className="mt-4 grid gap-5 lg:grid-cols-2">
-          {d.groups.map((g) => (
-            <div key={g.key} className="rounded-2xl border border-line p-5">
-              <div className="mb-4 flex items-baseline justify-between gap-3">
-                <p className="text-lg font-semibold">{g.label}</p>
-                <p className="text-sm text-muted tabular-nums">{n0(g.n)} projects · {gw1(g.gw)}</p>
-              </div>
-              <OutcomeBars rows={rows(g.outcomes)} kind="count" total={g.n} unitWord="projects" legend={false} />
-              <div className="mt-3"><IALine o={g.outcomes} allSigned={!g.by_stage.studies} /></div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* d) next decision point */}
+      {/* c) next decision point */}
       {dp.length > 0 && (
         <section aria-labelledby="q-dp" className="rounded-2xl border border-accent-line bg-accent-bg p-6">
           <h3 id="q-dp" className="text-xl font-semibold">Next decision point: {dp[0].name}, {dp[0].quarter.replace("Q", " Q")}</h3>
@@ -132,24 +100,14 @@ export default function QueuePage() {
               <p className="text-sm text-muted tabular-nums">{gw1(dpTotal.wdgw)}</p>
             </div>
           </div>
-          <ul className="mt-4 grid gap-1 text-sm text-muted">
-            {dp.map((e) => (
-              <li key={e.cycle_group} className="tabular-nums">
-                {e.cycle_group}: {n0(e.exposed)} exposed, {n0(e.withdrawals)} expected withdrawals (decision-point withdrawal share {Math.round(e.withdrawal_share * 100)}%)
-              </li>
-            ))}
-          </ul>
         </section>
       )}
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-        <p className="font-mono text-[11px] text-muted">
-          {d.provenance.model_version} · {d.provenance.data_version} · artifact {d.provenance.artifact_manifest_sha256.slice(0, 12)} (built{" "}
-          {d.provenance.artifact_built_at.slice(0, 10)}, {d.provenance.artifact_code_commit.slice(0, 7)}) · origin {d.provenance.forecast_origin} · generated{" "}
-          {d.provenance.generated_at.slice(0, 10)}
-        </p>
-        <Link href="/projects" className="rounded-xl bg-foreground px-5 py-2.5 text-sm font-semibold text-background">Look up a project →</Link>
-      </footer>
+      <div className="flex justify-end">
+        <Link href="/projects" className="inline-flex items-center gap-1.5 rounded-xl bg-foreground px-5 py-2.5 text-sm font-semibold text-background">
+          Look up a project <ArrowRight />
+        </Link>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "@/components/ArrowRight";
 import { useMemo, useState } from "react";
 import { EMPTY_FORM, ProjectForm } from "../compare/ProjectForm";
 import {
@@ -166,7 +167,7 @@ export function ProjectsApp() {
                     <button type="button" className={btn} disabled={!meta || !!editing}
                       onClick={() => setEditing({ id: newProjectId(), ...duplicateDraft(projects, p), kind: "duplicate" })}>Duplicate</button>
                     <button type="button" className={btn} onClick={() => remove(p.id, p.label)}>Delete</button>
-                    <Link className={`${btn} text-model`} href={href(`/waste-estimator?project=${encodeURIComponent(p.id)}`)}>Waste estimate →</Link>
+                    <Link className={`${btn} inline-flex items-center gap-1 text-model`} href={href(`/waste-estimator?project=${encodeURIComponent(p.id)}`)}>Waste estimate <ArrowRight className="size-3" /></Link>
                   </div>
                 </div>
                 {forecastId === p.id && (
@@ -180,8 +181,8 @@ export function ProjectsApp() {
         )}
 
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-          <Link href={href("/compare")} className="rounded-md border border-foreground px-3.5 py-1.5 font-medium hover:bg-surface">Compare projects →</Link>
-          <Link href={href("/waste-estimator")} className="rounded-md border border-line px-3.5 py-1.5 hover:bg-surface">Waste Estimator →</Link>
+          <Link href={href("/compare")} className="inline-flex items-center gap-1.5 rounded-md border border-foreground px-3.5 py-1.5 font-medium hover:bg-surface">Compare projects <ArrowRight /></Link>
+          <Link href={href("/waste-estimator")} className="inline-flex items-center gap-1.5 rounded-md border border-line px-3.5 py-1.5 hover:bg-surface">Waste Estimator <ArrowRight /></Link>
           <span className="text-xs text-muted">
             Projects are saved in this browser only. A PJM queue record keeps its {meta?.data_asof ?? "model-data"} state; duplicate it to change a characteristic.{" "}
             <Link href="/projects/example" className="underline">Validated example outlook</Link>

@@ -5,7 +5,6 @@ import { quarterLabel, STAGE_LABEL } from "./format";
 import { axisTicks, iaPct, pathOutcomes, pathTableOk, sampleOutcomes, validatedHorizon, countsByQuarter, type PathOutcome } from "./modelDisplay";
 import { sampleEvents } from "./pathSample";
 import type { SimulatedProject, SimulationResult } from "./types";
-import { THEME_CHANGE_EVENT } from "@/components/theme";
 
 // Animated mixed-stage Monte Carlo explorer (display only; no new modeling).
 //
@@ -263,16 +262,12 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
     read();
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     mq.addEventListener("change", read);
-    window.addEventListener(THEME_CHANGE_EVENT, read);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     /* eslint-disable react-hooks/set-state-in-effect -- start once per result: autoplay, or jump to the end for reduced motion */
     if (reduce) setT(H);
     else { setT(0); setPlaying(true); }
     /* eslint-enable react-hooks/set-state-in-effect */
-    return () => {
-      mq.removeEventListener("change", read);
-      window.removeEventListener(THEME_CHANGE_EVENT, read);
-    };
+    return () => mq.removeEventListener("change", read);
   }, [res.simulation_id, H]);
 
   useEffect(() => {

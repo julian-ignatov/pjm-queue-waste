@@ -1,7 +1,7 @@
 "use client";
 
 // Ticket 21: the shared project finder for the Project and Cost screens: search box (unchanged matching), a
-// "Browse Projects" modal, and example chips. Per-project fields come only from the engine meta
+// "Browse projects" modal, and example chips. Per-project fields come only from the engine meta
 // (existing_projects) and the git-ignored picker tags (web/data/project_tags_v2dp.json); nothing is derived here.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ProjectTag } from "@/lib/queueOverview";
@@ -296,7 +296,7 @@ function ExampleChips({ ids, tags, onPick }: { ids: string[]; tags: Record<strin
   );
 }
 
-/** Search box + "Browse Projects" + example chips. All three call onPick with the same PJM record. */
+/** Search box + "Browse projects" + example chips. All three call onPick with the same PJM record. */
 export function ProjectFinder({ meta, tags, onPick, examples = true }: {
   meta: EngineMeta; tags: Record<string, ProjectTag>; onPick: (e: ExistingProject) => void; examples?: boolean;
 }) {
@@ -311,7 +311,7 @@ export function ProjectFinder({ meta, tags, onPick, examples = true }: {
         <ProjectSearch meta={meta} tags={tags} onPick={onPick} />
         <button ref={btnRef} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog"
           className="shrink-0 rounded-xl border border-line bg-panel px-4 text-sm font-medium whitespace-nowrap hover:bg-surface">
-          Browse Projects
+          Browse projects
         </button>
       </div>
       <ExampleChips ids={ids} tags={tags} onPick={(q) => onPick(byQid.get(q)!)} />

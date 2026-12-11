@@ -146,7 +146,7 @@ function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove }: {
           {d.knownWd && <span className="rounded-full border border-o-wdpre/50 px-2.5 py-0.5 text-xs font-semibold">Withdrawn by 2026 Q3</span>}
           {d.knownCod && <span className="rounded-full border border-ok/50 bg-ok-bg px-2.5 py-0.5 text-xs font-semibold text-ok">In service by 2026 Q3</span>}
           {d.closed && <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-semibold text-muted">Queue closed</span>}
-          {d.unsupported && <span className="rounded-full border border-warn/40 bg-warn-bg px-2.5 py-0.5 text-xs font-semibold text-warn">Outside Model Support</span>}
+          {d.unsupported && <span className="rounded-full border border-warn/40 bg-warn-bg px-2.5 py-0.5 text-xs font-semibold text-warn">Outside model support</span>}
           {remove}
         </div>
         <div className={`mt-4 grid gap-4 ${compact ? "grid-cols-2 sm:grid-cols-3" : "sm:grid-cols-3 lg:grid-cols-6"}`}>
@@ -177,7 +177,7 @@ function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove }: {
       )}
 
       {d.forecastable && (
-        <section aria-label={`Outcome Outlook ${r.project.queue_id}`} className={`rounded-2xl border border-line ${compact ? "p-5" : "p-6"}`}>
+        <section aria-label={`Outcome outlook ${r.project.queue_id}`} className={`rounded-2xl border border-line ${compact ? "p-5" : "p-6"}`}>
           <h3 className="text-xl font-semibold">Outcome Outlook</h3>
           <p className="mt-1 mb-5 text-sm text-muted">Chance of each outcome by each horizon, counted from the end of {r.currency.forecast_origin}. Each bar adds up to 100%.</p>
           <OutcomeBars rows={outlookRows(qs)} kind="pct" total={1} />

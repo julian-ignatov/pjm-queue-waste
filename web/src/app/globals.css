@@ -31,8 +31,8 @@
   --proj-3: #0f3d75;
   --proj-4: #5b9bd5;
   --proj-5: #9aa7b8;
-  --loss: #5a6779;
-  /* Outcome segments (ported from demo-simplify Ticket 20; validated light + dark). Blue/grey scheme: withdrawn = navy/steel, COD = blue; still waiting is a neutral grey remainder. Warn stays amber so alerts remain visible. */
+  --loss: #a95c43;
+  /* Outcome segments (ported from demo-simplify Ticket 20). Blue/grey scheme: withdrawn = navy/steel, COD = blue; still waiting is a neutral grey remainder. Warn stays amber so alerts remain visible. */
   --o-wdpre: #1e3354;
   --o-wdpost: #6f86a6;
   --o-cod: #2f7ad6;
@@ -65,44 +65,6 @@
   --color-o-wait: var(--o-wait);
   --font-sans: var(--font-sans-face);
   --font-mono: var(--font-geist-mono);
-}
-
-/* Dark theme: set on <html data-theme="dark"> by the inline script in layout.tsx (saved choice, else the OS setting)
-   and by the header toggle (components/ThemeToggle.tsx). */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --background: #0b111a;
-  --foreground: #e6ebf2;
-  --muted: #9aa6b8;
-  --line: #263142;
-  --surface: #151d29;
-  --warn: #f2c063;
-  --warn-bg: #2e2206;
-  --series-1: #5b9bf0;
-  --series-2: #8e9cb0;
-  --series-3: #a8c8f5;
-  --model: #8fb0f0;
-  --model-bg: #18243d;
-  --bench: #a7b3c4;
-  --bench-bg: #1b222d;
-  --scen: #7cc0e8;
-  --scen-bg: #10273a;
-  --ok: #9fbfe8;
-  --ok-bg: #172338;
-  --accent: #7fa9e0;
-  --accent-bg: #142035;
-  --accent-line: #2a3d5c;
-  --panel: #0f1620;
-  --proj-1: #7fa9e0;
-  --proj-2: #9aa7b8;
-  --proj-3: #b9d3f5;
-  --proj-4: #4f86cf;
-  --proj-5: #6b7a90;
-  --loss: #9aa7b8;
-  --o-wdpre: #c7d6ec;
-  --o-wdpost: #6f86a6;
-  --o-cod: #3b82e0;
-  --o-wait: #2e3644;
 }
 
 body {

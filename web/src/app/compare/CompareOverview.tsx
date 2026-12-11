@@ -124,7 +124,7 @@ function IAChart({ recs }: { recs: ForecastRecord[] }) {
   return (
     <>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 w-full" role="img"
-        aria-label={`Probability of Reaching an IA within 1, 2 and 3 years: ${rows.map(({ r }) => `${r.project.label} ${r.forecast.p_ia!.map((p) => (capped ? p.display : short(p, model))).join(", ")}`).join("; ")}`}>
+        aria-label={`Probability of reaching an IA within 1, 2 and 3 years: ${rows.map(({ r }) => `${r.project.label} ${r.forecast.p_ia!.map((p) => (capped ? p.display : short(p, model))).join(", ")}`).join("; ")}`}>
         {grid.map((g) => (
           <g key={g}>
             <line x1={L} x2={W - R + 8} y1={yRaw(g)} y2={yRaw(g)} stroke="var(--line)" strokeDasharray={capped && g === CAP ? "0" : "2 4"} />

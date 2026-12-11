@@ -416,7 +416,7 @@ export function EstimatorForm({ data }: { data: EstimatorTrack }) {
         {queueId.trim() && !derived && (
           <p className="-mt-2 text-xs text-warn">Could not read a track from that ID; choose one below.</p>
         )}
-        <Field label="Process Track">
+        <Field label="Process track">
           <select
             value={track}
             disabled={derived !== null}

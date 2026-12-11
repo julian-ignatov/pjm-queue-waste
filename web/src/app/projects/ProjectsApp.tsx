@@ -69,7 +69,7 @@ export function ProjectsApp() {
           <a className="underline" href="/projects">/projects</a> to return to them.
         </p>
       )}
-      {metaError && <p className="mb-4 rounded-md bg-warn-bg p-3 text-sm text-warn">The forecasting engine is not available: {metaError}. Saved Projects are shown, but new projects need the engine&apos;s options.</p>}
+      {metaError && <p className="mb-4 rounded-md bg-warn-bg p-3 text-sm text-warn">The forecasting engine is not available: {metaError}. Saved projects are shown, but new projects need the engine&apos;s options.</p>}
 
       <div className="flex flex-wrap items-center gap-3">
         <button
@@ -134,7 +134,7 @@ export function ProjectsApp() {
 
         {projects.length === 0 ? (
           <p className="mt-2 rounded-xl border border-dashed border-line px-4 py-6 text-sm text-muted">
-            No saved projects yet. Create a hypothetical project or add a PJM queue record. Saved Projects are available in Compare Projects and
+            No saved projects yet. Create a hypothetical project or add a PJM queue record. Saved projects are available in Compare Projects and
             the Waste Estimator without re-entry.
           </p>
         ) : (

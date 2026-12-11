@@ -1,5 +1,5 @@
 // Small decorative illustrations for the Queue page's summary tiles. Purely visual (aria-hidden); colors follow
-// the theme variables, so they work in light and dark mode.
+// the theme variables.
 
 type Props = { className?: string };
 const svg = { viewBox: "0 0 64 64", "aria-hidden": true, focusable: false } as const;

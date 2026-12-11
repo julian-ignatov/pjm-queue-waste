@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { HeaderIllustration } from "@/components/HeaderIllustration";
-import { InlineScript } from "@/components/InlineScript";
 import { LegacyBanner } from "@/components/LegacyBanner";
 import { Sidebar } from "@/components/Sidebar";
-import { THEME_INIT_SCRIPT } from "@/components/theme";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import "./globals.css";
 
 const sans = Plus_Jakarta_Sans({
@@ -29,22 +26,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${sans.variable} ${geistMono.variable} h-full antialiased`}
-      // The inline script below sets data-theme before React hydrates.
-      suppressHydrationWarning
     >
-      <head>
-        {/* Applies the saved or OS theme before first paint, so dark mode never flashes light. */}
-        <InlineScript html={THEME_INIT_SCRIPT} />
-      </head>
       <body className="flex min-h-full flex-col">
-        <header className="flex items-center justify-between gap-4 border-b border-line px-4 py-3 md:px-6">
+        <header className="flex items-center gap-4 border-b border-line px-4 py-3 md:px-6">
           <h1 className="flex items-center gap-2.5 text-lg font-semibold">
             <HeaderIllustration className="h-9 w-9 shrink-0" />
             <span>
               Queue Outlook <span className="font-normal text-muted">· PJM Beta</span>
             </span>
           </h1>
-          <ThemeToggle />
         </header>
         <div className="flex flex-1 flex-col md:flex-row">
           <Sidebar />

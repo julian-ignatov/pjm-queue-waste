@@ -305,7 +305,7 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
           )}
 
           {/* timing */}
-          <Section n={n} title="Expected IA Timing" note="Timing among modeled paths reaching IA within 3 years: 80% range with the central quarter. For planned projects the range counts from the expected queue-entry quarter (green tick). Not a predicted date." />
+          <Section n={n} title="Expected IA Timing" note="Timing among modeled paths reaching IA within 3 years: 80% range with the central quarter. For planned projects the range counts from the expected queue-entry quarter (grey tick). Not a predicted date." />
           <Wide n={n}><TimingChart recs={recs} /></Wide>
 
           {/* scenarios */}
@@ -337,7 +337,7 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
 
           {/* operation */}
           <Section n={n} title="Operation Outlook" note={v1 ? "Coarse bands only: operation forecasts are less precise than IA forecasts."
-            : "The engine's coarse operation bands; the exact COD probabilities are in “Outcomes over time” above."} />
+            : "The engine's coarse operation bands; the exact COD probabilities are in “Outcomes over Time” above."} />
           <Row label="Reach operation" sub="within 1, 2, 3 years" cells={recs.map((r) => (
             r.forecast.operation ? (
               <div key="o">

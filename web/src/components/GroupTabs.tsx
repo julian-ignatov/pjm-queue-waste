@@ -9,6 +9,8 @@ export function GroupTabs({ groups, label }: { groups: GroupTab[]; label: string
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
+  // Clamp: the groups list can shrink while this component keeps its state (e.g. a server refresh).
+  const current = Math.max(0, Math.min(active, groups.length - 1));
 
   const wrap = (i: number) => (i + groups.length) % groups.length;
   const select = (i: number, focusTab = false) => {
@@ -17,7 +19,7 @@ export function GroupTabs({ groups, label }: { groups: GroupTab[]; label: string
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
-    const moves: Record<string, number> = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: groups.length - 1 };
+    const moves: Record<string, number> = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: groups.length - 1 };
     if (e.key in moves) {
       e.preventDefault();
       select(moves[e.key], true);
@@ -25,7 +27,7 @@ export function GroupTabs({ groups, label }: { groups: GroupTab[]; label: string
   };
 
   if (!groups.length) return null;
-  const g = groups[active];
+  const g = groups[current];
 
   return (
     <div>
@@ -39,32 +41,34 @@ export function GroupTabs({ groups, label }: { groups: GroupTab[]; label: string
             type="button"
             role="tab"
             id={`${id}-tab-${i}`}
-            aria-selected={i === active}
+            aria-selected={i === current}
             aria-controls={`${id}-panel`}
-            tabIndex={i === active ? 0 : -1}
+            tabIndex={i === current ? 0 : -1}
             onClick={() => setActive(i)}
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-              i === active ? "bg-accent text-background shadow-sm" : "text-muted hover:bg-surface hover:text-foreground"
+              i === current ? "bg-accent text-background shadow-sm" : "text-muted hover:bg-surface hover:text-foreground"
             }`}
           >
             {t.label}
           </button>
         ))}
       </div>
-      <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`} tabIndex={0} className="mt-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+      <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${current}`} tabIndex={0} className="mt-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
         {g.content}
       </div>
+      {groups.length > 1 && (
       <div className="mt-3 flex items-center justify-between text-sm text-muted">
-        <button type="button" onClick={() => select(active - 1)} className="rounded-md px-2 py-1 hover:bg-surface hover:text-foreground">
-          ← {groups[wrap(active - 1)].label}
+        <button type="button" onClick={() => select(current - 1)} className="rounded-md px-2 py-1 hover:bg-surface hover:text-foreground">
+          ← {groups[wrap(current - 1)].label}
         </button>
         <span className="tabular-nums">
-          {active + 1} of {groups.length}
+          {current + 1} of {groups.length}
         </span>
-        <button type="button" onClick={() => select(active + 1)} className="rounded-md px-2 py-1 hover:bg-surface hover:text-foreground">
-          {groups[wrap(active + 1)].label} →
+        <button type="button" onClick={() => select(current + 1)} className="rounded-md px-2 py-1 hover:bg-surface hover:text-foreground">
+          {groups[wrap(current + 1)].label} →
         </button>
       </div>
+      )}
     </div>
   );
 }

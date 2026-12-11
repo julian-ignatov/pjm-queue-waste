@@ -21,28 +21,25 @@ function rows(o: OutcomeHorizon[]): OutcomeRow[] {
   }));
 }
 
+/** One compact line: new IAs signed by each horizon (counts; the GW is in the Table view). */
 function IALine({ o, allSigned }: { o: OutcomeHorizon[]; allSigned?: boolean }) {
-  if (allSigned) {
-    return (
-      <p className="text-sm">
-        <span className="mr-2 inline-block h-0.5 w-4 bg-model align-middle" aria-hidden="true" />
-        <b>Signed IA:</b> <span className="text-muted">all of these projects already hold one.</span>
-      </p>
-    );
-  }
   return (
-    <p className="text-sm">
+    <p className="text-xs text-muted">
       <span className="mr-2 inline-block h-0.5 w-4 bg-model align-middle" aria-hidden="true" />
-      <b>Signed IA</b> <span className="text-muted">(new agreements, cumulative):</span>{" "}
-      {o.map((h, i) => (
-        <span key={h.quarters} className="tabular-nums">
-          {i > 0 && <span className="text-muted"> · </span>}
-          {h.years}y <b>{n0(h.ia.n)}</b> <span className="text-muted">({gw1(h.ia.gw)})</span>
-        </span>
-      ))}
+      {allSigned ? "All already hold a signed IA" : (
+        <>
+          New IAs signed
+          {o.map((h) => (
+            <span key={h.quarters}> · {h.years}y <span className="text-foreground tabular-nums">{n0(h.ia.n)}</span></span>
+          ))}
+        </>
+      )}
     </p>
   );
 }
+
+/** Table view column with the signed-IA count and GW per horizon. */
+const iaColumn = (o: OutcomeHorizon[]) => ({ label: "New IAs signed", values: o.map((h) => `${n0(h.ia.n)} · ${gw1(h.ia.gw)}`) });
 
 function Tile({ label, n, gw, sub, tone }: { label: string; n: number; gw: number; sub?: string; tone?: "main" | "muted" }) {
   return (
@@ -88,7 +85,7 @@ export default function QueuePage() {
       {/* b) expected outcomes */}
       <section aria-labelledby="q-out" className="rounded-2xl border border-line p-6">
         <h3 id="q-out" className="mb-5 text-xl font-semibold">What happens to the {n0(p.forecast.n)} forecast projects</h3>
-        <OutcomeBars rows={rows(d.outcomes)} kind="count" total={p.forecast.n} unitWord="projects" />
+        <OutcomeBars rows={rows(d.outcomes)} kind="count" total={p.forecast.n} unitWord="projects" extra={iaColumn(d.outcomes)} />
         <div className="mt-4"><IALine o={d.outcomes} /></div>
       </section>
 
@@ -110,7 +107,8 @@ export default function QueuePage() {
                   <p className="text-lg font-semibold">{g.label}</p>
                   <p className="text-sm text-muted tabular-nums">{n0(g.n)} projects · {gw1(g.gw)}</p>
                 </div>
-                <OutcomeBars rows={rows(g.outcomes)} kind="count" total={g.n} unitWord="projects" legend={false} />
+                <OutcomeBars rows={rows(g.outcomes)} kind="count" total={g.n} unitWord="projects" legend={false}
+                  extra={g.by_stage.studies ? iaColumn(g.outcomes) : undefined} />
                 <div className="mt-3"><IALine o={g.outcomes} allSigned={!g.by_stage.studies} /></div>
               </div>
             ))}

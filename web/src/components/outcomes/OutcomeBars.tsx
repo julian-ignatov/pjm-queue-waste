@@ -53,12 +53,13 @@ const FORMAT = {
   pct: (v: number) => `${Math.round(v * 100)}%`,
 };
 
-export function OutcomeBars({ rows, kind, total, unitWord, legend = true }: {
+export function OutcomeBars({ rows, kind, total, unitWord, legend = true, extra }: {
   rows: OutcomeRow[];
   kind: keyof typeof FORMAT;         // "count" (expected projects) or "pct" (probabilities); plain data so a server page can pass it
   total: number;                     // bar length = total (1 for probabilities, N for counts)
   unitWord?: string;                 // "projects" in the tooltip
   legend?: boolean;                  // false when one shared legend sits above several charts
+  extra?: { label: string; values: string[] }; // one more Table view column, a preformatted value per row
 }) {
   const format = FORMAT[kind];
   const [hover, setHover] = useState<{ row: number; k: OutcomeKey } | null>(null);
@@ -107,15 +108,17 @@ export function OutcomeBars({ rows, kind, total, unitWord, legend = true }: {
             <tr className="border-b border-line">
               <th className="py-1 pr-3 font-medium">Horizon</th>
               {OUTCOME_KEYS.map((k) => <th key={k} className="py-1 pr-3 font-medium">{OUTCOME_LABEL[k]}</th>)}
+              {extra && <th className="py-1 pr-3 font-medium">{extra.label}</th>}
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
+            {rows.map((r, i) => (
               <tr key={r.label} className="border-b border-line">
                 <td className="py-1 pr-3">{r.label}{r.sublabel ? ` (${r.sublabel})` : ""}</td>
                 {OUTCOME_KEYS.map((k) => (
                   <td key={k} className="py-1 pr-3">{format(r.values[k])}{r.detail?.[k] ? <span className="text-muted"> · {r.detail[k]}</span> : null}</td>
                 ))}
+                {extra && <td className="py-1 pr-3">{extra.values[i]}</td>}
               </tr>
             ))}
           </tbody>

@@ -34,14 +34,13 @@ export function ModelCodLine({ p, n, horizon }: { p: SimulatedProject; n: number
   );
 }
 
-function CodHistogram({ p, t, n, referenceCod }: { p: SimulatedProject; t: ShownTiming; n: number; referenceCod?: string | null }) {
+function CodHistogram({ p, t, referenceCod }: { p: SimulatedProject; t: ShownTiming; referenceCod?: string | null }) {
+  const ref = referenceCod && /^\d{4}Q[1-4]$/.test(referenceCod) ? referenceCod : null;
   const [hover, setHover] = useState<{ q: string; count: number; share: number } | null>(null);
   const labels = p.quarter_axis?.labels ?? t.histogram.map((h) => h.quarter);
   const byQ = new Map(t.histogram.map((h) => [h.quarter, h]));
   const ymax = Math.max(...t.histogram.map((h) => h.share), 1e-9);
   const [lo, mid, hi] = [t.p10, t.p50, t.p90].map(quarterIndex);
-  const ref = referenceCod && /^\d{4}Q[1-4]$/.test(referenceCod) ? referenceCod : null;
-  const refInAxis = ref ? labels.includes(ref) : false;
   return (
     <div>
       <div className="flex h-24 items-end gap-[2px] border-b border-line" role="img"
@@ -68,26 +67,21 @@ function CodHistogram({ p, t, n, referenceCod }: { p: SimulatedProject; t: Shown
           <span key={q} className="flex-1 text-center font-mono text-[10px] text-muted">{i % 2 === 0 || labels.length <= 8 ? q.replace("Q", " Q").slice(2) : ""}</span>
         ))}
       </div>
-      <p className="mt-1.5 min-h-4 text-[11px] text-muted">
+      <p className="mt-1.5 min-h-4 text-xs text-muted">
         {hover
-          ? <><b className="text-foreground">{quarterLabel(hover.q)}</b>: {hover.count.toLocaleString("en-US")} paths · {pct1(hover.share)} of all {n.toLocaleString("en-US")} paths (unconditional)
-            {" "}· {pct1(hover.count / t.event_count)} of the paths that reach COD (conditional)</>
-          : <>Bar height: share of all paths reaching COD in that quarter · solid bars = 80% range of COD paths · ◆ model-estimated COD (median)
-            {ref && <> · <span className="text-[var(--loss)]">┆ your reference COD {quarterLabel(ref)}{!refInAxis && " (outside the simulated window)"}</span></>}</>}
+          ? <><b className="text-foreground">{quarterLabel(hover.q)}</b>: {pct1(hover.count / t.event_count)} of COD paths</>
+          : <>◆ estimated COD{ref && <> · <span className="text-[var(--loss)]">┆ target {quarterLabel(ref)}</span></>}</>}
       </p>
     </div>
   );
 }
 
 /** Operation-focused results for one simulated project. */
-export function OperationCard({ p, res, referenceCod, compact }: {
+export function OperationCard({ p, referenceCod, compact }: {
   p: SimulatedProject; res: SimulationResult; referenceCod?: string | null; compact?: boolean;
 }) {
-  const n = res.n_paths;
-  const H = res.horizon_quarters;
   const t = p.operation_timing;
   const scenarioOnly = p.simulation_mode !== "forecast_paths";
-  const ref = referenceCod && /^\d{4}Q[1-4]$/.test(referenceCod) ? referenceCod : null;
   return (
     <div className={compact ? "mt-3" : "rounded-xl border border-line px-4 py-3"}>
       {!compact && (
@@ -99,43 +93,31 @@ export function OperationCard({ p, res, referenceCod, compact }: {
       <div className="mt-2 grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="grid content-start gap-2.5">
           <div>
-            <p className="text-[10.5px] font-medium tracking-wide text-muted uppercase">Unconditional bands · all {n.toLocaleString("en-US")} paths</p>
+            <p className="text-sm font-medium text-muted">Chance of COD</p>
             <div className="mt-1 grid grid-cols-3 gap-1.5">
               {(p.operation ?? []).map((o) => (
                 <div key={o.years} className="rounded-lg border border-line px-2 py-1.5">
-                  <p className="text-[10.5px] text-muted">COD within {o.years} yr</p>
-                  <p className="text-sm font-semibold tabular-nums">{o.band}</p>
-                  {o.band !== o.deterministic_band && <p className="text-[10px] text-muted">deterministic {o.deterministic_band}</p>}
+                  <p className="text-xs text-muted">Within {o.years} yr</p>
+                  <p className="text-base font-semibold tabular-nums">{o.band}</p>
                 </div>
               ))}
             </div>
-            {t?.shown && (
-              <p className="mt-1.5 text-xs text-muted">
-                <b className="text-foreground tabular-nums">{t.event_count.toLocaleString("en-US")}</b> paths
-                {" "}(<b className="text-foreground tabular-nums">{pct1(t.event_count / n)}</b>) reach COD within {H} quarters.
-              </p>
-            )}
           </div>
           <div>
-            <p className="text-[10.5px] font-medium tracking-wide text-muted uppercase">Conditional · paths reaching COD</p>
+            <p className="text-sm font-medium text-muted">Estimated COD</p>
             {t?.shown ? (
               <div className="mt-1 flex flex-wrap items-baseline gap-x-3 rounded-lg border border-ok/40 bg-ok-bg/40 px-3 py-2">
                 <span className="text-xl font-semibold tracking-tight tabular-nums">{quarterLabel(t.p50)}</span>
-                <span className="text-xs text-muted">model-estimated COD (median) · 80% {quarterLabel(t.p10)} – {quarterLabel(t.p90)}</span>
+                <span className="text-sm text-muted">likely {quarterLabel(t.p10)} – {quarterLabel(t.p90)}</span>
               </div>
             ) : (
-              <p className="mt-1 rounded-lg border border-line px-3 py-2 text-xs text-muted">COD timing not shown: {t && !t.shown ? t.reason ?? "not available" : "not available"}.</p>
-            )}
-            {ref && (
-              <p className="mt-1.5 text-xs text-muted">
-                Your reference COD <b className="text-[var(--loss)]">{quarterLabel(ref)}</b> is a developer-entered assumption, not a model output.
-              </p>
+              <p className="mt-1 rounded-lg border border-line px-3 py-2 text-xs text-muted">Too few paths reach COD to estimate a date.</p>
             )}
           </div>
         </div>
         <div>
-          <p className="text-[10.5px] font-medium tracking-wide text-muted uppercase">Quarterly COD distribution</p>
-          {t?.shown ? <div className="mt-1.5"><CodHistogram p={p} t={t} n={n} referenceCod={referenceCod} /></div>
+          <p className="text-sm font-medium text-muted">COD by quarter</p>
+          {t?.shown ? <div className="mt-1.5"><CodHistogram p={p} t={t} referenceCod={referenceCod} /></div>
             : <p className="mt-1.5 text-xs text-muted">No distribution to show.</p>}
         </div>
       </div>

@@ -292,8 +292,8 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
   const done = Math.min(Math.floor(t + 1e-9), H);           // fully elapsed quarters
   const through = done === 0 ? `forecast origin (${quarterLabel(res.forecast_origin)})` : quarterLabel(labels[done - 1] ?? "");
   const groups: { key: Milestone; title: string; sub: string }[] = [
-    { key: "ia", title: "In studies → Interconnection Agreement", sub: "lines rise in the quarter a path signs its IA" },
-    { key: "cod", title: "IA signed → Commercial operation", sub: "lines rise in the quarter a path reaches COD" },
+    { key: "ia", title: "In Studies → Interconnection Agreement", sub: "lines rise in the quarter a path signs its IA" },
+    { key: "cod", title: "IA Signed → Commercial Operation", sub: "lines rise in the quarter a path reaches COD" },
   ];
   const btn = "rounded-lg border border-line px-3 py-1.5 text-xs font-medium hover:bg-surface disabled:opacity-40";
 
@@ -301,7 +301,7 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
   return (
     <section className="rounded-2xl border border-line bg-background/40 p-4" aria-labelledby="mx-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h4 id="mx-title" className="text-sm font-semibold">Milestone explorer</h4>
+        <h4 id="mx-title" className="text-sm font-semibold">Milestone Explorer</h4>
         <span className="text-sm text-muted tabular-nums">Through <b className="text-foreground">{through}</b></span>
       </div>
 

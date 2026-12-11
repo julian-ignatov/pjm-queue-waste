@@ -8,10 +8,10 @@ export function EnvironmentPanel({ data }: { data: OutlookExample }) {
   return (
     <OutlookPanel
       step="01 — Market & queue drivers"
-      title="What environment is this project in?"
+      title="What Environment Is This Project In?"
       question="Context for the forecast. Not causal effects."
     >
-      <PanelSection title="Processing environment" tag={<CategoryTag kind="model" />}>
+      <PanelSection title="Processing Environment" tag={<CategoryTag kind="model" />}>
         <p className="mb-2 text-xs text-muted">Chance of reaching IA within 3 years under each environment</p>
         <ul className="grid gap-2.5">
           {data.environments.map((env, i) => (
@@ -41,7 +41,7 @@ export function EnvironmentPanel({ data }: { data: OutlookExample }) {
         <Note>The same project scored under three processing environments. Scale 0–50%.</Note>
       </PanelSection>
 
-      <PanelSection title="Administrative deadline exposure">
+      <PanelSection title="Administrative Deadline Exposure">
         <div className={`rounded-lg p-3 text-sm ${data.deadline.flagged ? "bg-warn-bg text-warn" : "bg-ok-bg text-ok"}`}>
           <p className="font-semibold">{data.deadline.message}</p>
           <p className="mt-1 text-xs">{data.deadline.scope}</p>
@@ -64,7 +64,7 @@ export function EnvironmentPanel({ data }: { data: OutlookExample }) {
       </PanelSection>
 
       {data.queue_position.sensitive && (
-        <PanelSection title="Queue position">
+        <PanelSection title="Queue Position">
           <div className="rounded-lg bg-warn-bg p-3 text-sm text-warn">
             <p className="font-semibold">Queue-position sensitivity detected — this driver is still under validation.</p>
             <p className="mt-1 text-xs">
@@ -75,7 +75,7 @@ export function EnvironmentPanel({ data }: { data: OutlookExample }) {
         </PanelSection>
       )}
 
-      <PanelSection title="Peer context" tag={<CategoryTag kind="bench" />}>
+      <PanelSection title="Peer Context" tag={<CategoryTag kind="bench" />}>
         <p className="text-sm">
           Among {data.peer.group} ({data.peer.n.toLocaleString("en-US")}), <b>{pct(data.peer.reached_ia.central)}</b> (
           {band(data.peer.reached_ia)}) had reached an IA by {data.peer.quarters} quarters.

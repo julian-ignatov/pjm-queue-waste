@@ -99,7 +99,7 @@ function Field({ label, children, hint }: { label: string; children: ReactNode; 
 function TrackCard({ data, track, derived, queueId }: { data: EstimatorTrack; track: TrackKey; derived: boolean; queueId: string }) {
   const anchor = track === "serial/legacy" || track === "TC1" ? data.model.anchors[track] : null;
   return (
-    <Card title="Process track">
+    <Card title="Process Track">
       <p className="text-lg font-semibold">{TRACK_SHORT[track]}</p>
       <p className="mt-1 text-sm text-muted">
         {derived ? `Derived from queue ID ${queueId.trim().toUpperCase()}.` : "Selected for this profile."}{" "}
@@ -192,7 +192,7 @@ function WaitingCard({
     );
   }
   return (
-    <Card title="Cost of waiting">
+    <Card title="Cost of Waiting">
       {body}
       <div className="mt-4 border-t border-line pt-3">
         <p className="text-sm font-medium">Value retained if COD slips</p>
@@ -219,7 +219,7 @@ function WaitingCard({
 function FailCard({ data, stage, tech, mw }: { data: EstimatorTrack; stage: string; tech: string; mw: number }) {
   if (stage === "ia") {
     return (
-      <Card title="Cost if it fails">
+      <Card title="Cost If It Fails">
         <p className="text-sm text-muted">
           Not shown for IA-signed projects: the time-to-withdrawal range did not pass the backtest for that stage.
         </p>
@@ -228,7 +228,7 @@ function FailCard({ data, stage, tech, mw }: { data: EstimatorTrack; stage: stri
   }
   const c = data.cost_if_fails.studies[tech];
   return (
-    <Card title="Cost if it fails">
+    <Card title="Cost If It Fails">
       <p className="text-sm">
         If it withdraws, typically <span className="font-medium">{c.p25_q}–{c.p75_q} quarters</span> from now (median{" "}
         {c.median_q}).
@@ -253,7 +253,7 @@ function EraCard({ data }: { data: EstimatorTrack }) {
     { key: "5y", label: "5 years" },
   ] as const;
   return (
-    <Card title="Withdrawal by era (all PJM projects in studies)">
+    <Card title="Withdrawal by Era (All PJM Projects in Studies)">
       <table className="w-full text-sm">
         <thead>
           <tr className="text-left text-xs text-muted">
@@ -295,7 +295,7 @@ function DeadlineCard({ data, track }: { data: EstimatorTrack; track: TrackKey }
     unclassified: "No decision point for this track is documented in the data.",
   };
   return (
-    <Card title="Deadline exposure">
+    <Card title="Deadline Exposure">
       <p className="text-sm">{status[track]}</p>
       {track === "TC2" && <Note>{data.deadline.upcoming_note}</Note>}
       <ul className="mt-3 grid gap-1.5 text-sm">
@@ -320,7 +320,7 @@ function MoneyCard({ data, mw, phase, track }: { data: EstimatorTrack; mw: numbe
   const p = m.phases.find((x) => x.key === phase) ?? m.phases[0];
   if (track === "serial/legacy" || track === "TC1") {
     return (
-      <Card title="Money at risk on withdrawal">
+      <Card title="Money at Risk on Withdrawal">
         <p className="text-sm">
           {track === "serial/legacy"
             ? "Readiness deposits do not apply to legacy-process projects."
@@ -333,7 +333,7 @@ function MoneyCard({ data, mw, phase, track }: { data: EstimatorTrack; mw: numbe
   const rd1 = m.rd1_per_mw * mw;
   const rd1AtRisk = rd1 * p.rd1_at_risk;
   return (
-    <Card title="Money at risk on withdrawal (new cycle process)">
+    <Card title="Money at Risk on Withdrawal (New Cycle Process)">
       <p className="text-2xl font-semibold tabular-nums">{usd(nonRefundable + rd1AtRisk)}</p>
       <p className="text-sm text-muted">minimum at risk · {p.label}</p>
       <table className="mt-3 w-full text-sm">

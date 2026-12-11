@@ -1,41 +1,42 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --background: #ffffff;
-  --foreground: #171717;
-  --muted: #5f5f66;
-  --line: #e2e2e6;
-  --surface: #f2f2f4;
+  --foreground: #0f1b2d;
+  --muted: #5b6678;
+  --line: #dde3ec;
+  --surface: #eef2f7;
   --warn: #8a5a00;
   --warn-bg: #fff6e0;
-  --series-1: #2a78d6;
-  --series-2: #eb6834;
-  --series-3: #1baf7a;
+  --series-1: #2563c9;
+  --series-2: #7f8ea3;
+  --series-3: #0f3d75;
   /* Output categories: model output, historical benchmark, scenario assumption */
   --model: #1f4fbf;
   --model-bg: #e6edfb;
-  --bench: #3f6158;
-  --bench-bg: #e4eeea;
-  --scen: #93520f;
-  --scen-bg: #f8eddf;
-  --ok: #2f6b3d;
-  --ok-bg: #e4f1e6;
-  /* Restrained accent (muted teal) and per-project series for the Compare overview */
-  --accent: #2f7466;
-  --accent-bg: #e7f1ee;
-  --accent-line: #b9d6ce;
-  --panel: #fafafb;
-  --proj-1: #2f7466;
-  --proj-2: #3a6fb8;
-  --proj-3: #7461c4;
-  --proj-4: #a8722a;
-  --proj-5: #b0566c;
+  --bench: #4b5b70;
+  --bench-bg: #e9edf2;
+  --scen: #1f6f9f;
+  --scen-bg: #e2eff7;
+  --ok: #2b4c7e;
+  --ok-bg: #e4ebf5;
+  /* Restrained accent (blue) and per-project series for the Compare overview */
+  --accent: #2b5ea7;
+  --accent-bg: #e8eff9;
+  --accent-line: #bccde6;
+  --panel: #f7f9fc;
+  --proj-1: #2b5ea7;
+  --proj-2: #6b7c93;
+  --proj-3: #0f3d75;
+  --proj-4: #5b9bd5;
+  --proj-5: #9aa7b8;
   --loss: #a95c43;
-  /* Outcome segments (ported from demo-simplify Ticket 20; validated light + dark). Still waiting is a neutral remainder. */
-  --o-wdpre: #b3412a;
-  --o-wdpost: #d99a2b;
-  --o-cod: #1b8a5a;
-  --o-wait: #c9ccd3;
+  /* Outcome segments (ported from demo-simplify Ticket 20). Blue/grey scheme: withdrawn = navy/steel, COD = blue; still waiting is a neutral grey remainder. Warn stays amber so alerts remain visible. */
+  --o-wdpre: #1e3354;
+  --o-wdpost: #6f86a6;
+  --o-cod: #2f7ad6;
+  --o-wait: #d5dae2;
 }
 
 @theme inline {
@@ -62,45 +63,8 @@
   --color-o-wdpost: var(--o-wdpost);
   --color-o-cod: var(--o-cod);
   --color-o-wait: var(--o-wait);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans-face);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --muted: #a0a0a8;
-    --line: #2c2c31;
-    --surface: #1b1b1f;
-    --warn: #f2c063;
-    --warn-bg: #2e2206;
-    --series-1: #3987e5;
-    --series-2: #d95926;
-    --series-3: #199e70;
-    --model: #8fb0f0;
-    --model-bg: #18243d;
-    --bench: #9cc2b6;
-    --bench-bg: #16241f;
-    --scen: #e9b36f;
-    --scen-bg: #2e2110;
-    --ok: #8fd19e;
-    --ok-bg: #132a18;
-    --accent: #7fb8ab;
-    --accent-bg: #142320;
-    --accent-line: #2c4a43;
-    --panel: #111114;
-    --proj-1: #7fb8ab;
-    --proj-2: #7ea3dc;
-    --proj-3: #a596de;
-    --proj-4: #d2ad72;
-    --proj-5: #d68e9f;
-    --loss: #d39580;
-    --o-wdpre: #c4402e;
-    --o-wdpost: #c0922c;
-    --o-cod: #2f9e74;
-    --o-wait: #3a3c43;
-  }
 }
 
 body {

@@ -206,7 +206,7 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></svg>
             </span>
             <div>
-              <h3 id="mc-cta-title" className="text-2xl font-semibold tracking-tight">Explore possible timelines</h3>
+              <h3 id="mc-cta-title" className="text-2xl font-semibold tracking-tight">Explore Possible Timelines</h3>
               <p className="mt-1.5 text-sm text-muted">Simulate how {n === 1 ? "this project moves" : "these projects move"} through interconnection milestones.</p>
             </div>
           </div>
@@ -302,19 +302,19 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
                   Detailed analysis
                 </summary>
                 <div className="border-t border-line px-4 pb-4">
-              <h4 className="mt-4 mb-3 text-sm font-semibold">When the IA is signed</h4>
+              <h4 className="mt-4 mb-3 text-sm font-semibold">When the IA Is Signed</h4>
               <Histograms projects={sim} />
 
               {codEligible(res).length > 0 && (
                 <>
-                  <h4 className="mt-6 mb-2.5 text-sm font-semibold">When the project reaches COD</h4>
+                  <h4 className="mt-6 mb-2.5 text-sm font-semibold">When the Project Reaches COD</h4>
                   <OperationResults res={res} />
                 </>
               )}
 
               {sim.some((p) => p.outcomes) && (
                 <>
-                  <h4 className="mt-6 mb-2.5 text-sm font-semibold">All outcomes, including withdrawals</h4>
+                  <h4 className="mt-6 mb-2.5 text-sm font-semibold">All Outcomes, Including Withdrawals</h4>
                   <SimulatedOutcomes projects={sim} H={res.horizon_quarters} />
                 </>
               )}

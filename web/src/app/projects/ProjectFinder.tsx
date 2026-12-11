@@ -237,7 +237,7 @@ function ProjectBrowser({ meta, tags, exclude, onPick, onClose: closed }: {
       className="m-auto flex h-[min(85vh,820px)] w-[min(1100px,calc(100vw-2rem))] max-w-none flex-col overflow-hidden rounded-2xl border border-line bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/60"
     >
       <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
-        <h2 id="browse-title" className="text-xl font-semibold">Browse projects</h2>
+        <h2 id="browse-title" className="text-xl font-semibold">Browse Projects</h2>
         <button type="button" onClick={onClose} aria-label="Close" className="grid size-8 place-items-center rounded-lg text-lg text-muted hover:bg-surface hover:text-foreground">✕</button>
       </div>
       <div className="grid gap-3 border-b border-line px-5 py-4">

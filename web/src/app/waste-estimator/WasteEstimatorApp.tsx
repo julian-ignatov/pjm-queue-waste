@@ -222,7 +222,7 @@ function CostProject({ project, meta, assumptions, setAssumptions, refresh, onSt
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></svg>
               </span>
               <div>
-                <h3 className="text-2xl font-semibold tracking-tight">Estimate when this project reaches COD</h3>
+                <h3 className="text-2xl font-semibold tracking-tight">Estimate When This Project Reaches COD</h3>
                 <p className="mt-1.5 text-sm text-muted">Run the simulation to see the cost of delay.</p>
               </div>
             </div>
@@ -297,7 +297,7 @@ function CompareSummary({ projects, states, assumptionsOf, meta }: {
   ];
   return (
     <section aria-labelledby="cost-compare-title" className="rounded-2xl border border-line bg-panel p-5">
-      <h3 id="cost-compare-title" className="text-[15px] font-semibold">Side by side</h3>
+      <h3 id="cost-compare-title" className="text-[15px] font-semibold">Side by Side</h3>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-left text-xs text-muted">

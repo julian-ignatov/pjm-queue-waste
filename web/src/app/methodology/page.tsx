@@ -33,14 +33,14 @@ export default function MethodologyPage() {
         placeholder={false}
       />
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card title="The quarterly engine">
+        <Card title="The Quarterly Engine">
           <p className="text-sm">
             One project × one quarter → next-quarter probabilities of staying, signing an IA, withdrawing or reaching
             operation → chained into a multi-quarter forecast. Each project starts in studies or with an IA signed;
             only information known at the start of a quarter enters the model.
           </p>
         </Card>
-        <Card title="Historical validation">
+        <Card title="Historical Validation">
           <div className="mb-2"><CategoryTag kind="model" /></div>
           <ul className="grid gap-1.5 text-sm">
             <li>
@@ -55,7 +55,7 @@ export default function MethodologyPage() {
             </li>
           </ul>
         </Card>
-        <Card title="Missing IA dates">
+        <Card title="Missing IA Dates">
           <p className="text-sm">
             Many PJM projects have an executed IA but no usable date. Production uses observed and FERC-recovered dates.
             Ranges in brackets show how results move across plausible imputed IA-date constructions. They are data
@@ -64,14 +64,14 @@ export default function MethodologyPage() {
         </Card>
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <Card title="Shown in the beta">
+        <Card title="Shown in the Beta">
           <ul className="grid list-disc gap-1.5 pl-5 text-sm">
             {SHOWN.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ul>
         </Card>
-        <Card title="Deliberately not shown">
+        <Card title="Deliberately Not Shown">
           <ul className="grid gap-2 text-sm">
             {NOT_SHOWN.map(([what, why]) => (
               <li key={what}>
@@ -82,7 +82,7 @@ export default function MethodologyPage() {
         </Card>
       </div>
       <div className="mt-4">
-      <Card title="Present-value sensitivity">
+      <Card title="Present-Value Sensitivity">
         <div className="mb-2"><CategoryTag kind="scen" /></div>
         <p className="text-sm">
           Value retained = (1 + r)<sup>−delay years</sup>. A financial mechanic, not a valuation: it assumes the same

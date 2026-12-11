@@ -19,6 +19,7 @@ import { ProjectFinder } from "./ProjectFinder";
 import { SimulationPanel } from "../compare/SimulationPanel";
 import { useEngineMeta } from "../compare/useEngineMeta";
 import type { EngineMeta, ExistingProject, ForecastRecord, OutcomeQuarter, ProjectInput } from "../compare/types";
+import { ModelDetails } from "@/components/ModelDetails";
 
 const HORIZONS = [4, 8, 12];
 export const MAX_PROJECTS = 2;
@@ -270,6 +271,7 @@ export function ProjectScreen({ tags }: { tags: Record<string, ProjectTag> }) {
   });
   const payload = JSON.stringify(forecastable.map((s) => JSON.parse(profileOf(s.e))));
   const allLoaded = found.every((s) => forecastOf(s));
+  const prov = found.map(forecastOf).find((f) => f?.rec)?.rec;
   const selectedIds = found.map((s) => s.qid);
 
   return (
@@ -329,6 +331,11 @@ export function ProjectScreen({ tags }: { tags: Record<string, ProjectTag> }) {
             Estimate cost{selectedIds.length === 2 ? " for both" : ""} →
           </Link>
         </div>
+      )}
+      {prov && (
+        <ModelDetails>
+          {prov.provenance.model_version} · origin {prov.currency.forecast_origin}{prov.outcomes?.as_of ? ` · known status ${prov.outcomes.as_of}` : ""}
+        </ModelDetails>
       )}
     </div>
   );

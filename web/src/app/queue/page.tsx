@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ClosedIllustration, ForecastIllustration, OutsideIllustration, QueueIllustration } from "@/components/TileIllustrations";
 import { GroupTabs } from "@/components/GroupTabs";
+import { ModelDetails } from "@/components/ModelDetails";
 import { OutcomeBars, OutcomeLegend, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
 import { getQueueOverview, type OutcomeHorizon } from "@/lib/queueOverview";
 
@@ -202,7 +203,12 @@ export default function QueuePage() {
         </section>
       )}
 
-      <footer className="flex justify-end border-t border-line pt-4">
+      <footer className="flex flex-wrap items-start justify-between gap-3 border-t border-line pt-4">
+        <ModelDetails>
+          {d.provenance.model_version} · {d.provenance.data_version} · artifact {d.provenance.artifact_manifest_sha256.slice(0, 12)} (built{" "}
+          {d.provenance.artifact_built_at.slice(0, 10)}, {d.provenance.artifact_code_commit.slice(0, 7)}) · origin {d.provenance.forecast_origin} · generated{" "}
+          {d.provenance.generated_at.slice(0, 10)}
+        </ModelDetails>
         <Link href="/projects" className="rounded-xl bg-foreground px-5 py-2.5 text-sm font-semibold text-background">Look up a project →</Link>
       </footer>
     </div>

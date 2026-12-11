@@ -5,10 +5,9 @@ import { useEffect, useState } from "react";
 import { NpvByCodChart, PvLossChart, type QuarterRow } from "./FinancialCharts";
 import { quarterLabel } from "./format";
 import {
-  BENCHMARK_YEARS, buildFinancialRequest, fmtUSD, financialReadiness, OPERATING_LIFE_YEARS, pricingProvenance, type FinancialAssumptions,
+  BENCHMARK_YEARS, buildFinancialRequest, fmtUSD, financialReadiness, type FinancialAssumptions,
 } from "./financialModel";
 import type { ProjectInput, SimulationResult } from "./types";
-import { UnvaluedPaths } from "./UnvaluedPaths";
 
 // Financial Impact of COD delay (local research prototype). Display only: the arithmetic runs in
 // research/financial_layer/financial_impact. Forecasts and simulation outputs are not changed by anything here.
@@ -31,10 +30,10 @@ export const Badge = ({ s }: { s: Status }) => (
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type FinResult = Record<string, any>;
 
-export function Stat({ label, value, sub, status }: { label: string; value: string; sub?: string; status: Status }) {
+export function Stat({ label, value, sub }: { label: string; value: string; sub?: string; status?: Status }) {
   return (
     <div className="rounded-xl border border-line p-3">
-      <p className="text-xs text-muted">{label}<Badge s={status} /></p>
+      <p className="text-xs text-muted">{label}</p>
       <p className="mt-1 text-base font-semibold tabular-nums">{value}</p>
       {sub && <p className="mt-0.5 text-[11px] text-muted">{sub}</p>}
     </div>
@@ -115,19 +114,10 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
   const shown = pv?.status === "calculated";
   const rows: QuarterRow[] = shown ? [...pv.by_quarter].sort((x: QuarterRow, y: QuarterRow) => x.cod_quarter.localeCompare(y.cod_quarter)) : [];
   const lastQ = sp?.quarter_axis?.labels.at(-1);
-  const band = r?.censoring?.operation_band;
   const opT = sp?.operation_timing;
   const pjmPrice = a.price_basis === "historical_zonal_da";
   const priceUsed = r?.price?.status === "available" ? r.price : null;
-  const priceText = priceUsed
-    ? priceUsed.basis === "historical_zonal_da"
-      ? `PJM ${priceUsed.zone} day-ahead average, ${priceUsed.years[0]}–${priceUsed.years[1]}`
-      : "your own price"
-    : null;
   const valuedPaths = opT?.shown ? opT.event_count : null;
-  const horizonYears = result.horizon_quarters / 4;
-  const horizonText = `${Number.isInteger(horizonYears) ? horizonYears : horizonYears.toFixed(1)}-year`;
-  const byText = lastQ ? quarterLabel(lastQ) : "the horizon end";
 
   // CSV of the table exactly as shown (the calculation's own per-quarter values)
   function downloadCsv() {
@@ -147,13 +137,7 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
     <div className="grid gap-4" aria-labelledby="fin-impact-title">
       {/* assumptions */}
       <section className="rounded-2xl border border-line bg-panel p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 id="fin-impact-title" className="text-[15px] font-semibold">Your financial assumptions</h3>
-          <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-muted">Research estimate · illustrative</span>
-        </div>
-        <p className="mt-1 text-xs text-muted" role="note">
-          Modeled market revenue, not actual or contractual revenue. Excludes PPAs, capacity payments, RECs, tax credits and capex.
-        </p>
+        <h3 id="fin-impact-title" className="text-[15px] font-semibold">Assumptions</h3>
 
         {!ready.ok ? (
           <p className="mt-4 rounded-xl border border-line px-4 py-3 text-sm text-muted" role="status">{ready.reason}</p>
@@ -170,16 +154,10 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
                   </button>
                 ))}
               </div>
-              <span className="text-xs text-muted">
-                {pjmPrice
-                  ? <>PJM day-ahead LMP for <b className="text-foreground">{ready.zoneId}</b>, hour-weighted average {BENCHMARK_YEARS} (validated zonal aggregate pricing node, {pricingProvenance(project)}). Not a forecast or a captured price.</>
-                  : "A flat price you choose, applied to every operating year."}
-              </span>
+              {pjmPrice && <span className="text-xs text-muted">{ready.zoneId} average, {BENCHMARK_YEARS}</span>}
             </div>
             {pjmPrice && (!pjmPrices || !research) && (
-              <p className="mt-2 text-xs text-warn" role="status">
-                {!pjmPrices ? "PJM price data isn't on this machine. Use your own price." : "Historical PJM prices are available only in local research mode. Use your own price."}
-              </p>
+              <p className="mt-2 text-xs text-warn" role="status">PJM prices aren&apos;t available here. Use your own price.</p>
             )}
             <div className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
               <Field label="Capacity factor" unit="%">
@@ -205,7 +183,7 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
               <Field label="Discount rate" unit="%">
                 <input className={input} inputMode="decimal" value={a.discount_rate_pct} placeholder="e.g. 8" onChange={(e) => set({ discount_rate_pct: e.target.value })} />
               </Field>
-              <Field label="Your reference COD (assumption)">
+              <Field label="Target COD">
                 <input className={`${input} font-mono`} value={a.reference_cod_quarter} placeholder="e.g. 2027Q2" onChange={(e) => set({ reference_cod_quarter: e.target.value })} />
               </Field>
             </div>
@@ -214,7 +192,6 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
                 className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-background transition hover:brightness-110 disabled:opacity-40">
                 {busy ? "Calculating…" : r ? "Recalculate" : "Calculate cost of delay"}
               </button>
-              <span className="text-xs text-muted">{OPERATING_LIFE_YEARS}-year operating life (fixed){pjmPrice ? " · flat historical price, no future price changes" : ""}</span>
               {err && <span className="text-sm text-warn" role="alert">{err}</span>}
             </div>
           </>
@@ -228,57 +205,56 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
             <Headline label="Annual operating cash flow" stripe="var(--accent)"
               value={r.revenue.status === "calculated" ? fmtUSD(r.revenue.annual_operating_cash_flow) : "—"}
               sub={r.revenue.status === "calculated"
-                ? `${Math.round(r.generation.annual_mwh).toLocaleString("en-US")} MWh × $${Number(r.price.value).toFixed(2)}/MWh (${priceText}) × ${(r.inputs.operating_margin * 100).toFixed(0)}% margin`
+                ? `${Math.round(r.generation.annual_mwh).toLocaleString("en-US")} MWh × $${Number(r.price.value).toFixed(2)}/MWh × ${(r.inputs.operating_margin * 100).toFixed(0)}% margin`
                 : r.revenue.reason} />
-            <Headline label={`Operating cash-flow PV at reference COD (${quarterLabel(r.timing.reference_cod)})`} stripe="var(--proj-2)"
+            <Headline label={`Value at target COD (${quarterLabel(r.timing.reference_cod)})`} stripe="var(--proj-2)"
               value={shown ? fmtUSD(pv.pv_reference) : "—"}
-              sub={shown ? `${r.timing.operating_life_years} years of operating cash flow discounted at ${(r.inputs.discount_rate * 100).toFixed(1)}%. Excludes construction costs, financing, taxes and other project cash flows, so it is not a project NPV.` : pv?.reason ?? ""} />
-            <Headline label={valuedPaths != null ? "Expected loss if built" : "Expected PV loss from delay"}
-              qualifier={valuedPaths != null
-                ? `Share of paths reaching COD: ${Math.round((valuedPaths / result.n_paths) * 100)}% within ${result.horizon_quarters} quarters`
-                : `Conditional on COD by ${byText}`} stripe="var(--loss)" tone={shown ? (pv.mean < 0 ? "gain" : "loss") : undefined}
+              sub={shown ? `${r.timing.operating_life_years} years of operating cash flow at ${(r.inputs.discount_rate * 100).toFixed(1)}%` : pv?.reason ?? ""} />
+            <Headline label="Expected loss from delay" stripe="var(--loss)" tone={shown ? (pv.mean < 0 ? "gain" : "loss") : undefined}
               value={shown ? fmtUSD(pv.mean) : "—"}
-              sub={shown ? (
-                <>
-                  Average over the {valuedPaths != null ? <b className="text-foreground">{valuedPaths.toLocaleString("en-US")} of {result.n_paths.toLocaleString("en-US")}</b> : "simulated"} paths
-                  {valuedPaths != null && ` (${((valuedPaths / result.n_paths) * 100).toFixed(1)}%)`} that reach COD within the {horizonText} simulation horizon.
-                  Paths reaching COD later are not valued, so this is not an unconditional expected loss.
-                  {pv.mean < 0 && " Negative: on these paths COD is, on average, earlier than your reference."}
-                </>
-              ) : "Not available"} />
+              sub={shown
+                ? valuedPaths != null ? `If the project reaches COD (${Math.round((valuedPaths / result.n_paths) * 100)}% chance)` : "If the project reaches COD"
+                : "Not available"} />
           </div>
-          {shown && sp && <UnvaluedPaths sp={sp} res={result} />}
           {r.revenue.sign_note && <p className="text-xs text-warn">{r.revenue.sign_note}</p>}
 
           {shown && (
             <>
               <p className="rounded-2xl border border-accent-line bg-accent-bg/60 px-5 py-3.5 text-sm">
                 Each quarter of delay past <b>{quarterLabel(r.timing.reference_cod)}</b> costs about{" "}
-                <b className="tabular-nums text-[var(--loss)]">{fmtUSD(pv.loss_per_quarter_of_delay)}</b>
-                {pv.pv_reference > 0 && <span className="text-muted"> ({((pv.loss_per_quarter_of_delay / pv.pv_reference) * 100).toFixed(1)}% of operating cash-flow PV)</span>}.{" "}
-                <a href="#cod-valuation-table" className="text-accent underline-offset-2 hover:underline">Quarter-by-quarter values ↓</a>
+                <b className="tabular-nums text-[var(--loss)]">{fmtUSD(pv.loss_per_quarter_of_delay)}</b>.
               </p>
-              <section id="cod-valuation-table" className="scroll-mt-4 rounded-2xl border border-line bg-panel p-5" aria-labelledby="cod-valuation-title">
-                <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <div>
-                    <h3 id="cod-valuation-title" className="text-[15px] font-semibold">Value by simulated COD quarter</h3>
-                    <p className="mt-0.5 text-xs text-muted">
-                      Share of valued paths is among the {valuedPaths != null ? `${valuedPaths.toLocaleString("en-US")} paths` : "paths"} that reach COD by {byText}
-                      {/* Ticket 21: the exact share (same as the headline); the coarse v1 band said "under 5%" for a 40-quarter run */}
-                      {valuedPaths != null ? <> ({((valuedPaths / result.n_paths) * 100).toFixed(1)}% of all paths)</> : band && <> ({band} of all paths)</>}; later paths are not valued.
-                    </p>
+              <div className="grid gap-4 lg:grid-cols-2">
+                <section className="rounded-2xl border border-line bg-panel p-5">
+                  <NpvByCodChart rows={rows} referenceQuarter={r.timing.reference_cod} npvReference={pv.pv_reference} />
+                </section>
+                <section className="rounded-2xl border border-line bg-panel p-5">
+                  <PvLossChart rows={rows} referenceQuarter={r.timing.reference_cod} />
+                </section>
+              </div>
+              <details className="group rounded-2xl border border-line bg-panel">
+                <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
+                  <span className="text-lg leading-none text-muted transition group-open:rotate-90" aria-hidden="true">›</span>
+                  <span className="font-semibold">Quarter by quarter</span>
+                </summary>
+                <div className="grid gap-4 border-t border-line px-5 py-4">
+                  <div className="flex flex-wrap items-end justify-between gap-3">
+                    <div className="grid flex-1 gap-3 sm:grid-cols-3">
+                      <Stat label="Loss, low (10th pct)" value={fmtUSD(pv.p10)} />
+                      <Stat label="Loss, median" value={fmtUSD(pv.p50)} />
+                      <Stat label="Loss, high (90th pct)" value={fmtUSD(pv.p90)} />
+                    </div>
+                    <button type="button" onClick={downloadCsv} className="rounded-lg border border-line px-3 py-1.5 text-xs hover:bg-surface">Download CSV</button>
                   </div>
-                  <button type="button" onClick={downloadCsv} className="rounded-lg border border-line px-3 py-1.5 text-xs hover:bg-surface">Download CSV</button>
-                </div>
-                <div className="mt-3 max-h-[28rem] overflow-auto rounded-xl border border-line">
+                  <div className="max-h-[28rem] overflow-auto rounded-xl border border-line">
                     <table className="w-full text-sm">
                       <thead className="sticky top-0 bg-surface text-left text-xs text-muted">
                         <tr>
                           <th className="px-3 py-2 font-medium">COD quarter</th>
-                          <th className="px-3 py-2 font-medium">Share of valued paths</th>
-                          <th className="px-3 py-2 font-medium">Delay vs reference</th>
-                          <th className="px-3 py-2 text-right font-medium">Operating cash-flow PV at this COD</th>
-                          <th className="px-3 py-2 text-right font-medium">PV loss vs reference</th>
+                          <th className="px-3 py-2 font-medium">Likelihood</th>
+                          <th className="px-3 py-2 font-medium">Delay</th>
+                          <th className="px-3 py-2 text-right font-medium">Value at this COD</th>
+                          <th className="px-3 py-2 text-right font-medium">Loss vs target</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -288,7 +264,7 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
                           return (
                             <tr key={q.cod_quarter} className={`border-t border-line ${isRef ? "bg-accent-bg font-semibold" : ""}`}>
                               <td className="px-3 py-1.5 font-mono">
-                                {quarterLabel(q.cod_quarter)}{isRef && <span className="ml-2 font-sans text-[11px] text-accent">reference</span>}
+                                {quarterLabel(q.cod_quarter)}{isRef && <span className="ml-2 font-sans text-[11px] text-accent">target</span>}
                               </td>
                               <td className="px-3 py-1.5">
                                 <span className="flex items-center gap-2 tabular-nums">
@@ -308,50 +284,11 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
                       </tbody>
                     </table>
                   </div>
-              </section>
-              <div className="grid gap-4 lg:grid-cols-2">
-                <section className="rounded-2xl border border-line bg-panel p-5">
-                  <NpvByCodChart rows={rows} referenceQuarter={r.timing.reference_cod} npvReference={pv.pv_reference} />
-                </section>
-                <section className="rounded-2xl border border-line bg-panel p-5">
-                  <PvLossChart rows={rows} referenceQuarter={r.timing.reference_cod} />
-                </section>
-              </div>
+                </div>
+              </details>
             </>
           )}
           {!shown && pv?.reason && <p className="rounded-xl border border-line px-4 py-3 text-sm text-muted" role="status">{pv.reason}</p>}
-
-          <details className="group rounded-2xl border border-line bg-panel">
-            <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
-              <span className="text-lg leading-none text-muted transition group-open:rotate-90" aria-hidden="true">›</span>
-              <span className="font-semibold">Detailed analysis</span>
-              <span className="hidden truncate text-sm text-muted sm:inline">Conditional loss percentiles, generation and method notes</span>
-            </summary>
-            <div className="grid gap-5 border-t border-line px-5 py-4">
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {shown && (
-                  <>
-                    <Stat label="PV loss, 10th percentile (paths reaching COD)" status="conditional" value={fmtUSD(pv.p10)} />
-                    <Stat label="PV loss, median (paths reaching COD)" status="conditional" value={fmtUSD(pv.p50)} />
-                    <Stat label="PV loss, 90th percentile (paths reaching COD)" status="conditional" value={fmtUSD(pv.p90)} />
-                    {pv.censored_lower_bound && <Stat label="Later paths: loss at least" status="conditional"
-                      value={fmtUSD(pv.censored_lower_bound.pv_loss_if_cod_at_earliest)}
-                      sub={`if COD were ${quarterLabel(pv.censored_lower_bound.earliest_possible_cod)} (a bound)`} />}
-                  </>
-                )}
-                <Stat label="Annual generation" status="calculated" value={`${Math.round(r.generation.annual_mwh).toLocaleString("en-US")} MWh`}
-                  sub="MW × 8,760 × capacity factor" />
-                {r.revenue.status === "calculated" && <Stat label="Annual market revenue" status="hypothetical"
-                  value={fmtUSD(r.revenue.annual_gross_revenue)} sub={priceUsed?.basis === "historical_zonal_da" ? "flat historical zonal price" : "flat hypothetical price"} />}
-              </div>
-              <ul className="grid gap-1 text-xs text-muted">
-                <li>Valuation date: {r.timing.valuation_date}. Both streams discounted to it; COD at the start of its quarter; cash flows at the end of each operating year.</li>
-                <li>The simulation ({result.model_version}) follows paths for {result.horizon_quarters} quarters; paths without COD in that window (withdrawn or still unresolved) are excluded (not zero loss, no invented dates).</li>
-                <li>Price: {priceUsed?.basis === "historical_zonal_da" ? `${priceUsed.source}; ${priceUsed.definition}; pricing node ${priceUsed.pnode_name} (${priceUsed.pricing_pnode_id}), ${Number(priceUsed.hours).toLocaleString("en-US")} hours. ${priceUsed.label}.` : "your own flat price."} Not modeled: RECs, nodal and real-time prices, the technology&apos;s generation-weighted (captured) price, curtailment, future price changes.</li>
-                <li className="font-mono text-[10.5px]">{r.calc_version}{research ? " · local research mode" : ""}</li>
-              </ul>
-            </div>
-          </details>
         </div>
       )}
     </div>

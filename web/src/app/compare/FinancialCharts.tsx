@@ -24,7 +24,7 @@ function axisUSD(v: number) {
 }
 const qLabel = (i: number) => `${Math.floor(i / 4)} Q${(i % 4) + 1}`;
 const short = (i: number) => `Q${(i % 4) + 1} ’${String(Math.floor(i / 4)).slice(2)}`;
-const delayText = (d: number) => (d === 0 ? "at reference" : `${d > 0 ? "+" : "−"}${Math.abs(d * 4)} quarter${Math.abs(d * 4) === 1 ? "" : "s"}`);
+const delayText = (d: number) => (d === 0 ? "at target" : `${d > 0 ? "+" : "−"}${Math.abs(d * 4)} quarter${Math.abs(d * 4) === 1 ? "" : "s"}`);
 
 type Point = QuarterRow & { qi: number };
 
@@ -34,9 +34,9 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Point
   return (
     <div className="rounded-md border border-line bg-background px-3 py-2 text-xs shadow-sm">
       <p className="font-medium">COD {qLabel(p.qi)} <span className="font-normal text-muted">({delayText(p.delay_years)})</span></p>
-      <p className="mt-1 text-muted">Operating cash-flow PV at this COD: <b className="text-foreground tabular-nums">{fmtUSD(p.npv_at_cod)}</b></p>
-      <p className="text-muted">PV loss vs reference: <b className="text-foreground tabular-nums">{fmtUSD(p.pv_loss)}</b></p>
-      <p className="text-muted">Share of paths reaching COD: {(p.conditional_share * 100).toFixed(1)}%</p>
+      <p className="mt-1 text-muted">Value at this COD: <b className="text-foreground tabular-nums">{fmtUSD(p.npv_at_cod)}</b></p>
+      <p className="text-muted">Loss vs target: <b className="text-foreground tabular-nums">{fmtUSD(p.pv_loss)}</b></p>
+      <p className="text-muted">Likelihood: {(p.conditional_share * 100).toFixed(1)}%</p>
     </div>
   );
 }
@@ -61,8 +61,8 @@ export function NpvByCodChart({ rows, referenceQuarter, npvReference }: { rows: 
   const refQi = quarterIndex(referenceQuarter);
   return (
     <figure>
-      <figcaption className="text-sm font-semibold">Operating cash-flow PV by COD quarter</figcaption>
-      <p className="text-xs text-muted">Later operation, lower value. ◆ = your reference COD.</p>
+      <figcaption className="text-sm font-semibold">Value by COD quarter</figcaption>
+      <p className="text-xs text-muted">◆ = target COD</p>
       <div className="mt-2 h-56" role="img"
         aria-label={`Operating cash-flow PV falls from ${fmtUSD(data[0].npv_at_cod)} at ${data[0].cod_quarter} to ${fmtUSD(data[data.length - 1].npv_at_cod)} at ${data[data.length - 1].cod_quarter}`}>
         <ResponsiveContainer width="100%" height="100%">
@@ -93,9 +93,9 @@ export function PvLossChart({ rows, referenceQuarter }: { rows: QuarterRow[]; re
   const hasGain = data.some((d) => d.pv_loss < 0);
   return (
     <figure>
-      <figcaption className="text-sm font-semibold">PV loss vs reference COD</figcaption>
+      <figcaption className="text-sm font-semibold">Loss vs target COD</figcaption>
       <ul className="flex flex-wrap gap-x-4 text-xs text-muted">
-        <li className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-[2px] bg-[var(--loss)]" />Loss (later than reference)</li>
+        <li className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-[2px] bg-[var(--loss)]" />Loss (later than target)</li>
         {hasGain && <li className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-[2px] bg-[var(--accent)]" />Gain (earlier)</li>}
       </ul>
       <div className="mt-2 h-56" role="img"

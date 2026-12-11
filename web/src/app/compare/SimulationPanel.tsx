@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { quarterIndex, quarterLabel } from "./format";
 import { OutcomeBars, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
 import { MilestoneExplorer } from "./MilestoneExplorer";
-import { iaBandAvailable, simulatedOutcomeRows } from "./modelDisplay";
+import { simulatedOutcomeRows } from "./modelDisplay";
 import { codEligible, OperationResults } from "./OperationDistribution";
 import { latestForProfiles, putSimulation } from "./simulationCache";
 import type { SimTiming, SimulatedProject, SimulationMeta, SimulationMode, SimulationResult } from "./types";
@@ -30,10 +30,10 @@ const FALLBACK_META: SimulationMeta = {
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`; // per-quarter shares only; cumulative P(IA) uses the engine's capped display
 type Shown = Extract<SimTiming, { shown: true }>;
 
-function Histograms({ projects, n }: { projects: SimulatedProject[]; n: number }) {
+function Histograms({ projects }: { projects: SimulatedProject[] }) {
   const rows = projects.filter((p) => p.simulated && p.ia_timing?.shown) as (SimulatedProject & { ia_timing: Shown })[];
   const [hover, setHover] = useState<{ label: string; q: string; share: number; count: number } | null>(null);
-  if (!rows.length) return <p className="text-sm text-muted">No project has simulated IA timing to show (IA already signed, not simulated, or under 5% within the horizon).</p>;
+  if (!rows.length) return <p className="text-sm text-muted">No IA timing to show.</p>;
   const all = rows.flatMap((r) => r.ia_timing.histogram.map((h) => quarterIndex(h.quarter)));
   const lo = Math.min(...all);
   const hi = Math.max(...all);
@@ -51,7 +51,6 @@ function Histograms({ projects, n }: { projects: SimulatedProject[]; n: number }
           <div key={r.label} className="grid grid-cols-[10rem_minmax(0,1fr)] items-end gap-3">
             <div className="pb-5">
               <p className="truncate text-sm font-medium">{r.label}</p>
-              <p className="text-[11px] text-muted">{r.ia_timing.event_count.toLocaleString("en-US")} of {n.toLocaleString("en-US")} paths reach IA</p>
             </div>
             <div>
               <div className="flex h-20 items-end gap-[2px] border-b border-line" role="img"
@@ -74,15 +73,15 @@ function Histograms({ projects, n }: { projects: SimulatedProject[]; n: number }
               </div>
               <p className="mt-1.5 h-4 text-[11px] text-muted">
                 {hover?.label === r.label
-                  ? <><b className="text-foreground">{quarterLabel(hover.q)}</b>: {pct(hover.share)} of all paths sign the IA in this quarter ({hover.count.toLocaleString("en-US")} paths)</>
-                  : <>80% of IA paths {quarterLabel(r.ia_timing.p10)} – {quarterLabel(r.ia_timing.p90)} (solid bars) · median {quarterLabel(r.ia_timing.p50)} (◆)</>}
+                  ? <><b className="text-foreground">{quarterLabel(hover.q)}</b>: {pct(hover.share)} sign the IA this quarter</>
+                  : <>Likely {quarterLabel(r.ia_timing.p10)} – {quarterLabel(r.ia_timing.p90)} · median {quarterLabel(r.ia_timing.p50)}</>}
               </p>
             </div>
           </div>
         );
       })}
       <div className="grid grid-cols-[10rem_minmax(0,1fr)] gap-3">
-        <span className="text-[11px] text-muted">Bar height: share of all paths, same scale for every project</span>
+        <span />
         <div className="flex gap-[2px]">
           {qs.map((qi) => (
             <span key={qi} className="flex-1 text-center font-mono text-[10px] text-muted">{(qi % 4 === 0 || span <= 8) ? lab(qi) : ""}</span>
@@ -150,8 +149,6 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
   const [res, setRes] = useState<SimulationResult | null>(null);
   const [running, setRunning] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [ms, setMs] = useState<number | null>(null);
-  const [restored, setRestored] = useState(false);
 
   // Returning to Compare: reopen the most recent run cached in this session for exactly these profiles, model and
   // simulation version, with its own settings. Nothing is re-simulated.
@@ -166,7 +163,6 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
     setPaths(e.identity.n_paths);
     setHorizon(e.identity.horizon_quarters);
     setOpen(true);
-    setRestored(true);
     onResult?.(e.result.validation?.status === "passed");
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [payload, modelVersion, meta]); // eslint-disable-line react-hooks/exhaustive-deps -- onResult is a notification only
@@ -174,7 +170,6 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
   async function run() {
     setRunning(true);
     setErr(null);
-    const t0 = performance.now();
     try {
       const r = await fetch("/api/compare/simulate", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -183,7 +178,6 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
       const d = await r.json();
       if (d.ok) {
         setRes(d.result);
-        setRestored(false);
         onResult?.(d.result.validation?.status === "passed");
         // cache for reuse by the Waste Estimator (identity: profiles, scenario, seed, paths, horizon, versions)
         if (modelVersion && meta) {
@@ -193,7 +187,6 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
           }, d.result);
         }
       } else setErr(d.error);
-      setMs(performance.now() - t0);
     } catch (e) {
       setErr(String(e));
     } finally {
@@ -213,17 +206,7 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
             </span>
             <div>
               <h3 id="mc-cta-title" className="text-2xl font-semibold tracking-tight">Explore possible timelines</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                {variant === "project"
-                  ? <>Run a Monte Carlo simulation of how this project could move through interconnection milestones over the next {m.max_horizon_quarters} quarters,
-                    drawn from the same model as the outlook above.</>
-                  : <>Run a Monte Carlo simulation of how these projects could move through interconnection milestones over the next {m.max_horizon_quarters} quarters,
-                    drawn from the same fitted model as the comparison above.</>}
-              </p>
-              <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-background/40 px-3 py-1 text-xs text-muted">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 13V8M8 13V3M13 13V6" /></svg>
-                {n} project{n === 1 ? "" : "s"} · {m.default_paths.toLocaleString("en-US")} paths · {m.scenarios.find((x) => x.scenario_id === m.default_scenario)?.display_name ?? "default scenario"}
-              </span>
+              <p className="mt-1.5 text-sm text-muted">Simulate how {n === 1 ? "this project moves" : "these projects move"} through interconnection milestones.</p>
             </div>
           </div>
           <div className="grid justify-items-end gap-2">
@@ -232,7 +215,7 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
               Run simulation <span aria-hidden="true">→</span>
             </button>
             <button type="button" disabled={stale} onClick={() => setOpen(true)} className="text-xs text-muted underline-offset-2 hover:underline disabled:opacity-40">
-              Choose scenario, seed and paths first
+              Settings
             </button>
             {stale && (
               <span className="text-xs text-warn">
@@ -255,8 +238,7 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
       {stale && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warn/40 bg-warn-bg px-4 py-2.5 text-sm text-warn" role="status">
           <span>
-            <b>Out of date:</b> these paths were simulated for the previous project inputs. Update the comparison, then run the simulation again
-            for the current inputs.
+            <b>Out of date.</b> Update the comparison, then run the simulation again.
           </span>
           {onRefresh && (
             <button type="button" onClick={onRefresh} className="rounded-lg border border-warn/50 px-3 py-1 text-xs font-semibold hover:bg-warn/10">Update comparison</button>
@@ -264,18 +246,9 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
         </div>
       )}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-base font-semibold">Simulation <span className="font-normal text-muted">· distribution of plausible quarter-by-quarter paths</span></h3>
+        <h3 className="text-base font-semibold">Simulation</h3>
         <button type="button" className="text-xs text-muted underline" onClick={() => setOpen(false)}>Hide</button>
       </div>
-      <p className="mt-1 max-w-3xl text-xs text-muted">
-        {variant === "project"
-          ? <>Paths are drawn from the same quarterly probabilities as the outlook above, so they add timing detail, not new predictive skill.</>
-          : <>Paths are drawn from the same fitted quarterly transition probabilities as the comparison above, so they add timing detail, not new
-            predictive skill. Coefficients are fixed (path randomness only);{" "}
-            {iaBandAvailable(modelVersion) ? "the IA-date data-sensitivity range stays with the deterministic bands." : `an IA-date sensitivity range is not available for ${modelVersion}.`}
-            {" "}Pairwise statuses above are unchanged by simulation.</>}
-      </p>
-
       <div className="mt-3 flex flex-wrap items-end gap-3 text-sm">
         <label className="grid gap-1">
           <span className="text-xs text-muted">Scenario</span>
@@ -310,56 +283,37 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
       {res && stale && <p className="sr-only">The results below are out of date.</p>}
       {res && (
         <div className={`mt-5 transition-opacity ${stale ? "pointer-events-none opacity-40" : ""}`} aria-hidden={stale || undefined}>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md border border-foreground px-2 py-1 text-sm font-semibold">Scenario: {res.scenario.display_name}</span>
-            <span className="font-mono text-[11px] text-muted">{res.scenario.scenario_id} · {res.n_paths.toLocaleString("en-US")} paths · {res.horizon_quarters} quarters · seed {res.seed}</span>
-            {restored && <span className="text-[11px] text-muted">· restored from this session (same projects, settings and model)</span>}
-          </div>
-          <p className={`mt-2 rounded-md px-3 py-2 text-sm ${passed ? "bg-ok-bg text-ok" : "bg-warn-bg text-warn"}`} role="status">
-            {passed ? "✓ " : "⚠ "}{res.validation.message}
-            {passed && <span className="text-xs"> (every simulated probability within {res.validation.tolerance_mc_se} Monte Carlo standard errors of the deterministic engine)</span>}
-          </p>
-
-          {!passed && res.validation.failures.length > 0 && (
-            <ul className="mt-2 text-xs text-muted">{res.validation.failures.map((f) => <li key={f}>{f}</li>)}</ul>
+          {!passed && (
+            <p className="rounded-md bg-warn-bg px-3 py-2 text-sm text-warn" role="status">This simulation didn&apos;t pass validation, so no results are shown.</p>
           )}
 
           {passed && (
             <>
-              <div className="mt-4"><MilestoneExplorer res={res} /></div>
+              <MilestoneExplorer res={res} />
 
               {notSim.length > 0 && (
-                <p className="mt-2 text-xs text-muted">Not simulated: {notSim.map((p) => `${p.label} (${p.copy})`).join("; ")}</p>
+                <p className="mt-2 text-sm text-muted">Not simulated: {notSim.map((p) => p.label).join(", ")}</p>
               )}
 
               <details className="group mt-5 rounded-xl border border-line">
                 <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-2.5 text-sm font-medium [&::-webkit-details-marker]:hidden">
                   <span className="text-muted transition group-open:rotate-90" aria-hidden="true">›</span>
-                  Detailed analysis <span className="font-normal text-muted">· quarterly IA and COD distributions{sim.some((p) => p.outcomes) ? ", withdrawals" : ""}</span>
+                  Detailed analysis
                 </summary>
                 <div className="border-t border-line px-4 pb-4">
-              <h4 className="mt-4 text-sm font-semibold">When simulated paths sign the IA</h4>
-              <p className="mb-3 text-xs text-muted">Share of all paths whose IA falls in each quarter, on one calendar axis. For planned projects the paths start at the expected queue-entry quarter.</p>
-              <Histograms projects={sim} n={res.n_paths} />
+              <h4 className="mt-4 mb-3 text-sm font-semibold">When the IA is signed</h4>
+              <Histograms projects={sim} />
 
               {codEligible(res).length > 0 && (
                 <>
-                  <h4 className="mt-6 text-sm font-semibold">When simulated paths reach commercial operation (COD)</h4>
-                  <p className="mb-2.5 text-xs text-muted">
-                    COD probabilities, not IA probabilities. Bands describe all paths; the median and 80% range describe only paths reaching COD within
-                    {" "}{res.horizon_quarters} quarters. Projects without eligible COD timing are not listed.
-                  </p>
+                  <h4 className="mt-6 mb-2.5 text-sm font-semibold">When the project reaches COD</h4>
                   <OperationResults res={res} />
                 </>
               )}
 
               {sim.some((p) => p.outcomes) && (
                 <>
-                  <h4 className="mt-6 text-sm font-semibold">All simulated outcomes, including withdrawals</h4>
-                  <p className="mb-2.5 text-xs text-muted">
-                    Share of all {res.n_paths.toLocaleString("en-US")} paths that have withdrawn before IA, withdrawn after IA, reached COD, or are still
-                    waiting at each horizon ({res.model_version}; simulated, cumulative). Withdrawn and unresolved paths are never counted as completed projects.
-                  </p>
+                  <h4 className="mt-6 mb-2.5 text-sm font-semibold">All outcomes, including withdrawals</h4>
                   <SimulatedOutcomes projects={sim} H={res.horizon_quarters} />
                 </>
               )}
@@ -368,35 +322,13 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
               </details>
 
               {wasteHref && (
-                <p className="mt-6 rounded-lg border border-line px-3 py-2.5 text-sm">
-                  <b>Financial impact of COD delay</b> is in the{" "}
-                  <Link href={wasteHref} className="text-model underline">{variant === "compare" ? "Waste Estimator" : "Cost screen"}</Link>. This simulation is reused there for
-                  {variant === "project" ? " this project" : variant === "pair" ? " both projects" : " any of these projects"} (same scenario, seed, paths and horizon), so it does not need to run again.
-                </p>
+                <Link href={wasteHref} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-background hover:brightness-110">
+                  See the cost of delay <span aria-hidden="true">→</span>
+                </Link>
               )}
             </>
           )}
 
-          <details className="mt-4 text-xs">
-            <summary className="cursor-pointer font-medium">Validation and provenance</summary>
-            <div className="mt-2 grid gap-2 text-muted">
-              {res.projects.filter((p) => p.parity).map((p) => (
-                <p key={p.label}>
-                  <b className="text-foreground">{p.label}:</b> parity {p.parity!.status} ·{" "}
-                  {Object.entries(p.parity!.metrics).map(([k, v]) => `${k} ${v.diff_in_se.toFixed(2)} SE`).join(" · ")}
-                </p>
-              ))}
-              <p>Scenario assumptions: {res.scenario.assumptions.join("; ")}.</p>
-              {res.suppressed.length > 0
-                ? <p>Never shown: {res.suppressed.join(", ")}.</p>
-                : <p>Nothing suppressed by {res.model_version}: withdrawal and horizons up to {res.horizon_quarters} quarters are native outputs of this model.</p>}
-              <p className="font-mono text-[10.5px]">
-                {res.simulation_version} · {res.model_version} · simulation {res.simulation_id} · output {res.output_sha256.slice(0, 12)}
-                {sim[0]?.provenance && ` · ${sim[0].provenance.bit_generator} · numpy ${sim[0].provenance.numpy_version}`}
-                {ms != null && ` · ${Math.round(ms)} ms round trip`}
-              </p>
-            </div>
-          </details>
         </div>
       )}
     </section>

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { quarterLabel, STAGE_LABEL } from "./format";
-import { axisTicks, iaCapApplies, iaPct, isV1, pathOutcomes, pathTableOk, sampleOutcomes, validatedHorizon, countsByQuarter, type PathOutcome } from "./modelDisplay";
+import { axisTicks, iaPct, pathOutcomes, pathTableOk, sampleOutcomes, validatedHorizon, countsByQuarter, type PathOutcome } from "./modelDisplay";
 import { sampleEvents } from "./pathSample";
 import type { SimulatedProject, SimulationResult } from "./types";
 
@@ -235,7 +235,6 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
   const H = res.horizon_quarters;
   const N = res.n_paths;
   const model = res.model_version;
-  const v1 = isV1(model);
   const rows = useMemo(() => buildRows(res), [res]);
   const labels = rows[0]?.p.quarter_axis?.labels ?? [];
   const speeds: readonly number[] = H > 12 ? SPEEDS_LONG : SPEEDS_SHORT;
@@ -302,8 +301,8 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
   return (
     <section className="rounded-2xl border border-line bg-background/40 p-4" aria-labelledby="mx-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h4 id="mx-title" className="text-sm font-semibold">Milestone explorer <span className="font-normal text-muted">· {LINES_PER_PROJECT} of {N.toLocaleString("en-US")} paths drawn per project</span></h4>
-        <span className="text-[11px] text-muted tabular-nums">Through <b className="text-foreground">{through}</b></span>
+        <h4 id="mx-title" className="text-sm font-semibold">Milestone explorer</h4>
+        <span className="text-sm text-muted tabular-nums">Through <b className="text-foreground">{through}</b></span>
       </div>
 
       {/* controls */}
@@ -330,7 +329,7 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
       </div>
 
       {/* shared quarterly axis: label frequency follows the measured axis width (no overlapping labels) */}
-      <div className="mt-3 grid grid-cols-[8.5rem_minmax(0,1fr)_8.5rem] gap-3">
+      <div className="mt-3 grid grid-cols-[8.5rem_minmax(0,1fr)_11rem] gap-3">
         <span />
         <div ref={axisRef} className="relative h-4">
           {axisTicks(labels, H, axisW).map(({ i, text }) => (
@@ -340,7 +339,7 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
             </span>
           ))}
         </div>
-        <span className="text-right text-[10px] text-muted">{anyPaths ? "Resolved so far · all paths" : "Reached so far · all paths"}</span>
+        <span />
       </div>
 
       {groups.map((g) => {
@@ -348,9 +347,9 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
         if (!gr.length) return null;
         return (
           <div key={g.key} className="mt-2">
-            <p className="text-xs font-semibold">
+            <p className="text-sm font-semibold">
               <span className={`mr-1.5 inline-block size-2 rounded-full ${g.key === "ia" ? "bg-[var(--series-1)]" : "bg-[var(--series-3)]"}`} aria-hidden="true" />
-              {g.title} <span className="font-normal text-muted">· {g.sub}</span>
+              {g.title}
             </p>
             <div className="mt-1 grid gap-1">
               {gr.map((r) => {
@@ -359,12 +358,8 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
                 const withdrawn = sum(r.wdCounts);
                 const direct = sum(r.directCounts);
                 const unresolved = N - reached - withdrawn - direct;
-                // validated model values (deterministic engine), never the simulated shares
-                const band = g.key === "ia"
-                  ? r.p.ia?.p_ia.map((x) => `${x.years}y ${iaPct(x.deterministic_band.central, model)}`).join(" · ")
-                  : r.p.operation?.map((x) => `${x.years}y ${x.deterministic_band}`).join(" · ");
                 return (
-                  <div key={r.p.label} className="grid grid-cols-[8.5rem_minmax(0,1fr)_8.5rem] items-center gap-3 border-t border-line/60 pt-1">
+                  <div key={r.p.label} className="grid grid-cols-[8.5rem_minmax(0,1fr)_11rem] items-center gap-3 border-t border-line/60 pt-1">
                     <div className="min-w-0">
                       <p className="truncate text-[13px] font-medium" title={r.p.label}>{r.p.label}</p>
                       <p className="truncate text-[10.5px] text-muted">
@@ -379,26 +374,25 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
                       </div>
                     ) : (
                       <p className="flex h-[74px] items-center rounded-lg border border-dashed border-line px-3 text-xs text-muted">
-                        {g.key === "ia" ? "IA" : "COD"} timing not shown: {r.reason ?? "not available"}. No transitions are drawn.
+                        Too few paths reach {g.key === "ia" ? "IA" : "COD"} to show.
                       </p>
                     )}
-                    <div className="text-right">
+                    <div className="grid gap-1 text-right tabular-nums">
                       {r.shown ? (
                         <>
-                          <p className={`text-base font-semibold tabular-nums ${g.key === "ia" ? "text-[var(--series-1)]" : "text-[var(--series-3)]"}`}>
+                          <p className={`text-3xl font-semibold leading-none tracking-tight ${g.key === "ia" ? "text-[var(--series-1)]" : "text-[var(--series-3)]"}`}>
                             {fmtShare(reached / N, g.key, model)}
                           </p>
-                          <p className="text-[10.5px] text-muted tabular-nums">{reached.toLocaleString("en-US")} of {N.toLocaleString("en-US")} paths</p>
+                          <p className="text-xs font-medium text-muted">{g.key === "ia" ? "signed IA" : "reached COD"}</p>
                           {r.withPaths && (
-                            <p className="text-[10.5px] leading-tight tabular-nums" title="exact counts from the engine's path table at the playhead">
-                              <span className={g.key === "ia" ? "text-[var(--o-wdpre)]" : "text-[var(--o-wdpost)]"}>withdrawn {pct1(withdrawn / N)}</span>
-                              <span className="text-muted"> · unresolved {pct1(unresolved / N)}</span>
-                              {direct > 0 && <span className="block text-[var(--series-3)]">COD without separate IA {pct1(direct / N)}</span>}
-                            </p>
+                            <div className="mt-1 grid gap-0.5 text-sm font-semibold">
+                              <p className={g.key === "ia" ? "text-[var(--o-wdpre)]" : "text-[var(--o-wdpost)]"}>{pct1(withdrawn / N)} withdrawn</p>
+                              {unresolved > 0 && <p className="text-muted">{pct1(unresolved / N)} still waiting</p>}
+                              {direct > 0 && <p className="text-[var(--series-3)]">{pct1(direct / N)} COD without IA</p>}
+                            </div>
                           )}
                         </>
                       ) : <p className="text-xs text-muted">—</p>}
-                      {band && <p className="mt-0.5 text-[10px] leading-tight text-muted" title={`validated model probabilities from the deterministic engine (${iaCapApplies(model) ? "IA capped at 40%+" : "IA at native values"}; COD as coarse bands)`}>model {band}</p>}
                     </div>
                   </div>
                 );
@@ -408,23 +402,17 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
         );
       })}
 
-      {v1 ? (
-        <p className="mt-3 text-[10.5px] leading-relaxed text-muted">
-          Each line is one simulated path, drawn at evenly spaced ranks of all {N.toLocaleString("en-US")} paths; it rises in the quarter that path records
-          its next milestone (blue: IA, green: COD). Height is visual only and carries no probability or value. Gray means the milestone has not been
-          reached within the displayed period, not that the project failed or withdrew. Right column: exact simulated path frequencies (sample statistics;
-          IA shown with the engine&apos;s 40%+ display cap); below them, the validated model probabilities from the deterministic engine (COD as coarse bands).
-        </p>
-      ) : (
-        <p className="mt-3 text-[10.5px] leading-relaxed text-muted">
-          Each line is one simulated path, drawn at evenly spaced ranks of all {N.toLocaleString("en-US")} paths over {H} quarters; it rises in the quarter
-          that path records its next milestone (blue: IA, green: COD){anyPaths && <>, or falls into the lower band in the quarter it withdraws (red: before IA, amber: after IA)</>}.
-          {anyPaths ? " Gray lines are unresolved: still waiting at that point, not withdrawn." : " Gray means the milestone has not been reached within the displayed period."}
-          {" "}Height is visual only. Right column: exact simulated path frequencies ({model}; IA at native values, no display cap)
-          {anyPaths && ", with withdrawals and unresolved paths counted from the engine's exact path table"}; below them, the deterministic engine&apos;s values.
-          {rows.some((r) => r.validated != null) && " The dashed line marks the end of the output's validated (backtested) horizon; later quarters are beyond it."}
-        </p>
-      )}
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium">
+        {[
+          ["IA signed", "var(--series-1)"], ["COD", "var(--series-3)"],
+          ...(anyPaths ? [["Withdrawn before IA", "var(--o-wdpre)"], ["Withdrawn after IA", "var(--o-wdpost)"]] : []),
+          ["Still waiting", "var(--muted)"],
+        ].map(([l, c]) => (
+          <span key={l} className="inline-flex items-center gap-1.5">
+            <span className="inline-block size-2.5 rounded-full" style={{ background: c }} aria-hidden="true" />{l}
+          </span>
+        ))}
+      </div>
     </section>
   );
 }

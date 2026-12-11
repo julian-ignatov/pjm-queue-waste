@@ -20,7 +20,7 @@ import { OperationCard } from "../compare/OperationDistribution";
 import { DEFAULT_ASSUMPTIONS, fmtUSD, preSimulationReason, projectTechnology, withPriceDefault, type FinancialAssumptions } from "../compare/financialModel";
 import { quarterIndex, quarterLabel } from "../compare/format";
 import { toPayload } from "../compare/projectModel";
-import { PricingBadge, SourceTag, describe } from "../compare/ProjectSummary";
+import { describe } from "../compare/ProjectSummary";
 import { Wave } from "../compare/SimulationPanel";
 import { putSimulation, reusableForProject, type Reusable } from "../compare/simulationCache";
 import { useEngineMeta } from "../compare/useEngineMeta";
@@ -35,8 +35,6 @@ const ASSUMPTIONS_KEY = "pjm-waste-assumptions-v1"; // developer financial input
 const DEMO_ASSUMPTIONS_KEY = "pjm-waste-assumptions-demo-financial-v1";
 const LAST_PROJECT_KEY = "pjm-waste-last-project-v1"; // session only: which saved project was open last
 
-// Ticket 25 (from the Ticket 23 long-horizon COD backtest).
-const LONG_HORIZON_NOTE = "Model COD dates beyond 3 years are extrapolated from historical PJM timing; backtests show they tend to be early, so the delay loss shown is likely an underestimate.";
 
 function loadAssumptions(key: string): Record<string, FinancialAssumptions> {
   try {
@@ -48,6 +46,7 @@ function loadAssumptions(key: string): Record<string, FinancialAssumptions> {
 }
 
 const sel = "rounded-lg border border-line bg-background px-2.5 py-1.5 text-sm";
+const NO_COD = "Too few simulations reach COD to estimate a date or a cost of delay.";
 
 // Ticket 20: closed-queue and not-supported projects have no forecast, so no cost of delay.
 const NO_FORECAST: Partial<Record<ProjectTag["tag"], string>> = {
@@ -61,13 +60,6 @@ function blockedReason(project: ProjectInput, tags: Record<string, ProjectTag>) 
   return { noForecast, blocked: noForecast ?? preSimulationReason(project) };
 }
 
-function sourceText(run: Reusable) {
-  const src = run.entry.identity.source;
-  if (src === "project") return "reused from the Project screen's Monte Carlo run";
-  if (src === "pair") return "reused from the Project screen's Monte Carlo run for both projects";
-  if (src === "compare") return `reused from an earlier Compare Projects run (${run.batch_size} projects; that page is no longer part of the demo)`;
-  return "run here this session";
-}
 
 type SimSettings = { scenario: string; seed: string; n_paths: number; horizon_quarters: number };
 const defaultSettings = (sm: SimulationMeta): SimSettings =>
@@ -151,7 +143,6 @@ function CostProject({ project, meta, assumptions, setAssumptions, refresh, onSt
   const sp = run?.project;
   const opT = sp?.operation_timing;
   const res = run?.entry.result;
-  const chip = "inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-[11px] text-muted";
   const settingsForm = sm && s && (
     <div className="flex flex-wrap items-end gap-3 text-sm">
       <label className="grid gap-1">
@@ -187,55 +178,39 @@ function CostProject({ project, meta, assumptions, setAssumptions, refresh, onSt
   return (
     <>
       {run && res ? (
-        <section aria-label={`Simulation ${project.label}`} className="rounded-2xl border border-accent-line bg-panel p-5">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex gap-3.5">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-bg text-accent" aria-hidden="true">✓</span>
-              <div>
-                <h3 className="text-[15px] font-semibold">COD distribution ready</h3>
-                <p className="mt-0.5 text-sm text-muted" role="status">
-                  Validated simulation for this project&apos;s current inputs · {sourceText(run)}
-                </p>
-              </div>
-            </div>
-            <div className="text-right">
-              <p className="text-xs text-muted">Model-estimated COD (median of paths reaching COD)</p>
-              <p className="text-lg font-semibold tabular-nums">{opT?.shown ? quarterLabel(opT.p50) : "—"}</p>
-              <p className="text-[11px] text-muted tabular-nums">
-                {opT?.shown ? `80% of COD paths ${quarterLabel(opT.p10)} – ${quarterLabel(opT.p90)} · ${opT.event_count.toLocaleString("en-US")} of ${res.n_paths.toLocaleString("en-US")} paths (${((opT.event_count / res.n_paths) * 100).toFixed(1)}%) reach COD within ${res.horizon_quarters}q`
-                  : opT && !opT.shown ? opT.reason ?? "not shown" : ""}
+        <section aria-label={`Simulation ${project.label}`} className="rounded-2xl border border-line bg-panel p-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-sm text-muted">Estimated COD</p>
+              <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">{opT?.shown ? quarterLabel(opT.p50) : "—"}</p>
+              <p className="mt-1 text-sm text-muted tabular-nums">
+                {opT?.shown
+                  ? `Likely range ${quarterLabel(opT.p10)} – ${quarterLabel(opT.p90)} · ${Math.round((opT.event_count / res.n_paths) * 100)}% chance of COD within ${res.horizon_quarters / 4} years`
+                  : opT && !opT.shown ? NO_COD : ""}
               </p>
             </div>
-          </div>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className={chip}>{res.scenario.display_name}</span>
-            <span className={chip}>{res.n_paths.toLocaleString("en-US")} paths</span>
-            <span className={chip}>{res.horizon_quarters} quarters</span>
-            <span className={chip}>seed {res.seed}</span>
-            {reusable.length > 1 && (
-              <select aria-label="Cached simulation" className={`${sel} py-0.5 text-xs`} value={chosenKey ?? ""} onChange={(e) => setChosenKey(e.target.value)}>
-                {reusable.map((x) => (
-                  <option key={x.entry.key} value={x.entry.key}>
-                    {x.entry.result.scenario.display_name} · {x.entry.result.n_paths.toLocaleString("en-US")} paths · {x.entry.result.horizon_quarters}q · seed {x.entry.result.seed}
-                  </option>
-                ))}
-              </select>
-            )}
-            <button type="button" className="ml-auto text-xs text-muted underline-offset-2 hover:text-foreground hover:underline" onClick={() => setShowRun((v) => !v)}>
-              {showRun ? "Hide simulation settings" : "Run with different settings"}
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              {reusable.length > 1 && (
+                <select aria-label="Saved simulation" className={`${sel} py-0.5 text-xs`} value={chosenKey ?? ""} onChange={(e) => setChosenKey(e.target.value)}>
+                  {reusable.map((x) => (
+                    <option key={x.entry.key} value={x.entry.key}>
+                      {x.entry.result.scenario.display_name} · {x.entry.result.horizon_quarters}q
+                    </option>
+                  ))}
+                </select>
+              )}
+              <button type="button" className="text-xs text-muted underline-offset-2 hover:text-foreground hover:underline" onClick={() => setShowRun((v) => !v)}>
+                {showRun ? "Hide settings" : "Change settings"}
+              </button>
+            </div>
           </div>
           {showRun && <div className="mt-4 border-t border-line pt-4">{settingsForm}</div>}
           {sp && (
             <details className="mt-4 rounded-xl border border-line px-4 py-2.5">
-              <summary className="cursor-pointer text-sm font-medium">Simulated COD distribution <span className="font-normal text-muted">· from this simulation</span></summary>
+              <summary className="cursor-pointer text-sm font-medium">COD distribution</summary>
               <OperationCard p={sp} res={res} referenceCod={assumptions.reference_cod_quarter.trim().toUpperCase() || null} compact />
             </details>
           )}
-          <p className="mt-3 font-mono text-[10.5px] text-muted">
-            {res.model_version} · {run.entry.identity.simulation_version} · simulation {res.simulation_id}
-            {run.batch_size > 1 && " · each project's paths come from its own random stream, so they equal a solo run with the same settings"}
-          </p>
         </section>
       ) : (
         <section aria-label={`Simulation ${project.label}`} className={`relative overflow-hidden rounded-2xl border border-accent-line bg-gradient-to-br from-accent-bg via-panel to-panel ${compact ? "p-5" : "p-6 md:p-8"}`}>
@@ -246,16 +221,8 @@ function CostProject({ project, meta, assumptions, setAssumptions, refresh, onSt
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></svg>
               </span>
               <div>
-                <h3 className="text-2xl font-semibold tracking-tight">Simulate when this project could operate</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                  The cost of delay is valued over simulated commercial-operation quarters. No validated simulation exists for this project&apos;s current
-                  inputs in this session; a Monte Carlo run on the Project screen would be reused automatically.
-                </p>
-                {sm && (
-                  <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-background/40 px-3 py-1 text-xs text-muted">
-                    1 project · {Number(s?.n_paths ?? sm.default_paths).toLocaleString("en-US")} paths · {sm.scenarios.find((x) => x.scenario_id === s?.scenario)?.display_name ?? "default scenario"}
-                  </span>
-                )}
+                <h3 className="text-2xl font-semibold tracking-tight">Estimate when this project reaches COD</h3>
+                <p className="mt-1.5 text-sm text-muted">Run the simulation to see the cost of delay.</p>
               </div>
             </div>
             <div className="grid justify-items-end gap-2">
@@ -264,7 +231,7 @@ function CostProject({ project, meta, assumptions, setAssumptions, refresh, onSt
                 {running ? "Simulating…" : <>Run simulation <span aria-hidden="true">→</span></>}
               </button>
               <button type="button" onClick={() => setShowRun((v) => !v)} className="text-xs text-muted underline-offset-2 hover:underline">
-                {showRun ? "Hide settings" : "Choose scenario, seed and paths first"}
+                {showRun ? "Hide settings" : "Settings"}
               </button>
             </div>
           </div>
@@ -274,12 +241,12 @@ function CostProject({ project, meta, assumptions, setAssumptions, refresh, onSt
       {runErr && <p className="text-sm text-warn" role="alert">{runErr}</p>}
       {withheld && (
         <p className="rounded-xl bg-warn-bg px-4 py-3 text-sm text-warn" role="status">
-          ⚠ {withheld.validation.message} Distributions from a run that failed validation are never shown or valued.
+          This simulation didn&apos;t pass validation, so no results are shown. Try again with different settings.
         </p>
       )}
 
       {/* financial impact */}
-      {run && (
+      {run && opT?.shown && (
         projectTechnology(project) === "Gas" ? (
           <GasFinancialPanel key={`${run.entry.key}|${project.id}`} result={run.entry.result} project={project}
             assumptions={assumptions} onAssumptionsChange={setAssumptions} />
@@ -309,31 +276,27 @@ function CompareSummary({ projects, states, assumptionsOf, meta }: {
     return { p, opT, res, fin, pv, target: targetOk ? target : null, gas };
   });
   const noSim = <span className="text-muted">run the simulation below</span>;
-  const noFin = (gas: boolean) => <span className="text-muted">{gas ? "see the gas panel below" : "calculate below"}</span>;
+  const noFin = (gas: boolean, c?: { opT?: { shown: boolean } }) => <span className="text-muted">{c?.opT && !c.opT.shown ? "—" : gas ? "see the gas panel below" : "calculate below"}</span>;
   const rows: { label: string; cell: (c: (typeof cols)[number]) => React.ReactNode }[] = [
     { label: "Project", cell: (c) => <span className="text-xs text-muted">{describe(c.p, meta)}</span> },
-    { label: "Pricing zone", cell: (c) => <PricingBadge p={c.p} /> },
-    { label: "Model-estimated COD (median of paths reaching COD)", cell: (c) => !c.res ? noSim : c.opT?.shown
-      ? <><b className="tabular-nums">{quarterLabel(c.opT.p50)}</b> <span className="text-xs text-muted">80% {quarterLabel(c.opT.p10)} – {quarterLabel(c.opT.p90)}</span></>
-      : <span className="text-muted">{c.opT && !c.opT.shown ? c.opT.reason ?? "not shown" : "—"}</span> },
-    { label: "Your target COD", cell: (c) => c.target ? <b className="tabular-nums">{quarterLabel(c.target)}</b> : <span className="text-muted">set below</span> },
-    { label: "Model COD vs target", cell: (c) => {
+    { label: "Estimated COD", cell: (c) => !c.res ? noSim : c.opT?.shown
+      ? <><b className="tabular-nums">{quarterLabel(c.opT.p50)}</b> <span className="text-xs text-muted">{quarterLabel(c.opT.p10)} – {quarterLabel(c.opT.p90)}</span></>
+      : <span className="text-muted">{c.opT && !c.opT.shown ? "Too few simulations reach COD" : "—"}</span> },
+    { label: "Target COD", cell: (c) => c.target ? <b className="tabular-nums">{quarterLabel(c.target)}</b> : <span className="text-muted">set below</span> },
+    { label: "Estimated vs target", cell: (c) => {
       if (!c.target || !c.opT?.shown) return <span className="text-muted">—</span>;
       const d = quarterIndex(c.opT.p50) - quarterIndex(c.target);
       return <b className={`tabular-nums ${d > 0 ? "text-[var(--loss)]" : ""}`}>{d === 0 ? "on target" : `${Math.abs(d)} quarters ${d > 0 ? "late" : "early"}`}</b>;
     } },
-    { label: "Annual operating cash flow", cell: (c) => c.fin?.revenue?.status === "calculated" ? <span className="tabular-nums">{fmtUSD(c.fin.revenue.annual_operating_cash_flow)}</span> : noFin(c.gas) },
-    { label: "Operating cash-flow PV at target COD", cell: (c) => c.pv ? <span className="tabular-nums">{fmtUSD(c.pv.pv_reference)}</span> : noFin(c.gas) },
-    { label: "Expected loss if built", cell: (c) => c.pv
-      ? <b className={`text-lg tabular-nums ${c.pv.mean < 0 ? "text-accent" : "text-[var(--loss)]"}`}>{fmtUSD(c.pv.mean)}</b> : noFin(c.gas) },
-    { label: "Share of paths reaching COD", cell: (c) => !c.res ? noSim : c.opT?.shown
-      ? <span className="tabular-nums">{((c.opT.event_count / c.res.n_paths) * 100).toFixed(1)}% within {c.res.horizon_quarters}q</span> : "—" },
-    { label: "Each quarter of delay costs about", cell: (c) => c.pv ? <span className="tabular-nums">{fmtUSD(c.pv.loss_per_quarter_of_delay)}</span> : noFin(c.gas) },
+    { label: "Annual operating cash flow", cell: (c) => c.fin?.revenue?.status === "calculated" ? <span className="tabular-nums">{fmtUSD(c.fin.revenue.annual_operating_cash_flow)}</span> : noFin(c.gas, c) },
+    { label: "Value at target COD", cell: (c) => c.pv ? <span className="tabular-nums">{fmtUSD(c.pv.pv_reference)}</span> : noFin(c.gas, c) },
+    { label: "Expected loss from delay", cell: (c) => c.pv
+      ? <b className={`text-lg tabular-nums ${c.pv.mean < 0 ? "text-accent" : "text-[var(--loss)]"}`}>{fmtUSD(c.pv.mean)}</b> : noFin(c.gas, c) },
+    { label: "Cost per quarter of delay", cell: (c) => c.pv ? <span className="tabular-nums">{fmtUSD(c.pv.loss_per_quarter_of_delay)}</span> : noFin(c.gas, c) },
   ];
   return (
     <section aria-labelledby="cost-compare-title" className="rounded-2xl border border-line bg-panel p-5">
       <h3 id="cost-compare-title" className="text-[15px] font-semibold">Side by side</h3>
-      <p className="mt-0.5 text-xs text-muted">Each column uses that project&apos;s own simulation and financial assumptions below. Expected loss is over the paths that reach COD within the simulation horizon.</p>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-left text-xs text-muted">
@@ -494,8 +457,7 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
                     <span className="mt-0.5 text-accent"><TechIcon tech={projectTechnology(p)} /></span>
                     <div className="min-w-0 flex-1">
                       <p className="text-lg font-semibold">{p.label}</p>
-                      <p className="text-xs text-muted"><SourceTag p={p} meta={meta} />{describe(p, meta)}</p>
-                      <div className="mt-1"><PricingBadge p={p} /></div>
+                      <p className="text-xs text-muted">{describe(p, meta)}</p>
                     </div>
                     <button type="button" onClick={() => pickPjm({ queue_id: other.label })} aria-label={`Remove ${p.label}`}
                       className="rounded-lg border border-line px-2.5 py-1 text-xs text-muted hover:bg-surface hover:text-foreground">Remove ×</button>
@@ -511,7 +473,6 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
                 className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-background disabled:opacity-40">
                 {bothRunning ? "Simulating…" : live.length === 2 ? "Run the simulation for both →" : `Run the simulation for ${live[0].label} →`}
               </button>
-              <span className="text-xs text-muted">{sm ? `${sm.default_paths.toLocaleString("en-US")} paths · ${sm.max_horizon_quarters} quarters · default scenario · one batch; each project keeps its own random stream` : ""}</span>
               {bothErr && <span className="text-sm text-warn" role="alert">{bothErr}</span>}
             </div>
           )}
@@ -539,8 +500,6 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
             </section>
           );
         })}
-
-        {anyRun && <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted" role="note">{LONG_HORIZON_NOTE}</p>}
 
         <WorkflowSteps steps={[
           { label: "Queue", state: "done", href: "/queue" },
@@ -572,8 +531,7 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
     <div className="grid gap-5">
       {workspace?.demo && (
         <p className="rounded-xl border border-dashed border-scen/60 bg-scen-bg px-4 py-2.5 text-sm text-scen" role="note">
-          <b>Demonstration set:</b> hypothetical projects and illustrative assumptions, not real PJM projects or prices. Your own saved projects are
-          untouched; open <a className="underline" href="/cost">/cost</a> to return to them.
+          Demo projects with illustrative numbers. <a className="underline" href="/cost">Back to your projects</a>
         </p>
       )}
 
@@ -586,8 +544,7 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
               <span className="mt-0.5 text-accent"><TechIcon tech={projectTechnology(project)} /></span>
               <div className="min-w-0">
                 <p className="text-lg font-semibold">{project.label}</p>
-                <p className="text-xs text-muted"><SourceTag p={project} meta={meta} />{describe(project, meta)}</p>
-                <div className="mt-1"><PricingBadge p={project} /></div>
+                <p className="text-xs text-muted">{describe(project, meta)}</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
@@ -605,10 +562,10 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
               {blocked}
             </p>
           )}
-          <div className="mt-4 border-t border-line pt-4">
-            <p className="mb-1.5 text-xs text-muted">Another PJM project:</p>
-            <ProjectFinder meta={meta} tags={tags} onPick={pickPjm} />
-          </div>
+          <details className="mt-4 border-t border-line pt-3">
+            <summary className="cursor-pointer text-xs text-muted hover:text-foreground">Pick a different project</summary>
+            <div className="mt-2"><ProjectFinder meta={meta} tags={tags} onPick={pickPjm} /></div>
+          </details>
         </section>
       )}
 
@@ -616,8 +573,6 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
         <CostProject key={project.id} project={project} meta={meta} assumptions={assumptionsOf(project)} setAssumptions={setAssumptionsFor(project)}
           refresh={refresh} onState={reportState} />
       )}
-
-      {project && !blocked && singleRun && <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted" role="note">{LONG_HORIZON_NOTE}</p>}
 
       <WorkflowSteps steps={[
         { label: "Queue", state: "done", href: "/queue" },

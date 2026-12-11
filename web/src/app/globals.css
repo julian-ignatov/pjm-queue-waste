@@ -69,6 +69,45 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Dark theme: set on <html data-theme="dark"> by the header toggle (components/ThemeToggle.tsx) and, on later loads,
+   by the inline script in layout.tsx. The site opens light by default. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0b111a;
+  --foreground: #e6ebf2;
+  --muted: #9aa6b8;
+  --line: #263142;
+  --surface: #151d29;
+  --warn: #f2c063;
+  --warn-bg: #2e2206;
+  --series-1: #5b9bf0;
+  --series-2: #8e9cb0;
+  --series-3: #a8c8f5;
+  --model: #8fb0f0;
+  --model-bg: #18243d;
+  --bench: #a7b3c4;
+  --bench-bg: #1b222d;
+  --scen: #7cc0e8;
+  --scen-bg: #10273a;
+  --ok: #9fbfe8;
+  --ok-bg: #172338;
+  --accent: #7fa9e0;
+  --accent-bg: #142035;
+  --accent-line: #2a3d5c;
+  --panel: #0f1620;
+  --proj-1: #7fa9e0;
+  --proj-2: #9aa7b8;
+  --proj-3: #b9d3f5;
+  --proj-4: #4f86cf;
+  --proj-5: #6b7a90;
+  --loss: #d39580;
+  /* Same hues as light, lightness adjusted for the dark card; labels keep the same ink as in light mode. */
+  --o-wdpre: #b0584f;
+  --o-wdpost: #bf9752;
+  --o-cod: #2c6dc2;
+  --o-wait: #353e4c;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

@@ -100,7 +100,7 @@ export default function QueuePage() {
   return (
     <div className="mx-auto grid max-w-[1200px] gap-8">
       <header>
-        <h2 className="text-3xl font-semibold tracking-tight">PJM&apos;s Active Queue</h2>
+        <h2 className="text-3xl font-semibold tracking-tight">PJM&apos;s active queue</h2>
       </header>
 
       {/* a) population */}
@@ -116,7 +116,7 @@ export default function QueuePage() {
 
       {/* b) expected outcomes */}
       <section aria-labelledby="q-out" className="rounded-2xl border border-line p-6">
-        <h3 id="q-out" className="mb-5 text-xl font-semibold">What Happens to the {n0(p.forecast.n)} Forecast Projects</h3>
+        <h3 id="q-out" className="mb-5 text-xl font-semibold">What happens to the {n0(p.forecast.n)} forecast projects</h3>
         <OutcomeBars rows={rows(d.outcomes)} kind="count" total={p.forecast.n} unitWord="projects" extra={iaColumn(d.outcomes)} />
         <div className="mt-4"><IALine o={d.outcomes} /></div>
       </section>
@@ -126,7 +126,7 @@ export default function QueuePage() {
         <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-3 gap-y-1 px-6 py-4">
           <span className="text-lg font-semibold">
             <span className="mr-2 inline-block text-xs text-muted transition-transform group-open:rotate-90" aria-hidden="true">▶</span>
-            Breakdown by Queue Group
+            Breakdown by queue group
           </span>
           <span className="text-sm text-muted">{d.groups.map((g) => g.label).join(", ")}</span>
         </summary>
@@ -154,7 +154,7 @@ export default function QueuePage() {
           <div className="flex items-center gap-8">
             <SignpostIllustration className="hidden size-44 shrink-0 sm:block" />
             <div className="min-w-0 flex-1">
-              <h3 id="q-dp" className="text-xl font-semibold">Next Decision Point: {dp[0].name}, {dp[0].quarter.replace("Q", " Q")}</h3>
+              <h3 id="q-dp" className="text-xl font-semibold">Next decision point: {dp[0].name}, {dp[0].quarter.replace("Q", " Q")}</h3>
               <div className="mt-4 grid gap-6 sm:grid-cols-2">
                 <div>
                   <p className="text-sm text-muted">Projects expected to face it</p>

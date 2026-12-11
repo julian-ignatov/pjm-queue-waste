@@ -13,7 +13,7 @@ type NavSection = { id: string; title: string; defaultOpen: boolean; links: NavL
 export const NAV: NavSection[] = [
   {
     id: "demo",
-    title: "PJM Queue · v2dp",
+    title: "PJM queue · v2dp",
     defaultOpen: true,
     links: [
       { href: "/queue", label: "Queue" },

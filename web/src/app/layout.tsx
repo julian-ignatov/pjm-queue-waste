@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Queue Outlook · PJM Beta",
+  title: "Queue Outlook · PJM beta",
   description:
     "Quarterly interconnection forecasts for PJM projects: queue environment, project outlook and timing-related present-value sensitivity.",
 };
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <h1 className="flex items-center gap-2.5 text-lg font-semibold">
             <HeaderIllustration className="h-9 w-9 shrink-0" />
             <span>
-              Queue Outlook <span className="font-normal text-muted">· PJM Beta</span>
+              Queue Outlook <span className="font-normal text-muted">· PJM beta</span>
             </span>
           </h1>
         </header>

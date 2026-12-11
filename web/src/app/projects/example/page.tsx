@@ -6,7 +6,7 @@ import { FinancialPanel } from "@/components/outlook/FinancialPanel";
 import { ForecastPanel } from "@/components/outlook/ForecastPanel";
 import { getOutlookExample } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Validated Example Outlook | Queue Outlook" };
+export const metadata: Metadata = { title: "Validated example outlook | Queue Outlook" };
 
 const STAGE_LABEL = { in_studies: "In studies", ia_signed: "IA signed" } as const;
 
@@ -28,7 +28,7 @@ export default function ExampleOutlookPage() {
   return (
     <>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-widest text-muted uppercase">
-        <span><Link href="/projects" className="underline">My Projects</Link> / Validated Example Outlook · {p.region} calibration · forecast origin {data.as_of}</span>
+        <span><Link href="/projects" className="underline">My Projects</Link> / Validated example outlook · {p.region} calibration · forecast origin {data.as_of}</span>
         <span className="rounded-full border border-line px-2.5 py-0.5">Beta · validated example project</span>
       </div>
 

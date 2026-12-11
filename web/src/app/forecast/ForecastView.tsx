@@ -174,7 +174,7 @@ export function ForecastView({ data }: { data: Forecast }) {
         />
       </div>
 
-      <Card title={`${spec.label} per Quarter, ${unit === "gw" ? "GW" : "Projects"}`}>
+      <Card title={`${spec.label} per quarter, ${unit === "gw" ? "GW" : "projects"}`}>
         <p className="mb-3 text-sm">
           2026Q1–2027Q4 total: {format(sum(""), unit)} expected ({capitalBand.toLowerCase()}:{" "}
           {format(sum("_lo"), unit)} to {format(sum("_hi"), unit)})
@@ -283,7 +283,7 @@ export function ForecastView({ data }: { data: Forecast }) {
         </details>
       </Card>
 
-      <Card title="Scenario: Deadline Wave (Stress Case)">
+      <Card title="Scenario: deadline wave (stress case)">
         <div className="flex flex-wrap items-center gap-4">
           <label className="flex items-center gap-2 text-sm font-medium">
             <input
@@ -314,7 +314,7 @@ export function ForecastView({ data }: { data: Forecast }) {
         </p>
       </Card>
 
-      <Card title="How to Read This Forecast">
+      <Card title="How to read this forecast">
         <ul className="grid gap-2 text-sm text-muted">
           {data.notes.map((note) => (
             <li key={note}>{note}</li>

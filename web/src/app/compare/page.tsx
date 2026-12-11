@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CompareApp } from "./CompareApp";
 
-export const metadata: Metadata = { title: "Compare Projects | Queue Outlook" };
+export const metadata: Metadata = { title: "Compare projects | Queue Outlook" };
 
 export default function ComparePage() {
   return (
@@ -12,7 +12,7 @@ export default function ComparePage() {
         <span aria-hidden="true">›</span>
         <span className="text-foreground">Compare Projects</span>
       </nav>
-      <h2 className="text-3xl font-semibold tracking-tight">Interconnection Outlook</h2>
+      <h2 className="text-3xl font-semibold tracking-tight">Interconnection outlook</h2>
       <p className="mt-1.5 mb-6 text-muted">Compare milestone probabilities and expected timing across your saved projects.</p>
       <CompareApp />
     </div>

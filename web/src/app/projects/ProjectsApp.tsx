@@ -112,7 +112,7 @@ export function ProjectsApp() {
           <ProjectForm
             key={editing.id}
             meta={meta}
-            title={editing.kind === "new" ? "New Project" : editing.kind === "duplicate" ? "Duplicate Project (change any characteristic, then save)" : `Edit ${editing.label}`}
+            title={editing.kind === "new" ? "New project" : editing.kind === "duplicate" ? "Duplicate project (change any characteristic, then save)" : `Edit ${editing.label}`}
             initialLabel={editing.label}
             initial={editing.form}
             takenLabels={projects.filter((p) => p.id !== editing.id).map((p) => p.label)}
@@ -122,9 +122,9 @@ export function ProjectsApp() {
         </div>
       )}
 
-      <section aria-label="Saved Projects" className="mt-6">
+      <section aria-label="Saved projects" className="mt-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-base font-semibold">Saved Projects <span className="font-normal text-muted">({projects.length})</span></h3>
+          <h3 className="text-base font-semibold">Saved projects <span className="font-normal text-muted">({projects.length})</span></h3>
           {projects.length === 0 && meta && (
             <button type="button" className="text-sm text-model underline"
               onClick={() => saveProjects(EXAMPLE.reduce((acc, e) => upsertUserProject(acc, newProjectId(), e.label, e.form), projects))}>

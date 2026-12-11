@@ -180,17 +180,17 @@ function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove, rows }: {
       {notes && (
       <div className={`grid content-start gap-6 ${rows ? ROW : ""}`} style={rowStyle(rows?.note)}>
       {d.closed && (
-        <StatusNote tone="muted" title="Queue Closed (Moved to Cycle 1). Not Forecast.">
+        <StatusNote tone="muted" title="Queue closed (moved to Cycle 1). Not forecast.">
           PJM closed this queue and moved its projects to Cycle 1, so the model makes no forecast for it.
         </StatusNote>
       )}
       {d.unsupported && (
-        <StatusNote tone="warn" title="Outside Model Support">
+        <StatusNote tone="warn" title="Outside model support">
           {r.support.reasons.length ? r.support.reasons.join(" ") : o?.reason ?? "The project is outside the range the model was fit on."}
         </StatusNote>
       )}
       {(d.knownWd || d.knownCod) && o?.known_status_note && (
-        <StatusNote tone="info" title={d.knownWd ? "Withdrawn by 2026 Q3 (PJM Export)" : "In Service by 2026 Q3 (PJM Export)"}>
+        <StatusNote tone="info" title={d.knownWd ? "Withdrawn by 2026 Q3 (PJM export)" : "In service by 2026 Q3 (PJM export)"}>
           {o.known_status_note[0].toUpperCase() + o.known_status_note.slice(1)}.
         </StatusNote>
       )}
@@ -200,7 +200,7 @@ function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove, rows }: {
       {d.forecastable && (
         <section aria-label={`Outcome outlook ${r.project.queue_id}`} className={`rounded-2xl border border-line ${compact ? "p-5" : "p-6"} ${rows ? ROW : ""}`}
           style={rowStyle(rows?.outlook)}>
-          <h3 className="text-xl font-semibold">Outcome Outlook</h3>
+          <h3 className="text-xl font-semibold">Outcome outlook</h3>
           <p className="mt-1 mb-5 text-sm text-muted">Chance of each outcome by each horizon, counted from the end of {r.currency.forecast_origin}. Each bar adds up to 100%.</p>
           <OutcomeBars rows={outlookRows(qs)} kind="pct" total={1} />
           <div className={`mt-5 grid gap-3 border-t border-line pt-4 ${compact ? "text-sm" : "text-base"}`}>

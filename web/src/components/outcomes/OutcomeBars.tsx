@@ -87,7 +87,7 @@ export function OutcomeBars({ rows, kind, total, unitWord, legend = true, extra 
                   <div key={k} style={{ width: `${w}%` }}
                     className={`relative flex min-w-[2px] items-center justify-center overflow-hidden ${FILL[k]} ${first ? "rounded-l-[4px]" : ""} ${last ? "rounded-r-[4px]" : ""} ${on ? "outline-2 outline-foreground" : ""}`}
                     onMouseEnter={() => setHover({ row: i, k })} onMouseLeave={() => setHover(null)}>
-                    {w >= 6 && <span className={`px-1 text-sm font-semibold tabular-nums ${INK[k]}`}>{format(v)}</span>}
+                    {w >= 8 && <span className={`px-1 text-sm font-semibold tabular-nums ${INK[k]}`}>{format(v)}</span>}
                   </div>
                 );
               })}

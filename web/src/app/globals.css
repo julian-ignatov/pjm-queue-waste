@@ -32,9 +32,11 @@
   --proj-4: #5b9bd5;
   --proj-5: #9aa7b8;
   --loss: #a95c43;
-  /* Outcome segments (ported from demo-simplify Ticket 20). Blue/grey scheme: withdrawn = navy/steel, COD = blue; still waiting is a neutral grey remainder. Warn stays amber so alerts remain visible. */
-  --o-wdpre: #1e3354;
-  --o-wdpost: #6f86a6;
+  /* Outcome segments. Reach COD blue and still-waiting grey follow the blue/grey theme; the two withdrawals use muted
+     warm tones (brick, ochre) so each segment stands apart from its neighbour. Bar labels: white on wdpre and cod,
+     black/85 on wdpost, foreground on wait (components/outcomes/OutcomeBars.tsx). */
+  --o-wdpre: #a5504a;
+  --o-wdpost: #c9a15a;
   --o-cod: #2f7ad6;
   --o-wait: #d5dae2;
 }

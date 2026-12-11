@@ -217,13 +217,13 @@ export function CompareOverview({ result, stale, onShowDetail }: { result: Compa
         {recs.map((r, i) => <ProjectCard key={r.project.label} r={r} i={i} />)}
       </div>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,0.7fr)]">
-        <Card title="Probability of Reaching an IA"><IAChart recs={recs} /></Card>
-        <Card title="Expected IA Timing"><TimingCard recs={recs} /></Card>
+        <Card title="Probability of reaching an IA"><IAChart recs={recs} /></Card>
+        <Card title="Expected IA timing"><TimingCard recs={recs} /></Card>
         <section className="flex flex-col rounded-2xl border border-accent-line bg-accent-bg/60 p-5">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
             <path d="M12 3v18M7 21h10M4 7h16M6 7l-3 6a3 3 0 0 0 6 0L6 7ZM18 7l-3 6a3 3 0 0 0 6 0l-3-6Z" />
           </svg>
-          <h3 className="mt-3 text-[15px] font-semibold">Comparison Takeaway</h3>
+          <h3 className="mt-3 text-[15px] font-semibold">Comparison takeaway</h3>
           <p className="mt-2 text-sm leading-relaxed">{summary.headline}</p>
           <button type="button" onClick={onShowDetail} className="mt-auto inline-flex items-center gap-1 self-start pt-4 text-left text-xs text-accent underline-offset-2 hover:underline">
             See pairwise detail <ArrowRight className="size-3" />

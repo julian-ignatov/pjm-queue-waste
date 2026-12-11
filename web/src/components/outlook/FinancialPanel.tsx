@@ -12,10 +12,10 @@ export function FinancialPanel({ timing }: { timing: { p10: string; central: str
   return (
     <OutlookPanel
       step="03 — Financial exposure"
-      title="What If Interconnection Timing Shifts COD?"
+      title="What if interconnection timing shifts COD?"
       question="Delay-related present-value sensitivity · scenario analysis, not a model-estimated loss"
     >
-      <PanelSection title="From Forecast Timing to Scenarios">
+      <PanelSection title="From forecast timing to scenarios">
         <div className="rounded-lg border border-dashed border-line p-3 text-xs text-muted">
           <div className="flex flex-wrap items-center gap-2">
             Forecast IA timing uncertainty <CategoryTag kind="model" />
@@ -51,7 +51,7 @@ export function FinancialPanel({ timing }: { timing: { p10: string; central: str
         </p>
       </PanelSection>
 
-      <PanelSection title="Present-Value Sensitivity" tag={<CategoryTag kind="scen" />}>
+      <PanelSection title="Present-value sensitivity" tag={<CategoryTag kind="scen" />}>
         <ul className="grid gap-2">
           {SHIFTS.map((years) => {
             const kept = Math.pow(1 + rate / 100, -years);

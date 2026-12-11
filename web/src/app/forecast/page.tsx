@@ -3,14 +3,14 @@ import { PageHeader } from "@/components/Page";
 import { getForecast } from "@/lib/data";
 import { ForecastView } from "./ForecastView";
 
-export const metadata: Metadata = { title: "Queue Forecast | Queue Outlook" };
+export const metadata: Metadata = { title: "Queue forecast | Queue Outlook" };
 
 export default function ForecastPage() {
   const data = getForecast();
   return (
     <>
       <PageHeader
-        title="Queue Forecast"
+        title="Queue forecast"
         description={`Expected queue-wide outcomes for 2026Q1–2027Q4, starting from the ${data.n_active.toLocaleString("en-US")} projects active at the end of 2025Q4.`}
         placeholder={data.placeholder}
       />

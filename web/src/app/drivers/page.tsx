@@ -4,7 +4,7 @@ import { Card, PageHeader } from "@/components/Page";
 import { getDrivers, getOutlookExample } from "@/lib/data";
 import { DriversTable } from "./DriversTable";
 
-export const metadata: Metadata = { title: "Drivers & Environment | Queue Outlook" };
+export const metadata: Metadata = { title: "Drivers & environment | Queue Outlook" };
 
 export default function DriversPage() {
   const data = getDrivers();
@@ -12,13 +12,13 @@ export default function DriversPage() {
   return (
     <>
       <PageHeader
-        title="Drivers & Environment"
+        title="Drivers & environment"
         description="The queue environment a project is operating in. Context for the forecast, not causal effects."
         placeholder={data.placeholder}
       />
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card title="Processing Environment">
+        <Card title="Processing environment">
           <div className="mb-2"><CategoryTag kind="model" /></div>
           <p className="mb-2 text-sm text-muted">
             Example project ({outlook.project.mw} MW {outlook.project.technology.toLowerCase()}): chance of reaching IA within 3 years
@@ -36,7 +36,7 @@ export default function DriversPage() {
             ))}
           </ul>
         </Card>
-        <Card title="Administrative Deadlines">
+        <Card title="Administrative deadlines">
           <div className="mb-2"><CategoryTag kind="bench" /></div>
           <ul className="grid gap-1.5 text-sm">
             {outlook.deadline.history.map((h) => (
@@ -51,7 +51,7 @@ export default function DriversPage() {
             forecast.
           </p>
         </Card>
-        <Card title="Peer Progression">
+        <Card title="Peer progression">
           <div className="mb-2"><CategoryTag kind="bench" /></div>
           <p className="text-sm">
             Among {outlook.peer.group}, {pct(outlook.peer.reached_ia.central)} ({band(outlook.peer.reached_ia)}) had reached an IA
@@ -65,7 +65,7 @@ export default function DriversPage() {
       </div>
 
       <section className="mt-8">
-        <h3 className="text-lg font-semibold">Appendix: Associations in the 2005–2020 Training Data</h3>
+        <h3 className="text-lg font-semibold">Appendix: associations in the 2005–2020 training data</h3>
         <p className="mt-1 mb-4 max-w-3xl text-sm text-muted">
           These are the withdrawal-equation estimates from the forecasting model. They describe associations in the
           training period. Historical validation found that project-level withdrawal does not forecast well, so treat

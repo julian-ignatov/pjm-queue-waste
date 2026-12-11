@@ -16,7 +16,7 @@ function Stat({ title, value, note }: { title: string; value: string; note: stri
   );
 }
 
-export const metadata: Metadata = { title: "Queue History | Queue Outlook" };
+export const metadata: Metadata = { title: "Queue history | Queue Outlook" };
 
 export default function QueueHistoryPage() {
   const data = getRealizedWaste();
@@ -24,7 +24,7 @@ export default function QueueHistoryPage() {
   return (
     <>
       <PageHeader
-        title="Queue History"
+        title="Queue history"
         description="What has already happened to projects that withdrew from the PJM queue. Historical facts, not forecasts."
         placeholder={data.placeholder}
       />
@@ -35,34 +35,34 @@ export default function QueueHistoryPage() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Stat
-          title="Capacity Withdrawn"
+          title="Capacity withdrawn"
           value={`${whole(data.total_withdrawn_gw)} GW`}
           note={`${whole(data.n_withdrawn)} projects, against ${whole(data.total_built_gw)} GW built`}
         />
         <Stat
-          title="Capacity-Years Held by Withdrawn Projects"
+          title="Capacity-years held by withdrawn projects"
           value={`${whole(data.gw_years_wasted)} GW-years`}
           note="MW × time from queue entry to withdrawal. Queue occupancy, not a measure of harm to other projects"
         />
         <Stat
-          title="Median Time to Withdrawal"
+          title="Median time to withdrawal"
           value={`${data.median_years_to_withdrawal.toFixed(2)} years`}
           note="From queue entry, across withdrawn projects"
         />
         <Stat
-          title="Study Effort on Projects That Later Withdrew"
+          title="Study effort on projects that later withdrew"
           value={`${whole(data.study_quarters_wasted)} project-quarters`}
           note="Quarters withdrawn projects spent in studies"
         />
         <Stat
-          title="Withdrew After an IA"
+          title="Withdrew after an IA"
           value={`At least ${whole(data.n_withdrew_after_ia)}`}
           note={`${whole(data.gw_withdrew_after_ia)} GW. Another ${whole(data.n_ia_executed_without_usable_date)} projects (${whole(data.gw_ia_executed_without_usable_date)} GW) are marked IA executed but have no usable IA date, so they count as in studies.`}
         />
       </div>
 
       <div className="mt-4">
-        <Card title="Withdrawn GW by Withdrawal Year and Stage at Withdrawal">
+        <Card title="Withdrawn GW by withdrawal year and stage at withdrawal">
           <p className="mb-3 text-sm">
             {peak.year} is the largest year, with {peak.withdrawn_gw.toFixed(1)} GW withdrawn.
           </p>
@@ -77,13 +77,13 @@ export default function QueueHistoryPage() {
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <Card title="By Stage at Withdrawal">
+        <Card title="By stage at withdrawal">
           <BreakdownTable label="Stage" rows={data.by_stage_at_withdrawal} name={(r) => r.stage} />
         </Card>
-        <Card title="By Entry Cohort">
+        <Card title="By entry cohort">
           <BreakdownTable label="Cohort" rows={data.by_cohort} name={(r) => r.cohort} />
         </Card>
-        <Card title="By Technology">
+        <Card title="By technology">
           <BreakdownTable label="Technology" rows={data.by_tech} name={(r) => r.tech} />
         </Card>
       </div>

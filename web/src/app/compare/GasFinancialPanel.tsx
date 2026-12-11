@@ -102,7 +102,7 @@ export function GasFinancialPanel({ result, project, assumptions: a, onAssumptio
     <div className="grid gap-4" aria-labelledby="gas-fin-title">
       {/* assumptions */}
       <section className="rounded-2xl border border-line bg-panel p-5">
-        <h3 id="gas-fin-title" className="text-[15px] font-semibold">Assumptions · Combined-Cycle Gas</h3>
+        <h3 id="gas-fin-title" className="text-[15px] font-semibold">Assumptions · combined-cycle gas</h3>
 
         {!ready.ok ? (
           <p className="mt-4 rounded-xl border border-line px-4 py-3 text-sm text-muted" role="status">{ready.reason}</p>
@@ -188,7 +188,7 @@ export function GasFinancialPanel({ result, project, assumptions: a, onAssumptio
 
           {/* components */}
           <section className="rounded-2xl border border-line bg-panel p-5" aria-labelledby="gas-components">
-            <h3 id="gas-components" className="text-[15px] font-semibold">Annual Cash-Flow Components</h3>
+            <h3 id="gas-components" className="text-[15px] font-semibold">Annual cash-flow components</h3>
             <div className="mt-3 overflow-auto rounded-xl border border-line">
               <table className="w-full text-sm">
                 <thead className="bg-surface text-left text-xs text-muted">
@@ -213,7 +213,7 @@ export function GasFinancialPanel({ result, project, assumptions: a, onAssumptio
 
           {/* capacity */}
           <section className="rounded-2xl border border-line bg-panel p-5" aria-labelledby="gas-capacity">
-            <h3 id="gas-capacity" className="text-[15px] font-semibold">Capacity Revenue</h3>
+            <h3 id="gas-capacity" className="text-[15px] font-semibold">Capacity revenue</h3>
             {!cap.eligible ? (
               <p className="mt-2 text-sm text-muted">Energy only (ERIS): no capacity revenue.</p>
             ) : (

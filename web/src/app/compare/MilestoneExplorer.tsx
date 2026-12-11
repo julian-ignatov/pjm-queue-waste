@@ -257,7 +257,7 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
 
   useEffect(() => {
     const read = () => setColors({
-      gray: cssVar("--muted", "#8a8a90"), ia: cssVar("--series-1", "#2a78d6"), cod: cssVar("--series-3", "#1baf7a"),
+      gray: cssVar("--muted", "#8a8a90"), ia: cssVar("--series-1", "#2a78d6"), cod: cssVar("--o-cod", "#1967c7"),
       wd: cssVar("--o-wdpre", "#b3412a"), wdPost: cssVar("--o-wdpost", "#d99a2b"), line: cssVar("--line", "#2a2a2e"), fg: cssVar("--foreground", "#e5e5e5"),
     });
     read();
@@ -353,7 +353,7 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
         return (
           <div key={g.key} className="mt-2">
             <p className="text-sm font-semibold">
-              <span className={`mr-1.5 inline-block size-2 rounded-full ${g.key === "ia" ? "bg-[var(--series-1)]" : "bg-[var(--series-3)]"}`} aria-hidden="true" />
+              <span className={`mr-1.5 inline-block size-2 rounded-full ${g.key === "ia" ? "bg-[var(--series-1)]" : "bg-[var(--o-cod)]"}`} aria-hidden="true" />
               {g.title}
             </p>
             <div className="mt-1 grid gap-1">
@@ -385,15 +385,15 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
                     <div className="grid gap-1 text-right tabular-nums">
                       {r.shown ? (
                         <>
-                          <p className={`text-3xl font-semibold leading-none tracking-tight ${g.key === "ia" ? "text-[var(--series-1)]" : "text-[var(--series-3)]"}`}>
+                          <p className={`text-3xl font-semibold leading-none tracking-tight ${g.key === "ia" ? "text-[var(--series-1)]" : "text-[var(--o-cod-text)]"}`}>
                             {fmtShare(reached / N, g.key, model)}
                           </p>
                           <p className="text-xs font-medium text-muted">{g.key === "ia" ? "signed IA" : "reached COD"}</p>
                           {r.withPaths && (
                             <div className="mt-1 grid gap-0.5 text-sm font-semibold">
-                              <p className={g.key === "ia" ? "text-[var(--o-wdpre)]" : "text-[var(--o-wdpost)]"}>{pct1(withdrawn / N)} withdrawn</p>
+                              <p className={g.key === "ia" ? "text-[var(--o-wdpre-text)]" : "text-[var(--o-wdpost-text)]"}>{pct1(withdrawn / N)} withdrawn</p>
                               {unresolved > 0 && <p className="text-muted">{pct1(unresolved / N)} still waiting</p>}
-                              {direct > 0 && <p className="text-[var(--series-3)]">{pct1(direct / N)} COD without IA</p>}
+                              {direct > 0 && <p className="text-[var(--o-cod-text)]">{pct1(direct / N)} COD without IA</p>}
                             </div>
                           )}
                         </>
@@ -409,7 +409,7 @@ export function MilestoneExplorer({ res }: { res: SimulationResult }) {
 
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium">
         {[
-          ["IA signed", "var(--series-1)"], ["COD", "var(--series-3)"],
+          ["IA signed", "var(--series-1)"], ["COD", "var(--o-cod)"],
           ...(anyPaths ? [["Withdrawn before IA", "var(--o-wdpre)"], ["Withdrawn after IA", "var(--o-wdpost)"]] : []),
           ["Still waiting", "var(--muted)"],
         ].map(([l, c]) => (

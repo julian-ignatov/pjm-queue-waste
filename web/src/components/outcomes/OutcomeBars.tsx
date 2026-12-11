@@ -2,7 +2,7 @@
 
 // Ticket 20: one horizontal stacked bar per horizon (withdraw before IA / withdraw after IA / COD / still waiting).
 // Display only: the values come from the engine (per-project outcomes.quarters) or from the Queue aggregates.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type OutcomeKey = "withdraw_pre_ia" | "withdraw_post_ia" | "cod" | "still_waiting";
 export const OUTCOME_KEYS: OutcomeKey[] = ["withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"];
@@ -18,13 +18,29 @@ const FILL: Record<OutcomeKey, string> = {
   cod: "bg-o-cod",
   still_waiting: "bg-o-wait",
 };
-// text on the fill: white on the darker fills, foreground on amber / gray
+// text on the fill: per-theme CSS variables (globals.css) chosen so every label passes 4.5:1 on its segment
 const INK: Record<OutcomeKey, string> = {
-  withdraw_pre_ia: "text-white",
-  withdraw_post_ia: "text-black/85",
-  cod: "text-white",
-  still_waiting: "text-foreground",
+  withdraw_pre_ia: "text-(--o-wdpre-ink)",
+  withdraw_post_ia: "text-(--o-wdpost-ink)",
+  cod: "text-(--o-cod-ink)",
+  still_waiting: "text-(--o-wait-ink)",
 };
+
+/** Segment label, shown only when its rendered text fits inside the segment with 6px padding each side. */
+function SegmentLabel({ text, className }: { text: string; className: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [fits, setFits] = useState(true);
+  useEffect(() => {
+    const span = ref.current;
+    const seg = span?.parentElement;
+    if (!span || !seg) return;
+    // fires once on observe and again on every resize (zoom, window width, compare columns)
+    const ro = new ResizeObserver(() => setFits(span.offsetWidth + 12 <= seg.clientWidth));
+    ro.observe(seg);
+    return () => ro.disconnect();
+  }, [text]);
+  return <span ref={ref} aria-hidden="true" className={`shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums ${className} ${fits ? "" : "invisible"}`}>{text}</span>;
+}
 
 export type OutcomeRow = {
   label: string;              // "1 year"
@@ -87,7 +103,7 @@ export function OutcomeBars({ rows, kind, total, unitWord, legend = true, extra 
                   <div key={k} style={{ width: `${w}%` }}
                     className={`relative flex min-w-[2px] items-center justify-center overflow-hidden ${FILL[k]} ${first ? "rounded-l-[4px]" : ""} ${last ? "rounded-r-[4px]" : ""} ${on ? "outline-2 outline-foreground" : ""}`}
                     onMouseEnter={() => setHover({ row: i, k })} onMouseLeave={() => setHover(null)}>
-                    {w >= 8 && <span className={`px-1 text-sm font-semibold tabular-nums ${INK[k]}`}>{format(v)}</span>}
+                    <SegmentLabel text={format(v)} className={INK[k]} />
                   </div>
                 );
               })}

@@ -32,7 +32,7 @@ const TAG_TEXT: Record<ProjectTag["tag"], string> = {
   forecast: "",
   closed_queue: "text-muted",
   not_supported: "text-warn",
-  withdrawn_2026q3: "text-o-wdpre",
+  withdrawn_2026q3: "text-(--o-wdpre-text)",
   in_service_2026q3: "text-ok",
   not_forecast: "text-muted",
 };

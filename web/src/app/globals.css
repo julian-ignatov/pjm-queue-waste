@@ -32,13 +32,19 @@
   --proj-4: #5b9bd5;
   --proj-5: #9aa7b8;
   --loss: #a95c43;
-  /* Outcome segments. Reach COD blue and still-waiting grey follow the blue/grey theme; the two withdrawals use muted
-     warm tones (brick, ochre) so each segment stands apart from its neighbour. Bar labels: white on wdpre and cod,
-     black/85 on wdpost, foreground on wait (components/outcomes/OutcomeBars.tsx). */
-  --o-wdpre: #a5504a;
-  --o-wdpost: #c9a15a;
-  --o-cod: #2f7ad6;
+  /* Outcome segments (blue/grey theme), separated by lightness: navy (darkest) < COD blue < steel < light grey.
+     Neighbouring segments >= 1.8:1, bar labels >= 4.5:1 (ink vars below). -text: the colour used as small text. */
+  --o-wdpre: #1e3354;
+  --o-wdpost: #8d9cb3;
+  --o-cod: #1967c7;
   --o-wait: #d5dae2;
+  --o-wdpre-ink: #ffffff;
+  --o-wdpost-ink: #0f1b2d;
+  --o-cod-ink: #ffffff;
+  --o-wait-ink: #0f1b2d;
+  --o-wdpre-text: #1e3354;
+  --o-wdpost-text: #5b6d89;
+  --o-cod-text: #1967c7;
 }
 
 @theme inline {
@@ -101,11 +107,18 @@
   --proj-4: #4f86cf;
   --proj-5: #6b7a90;
   --loss: #d39580;
-  /* Same hues as light, lightness adjusted for the dark card; labels keep the same ink as in light mode. */
-  --o-wdpre: #b0584f;
-  --o-wdpost: #bf9752;
-  --o-cod: #2c6dc2;
-  --o-wait: #353e4c;
+  /* Same hue family, lightness adjusted for the dark card: waiting grey goes dark, navy lifts off the card. */
+  --o-wdpre: #375585;
+  --o-wdpost: #909fb5;
+  --o-cod: #1a6cd1;
+  --o-wait: #394353;
+  --o-wdpre-ink: #ffffff;
+  --o-wdpost-ink: #0b111a;
+  --o-cod-ink: #ffffff;
+  --o-wait-ink: #e6ebf2;
+  --o-wdpre-text: #87a4d1;
+  --o-wdpost-text: #909fb5;
+  --o-cod-text: #6ca4ea;
 }
 
 body {

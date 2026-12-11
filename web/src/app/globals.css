@@ -126,3 +126,73 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
+
+/* ---------- Landing page (app/page.tsx, components/landing) ---------- */
+:root {
+  /* map: PJM footprint tint, faint neighbours */
+  --lp-land: #e3ebf6;
+  --lp-land-line: #b9c8dd;
+  --lp-neighbour: #f3f5f8;
+  /* dots, colour by queue status (same meaning as the Queue page tiles) */
+  --lp-forecast: var(--o-cod);
+  --lp-closed: #8d9cb3;
+  --lp-outside: #c0602e;
+  /* dots, colour by technology: one hue each, mid lightness so they hold on the tint in both modes */
+  --lp-solar: #d99a17;
+  --lp-storage: #1967c7;
+  --lp-wind: #1f9a8a;
+  --lp-gas: #a2493a;
+  --lp-other: #7d8aa0;
+}
+:root[data-theme="dark"] {
+  --lp-land: #17233a;
+  --lp-land-line: #2f4365;
+  --lp-neighbour: #0f1621;
+  --lp-forecast: #4f94ec;
+  --lp-closed: #7f8ca2;
+  --lp-outside: #e8885a;
+  --lp-solar: #eab54a;
+  --lp-storage: #4f94ec;
+  --lp-wind: #3fc0ad;
+  --lp-gas: #d9806e;
+  --lp-other: #8f9bb0;
+}
+
+.lp-map .lp-state { fill: var(--lp-land); stroke: var(--lp-land-line); stroke-width: 0.8; stroke-linejoin: round; }
+.lp-map .lp-neighbour { fill: var(--lp-neighbour); stroke: var(--line); stroke-width: 0.6; pointer-events: none; }
+.lp-map .lp-state-hi { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; pointer-events: none; }
+.lp-dots circle {
+  fill-opacity: 0.88;
+  stroke: var(--background);
+  stroke-width: 0.6;
+  transition: fill 400ms ease;
+  animation: lp-dot-in 320ms ease-out both;
+}
+.lp-dots circle[data-s="forecast"] { cursor: pointer; }
+.lp-dot-hi { stroke: var(--foreground); stroke-width: 1.2; pointer-events: none; }
+
+[data-mode="status"] > [data-s="forecast"], [data-mode="status"][data-s="forecast"], [data-mode="status"] [data-k="forecast"] { fill: var(--lp-forecast); background: var(--lp-forecast); }
+[data-mode="status"] > [data-s="closed"], [data-mode="status"][data-s="closed"], [data-mode="status"] [data-k="closed"] { fill: var(--lp-closed); background: var(--lp-closed); }
+[data-mode="status"] > [data-s="outside"], [data-mode="status"][data-s="outside"], [data-mode="status"] [data-k="outside"] { fill: var(--lp-outside); background: var(--lp-outside); }
+[data-mode="tech"] > [data-t="solar"], [data-mode="tech"][data-t="solar"], [data-mode="tech"] [data-k="solar"] { fill: var(--lp-solar); background: var(--lp-solar); }
+[data-mode="tech"] > [data-t="storage"], [data-mode="tech"][data-t="storage"], [data-mode="tech"] [data-k="storage"] { fill: var(--lp-storage); background: var(--lp-storage); }
+[data-mode="tech"] > [data-t="wind"], [data-mode="tech"][data-t="wind"], [data-mode="tech"] [data-k="wind"] { fill: var(--lp-wind); background: var(--lp-wind); }
+[data-mode="tech"] > [data-t="gas"], [data-mode="tech"][data-t="gas"], [data-mode="tech"] [data-k="gas"] { fill: var(--lp-gas); background: var(--lp-gas); }
+[data-mode="tech"] > [data-t="other"], [data-mode="tech"][data-t="other"], [data-mode="tech"] [data-k="other"] { fill: var(--lp-other); background: var(--lp-other); }
+
+@keyframes lp-dot-in { from { opacity: 0; } to { opacity: 1; } }
+
+.lp-bar { transform-origin: left center; transform: scaleX(0); transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+[data-shown="true"] .lp-bar { transform: scaleX(1); }
+
+/* "Explore the queue" → /queue: the page area fades out and the queue fades in (Link transitionTypes, layout.tsx). */
+::view-transition-old(.lp-fade) { animation: 125ms ease-in both lp-fade-out; }
+::view-transition-new(.lp-fade) { animation: 125ms ease-out 125ms both lp-fade-in; }
+@keyframes lp-fade-out { to { opacity: 0; } }
+@keyframes lp-fade-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-dots circle { animation: none; transition: none; }
+  .lp-bar { transition: none; transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

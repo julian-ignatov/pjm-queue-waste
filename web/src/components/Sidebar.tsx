@@ -53,6 +53,7 @@ export function Sidebar() {
   const pathname = usePathname();
   // a section opens by default (Developer Tools) or when it holds the current page; the user can toggle either
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
+  if (pathname === "/") return null; // the landing page is full width
   return (
     <nav
       aria-label="Main"

@@ -12,8 +12,7 @@ const nextConfig: NextConfig = {
   // /projects/example. (Ticket 25: /estimator and the other earlier pages now redirect to the demo screens; see below.)
   async redirects() {
     return [
-      // Ticket 20 (demo-simplify): "/" opens the Queue screen (was My Projects)
-      { source: "/", destination: "/queue", permanent: false },
+      // "/" is the landing page (app/page.tsx); it redirected to /queue from Ticket 20 until the landing ticket.
       { source: "/outlook", destination: "/projects", permanent: false },
       { source: "/project-outlook", destination: "/projects", permanent: false },
       { source: "/my-projects", destination: "/projects", permanent: false },

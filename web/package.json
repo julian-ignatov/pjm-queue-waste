@@ -10,16 +10,22 @@
     "test:compare": "tsc --outDir node_modules/.cache/compare-tests --rootDir src/app/compare --module commonjs --target es2022 --moduleResolution node --esModuleInterop --skipLibCheck --strict src/app/compare/tests/projectModel.test.ts src/app/compare/tests/financialModel.test.ts src/app/compare/tests/projectLibrary.test.ts src/app/compare/tests/simulationCache.test.ts src/app/compare/tests/pathSample.test.ts src/app/compare/tests/modelDisplay.test.ts && node node_modules/.cache/compare-tests/tests/projectModel.test.js && node node_modules/.cache/compare-tests/tests/financialModel.test.js && node node_modules/.cache/compare-tests/tests/projectLibrary.test.js && node node_modules/.cache/compare-tests/tests/simulationCache.test.js && node node_modules/.cache/compare-tests/tests/pathSample.test.js && node node_modules/.cache/compare-tests/tests/modelDisplay.test.js"
   },
   "dependencies": {
+    "d3-geo": "^3.1.2",
     "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "recharts": "^3.10.1"
+    "recharts": "^3.10.1",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/topojson-client": "^3.1.5",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
     "tailwindcss": "^4",

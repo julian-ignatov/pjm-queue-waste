@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "@/components/ArrowRight";
-import { OutcomeBars, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
+import { OutcomeBars, OutcomeLegend, type OutcomeRow } from "@/components/outcomes/OutcomeBars";
 import { getQueueOverview, type OutcomeHorizon } from "@/lib/queueOverview";
 
 export const metadata: Metadata = { title: "Queue | Queue Outlook" };
@@ -21,7 +21,15 @@ function rows(o: OutcomeHorizon[]): OutcomeRow[] {
   }));
 }
 
-function IALine({ o }: { o: OutcomeHorizon[] }) {
+function IALine({ o, allSigned }: { o: OutcomeHorizon[]; allSigned?: boolean }) {
+  if (allSigned) {
+    return (
+      <p className="text-sm">
+        <span className="mr-2 inline-block h-0.5 w-4 bg-model align-middle" aria-hidden="true" />
+        <b>Signed IA:</b> <span className="text-muted">all of these projects already hold one.</span>
+      </p>
+    );
+  }
   return (
     <p className="text-sm">
       <span className="mr-2 inline-block h-0.5 w-4 bg-model align-middle" aria-hidden="true" />
@@ -84,7 +92,33 @@ export default function QueuePage() {
         <div className="mt-4"><IALine o={d.outcomes} /></div>
       </section>
 
-      {/* c) next decision point */}
+      {/* c) by group, collapsed. Cards in a row share row heights (subgrid: header / bars / IA line), like Compare. */}
+      <details className="group rounded-2xl border border-line">
+        <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-3 gap-y-1 px-6 py-4">
+          <span className="text-lg font-semibold">
+            <span className="mr-2 inline-block text-xs text-muted transition-transform group-open:rotate-90" aria-hidden="true">▶</span>
+            Breakdown by queue group
+          </span>
+          <span className="text-sm text-muted">{d.groups.map((g) => g.label).join(", ")}</span>
+        </summary>
+        <div className="px-6 pb-6">
+          <OutcomeLegend />
+          <div className="mt-4 grid gap-5 lg:grid-cols-2">
+            {d.groups.map((g) => (
+              <div key={g.key} className="rounded-2xl border border-line p-5 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
+                <div className="mb-4 flex items-baseline justify-between gap-3">
+                  <p className="text-lg font-semibold">{g.label}</p>
+                  <p className="text-sm text-muted tabular-nums">{n0(g.n)} projects · {gw1(g.gw)}</p>
+                </div>
+                <OutcomeBars rows={rows(g.outcomes)} kind="count" total={g.n} unitWord="projects" legend={false} />
+                <div className="mt-3"><IALine o={g.outcomes} allSigned={!g.by_stage.studies} /></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </details>
+
+      {/* d) next decision point */}
       {dp.length > 0 && (
         <section aria-labelledby="q-dp" className="rounded-2xl border border-accent-line bg-accent-bg p-6">
           <h3 id="q-dp" className="text-xl font-semibold">Next decision point: {dp[0].name}, {dp[0].quarter.replace("Q", " Q")}</h3>

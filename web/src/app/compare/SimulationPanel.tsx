@@ -324,7 +324,7 @@ export function SimulationPanel({ payload, meta, modelVersion, stale, wasteHref,
 
               {wasteHref && (
                 <Link href={wasteHref} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-background hover:brightness-110">
-                  See the cost of delay <span aria-hidden="true">→</span>
+                  See the cost of delay <ArrowRight />
                 </Link>
               )}
             </>

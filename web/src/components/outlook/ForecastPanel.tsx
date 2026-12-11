@@ -31,10 +31,10 @@ export function ForecastPanel({ data }: { data: OutlookExample }) {
   return (
     <OutlookPanel
       step="02 — Project forecast"
-      title="What is likely to happen, and when?"
+      title="What Is Likely to Happen, and When?"
       question="Quarterly competing-risks forecast · PJM calibration · default environment"
     >
-      <PanelSection title={`This quarter (${data.next_quarter.quarter})`} tag={<CategoryTag kind="model" />}>
+      <PanelSection title={`This Quarter (${data.next_quarter.quarter})`} tag={<CategoryTag kind="model" />}>
         <div className="grid gap-2 sm:grid-cols-3">
           <Tile label="Reach IA" value={`~${pct(data.next_quarter.ia.central)}`} sub={band(data.next_quarter.ia)} />
           <Tile label="Reach operation" value={data.next_quarter.operation === "under 5%" ? "<5%" : data.next_quarter.operation} />
@@ -46,7 +46,7 @@ export function ForecastPanel({ data }: { data: OutlookExample }) {
         </Note>
       </PanelSection>
 
-      <PanelSection title="Chance of reaching IA" tag={<CategoryTag kind="model" />}>
+      <PanelSection title="Chance of Reaching IA" tag={<CategoryTag kind="model" />}>
         <div
           role="img"
           aria-label={data.ia_by_horizon.map((h) => `within ${h.years} year${h.years > 1 ? "s" : ""}: ${pct(h.central)} (${band(h)})`).join("; ")}
@@ -77,7 +77,7 @@ export function ForecastPanel({ data }: { data: OutlookExample }) {
         <Note>Bar = central estimate; whisker = IA-date data sensitivity. Central estimates of 40% or more display as “40%+”.</Note>
       </PanelSection>
 
-      <PanelSection title="Chance of reaching operation" tag={<CategoryTag kind="model" suffix="coarse" />}>
+      <PanelSection title="Chance of Reaching Operation" tag={<CategoryTag kind="model" suffix="coarse" />}>
         <div className="grid gap-1.5">
           {data.operation_by_horizon.map((o) => (
             <div key={o.years} className="flex justify-between gap-3 rounded-md border border-line px-3 py-1.5 text-sm">
@@ -88,7 +88,7 @@ export function ForecastPanel({ data }: { data: OutlookExample }) {
         <Note>Shown coarsely: operation support is weak for this project.</Note>
       </PanelSection>
 
-      <PanelSection title="IA timing, if it signs" tag={<CategoryTag kind="model" />}>
+      <PanelSection title="IA Timing, If It Signs" tag={<CategoryTag kind="model" />}>
         <div className="relative mt-1 h-[74px]" role="img" aria-label={`80% range ${t.p10} to ${t.p90}, central quarter ${t.central}`}>
           <div className="absolute inset-x-0 top-[34px] h-0.5 bg-line" />
           <div className="absolute top-[27px] h-4 rounded-full border border-model/40 bg-model-bg" style={{ left: `${at(t.p10)}%`, width: `${at(t.p90) - at(t.p10)}%` }} />
@@ -106,7 +106,7 @@ export function ForecastPanel({ data }: { data: OutlookExample }) {
         <Note>80% timing range among projects that sign within the forecast horizon. Not a predicted date.</Note>
       </PanelSection>
 
-      <PanelSection title="Peer benchmark" tag={<CategoryTag kind="bench" />}>
+      <PanelSection title="Peer Benchmark" tag={<CategoryTag kind="bench" />}>
         <div className="rounded-lg bg-bench-bg p-3 text-sm">
           <p>
             Among {data.peer.group}, <b>~{pct(data.peer.reached_ia.central)}</b> ({band(data.peer.reached_ia)}) had reached an IA by{" "}
@@ -119,7 +119,7 @@ export function ForecastPanel({ data }: { data: OutlookExample }) {
         </div>
       </PanelSection>
 
-      <PanelSection title="Confidence flags">
+      <PanelSection title="Confidence Flags">
         <ul className="flex flex-wrap gap-1.5">
           {data.flags.map((f) => (
             <li

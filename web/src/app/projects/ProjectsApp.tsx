@@ -69,7 +69,7 @@ export function ProjectsApp() {
           <a className="underline" href="/projects">/projects</a> to return to them.
         </p>
       )}
-      {metaError && <p className="mb-4 rounded-md bg-warn-bg p-3 text-sm text-warn">The forecasting engine is not available: {metaError}. Saved projects are shown, but new projects need the engine&apos;s options.</p>}
+      {metaError && <p className="mb-4 rounded-md bg-warn-bg p-3 text-sm text-warn">The forecasting engine is not available: {metaError}. Saved Projects are shown, but new projects need the engine&apos;s options.</p>}
 
       <div className="flex flex-wrap items-center gap-3">
         <button
@@ -111,7 +111,7 @@ export function ProjectsApp() {
           <ProjectForm
             key={editing.id}
             meta={meta}
-            title={editing.kind === "new" ? "New project" : editing.kind === "duplicate" ? "Duplicate project (change any characteristic, then save)" : `Edit ${editing.label}`}
+            title={editing.kind === "new" ? "New Project" : editing.kind === "duplicate" ? "Duplicate Project (change any characteristic, then save)" : `Edit ${editing.label}`}
             initialLabel={editing.label}
             initial={editing.form}
             takenLabels={projects.filter((p) => p.id !== editing.id).map((p) => p.label)}
@@ -121,9 +121,9 @@ export function ProjectsApp() {
         </div>
       )}
 
-      <section aria-label="Saved projects" className="mt-6">
+      <section aria-label="Saved Projects" className="mt-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-base font-semibold">Saved projects <span className="font-normal text-muted">({projects.length})</span></h3>
+          <h3 className="text-base font-semibold">Saved Projects <span className="font-normal text-muted">({projects.length})</span></h3>
           {projects.length === 0 && meta && (
             <button type="button" className="text-sm text-model underline"
               onClick={() => saveProjects(EXAMPLE.reduce((acc, e) => upsertUserProject(acc, newProjectId(), e.label, e.form), projects))}>
@@ -134,7 +134,7 @@ export function ProjectsApp() {
 
         {projects.length === 0 ? (
           <p className="mt-2 rounded-xl border border-dashed border-line px-4 py-6 text-sm text-muted">
-            No saved projects yet. Create a hypothetical project or add a PJM queue record. Saved projects are available in Compare Projects and
+            No saved projects yet. Create a hypothetical project or add a PJM queue record. Saved Projects are available in Compare Projects and
             the Waste Estimator without re-entry.
           </p>
         ) : (

@@ -16,7 +16,7 @@ async function App() {
 export default function CostPage() {
   return (
     <div className="mx-auto max-w-[1200px]">
-      <h2 className="text-3xl font-semibold tracking-tight">Cost of delay</h2>
+      <h2 className="text-3xl font-semibold tracking-tight">Cost of Delay</h2>
       <p className="mt-1.5 mb-6 text-muted">Value lost if a project comes online later than planned.</p>
       <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
         <App />

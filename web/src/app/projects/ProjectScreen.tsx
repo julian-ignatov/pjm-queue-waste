@@ -146,7 +146,7 @@ function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove }: {
           {d.knownWd && <span className="rounded-full border border-o-wdpre/50 px-2.5 py-0.5 text-xs font-semibold">Withdrawn by 2026 Q3</span>}
           {d.knownCod && <span className="rounded-full border border-ok/50 bg-ok-bg px-2.5 py-0.5 text-xs font-semibold text-ok">In service by 2026 Q3</span>}
           {d.closed && <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-semibold text-muted">Queue closed</span>}
-          {d.unsupported && <span className="rounded-full border border-warn/40 bg-warn-bg px-2.5 py-0.5 text-xs font-semibold text-warn">Outside model support</span>}
+          {d.unsupported && <span className="rounded-full border border-warn/40 bg-warn-bg px-2.5 py-0.5 text-xs font-semibold text-warn">Outside Model Support</span>}
           {remove}
         </div>
         <div className={`mt-4 grid gap-4 ${compact ? "grid-cols-2 sm:grid-cols-3" : "sm:grid-cols-3 lg:grid-cols-6"}`}>
@@ -161,24 +161,24 @@ function ProjectColumn({ e, f, meta, tag, compact, slot, onRemove }: {
       </section>
 
       {d.closed && (
-        <StatusNote tone="muted" title="Queue closed (moved to Cycle 1). Not forecast.">
+        <StatusNote tone="muted" title="Queue Closed (Moved to Cycle 1). Not Forecast.">
           PJM closed this queue and moved its projects to Cycle 1, so the model makes no forecast for it.
         </StatusNote>
       )}
       {d.unsupported && (
-        <StatusNote tone="warn" title="Outside model support">
+        <StatusNote tone="warn" title="Outside Model Support">
           {r.support.reasons.length ? r.support.reasons.join(" ") : o?.reason ?? "The project is outside the range the model was fit on."}
         </StatusNote>
       )}
       {(d.knownWd || d.knownCod) && o?.known_status_note && (
-        <StatusNote tone="info" title={d.knownWd ? "Withdrawn by 2026 Q3 (PJM export)" : "In service by 2026 Q3 (PJM export)"}>
+        <StatusNote tone="info" title={d.knownWd ? "Withdrawn by 2026 Q3 (PJM Export)" : "In Service by 2026 Q3 (PJM Export)"}>
           {o.known_status_note[0].toUpperCase() + o.known_status_note.slice(1)}.
         </StatusNote>
       )}
 
       {d.forecastable && (
-        <section aria-label={`Outcome outlook ${r.project.queue_id}`} className={`rounded-2xl border border-line ${compact ? "p-5" : "p-6"}`}>
-          <h3 className="text-xl font-semibold">Outcome outlook</h3>
+        <section aria-label={`Outcome Outlook ${r.project.queue_id}`} className={`rounded-2xl border border-line ${compact ? "p-5" : "p-6"}`}>
+          <h3 className="text-xl font-semibold">Outcome Outlook</h3>
           <p className="mt-1 mb-5 text-sm text-muted">Chance of each outcome by each horizon, counted from the end of {r.currency.forecast_origin}. Each bar adds up to 100%.</p>
           <OutcomeBars rows={outlookRows(qs)} kind="pct" total={1} />
           <div className={`mt-5 grid gap-3 border-t border-line pt-4 ${compact ? "text-sm" : "text-base"}`}>
@@ -270,7 +270,6 @@ export function ProjectScreen({ tags }: { tags: Record<string, ProjectTag> }) {
   });
   const payload = JSON.stringify(forecastable.map((s) => JSON.parse(profileOf(s.e))));
   const allLoaded = found.every((s) => forecastOf(s));
-  const prov = found.map(forecastOf).find((f) => f?.rec)?.rec;
   const selectedIds = found.map((s) => s.qid);
 
   return (
@@ -330,11 +329,6 @@ export function ProjectScreen({ tags }: { tags: Record<string, ProjectTag> }) {
             Estimate cost{selectedIds.length === 2 ? " for both" : ""} →
           </Link>
         </div>
-      )}
-      {prov && (
-        <p className="font-mono text-[10.5px] text-muted">
-          {prov.provenance.model_version} · origin {prov.currency.forecast_origin}{prov.outcomes?.as_of ? ` · known status ${prov.outcomes.as_of}` : ""}
-        </p>
       )}
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 // Ticket 21: the shared project finder for the Project and Cost screens: search box (unchanged matching), a
-// "Browse projects" modal, and example chips. Per-project fields come only from the engine meta
+// "Browse Projects" modal, and example chips. Per-project fields come only from the engine meta
 // (existing_projects) and the git-ignored picker tags (web/data/project_tags_v2dp.json); nothing is derived here.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ProjectTag } from "@/lib/queueOverview";
@@ -187,7 +187,7 @@ function ProjectBrowser({ meta, tags, onPick, onClose: closed }: {
       className="m-auto flex h-[min(85vh,820px)] w-[min(1100px,calc(100vw-2rem))] max-w-none flex-col overflow-hidden rounded-2xl border border-line bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/60"
     >
       <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
-        <h2 id="browse-title" className="text-xl font-semibold">Browse projects</h2>
+        <h2 id="browse-title" className="text-xl font-semibold">Browse Projects</h2>
         <button type="button" onClick={onClose} aria-label="Close" className="grid size-8 place-items-center rounded-lg text-lg text-muted hover:bg-surface hover:text-foreground">✕</button>
       </div>
       <div className="grid gap-3 border-b border-line px-5 py-4">
@@ -296,7 +296,7 @@ function ExampleChips({ ids, tags, onPick }: { ids: string[]; tags: Record<strin
   );
 }
 
-/** Search box + "Browse projects" + example chips. All three call onPick with the same PJM record. */
+/** Search box + "Browse Projects" + example chips. All three call onPick with the same PJM record. */
 export function ProjectFinder({ meta, tags, onPick, examples = true }: {
   meta: EngineMeta; tags: Record<string, ProjectTag>; onPick: (e: ExistingProject) => void; examples?: boolean;
 }) {
@@ -311,7 +311,7 @@ export function ProjectFinder({ meta, tags, onPick, examples = true }: {
         <ProjectSearch meta={meta} tags={tags} onPick={onPick} />
         <button ref={btnRef} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog"
           className="shrink-0 rounded-xl border border-line bg-panel px-4 text-sm font-medium whitespace-nowrap hover:bg-surface">
-          Browse projects
+          Browse Projects
         </button>
       </div>
       <ExampleChips ids={ids} tags={tags} onPick={(q) => onPick(byQid.get(q)!)} />

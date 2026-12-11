@@ -274,7 +274,7 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
           ))} />
 
           {/* IA outlook */}
-          <Section n={n} title="Interconnection Agreement outlook" note={v1
+          <Section n={n} title="Interconnection Agreement Outlook" note={v1
             ? "Probability of signing an IA. Bars show the central estimate and the IA-date data-sensitivity range (not statistical confidence). Values of 40% or more display as “40%+”."
             : `Probability of signing an IA (${model}, native values on a 0–100% scale). ${iaBandAvailable(model) ? "Bars show the central estimate and the IA-date data-sensitivity range (not statistical confidence)." : "The IA-date sensitivity range is not available for this model; the dot is the central estimate."}`} />
           <Row label="Chance of reaching IA" sub="within 1, 2, 3 years" cells={recs.map((r) => <IACell key="ia" r={r} />)} />
@@ -296,7 +296,7 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
 
           {native && (
             <>
-              <Section n={n} title="Outcomes over time" note={`${model}: chance of withdrawing before IA, withdrawing after IA, reaching COD, or still waiting, at each horizon. The model's own probabilities (they add to 100%); horizons past the backtested window are flagged.`} />
+              <Section n={n} title="Outcomes over Time" note={`${model}: chance of withdrawing before IA, withdrawing after IA, reaching COD, or still waiting, at each horizon. The model's own probabilities (they add to 100%); horizons past the backtested window are flagged.`} />
               <Row label="All outcomes" sub="cumulative, 1–3 years" cells={recs.map((r) => (r.outcomes
                 ? <NativeOutcomes key="no" r={r} legend={false} />
                 : <span key="no" className="text-muted">—</span>))} />
@@ -305,11 +305,11 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
           )}
 
           {/* timing */}
-          <Section n={n} title="Expected IA timing" note="Timing among modeled paths reaching IA within 3 years: 80% range with the central quarter. For planned projects the range counts from the expected queue-entry quarter (green tick). Not a predicted date." />
+          <Section n={n} title="Expected IA Timing" note="Timing among modeled paths reaching IA within 3 years: 80% range with the central quarter. For planned projects the range counts from the expected queue-entry quarter (green tick). Not a predicted date." />
           <Wide n={n}><TimingChart recs={recs} /></Wide>
 
           {/* scenarios */}
-          <Section n={n} title="Scenario robustness" note={v1 ? "The same project under three processing environments. These are scenario conditions, not policy forecasts. Pairwise statuses above use the long-run row."
+          <Section n={n} title="Scenario Robustness" note={v1 ? "The same project under three processing environments. These are scenario conditions, not policy forecasts. Pairwise statuses above use the long-run row."
             : `${model} has a single scenario (its default environment); there are no alternative processing environments to compare.`} />
           {scenarioEnvs.map((env) => (
             <Row key={env} label={SCENARIO_LABEL[env] ?? ((env as string) === "default" ? "Default" : env)} sub={env === "long_run" || (env as string) === "default" ? "default · P(IA within 3 years)" : "P(IA within 3 years)"} cells={recs.map((r) => {
@@ -322,7 +322,7 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
           ))}
 
           {/* peers */}
-          <Section n={n} title="Peer context" note="What comparable past projects did. Historical context, not a model probability." />
+          <Section n={n} title="Peer Context" note="What comparable past projects did. Historical context, not a model probability." />
           <Row label="Historical peers" cells={recs.map((r) => (
             <div key="p">
               <p>{peerSentence(r.peers)}</p>
@@ -336,7 +336,7 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
           ))} />
 
           {/* operation */}
-          <Section n={n} title="Operation outlook" note={v1 ? "Coarse bands only: operation forecasts are less precise than IA forecasts."
+          <Section n={n} title="Operation Outlook" note={v1 ? "Coarse bands only: operation forecasts are less precise than IA forecasts."
             : "The engine's coarse operation bands; the exact COD probabilities are in “Outcomes over time” above."} />
           <Row label="Reach operation" sub="within 1, 2, 3 years" cells={recs.map((r) => (
             r.forecast.operation ? (
@@ -351,7 +351,7 @@ export function Results({ result, stale, simulation, hideSummary }: { result: Co
           ))} />
 
           {/* deadline + confidence */}
-          <Section n={n} title="Risks and confidence" />
+          <Section n={n} title="Risks and Confidence" />
           <Row label="Deadline exposure" sub="rules-based, not a probability" cells={recs.map((r) => {
             const d = r.drivers.rules_based.deadline;
             return (

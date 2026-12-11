@@ -3,14 +3,14 @@ import { PageHeader } from "@/components/Page";
 import { getEstimatorTrack } from "@/lib/data";
 import { EstimatorForm } from "./EstimatorForm";
 
-export const metadata: Metadata = { title: "Research: waste estimator | Queue Outlook" };
+export const metadata: Metadata = { title: "Research: Waste Estimator | Queue Outlook" };
 
 export default function EstimatorPage() {
   const data = getEstimatorTrack();
   return (
     <>
       <PageHeader
-        title="Research: waste estimator"
+        title="Research: Waste Estimator"
         description={`What waiting costs, what failing costs, and the money at risk, by PJM process track. Data as of ${data.data_quarter}.`}
         placeholder={data.placeholder}
       />

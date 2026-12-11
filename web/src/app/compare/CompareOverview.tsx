@@ -124,7 +124,7 @@ function IAChart({ recs }: { recs: ForecastRecord[] }) {
   return (
     <>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 w-full" role="img"
-        aria-label={`Probability of reaching an IA within 1, 2 and 3 years: ${rows.map(({ r }) => `${r.project.label} ${r.forecast.p_ia!.map((p) => (capped ? p.display : short(p, model))).join(", ")}`).join("; ")}`}>
+        aria-label={`Probability of Reaching an IA within 1, 2 and 3 years: ${rows.map(({ r }) => `${r.project.label} ${r.forecast.p_ia!.map((p) => (capped ? p.display : short(p, model))).join(", ")}`).join("; ")}`}>
         {grid.map((g) => (
           <g key={g}>
             <line x1={L} x2={W - R + 8} y1={yRaw(g)} y2={yRaw(g)} stroke="var(--line)" strokeDasharray={capped && g === CAP ? "0" : "2 4"} />
@@ -216,13 +216,13 @@ export function CompareOverview({ result, stale, onShowDetail }: { result: Compa
         {recs.map((r, i) => <ProjectCard key={r.project.label} r={r} i={i} />)}
       </div>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,0.7fr)]">
-        <Card title="Probability of reaching an IA"><IAChart recs={recs} /></Card>
-        <Card title="Expected IA timing"><TimingCard recs={recs} /></Card>
+        <Card title="Probability of Reaching an IA"><IAChart recs={recs} /></Card>
+        <Card title="Expected IA Timing"><TimingCard recs={recs} /></Card>
         <section className="flex flex-col rounded-2xl border border-accent-line bg-accent-bg/60 p-5">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
             <path d="M12 3v18M7 21h10M4 7h16M6 7l-3 6a3 3 0 0 0 6 0L6 7ZM18 7l-3 6a3 3 0 0 0 6 0l-3-6Z" />
           </svg>
-          <h3 className="mt-3 text-[15px] font-semibold">Comparison takeaway</h3>
+          <h3 className="mt-3 text-[15px] font-semibold">Comparison Takeaway</h3>
           <p className="mt-2 text-sm leading-relaxed">{summary.headline}</p>
           <button type="button" onClick={onShowDetail} className="mt-auto pt-4 text-left text-xs text-accent underline-offset-2 hover:underline">
             See pairwise detail →

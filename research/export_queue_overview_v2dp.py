@@ -4,8 +4,8 @@ Runs the engine in process over every active 2025Q4 record, on the same path as 
 (engine.profile.from_lbnl_record -> engine.forecast._forecast_many), and writes:
 
   web/data/queue_overview_v2dp.json   aggregates only (counts, GW, sums of probabilities) + provenance. Committable.
-  web/data/project_tags_v2dp.json     per-project picker tags (queue ID -> closed queue / not supported / 2026Q3
-                                      status / group). LBNL-derived project rows: git-ignored, never committed.
+  (Ticket 27: the per-project picker tags are no longer exported here; the site reads them from the engine's /meta
+  `project_status`, built from the same artifact by engine.api._project_status. `tags` below is internal only.)
 
 No model math lives here: every number is a sum of the engine's per-project outputs
 (outcomes.quarters[k], outcomes.next_dp, project.mw).
@@ -148,10 +148,6 @@ def main():
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "queue_overview_v2dp.json").write_text(json.dumps(overview, indent=1) + "\n")
-    (OUT / "project_tags_v2dp.json").write_text(json.dumps(
-        {"note": "LBNL-derived per-project tags for the demo picker. Git-ignored; regenerate with "
-                 "research/export_queue_overview_v2dp.py.", "model_version": man["model_version"],
-         "forecast_origin": origin, "generated_at": generated_at, "projects": tags}) + "\n")
 
     print(f"{len(recs)} active records -> {len(served)} forecast, {len(closed)} closed queue, {len(unsupported)} not supported, "
           f"{len(other)} other ({time.time() - t0:.1f} s)")

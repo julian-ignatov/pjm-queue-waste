@@ -12,7 +12,7 @@ Status as recorded in the pre-push audit. **No research specification has been p
 | G6 | Production training window starts 2005; 2005–10 IA dates are sparse and reverse the queue-position sign; a 2011 start improves the IA backtest (1.53× → 1.33×) | **Teammate review.** The 2011+ fit is a scratch diagnostic only; queue position is not shown as a user-facing driver | `07b_g6_training_window.py`, `07c_g6_backtest.py` |
 | G7 | Multi-quarter withdrawal has no out-of-sample skill | **Resolved as a product rule:** project-level withdrawal suppressed; historical base rate plus rules-based deadline-exposure flag instead | `08_g7_withdrawal.py` |
 | G8 | Over-confidence above 40% predicted | **No recalibration for IA** (display cap instead); isotonic for operation optional, **not adopted** | `09_g8_recalibration.py` |
-| G9 | The incremental-delay metric changes with the training window (≈0.3 vs ≈1.0 ratio) | **Unresolved.** Delay and value remain research | `research/archive/pjm_quarterly_exploration/` |
+| G9 | The incremental-delay metric changes with the training window (≈0.3 vs ≈1.0 ratio) | **Lifted for user-entered prices (Dec 2026, Ticket 27).** The Cost screen shows the expected loss from delay, the cost per quarter of delay and the loss chart whenever the price is the developer's own, labelled "preliminary estimate". The training-window sensitivity itself is unchanged | `research/financial_layer/financial_impact/core.py`; `research/archive/pjm_quarterly_exploration/` |
 
 ## Pending decisions
 

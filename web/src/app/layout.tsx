@@ -61,6 +61,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </ViewTransition>
           </main>
         </div>
+        {/* Ticket 27: CC BY 4.0 attribution for the LBNL queue data (and the FERC IA-date repair). */}
+        <footer className="border-t border-line px-4 py-3 text-xs text-muted md:px-6">
+          Interconnection queue data: Lawrence Berkeley National Laboratory and GridTracker, <i>Queued Up: 2026 Edition</i>{" "}
+          (<a href="https://creativecommons.org/licenses/by/4.0/" className="underline underline-offset-2 hover:text-foreground">CC BY 4.0</a>),
+          modified with IA dates recovered from FERC filings.
+        </footer>
       </body>
     </html>
   );

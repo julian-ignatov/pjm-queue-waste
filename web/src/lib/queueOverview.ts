@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { EngineMeta, ProjectTag } from "@/app/compare/types";
+import { callEngine } from "@/lib/pjmEngine";
 
 // Ticket 20: Queue screen data, written by research/export_queue_overview_v2dp.py (aggregates only).
 // web/data/ sits next to src/; read at request/prerender time like lib/data.ts.
@@ -56,20 +58,14 @@ export function getQueueOverview(): QueueOverview | null {
   }
 }
 
-export type ProjectTag = {
-  tag: "forecast" | "closed_queue" | "not_supported" | "withdrawn_2026q3" | "in_service_2026q3" | "not_forecast";
-  cycle_group: string | null;
-  rri: boolean;
-  stage: string;
-  reason: string | null;
-};
+export type { ProjectTag } from "@/app/compare/types";
 
-/** Per-project picker tags (git-ignored, LBNL-derived). Empty if the export has not been run on this machine. */
-export function getProjectTags(): Record<string, ProjectTag> {
-  try {
-    const d = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "project_tags_v2dp.json"), "utf-8"));
-    return (d?.projects ?? {}) as Record<string, ProjectTag>;
-  } catch {
-    return {};
-  }
+/**
+ * Per-project picker status, keyed by queue ID. Ticket 27: read from the engine's /meta (`project_status`: the v2dp
+ * artifact's project_status.csv plus the support check), not from a separate exported file. Empty when the engine is
+ * unavailable; the pages then show every project as "status unknown".
+ */
+export async function getProjectTags(): Promise<Record<string, ProjectTag>> {
+  const m = await callEngine<EngineMeta>("meta");
+  return m.ok ? m.result.project_status ?? {} : {};
 }

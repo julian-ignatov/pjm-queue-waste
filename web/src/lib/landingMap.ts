@@ -4,7 +4,7 @@
 // Inputs, all read at request time (nothing derived from the LBNL project data is written to disk):
 //   - us-atlas counties-10m TopoJSON (states + counties, Census cartographic boundaries)
 //   - the active-project list the Project picker uses (engine `meta` → existing_projects.items)
-//   - the per-project picker tags (web/data/project_tags_v2dp.json, git-ignored) for forecast / closed / unsupported
+//   - the per-project status from the same /meta call (project_status: forecast / closed / unsupported)
 import fs from "node:fs";
 import path from "node:path";
 import { geoBounds, geoCentroid, geoConicConformal, geoPath } from "d3-geo";
@@ -14,7 +14,7 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import type { ExistingProject } from "@/app/compare/types";
 import type { ProjectTag } from "@/lib/queueOverview";
 
-export type Status = "forecast" | "closed" | "outside";
+export type Status = "forecast" | "closed" | "outside" | "unknown";
 export type Tech = "solar" | "storage" | "wind" | "gas" | "other";
 
 export type MapDot = {
@@ -108,7 +108,9 @@ function loadGeo(): Geo {
 function reasonFor(tag: ProjectTag | undefined): { status: Status; reason: string | null } {
   // Same split as the Queue page: forecast (incl. those whose 2026 Q3 status is already known), queue closed, outside support.
   // The tooltip already names the status, so the reason line only says why.
-  if (!tag || tag.tag === "closed_queue") return { status: "closed", reason: "Moved to Cycle 1, so not forecast" };
+  // Ticket 27: no status row means "status unknown" (neutral), never "queue closed".
+  if (!tag) return { status: "unknown", reason: "Status unknown, so not forecast" };
+  if (tag.tag === "closed_queue") return { status: "closed", reason: "Moved to Cycle 1, so not forecast" };
   if (tag.tag === "not_supported") {
     const first = (tag.reason ?? "").split(";")[0].trim();
     return { status: "outside", reason: first ? `${first}, so not forecast` : "Not forecast" };
@@ -256,7 +258,7 @@ export function buildLandingMap(projects: ExistingProject[], tags: Record<string
     // neighbours first, PJM on top (so PJM outlines are not hidden under a neighbour's stroke)
     .sort((a, b) => Number(a.pjm) - Number(b.pjm));
 
-  const status: Record<Status, number> = { forecast: 0, closed: 0, outside: 0 };
+  const status: Record<Status, number> = { forecast: 0, closed: 0, outside: 0, unknown: 0 };
   const tech: Record<Tech, number> = { solar: 0, storage: 0, wind: 0, gas: 0, other: 0 };
   for (const d of dots) {
     status[d.status]++;

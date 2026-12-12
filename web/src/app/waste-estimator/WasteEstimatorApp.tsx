@@ -6,17 +6,16 @@
 // COD, expected loss), then each project's own simulation and financial panel.
 // Each project reuses a validated simulation from this browser session when one exists for exactly its inputs, model
 // and simulation version (e.g. from the Project screen's Monte Carlo, which runs two projects in one batch);
-// otherwise it runs the existing Simulation V1 here. The financial arithmetic is the existing local research
-// prototype (FinancialImpactPanel -> /api/compare/financial: zonal pricing, operating cash-flow PV, expected loss;
-// combined-cycle gas uses GasFinancialPanel, local research mode only); nothing here forecasts, and the simulation
-// eligibility rules are unchanged.
+// otherwise it runs the existing Simulation V1 here. The financial arithmetic is the preliminary Financial Impact
+// calculation (FinancialImpactPanel -> /api/compare/financial: the developer's own price, operating cash-flow PV,
+// expected loss). Ticket 27: gas projects show a fixed "not available" panel (the gas valuation needs licensed PJM
+// price data); nothing here forecasts, and the simulation eligibility rules are unchanged.
 import Link from "next/link";
 import { ArrowRight } from "@/components/ArrowRight";
 import { useCallback, useEffect, useState } from "react";
 import { DEMO_ASSUMPTIONS } from "../compare/demoProjects";
 import { TechIcon } from "../compare/CompareOverview";
 import { FinancialImpactPanel, type FinResult } from "../compare/FinancialImpactPanel";
-import { GasFinancialPanel } from "../compare/GasFinancialPanel";
 import { OperationCard } from "../compare/OperationDistribution";
 import { DEFAULT_ASSUMPTIONS, fmtUSD, preSimulationReason, projectTechnology, withPriceDefault, type FinancialAssumptions } from "../compare/financialModel";
 import { quarterIndex, quarterLabel } from "../compare/format";
@@ -48,6 +47,18 @@ function loadAssumptions(key: string): Record<string, FinancialAssumptions> {
 
 const sel = "rounded-lg border border-line bg-background px-2.5 py-1.5 text-sm";
 const NO_COD = "Too few simulations reach COD to estimate a date or a cost of delay.";
+export const GAS_UNAVAILABLE =
+  "Cost of delay isn't available for gas projects. The gas valuation needs licensed PJM price data, which this version doesn't include.";
+
+/** Ticket 27: shown instead of the financial panel for gas projects (the COD estimate above still shows). */
+function GasUnavailable() {
+  return (
+    <section className="rounded-2xl border border-line bg-panel px-5 py-4" role="status">
+      <p className="text-[15px] font-semibold">Cost of delay</p>
+      <p className="mt-1 text-sm text-muted">{GAS_UNAVAILABLE}</p>
+    </section>
+  );
+}
 
 // Ticket 20: closed-queue and not-supported projects have no forecast, so no cost of delay.
 const NO_FORECAST: Partial<Record<ProjectTag["tag"], string>> = {
@@ -249,8 +260,7 @@ function CostProject({ project, meta, assumptions, setAssumptions, refresh, onSt
       {/* financial impact */}
       {run && opT?.shown && (
         projectTechnology(project) === "Gas" ? (
-          <GasFinancialPanel key={`${run.entry.key}|${project.id}`} result={run.entry.result} project={project}
-            assumptions={assumptions} onAssumptionsChange={setAssumptions} />
+          <GasUnavailable />
         ) : (
           <FinancialImpactPanel key={`${run.entry.key}|${project.id}`} result={run.entry.result} project={project}
             assumptions={assumptions} onAssumptionsChange={setAssumptions} onResult={onFin} />
@@ -277,7 +287,7 @@ function CompareSummary({ projects, states, assumptionsOf, meta }: {
     return { p, opT, res, fin, pv, target: targetOk ? target : null, gas };
   });
   const noSim = <span className="text-muted">run the simulation below</span>;
-  const noFin = (gas: boolean, c?: { opT?: { shown: boolean } }) => <span className="text-muted">{c?.opT && !c.opT.shown ? "—" : gas ? "see the gas panel below" : "calculate below"}</span>;
+  const noFin = (gas: boolean, c?: { opT?: { shown: boolean } }) => <span className="text-muted">{gas ? "not available for gas" : c?.opT && !c.opT.shown ? "—" : "calculate below"}</span>;
   const rows: { label: string; cell: (c: (typeof cols)[number]) => React.ReactNode }[] = [
     { label: "Project", cell: (c) => <span className="text-xs text-muted">{describe(c.p, meta)}</span> },
     { label: "Estimated COD", cell: (c) => !c.res ? noSim : c.opT?.shown
@@ -356,12 +366,6 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
     : null;
   const compareMode = !!pair && pair.length === 2;
 
-  // --- PJM price copy present on this machine? If not, default to "my own price" (Ticket 20) ---
-  const [pjmPrices, setPjmPrices] = useState<boolean | null>(null);
-  useEffect(() => {
-    fetch("/api/compare/financial").then((r) => r.json()).then((d) => setPjmPrices(d.pjm_prices_available !== false)).catch(() => setPjmPrices(true));
-  }, []);
-
   function setUrl(ids: string[] | null, savedId?: string) {
     const u = new URL(window.location.href);
     u.searchParams.delete("queue_id");
@@ -394,9 +398,7 @@ export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, Project
     if (workspace) setById(loadAssumptions(aKey));
   }, [workspace, aKey]);
   function assumptionsOf(p: ProjectInput): FinancialAssumptions {
-    const base = (byId[p.id] ? withPriceDefault(byId[p.id]) : undefined) ?? (workspace?.demo ? DEMO_ASSUMPTIONS[p.label] : undefined) ?? DEFAULT_ASSUMPTIONS;
-    // no local PJM price copy: own price is the default unless the developer explicitly picked the PJM price
-    return pjmPrices === false && base.price_basis === "historical_zonal_da" && !base.price_basis_set ? { ...base, price_basis: "user_entered" as const } : base;
+    return (byId[p.id] ? withPriceDefault(byId[p.id]) : undefined) ?? (workspace?.demo ? DEMO_ASSUMPTIONS[p.label] : undefined) ?? DEFAULT_ASSUMPTIONS;
   }
   const setAssumptionsFor = (p: ProjectInput) => (a: FinancialAssumptions) => {
     setById((prev) => {

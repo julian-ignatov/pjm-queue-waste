@@ -196,3 +196,6 @@ body {
   .lp-bar { transition: none; transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+/* Ticket 27: a project with no status is drawn hollow and neutral, never as "queue closed". */
+[data-mode="status"] > [data-s="unknown"], [data-mode="status"][data-s="unknown"] { fill: transparent; stroke: var(--muted); stroke-width: 1; }
+[data-mode="status"] [data-k="unknown"] { background: transparent; box-shadow: inset 0 0 0 1px var(--muted); }

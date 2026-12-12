@@ -1,4 +1,8 @@
-"""Tests for the local Financial Impact prototype (research_financial_layer/financial_impact).
+"""Tests for the Financial Impact calculation (research/financial_layer/financial_impact).
+
+Ticket 27: no research mode; the developer's own price is the only price; G9 lifted for user-entered prices; gas is
+always "unavailable" from the handler. The PJM zonal benchmark moved to pjm_pricing/zonal_benchmark.py (research only)
+and is still tested here directly.
 
 Run from the repo root:  py -m pytest research/financial_layer/tests -q
 """
@@ -16,8 +20,9 @@ import pytest
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
-from financial_impact import benchmark as bm  # noqa: E402
 from financial_impact import core  # noqa: E402
+from financial_impact import price as fp  # noqa: E402
+from pjm_pricing import zonal_benchmark as bm  # noqa: E402
 from financial_impact.__main__ import handle  # noqa: E402
 
 PROJECT = {"technology": "Solar", "mw": 100, "pricing_pnode_id": "34964545"}
@@ -32,8 +37,8 @@ def sim(hist, origin="2025Q4", labels=("2026Q1", "2028Q4"), shown=True):
                                  "reason": "P(operation within 12 quarters) under 10%"}}
 
 
-def run(hist=(("2027Q1", 10),), research=True, project=PROJECT, assume=ASSUME, **kw):
-    return core.compute(project, assume, sim(list(hist), **kw), bm.user_price(assume.get("user_price_per_mwh")), research)
+def run(hist=(("2027Q1", 10),), project=PROJECT, assume=ASSUME, **kw):
+    return core.compute(project, assume, sim(list(hist), **kw), fp.user_price(assume.get("user_price_per_mwh")))
 
 
 # ---------------------------------------------------------------- arithmetic
@@ -117,54 +122,33 @@ def test_consistent_valuation_date():
 
 
 def test_negative_price_and_negative_cash_flow_are_not_forced_positive():
-    r = core.compute(PROJECT, ASSUME, sim([("2028Q1", 1)]), bm.user_price(-5), True)
+    r = core.compute(PROJECT, ASSUME, sim([("2028Q1", 1)]), fp.user_price(-5))
     assert r["revenue"]["annual_gross_revenue"] < 0 and r["revenue"]["sign_note"]
     assert r["pv_loss"]["mean"] < 0                        # delaying a loss-making stream reduces PV of losses
     m = run(assume={**ASSUME, "operating_margin_pct": -20}, hist=(("2028Q1", 1),))
     assert m["revenue"]["annual_operating_cash_flow"] < 0 and m["revenue"]["sign_note"]
-    z = core.compute(PROJECT, ASSUME, sim([("2028Q1", 1)]), bm.user_price(0), True)
+    z = core.compute(PROJECT, ASSUME, sim([("2028Q1", 1)]), fp.user_price(0))
     assert z["revenue"]["annual_gross_revenue"] == 0 and z["pv_loss"]["mean"] == 0
 
 
-def test_guardrail_blocks_value_outputs_outside_research_mode():
-    r = run(research=False, hist=(("2028Q1", 3),))
-    assert r["pv_loss"]["status"] == "blocked" and "mean" not in r["pv_loss"]
-    assert r["generation"]["annual_mwh"] == 219_000           # non-value outputs still shown
+def test_g9_lifted_delay_outputs_shown_with_user_price():
+    # Ticket 27: expected loss, cost per quarter of delay and the per-quarter rows are shown for a user-entered price
+    r = run(hist=(("2028Q1", 3),))
+    d = r["pv_loss"]
+    assert d["status"] == "calculated" and d["p50"] > 0 and d["loss_per_quarter_of_delay"] > 0 and d["by_quarter"]
+    assert d["label"] == "conditional on reaching operation within the horizon; preliminary estimate"
+    # a leftover research_mode flag in the request changes nothing
+    a = handle({"project": PROJECT, "assumptions": ASSUME, "simulation": sim([("2028Q1", 3)])})
+    b = handle({"project": PROJECT, "assumptions": ASSUME, "simulation": sim([("2028Q1", 3)]), "research_mode": False})
+    assert a == b and a["ok"] and a["result"]["pv_loss"]["status"] == "calculated"
+    assert a["result"]["price"]["basis"] == "user_entered"
+
+
+@pytest.mark.parametrize("research", [False, True])
+def test_pjm_price_basis_is_rejected_in_every_mode(research):
     out = handle({"project": PROJECT, "assumptions": {**ASSUME, "price_basis": "historical_zonal_da"},
-                  "simulation": sim([("2028Q1", 3)]), "research_mode": False})
-    assert out["ok"] and out["result"]["price"]["status"] == "unavailable"
-    assert "value" not in out["result"]["price"]
-    assert "research mode" in out["result"]["price"]["reason"]
-
-
-def _have_local_prices():
-    try:
-        return bm.zonal_benchmark(34964545)["status"] == "available"
-    except Exception:
-        return False
-
-
-@pytest.mark.skipif(not _have_local_prices(), reason="validated local PJM price copy not present (data/raw/pjm_lmp)")
-def test_research_mode_uses_validated_pjm_zonal_price():
-    # usage rights confirmed 2026-11-27: research mode serves the validated zonal DA benchmark, unchanged
-    rs = handle({"project": PROJECT, "assumptions": {**ASSUME, "price_basis": "historical_zonal_da"},
-                 "simulation": sim([("2028Q1", 3)]), "research_mode": True})
-    p = rs["result"]["price"]
-    assert rs["ok"] and p["status"] == "available" and p["basis"] == "historical_zonal_da" and p["zone"] == "DOM"
-    assert p["value"] == bm.zonal_benchmark(34964545)["value"] and p["years"] == [2019, 2025]
-    assert rs["result"]["revenue"]["annual_gross_revenue"] == pytest.approx(rs["result"]["generation"]["annual_mwh"] * p["value"])
-    assert rs["result"]["pv_loss"]["status"] == "calculated"
-    # PJM-RTO is never substituted, and an unknown pricing node is not priced
-    bad = handle({"project": {**PROJECT, "pricing_pnode_id": "1"}, "assumptions": {**ASSUME, "price_basis": "historical_zonal_da"},
-                  "simulation": sim([("2028Q1", 3)]), "research_mode": True})
-    assert bad["result"]["price"]["status"] == "unavailable" and "value" not in bad["result"]["price"]
-
-
-def test_research_mode_shows_pv_loss_with_hypothetical_price():
-    out = handle({"project": PROJECT, "assumptions": ASSUME, "simulation": sim([("2028Q1", 3)]), "research_mode": True})
-    r = out["result"]
-    assert r["price"]["basis"] == "user_entered" and r["pv_loss"]["status"] == "calculated"
-    assert r["pv_loss"]["p50"] > 0 and "conditional" in r["pv_loss"]["label"]
+                  "simulation": sim([("2028Q1", 3)]), "research_mode": research})
+    assert out == {"ok": False, "error": "Enter your own electricity price."}
 
 
 def test_technology_scope_gas_disabled():
@@ -238,14 +222,16 @@ def test_module_does_not_import_engine_or_simulation():
         mods = {n.module or "" for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)} | \
                {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
         assert not any(m.startswith(("engine", "pjmq", "research.pjm_quarterly")) for m in mods), f.name
+        # Ticket 27: nothing on the site's path reaches PJM price data or the gas valuation
+        assert not any(m.startswith(("pjm_pricing", "lmp_ingest", "gas_cashflow")) or m.endswith("benchmark") for m in mods), f.name
 
 
 def test_cli_bridge_roundtrip():
-    req = {"project": PROJECT, "assumptions": ASSUME, "simulation": sim([("2028Q1", 2)]), "research_mode": False}
+    req = {"project": PROJECT, "assumptions": ASSUME, "simulation": sim([("2028Q1", 2)])}
     p = subprocess.run([sys.executable, "-m", "financial_impact"], input=json.dumps(req), capture_output=True, text=True,
                        cwd=HERE, timeout=60)
     out = json.loads(p.stdout)
-    assert out["ok"] and out["result"]["pv_loss"]["status"] == "blocked"
+    assert out["ok"] and out["result"]["pv_loss"]["status"] == "calculated"
     bad = subprocess.run([sys.executable, "-m", "financial_impact"], input=json.dumps({**req, "assumptions": {}}),
                          capture_output=True, text=True, cwd=HERE, timeout=60)
     assert json.loads(bad.stdout)["ok"] is False
@@ -261,16 +247,3 @@ def test_npv_by_quarter_and_per_quarter_delay_cost():
     t_ref = core.years_between("2026Q1", ASSUME["reference_cod_quarter"])
     expect = core.pv_loss(r["revenue"]["annual_operating_cash_flow"], 0.08, t_ref, t_ref + 0.25)
     assert d["loss_per_quarter_of_delay"] == pytest.approx(expect)
-
-
-def test_missing_local_price_copy_gives_clean_message(monkeypatch, tmp_path):
-    # Ticket 20: without data/raw/pjm_lmp the PJM price basis is "unavailable" with a plain reason, never an exception
-    from pjm_pricing import prices
-    monkeypatch.setattr(prices, "DEFAULT_DATA", tmp_path / "no_pjm_lmp_here")
-    assert not bm.local_prices_available()
-    out = handle({"project": PROJECT, "assumptions": {**ASSUME, "price_basis": "historical_zonal_da"},
-                  "simulation": sim([("2028Q1", 3)]), "research_mode": True})
-    assert out["ok"], out
-    p = out["result"]["price"]
-    assert p["status"] == "unavailable" and "value" not in p
-    assert p["reason"] == "PJM price data isn't on this machine. Use your own price."

@@ -150,7 +150,7 @@ def test_adapter_local_research_mode_only():
 
 def test_existing_waste_estimator_still_disables_gas():
     assert core.technology_status("Gas")["enabled"] is False
-    r = core.compute({"technology": "Gas", "mw": 100}, {}, {}, {"status": "available", "value": 40}, True)
+    r = core.compute({"technology": "Gas", "mw": 100}, {}, {}, {"status": "available", "value": 40})
     assert r["status"] == "disabled"
 
 
@@ -178,16 +178,16 @@ def test_gas_result_matches_chart_contract_and_sensitivities():
     assert eris["pv_change"] < 0
 
 
-def test_handler_routes_gas_only_in_research_mode_and_leaves_solar_path_alone(monkeypatch):
+@pytest.mark.parametrize("research", [False, True])
+def test_handler_gas_always_unavailable_and_leaves_solar_path_alone(research, monkeypatch):
+    # Ticket 27: the site never values gas (it needs licensed PJM price data), whatever mode flag a request carries.
     from financial_impact.__main__ import handle
-    off = handle({"project": PROJECT, "assumptions": INPUTS, "simulation": SIM, "research_mode": False})
-    assert off["ok"] and off["result"]["status"] == "unavailable" and "local research mode" in off["result"]["reason"]
     monkeypatch.setattr(adapter, "load_energy", lambda: _energy())
-    on = handle({"project": PROJECT, "assumptions": INPUTS, "simulation": SIM, "research_mode": True})
-    assert on["ok"] and on["result"]["status"] == "ok" and on["result"]["technology"] == "Gas"
-    bad = handle({"project": PROJECT, "assumptions": INPUTS | {"gas_configuration": "simple_cycle"}, "simulation": SIM, "research_mode": True})
-    assert bad["ok"] is False and "combined-cycle" in bad["error"]
+    out = handle({"project": PROJECT, "assumptions": INPUTS, "simulation": SIM, "research_mode": research})
+    assert out["ok"] and out["result"]["status"] == "unavailable" and out["result"]["technology"] == "Gas"
+    assert out["result"]["reason"] == ("Cost of delay isn't available for gas projects. The gas valuation needs licensed PJM "
+                                       "price data, which this version doesn't include.")
     solar = handle({"project": {"technology": "Solar", "mw": 100}, "assumptions": {"capacity_factor_pct": 22, "operating_margin_pct": 60,
                     "discount_rate_pct": 8, "reference_cod_quarter": "2027Q1", "price_basis": "user_entered", "user_price_per_mwh": 40},
-                    "simulation": {"forecast_origin": "2025Q4"}, "research_mode": False})
+                    "simulation": {"forecast_origin": "2025Q4"}, "research_mode": research})
     assert solar["ok"] and solar["result"]["calc_version"] == core.CALC_VERSION

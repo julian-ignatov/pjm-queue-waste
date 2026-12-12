@@ -211,6 +211,8 @@ export type EngineMeta = {
   existing_projects: { available: boolean; as_of: string; items: ExistingProject[] };
   simulation?: SimulationMeta;
   models_available?: string[];
+  /** v2dp only (Ticket 27): picker status per queue ID; see lib/queueOverview.ts getProjectTags. */
+  project_status?: Record<string, ProjectTag>;
 };
 
 // --- project input (UI state) ---
@@ -297,4 +299,13 @@ export type SimulationMeta = {
   max_horizon_quarters: number;
   horizon_options: number[];
   scenarios: { scenario_id: string; display_name: string; environment: string; description: string }[];
+};
+
+/** Per-project picker status (engine /meta project_status, v2dp). Missing = "status unknown" on the site. */
+export type ProjectTag = {
+  tag: "forecast" | "closed_queue" | "not_supported" | "withdrawn_2026q3" | "in_service_2026q3" | "not_forecast";
+  cycle_group: string | null;
+  rri: boolean;
+  stage: string;
+  reason: string | null;
 };

@@ -2,7 +2,7 @@
 
 // Ticket 21: the shared project finder for the Project and Cost screens: search box (unchanged matching), a
 // "Browse projects" modal, and example chips. Per-project fields come only from the engine meta
-// (existing_projects) and the git-ignored picker tags (web/data/project_tags_v2dp.json); nothing is derived here.
+// (existing_projects) and the per-project status from the same /meta (project_status); nothing is derived here.
 // Demo cleanup: only forecastable projects (the 736 the engine serves an Outcome outlook for) can be picked. The others
 // are listed last in the browse modal, grayed out, and the search box says why instead of offering them.
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -37,23 +37,28 @@ const TAG_TEXT: Record<ProjectTag["tag"], string> = {
   not_forecast: "text-muted",
 };
 
+/** Ticket 27: a project with no status row (engine /meta project_status) is "status unknown", never assumed. */
+const UNKNOWN = { tag: "Status unknown", why: "its status is unknown" };
+
 export function TagChip({ tag, className = "ml-2" }: { tag?: ProjectTag; className?: string }) {
-  const label = tag ? TAG_LABEL[tag.tag] : null;
-  if (!tag || !label) return null;
+  if (!tag) return <span className={`${className} inline-flex rounded border border-line px-1.5 py-px text-[11px] font-medium whitespace-nowrap text-muted`}>{UNKNOWN.tag}</span>;
+  const label = TAG_LABEL[tag.tag];
+  if (!label) return null;
   return <span className={`${className} inline-flex rounded border px-1.5 py-px text-[11px] font-medium whitespace-nowrap ${TAG_STYLE[tag.tag]}`}>{label}</span>;
 }
 
 // Forecastable = served by the engine (an Outcome outlook renders), incl. known 2026 Q3 outcomes: the Queue screen's
-// forecast set. The rest (queue closed, outside model support) is not forecast. Without tags every project is pickable.
+// forecast set. The rest (queue closed, outside model support) is not forecast. Ticket 27: a missing status means
+// "status unknown", which is not forecastable (it used to make every project pickable).
 const SERVED = new Set<ProjectTag["tag"]>(["forecast", "withdrawn_2026q3", "in_service_2026q3"]);
-export const isForecastable = (t?: ProjectTag) => !t || SERVED.has(t.tag);
+export const isForecastable = (t?: ProjectTag) => !!t && SERVED.has(t.tag);
 
 /** Short reason a project is not forecast: tag text in the browse modal, sentence in the search box. */
 const NOT_FORECAST: Partial<Record<ProjectTag["tag"], { tag: string; why: string }>> = {
   closed_queue: { tag: "Queue closed", why: "queue closed (moved to Cycle 1)" },
   not_supported: { tag: "Outside model support", why: "outside model support (size or time in stage outside the data)" },
 };
-const notForecast = (t?: ProjectTag) => (t && !isForecastable(t) ? NOT_FORECAST[t.tag] ?? { tag: "Not forecast", why: "not forecast" } : null);
+const notForecast = (t?: ProjectTag) => (!t ? UNKNOWN : !isForecastable(t) ? NOT_FORECAST[t.tag] ?? { tag: "Not forecast", why: "not forecast" } : null);
 
 /** County for display: null, NaN, "" or the export's "nan" string count as missing (the data is left as is). */
 export function countyText(v: unknown): string | null {

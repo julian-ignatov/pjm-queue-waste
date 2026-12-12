@@ -1,4 +1,8 @@
-"""Historical zonal day-ahead LMP benchmark for the prototype (read-only, via pjm_pricing.PriceStore).
+"""Historical zonal day-ahead LMP benchmark (research only; read-only, via pjm_pricing.PriceStore).
+
+Ticket 27: moved here from financial_impact/benchmark.py. The site no longer offers a PJM price, so nothing the web
+app calls imports this module; it stays for local research with the PJM Data Miner copy.
+
 
 Flat price scenario: hour-weighted mean of the validated zonal DA LMP over BENCHMARK_YEARS. It is not a
 technology-captured price and not a forecast. PJM-RTO is never substituted; any year that is not fully
@@ -43,13 +47,3 @@ def zonal_benchmark(pricing_pnode_id, store=None, years=BENCHMARK_YEARS) -> dict
     return {**basis, "status": "available", "value": value, "zone": z.canonical_zone_id,
             "pricing_pnode_id": int(z.name), "pnode_name": z.pjm_pnode_name, "hours": int(hours)}
 
-
-def user_price(value) -> dict:
-    try:
-        v = float(value)
-    except (TypeError, ValueError):
-        return {"basis": "user_entered", "status": "unavailable", "reason": "Enter an illustrative price ($/MWh)."}
-    if not (-1000 <= v <= 1000):
-        return {"basis": "user_entered", "status": "unavailable", "reason": "Illustrative price must be between -1,000 and 1,000 $/MWh."}
-    return {"basis": "user_entered", "status": "available", "value": v,
-            "label": "user-entered illustrative price (hypothetical); not PJM data"}

@@ -13,6 +13,7 @@ const STATUS: { key: Status; label: string }[] = [
   { key: "forecast", label: "Forecast" },
   { key: "closed", label: "Queue closed" },
   { key: "outside", label: "Outside model support" },
+  { key: "unknown", label: "Status unknown" },
 ];
 const TECH: { key: Tech; label: string }[] = [
   { key: "solar", label: "Solar" },
@@ -21,7 +22,7 @@ const TECH: { key: Tech; label: string }[] = [
   { key: "gas", label: "Gas" },
   { key: "other", label: "Other" },
 ];
-const STATUS_LABEL: Record<Status, string> = { forecast: "Forecast", closed: "Queue closed", outside: "Outside model support" };
+const STATUS_LABEL: Record<Status, string> = { forecast: "Forecast", closed: "Queue closed", outside: "Outside model support", unknown: "Status unknown" };
 
 const n0 = (x: number) => Math.round(x).toLocaleString("en-US");
 const mwText = (mw: number) => `${mw >= 100 ? n0(mw) : +mw.toFixed(1)} MW`;
@@ -64,7 +65,7 @@ export function LandingMap({ map }: { map: MapData }) {
   const dotLayer = useMemo(
     () =>
       dots.map((d, i) => (
-        <circle key={d.id} data-i={i} data-s={d.status} data-t={d.bucket} cx={d.x} cy={d.y} r={d.r} style={{ animationDelay: `${d.delay}ms` }} />
+        <circle key={d.id} data-i={i} data-id={d.id} data-s={d.status} data-t={d.bucket} cx={d.x} cy={d.y} r={d.r} style={{ animationDelay: `${d.delay}ms` }} />
       )),
     [dots],
   );
@@ -92,7 +93,7 @@ export function LandingMap({ map }: { map: MapData }) {
   const st = hover?.kind === "state" ? byAbbr.get(hover.abbr) : dot ? byAbbr.get(dot.state) : undefined;
   const counts = map.counts;
   const legend = mode === "status"
-    ? STATUS.map((s) => ({ key: s.key, label: s.label, n: counts.status[s.key] }))
+    ? STATUS.map((s) => ({ key: s.key, label: s.label, n: counts.status[s.key] })).filter((l) => l.key !== "unknown" || l.n > 0)
     : TECH.map((s) => ({ key: s.key, label: s.label, n: counts.tech[s.key] }));
 
   // Tooltip stays inside the map box: flip left / up when the pointer is past the middle-right / lower part.

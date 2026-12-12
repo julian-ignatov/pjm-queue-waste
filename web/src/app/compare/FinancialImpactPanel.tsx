@@ -4,17 +4,16 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { NpvByCodChart, PvLossChart, type QuarterRow } from "./FinancialCharts";
 import { quarterLabel } from "./format";
-import {
-  BENCHMARK_YEARS, buildFinancialRequest, fmtUSD, financialReadiness, type FinancialAssumptions,
-} from "./financialModel";
+import { buildFinancialRequest, fmtUSD, financialReadiness, type FinancialAssumptions } from "./financialModel";
 import type { ProjectInput, SimulationResult } from "./types";
 
-// Financial Impact of COD delay (local research prototype). Display only: the arithmetic runs in
+// Financial Impact of COD delay (preliminary estimate). Display only: the arithmetic runs in
 // research/financial_layer/financial_impact. Forecasts and simulation outputs are not changed by anything here.
 // Layout: assumptions card -> three headline cards -> per-quarter delay callout -> two chart cards ->
 // collapsed detail (value-by-quarter table and research details).
 // Used by the Waste Estimator for one saved project and one simulation result; the page owns project selection
-// and keeps the developer's assumptions per project.
+// and keeps the developer's assumptions per project. Ticket 27: the only price is the developer's own ($/MWh);
+// the PJM zonal price option and the research-mode switch are gone.
 
 export type Status = "calculated" | "hypothetical" | "conditional" | "blocked";
 const BADGE: Record<Status, string> = {
@@ -71,18 +70,10 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
   onResult?: (r: FinResult | null) => void;
 }) {
   const label = project.label;
-  const [research, setResearch] = useState(false);
-  const [pjmPrices, setPjmPrices] = useState(true);   // is the local validated PJM price copy on this machine?
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [out, setOut] = useState<FinResult | null>(null);
   useEffect(() => { onResult?.(out); }, [out, onResult]);
-
-  useEffect(() => {
-    fetch("/api/compare/financial").then((r) => r.json())
-      .then((d) => { setResearch(!!d.research_mode); setPjmPrices(d.pjm_prices_available !== false); })
-      .catch(() => setResearch(false));
-  }, []);
 
   const sp = result.projects.find((p) => p.label === label);
   const ready = financialReadiness(project, sp);
@@ -98,7 +89,6 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
         body: JSON.stringify(buildFinancialRequest(project, sp, result, a)),
       });
       const d = await r.json();
-      setResearch(!!d.research_mode);
       if (d.ok) setOut(d.result);
       else { setErr(d.error); setOut(null); }
     } catch (e) {
@@ -115,8 +105,6 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
   const rows: QuarterRow[] = shown ? [...pv.by_quarter].sort((x: QuarterRow, y: QuarterRow) => x.cod_quarter.localeCompare(y.cod_quarter)) : [];
   const lastQ = sp?.quarter_axis?.labels.at(-1);
   const opT = sp?.operation_timing;
-  const pjmPrice = a.price_basis === "historical_zonal_da";
-  const priceUsed = r?.price?.status === "available" ? r.price : null;
   const valuedPaths = opT?.shown ? opT.event_count : null;
 
   // CSV of the table exactly as shown (the calculation's own per-quarter values)
@@ -143,40 +131,14 @@ export function FinancialImpactPanel({ result, project, assumptions: a, onAssump
           <p className="mt-4 rounded-xl border border-line px-4 py-3 text-sm text-muted" role="status">{ready.reason}</p>
         ) : (
           <>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <span className="text-xs text-muted">Electricity price</span>
-              <div role="radiogroup" aria-label="Electricity price source" className="inline-flex rounded-lg border border-line p-0.5 text-sm">
-                {([["historical_zonal_da", "PJM zonal price"], ["user_entered", "My own price"]] as const).map(([v, l]) => (
-                  <button key={v} type="button" role="radio" aria-checked={a.price_basis === v}
-                    onClick={() => set({ price_basis: v, price_basis_set: true })}
-                    className={`rounded-md px-3 py-1 ${a.price_basis === v ? "bg-accent-bg font-medium text-foreground" : "text-muted hover:text-foreground"}`}>
-                    {l}
-                  </button>
-                ))}
-              </div>
-              {pjmPrice && <span className="text-xs text-muted">{ready.zoneId} average, {BENCHMARK_YEARS}</span>}
-            </div>
-            {pjmPrice && (!pjmPrices || !research) && (
-              <p className="mt-2 text-xs text-warn" role="status">PJM prices aren&apos;t available here. Use your own price.</p>
-            )}
             <div className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
               <Field label="Capacity factor" unit="%">
                 <input className={input} inputMode="decimal" value={a.capacity_factor_pct} placeholder="e.g. 22" onChange={(e) => set({ capacity_factor_pct: e.target.value })} />
               </Field>
-              {pjmPrice ? (
-                <div className="grid gap-1.5">
-                  <span className="text-xs text-muted">Price</span>
-                  <span className="flex items-center justify-between rounded-lg border border-line bg-surface/50 px-3 py-2 text-sm tabular-nums">
-                    {priceUsed?.basis === "historical_zonal_da" ? <b>${priceUsed.value.toFixed(2)}</b> : <span className="text-muted">PJM {ready.zoneId}</span>}
-                    <span className="text-xs text-muted">$/MWh</span>
-                  </span>
-                </div>
-              ) : (
-                <Field label="Your price" unit="$/MWh">
-                  <input className={input} inputMode="decimal" value={a.user_price_per_mwh} placeholder="e.g. 40" aria-label="Your electricity price in dollars per MWh"
-                    onChange={(e) => set({ user_price_per_mwh: e.target.value })} />
-                </Field>
-              )}
+              <Field label="Your price" unit="$/MWh">
+                <input className={input} inputMode="decimal" value={a.user_price_per_mwh} placeholder="e.g. 40" aria-label="Your electricity price in dollars per MWh"
+                  onChange={(e) => set({ user_price_per_mwh: e.target.value })} />
+              </Field>
               <Field label="Operating margin" unit="%">
                 <input className={input} inputMode="decimal" value={a.operating_margin_pct} placeholder="e.g. 60" onChange={(e) => set({ operating_margin_pct: e.target.value })} />
               </Field>

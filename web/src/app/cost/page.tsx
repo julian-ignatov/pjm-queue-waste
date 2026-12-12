@@ -9,8 +9,8 @@ export const metadata: Metadata = { title: "Cost | Queue Outlook" };
 // Ticket 25: the Cost screen (screen 3 of 3). /waste-estimator redirects here. Accepts ?ids=A or ?ids=A,B (from the
 // Project screen; at most two PJM queue IDs), ?queue_id= (older links) and saved My Projects entries (?project=).
 async function App() {
-  await connection(); // project tags are a local, git-ignored file: read at request time
-  return <WasteEstimatorApp tags={getProjectTags()} />;
+  await connection(); // project status comes from the engine: read at request time
+  return <WasteEstimatorApp tags={await getProjectTags()} />;
 }
 
 export default function CostPage() {

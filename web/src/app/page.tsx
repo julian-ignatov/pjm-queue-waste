@@ -10,20 +10,21 @@ import { WithdrawnBars } from "@/components/landing/WithdrawnBars";
 import { getRealizedWaste } from "@/lib/data";
 import { buildLandingMap } from "@/lib/landingMap";
 import { callEngine } from "@/lib/pjmEngine";
-import { getProjectTags, getQueueOverview } from "@/lib/queueOverview";
+import { getQueueOverview } from "@/lib/queueOverview";
 
 export const metadata: Metadata = { title: "Queue Outlook · PJM beta" };
 
 // Landing page (display only). The hero map plots every active project from the same list the Project picker uses
-// (engine `meta`), tagged with the same forecast / closed / unsupported split as the Queue page. Geometry is computed
+// (engine `meta`), tagged from the engine's `project_status` (same split as the Queue page; a project without a status
+// is "status unknown", never "queue closed"). Geometry is computed
 // on the server (lib/landingMap.ts) at request time; nothing derived from the LBNL project data is stored.
 
-/** Hero map: needs the engine and the git-ignored picker tags, so it runs at request time inside Suspense. */
+/** Hero map: needs the engine (projects and their status), so it runs at request time inside Suspense. */
 async function HeroMap() {
   await connection();
   const meta = await callEngine<EngineMeta>("meta");
   const projects = meta.ok ? meta.result.existing_projects.items : [];
-  const map = buildLandingMap(projects, getProjectTags());
+  const map = buildLandingMap(projects, meta.ok ? meta.result.project_status ?? {} : {});
   return (
     <div data-placement={`county ${map.placement.county} · state ${map.placement.state} · zone ${map.placement.zone}`}>
       <LandingMap map={map} />

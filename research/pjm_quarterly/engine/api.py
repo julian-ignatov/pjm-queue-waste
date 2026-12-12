@@ -32,7 +32,8 @@ from functools import lru_cache
 
 from engine.artifact import MODEL_VERSION as MODEL_V1, MODEL_VERSION_V2, MODEL_VERSION_V2DP, load_artifact, load_records
 from engine.forecast import _staleness, forecast_project, forecast_projects
-from engine.profile import from_lbnl_record, from_user_form
+from engine.profile import derive_state, from_lbnl_record, from_user_form
+from engine import support as support_mod
 from engine import simulate as sim
 
 TECH_OPTIONS = [("Solar", "Solar"), ("Storage", "Battery"), ("Wind", "Wind"), ("Hybrid (solar + storage)", "Solar+Battery"),
@@ -72,6 +73,36 @@ def _existing_projects(data_version):
             for r in act.itertuples()]
 
 
+@lru_cache(maxsize=2)
+def _project_status(mv):
+    """Ticket 27: per-project picker status for v2dp, keyed by queue ID (replaces web/data/project_tags_v2dp.json).
+    Same rules as research/export_queue_overview_v2dp.py: the artifact's project_status.csv (closed queue, 2026Q3
+    known status, cycle group) plus the support check the forecast runs (outside model support). No model is run."""
+    A = load_artifact(mv)
+    man, status = A["manifest"], A["dp"]["status"]
+    origin = man["data_asof"]
+    from engine.common import q
+    rec = _records(man["data_version"])
+    out = {}
+    for r in rec[rec.final_event == "censored"].to_dict("records"):
+        s = status.get(r["project_key"])
+        if s is None:
+            continue                                   # no status row: the site shows "status unknown"
+        p = from_lbnl_record(r, origin).validate()
+        sup = support_mod.check_support(p, derive_state(p, q(origin)), A["thresholds"])
+        if s["population_flag"] == "closed_queue":
+            tag = "closed_queue"
+        elif sup["level"] == "OUT_OF_SUPPORT":
+            tag = "not_supported"
+        elif p.ia_status == "signed_undated":
+            tag = "not_forecast"
+        else:
+            tag = {"withdrawn": "withdrawn_2026q3", "in_service": "in_service_2026q3"}.get(s["known_kind"], "forecast")
+        out[r["q_id"]] = {"tag": tag, "cycle_group": s["cycle_group"] or None, "rri": bool(s["rri"]), "stage": p.current_stage,
+                          "reason": "; ".join(sup["reasons"]) if tag == "not_supported" else None}
+    return out
+
+
 def _model(req):
     mv = (req or {}).get("model_version") or MODEL_VERSION
     if mv not in MODELS:
@@ -109,6 +140,7 @@ def meta(req=None):
                            "scenarios": [{"scenario_id": k, "display_name": v["display_name"], "environment": v["environment"],
                                           "description": v["description"]} for k, v in sim.scenarios_for(mv).items()]},
             "models_available": list(MODELS),
+            **({"project_status": _project_status(mv)} if mv == MODEL_VERSION_V2DP else {}),
             **({"outputs": cfg["output_basis"], "adoption_note": cfg.get("adoption_note")} if mv in (MODEL_VERSION_V2, MODEL_VERSION_V2DP) else {})}
 
 

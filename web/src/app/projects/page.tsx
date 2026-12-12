@@ -9,8 +9,8 @@ export const metadata: Metadata = { title: "Project | Queue Outlook" };
 // Ticket 20, screen 2 of 3. The earlier My Projects view (ProjectsApp: saved projects, hand-entry form) is kept in
 // ./ProjectsApp.tsx; render <ProjectsApp /> here to restore it.
 async function Screen() {
-  await connection(); // tags are a local, git-ignored file: read at request time, not baked into a build
-  return <ProjectScreen tags={getProjectTags()} />;
+  await connection(); // project status comes from the engine: read at request time, not baked into a build
+  return <ProjectScreen tags={await getProjectTags()} />;
 }
 
 export default function ProjectPage() {

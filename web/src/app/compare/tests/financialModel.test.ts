@@ -1,7 +1,7 @@
 // Run: npm run test:compare
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildFinancialRequest, DEFAULT_ASSUMPTIONS, gasCapacityEligibility, financialReadiness, fmtUSD, isResearchMode, preSimulationReason, projectMw, withPriceDefault } from "../financialModel";
+import { buildFinancialRequest, DEFAULT_ASSUMPTIONS, gasCapacityEligibility, financialReadiness, fmtUSD, preSimulationReason, projectMw, withPriceDefault, type FinancialAssumptions } from "../financialModel";
 import { EMPTY_FORM, toPayload } from "../projectModel";
 import type { ProjectInput, SimulatedProject, SimulationResult, UserForm } from "../types";
 
@@ -62,14 +62,6 @@ test("currency formatting keeps the sign", () => {
   assert.equal(fmtUSD(0), "$0");
 });
 
-test("research mode: explicit local opt-in only, never on a hosted deployment", () => {
-  assert.equal(isResearchMode({}), false);
-  assert.equal(isResearchMode({ AMPLYTICO_LOCAL_RESEARCH: "true" }), false);
-  assert.equal(isResearchMode({ AMPLYTICO_LOCAL_RESEARCH: "1" }), true);
-  assert.equal(isResearchMode({ AMPLYTICO_LOCAL_RESEARCH: "1", VERCEL: "1" }), false);
-  assert.equal(isResearchMode({ AMPLYTICO_LOCAL_RESEARCH: "1", VERCEL_ENV: "production" }), false);
-});
-
 test("readiness parity: reasons and order unchanged after splitting out the project-only check", () => {
   const reason = (r: ReturnType<typeof financialReadiness>) => (r.ok ? `ok:${r.zoneId}:${r.pnodeId}` : r.reason);
   assert.equal(reason(financialReadiness(undefined, simP())), "Project not found in the simulation results.");
@@ -93,18 +85,19 @@ test("pre-simulation check (Waste Estimator): same rules, decided from inputs al
   assert.match(preSimulationReason(user(form({ current_stage: "pre_queue" }))) ?? "", /pre-queue/);
 });
 
-test("price source: PJM zonal price by default; saved inputs switch once, explicit choices are kept", () => {
-  assert.equal(DEFAULT_ASSUMPTIONS.price_basis, "historical_zonal_da");
-  const old = { ...DEFAULT_ASSUMPTIONS, price_basis: "user_entered" as const, user_price_per_mwh: "40" };
-  const migrated = withPriceDefault(old);
-  assert.equal(migrated.price_basis, "historical_zonal_da");
-  assert.equal(migrated.user_price_per_mwh, "40", "entered price kept for switching back");
-  const chosen = { ...old, price_basis_set: true };
-  assert.equal(withPriceDefault(chosen), chosen, "an explicit 'My own price' choice is respected");
-  // PJM basis: the request carries the pricing node and no user price; the engine payload is unchanged
-  const r = buildFinancialRequest(user(form()), simP(), res, { ...DEFAULT_ASSUMPTIONS, capacity_factor_pct: "22", reference_cod_quarter: "2027Q2" });
-  assert.equal(r.assumptions.price_basis, "historical_zonal_da");
-  assert.equal(r.assumptions.user_price_per_mwh, null);
+test("price source (Ticket 27): the developer's own price only; saved PJM-price inputs load as user_entered", () => {
+  assert.equal(DEFAULT_ASSUMPTIONS.price_basis, "user_entered");
+  // assumptions saved before Ticket 27 with the removed PJM zonal price: become user_entered, saved user price kept
+  const legacy = { ...DEFAULT_ASSUMPTIONS, price_basis: "historical_zonal_da", user_price_per_mwh: "40" } as unknown as FinancialAssumptions;
+  const migrated = withPriceDefault(legacy);
+  assert.equal(migrated.price_basis, "user_entered");
+  assert.equal(migrated.user_price_per_mwh, "40", "saved user price kept");
+  const own = { ...DEFAULT_ASSUMPTIONS, user_price_per_mwh: "42" };
+  assert.equal(withPriceDefault(own), own, "already user_entered: unchanged");
+  // the request always carries the user price; the engine payload is unchanged
+  const r = buildFinancialRequest(user(form()), simP(), res, { ...DEFAULT_ASSUMPTIONS, capacity_factor_pct: "22", user_price_per_mwh: "40", reference_cod_quarter: "2027Q2" });
+  assert.equal(r.assumptions.price_basis, "user_entered");
+  assert.equal(r.assumptions.user_price_per_mwh, "40");
   assert.equal(r.project.pricing_pnode_id, "34964545");
 });
 

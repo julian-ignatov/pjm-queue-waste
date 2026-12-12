@@ -169,7 +169,7 @@ def loss_distribution(cash_flow: float, rate: float, valuation_q: str, reference
     return out
 
 
-def compute(project: dict, assumptions: dict, simulation: dict, price: dict, research_mode: bool) -> dict:
+def compute(project: dict, assumptions: dict, simulation: dict, price: dict) -> dict:
     """Full Financial Impact result. `price` = {"status": "available", "value": $/MWh, ...} or unavailable."""
     tech = technology_status(str(project.get("technology") or ""))
     if not tech["enabled"]:
@@ -216,11 +216,8 @@ def compute(project: dict, assumptions: dict, simulation: dict, price: dict, res
     axis = simulation.get("quarter_axis") or {}
     last_q = (axis.get("labels") or [None])[-1]
     band = simulation.get("operation_band")
-    if not research_mode:
-        res["pv_loss"] = {"status": "blocked",
-                          "reason": "Delay and value outputs are suppressed by guardrail G9 until it is reviewed. The calculation "
-                                    "runs locally but is not shown. Enable local research mode only after approval."}
-    elif not timing.get("shown"):
+    # Guardrail G9 lifted for user-entered prices (Ticket 27, Dec 2026): the price is always the developer's own.
+    if not timing.get("shown"):
         res["pv_loss"] = {"status": "unavailable",
                           "reason": f"Simulated operation timing is not shown for this project ({timing.get('reason', 'not available')}), "
                                     "so there is no COD distribution to value."}
@@ -231,7 +228,7 @@ def compute(project: dict, assumptions: dict, simulation: dict, price: dict, res
         # cost of one more quarter of delay from the reference COD (same formula, display aid)
         d["loss_per_quarter_of_delay"] = pv_loss(cash, a.discount_rate, 0.0, 0.25) * (1 + a.discount_rate) ** (
             -years_between(valuation_q, a.reference_cod))
-        d["label"] = "conditional on reaching operation within the horizon; preliminary, research only"
+        d["label"] = "conditional on reaching operation within the horizon; preliminary estimate"
         res["pv_loss"] = d
     res["censoring"] = {
         "horizon_quarters": simulation.get("horizon_quarters"),

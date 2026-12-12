@@ -4,15 +4,9 @@
 import { financialEligible, resolvePricing } from "./projectModel";
 import type { ProjectInput, SimulatedProject, SimulationResult } from "./types";
 
-/** Local research mode (G9 lifted for local development only): explicit env opt-in, never on a hosted deployment. */
-export function isResearchMode(env: Record<string, string | undefined>): boolean {
-  return env.AMPLYTICO_LOCAL_RESEARCH === "1" && !env.VERCEL && !env.VERCEL_ENV;
-}
-
 export const OPERATING_LIFE_YEARS = 25; // fixed prototype assumption (shown to the user)
-export const BENCHMARK_YEARS = "2019–2025";
-
-export type PriceBasis = "historical_zonal_da" | "user_entered";
+/** Ticket 27: the developer's own price is the only price source (the PJM zonal price was removed). */
+export type PriceBasis = "user_entered";
 export type FinancialAssumptions = {
   capacity_factor_pct: string;
   operating_margin_pct: string;
@@ -20,7 +14,7 @@ export type FinancialAssumptions = {
   reference_cod_quarter: string;
   price_basis: PriceBasis;
   user_price_per_mwh: string;
-  /** true once the developer has chosen the price source explicitly (PJM zonal price or their own). */
+  /** Kept so older saved assumptions still type-check; no longer read. */
   price_basis_set?: boolean;
   // --- combined-cycle gas only (ignored for solar and wind) ---
   gas_configuration?: GasConfiguration | "";
@@ -68,16 +62,15 @@ export function gasCapacityEligibility(p: ProjectInput, a: FinancialAssumptions)
 
 export const DEFAULT_ASSUMPTIONS: FinancialAssumptions = {
   capacity_factor_pct: "", operating_margin_pct: "", discount_rate_pct: "", reference_cod_quarter: "",
-  price_basis: "historical_zonal_da", user_price_per_mwh: "",
+  price_basis: "user_entered", user_price_per_mwh: "",
 };
 
 /**
- * Saved assumptions from before PJM prices were enabled (2026-11-27) used a hypothetical price because no other
- * source existed. They switch to the PJM zonal price unless the developer has explicitly chosen a price source;
- * the entered price is kept, so choosing "My own price" restores it.
+ * Ticket 27: every saved assumption set loads with the developer's own price. Sets saved with the removed PJM zonal
+ * price (or any other basis) become "user_entered"; a saved user price is kept as it was.
  */
 export function withPriceDefault(a: FinancialAssumptions): FinancialAssumptions {
-  return a.price_basis_set ? a : { ...a, price_basis: "historical_zonal_da" };
+  return (a.price_basis as string) === "user_entered" ? a : { ...a, price_basis: "user_entered" };
 }
 
 /** How the project's pricing zone was set, in words (shown next to the historical price benchmark). */

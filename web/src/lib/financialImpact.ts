@@ -12,7 +12,7 @@ export type FinancialResponse = { ok: true; result: Record<string, unknown> } | 
 
 export function runFinancial(request: Record<string, unknown>): Promise<FinancialResponse> {
   return new Promise((resolve) => {
-    const child = spawn(PYTHON, ["-m", "financial_impact"], { cwd: CWD, windowsHide: true });
+    const child = spawn(/*turbopackIgnore: true*/ PYTHON, ["-m", "financial_impact"], { cwd: CWD, windowsHide: true });
     let out = "";
     const timer = setTimeout(() => {
       child.kill();

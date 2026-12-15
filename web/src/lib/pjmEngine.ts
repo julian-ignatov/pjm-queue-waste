@@ -4,8 +4,8 @@ import path from "node:path";
 
 // The smallest boundary between the site and the canonical Python engine (research/pjm_quarterly/engine).
 // Primary transport: the persistent local engine service (engine.service), which loads every artifact in api.MODELS
-// once (pjm_beta_v1, pjm_beta_v2, and pjm_beta_v2dp when the service runs with PJM_ENGINE_MODEL=pjm_beta_v2dp; that
-// flag also sets the site's default model). The demo starts it with scripts/demo_v2dp.sh.
+// once (pjm_beta_v1, pjm_beta_v2 and pjm_beta_v2dp, the default model since Ticket 26; PJM_ENGINE_MODEL switches it).
+// scripts/run_demo.sh starts it.
 // Fallback (developer convenience): spawn `<PJM_PYTHON> -m engine.api` for one request, as before (it inherits
 // PJM_ENGINE_MODEL from next's environment). Set PJM_ENGINE_FALLBACK=off to disable it. No analytical logic lives here.
 
@@ -50,7 +50,7 @@ async function callService<T>(action: EngineAction, body: Record<string, unknown
 
 function callCli<T>(request: unknown): Promise<EngineResponse<T>> {
   return new Promise((resolve) => {
-    const child = spawn(PYTHON, ["-m", "engine.api"], { cwd: ENGINE_CWD, windowsHide: true });
+    const child = spawn(/*turbopackIgnore: true*/ PYTHON, ["-m", "engine.api"], { cwd: ENGINE_CWD, windowsHide: true });
     let out = "";
     let err = "";
     const timer = setTimeout(() => {

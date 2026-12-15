@@ -46,8 +46,8 @@ py -m engine.v2_tests        # V1-V10: tables == production, hazards, identity, 
 
 - Central IA-date variant `base_observed`; the other five variants are a sensitivity band only.
 - One scenario, `pjm.v2.default`; horizon up to 40 quarters. v1 scenarios are rejected for v2 and vice versa.
-- Every request may pass `model_version`; the API/service default is `pjm_beta_v2` (`PJM_ENGINE_MODEL=pjm_beta_v1` switches back). The service loads both artifacts.
-- New action `outcomes` (`POST /outcomes`, site `POST /api/compare/outcomes`): per quarter cumulative IA, withdraw before IA, withdraw after IA, COD and still waiting; per-output basis, validated horizon, warnings from `warnings_v2.csv`; and the simulated path table (exit type, exit quarter, IA quarter, count). `path_detail: "full"` returns per-path arrays.
+- Every request may pass `model_version`; the API/service default is `pjm_beta_v2dp` since Ticket 26 (`PJM_ENGINE_MODEL=pjm_beta_v2` or `pjm_beta_v1` switches it). The service loads v1, v2 and, when it is the default, v2dp.
+- Action `outcomes` (`POST /outcomes`; the site no longer calls it): per quarter cumulative IA, withdraw before IA, withdraw after IA, COD and still waiting; per-output basis, validated horizon, warnings from `warnings_v2.csv`; and the simulated path table (exit type, exit quarter, IA quarter, count). `path_detail: "full"` returns per-path arrays.
 - v2 forecast records are `forecast_v2` (forecast_v1 fields plus `outcomes`); v2 simulations add `outcomes` and `path_table`.
 
 ## Environment and local artifacts (required)

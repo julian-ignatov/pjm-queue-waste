@@ -1,6 +1,6 @@
-"""Persistent local engine service for the web Comparison UI. Research only; localhost only.
+"""Persistent local engine service for the site (Queue / Project / Cost). Localhost only.
 
-Loads pjm_beta_v1 (artifact + records snapshot) once at startup and keeps it in memory, then serves the same
+Loads the artifacts in engine.api.MODELS (pjm_beta_v1, pjm_beta_v2 and, by default, pjm_beta_v2dp) once at startup and keeps it in memory, then serves the same
 handlers as engine.api synchronously, one request at a time (standard-library HTTP server, no framework):
 
     GET  /health     liveness + model version + uptime
@@ -31,7 +31,7 @@ if __package__ in (None, ""):                       # allow `py path/to/engine/s
 from engine import api                              # noqa: E402
 from engine.artifact import load_artifact   # noqa: E402
 
-MODEL_VERSION = api.MODEL_VERSION                  # default artifact (pjm_beta_v2 unless PJM_ENGINE_MODEL is set)
+MODEL_VERSION = api.MODEL_VERSION                  # default artifact (pjm_beta_v2dp unless PJM_ENGINE_MODEL is set)
 
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("PJM_ENGINE_PORT", "8765"))

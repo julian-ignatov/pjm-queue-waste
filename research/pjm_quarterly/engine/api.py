@@ -14,8 +14,8 @@ Two transports share the same handlers (``handle``):
                                                withdraw after IA / COD / still waiting per quarter, basis, warnings,
                                                validated-horizon flags, and the simulated path table
 
-Every request may carry "model_version" ("pjm_beta_v2" default, or "pjm_beta_v1"); the default can be changed with the
-PJM_ENGINE_MODEL environment variable. v1 scenarios are offered for v1 only; v2 has one scenario, pjm.v2.default.
+Every request may carry "model_version" ("pjm_beta_v2dp" default since Ticket 26, "pjm_beta_v2" or "pjm_beta_v1"); the default
+can be changed with the PJM_ENGINE_MODEL environment variable. v1 scenarios are offered for v1 only; v2 has one scenario, pjm.v2.default.
 
 Profile items:
   {"label": "Virginia Solar", "source": "user", "form": {...from_user_form fields...}}
@@ -43,7 +43,7 @@ HORIZON_OPTIONS = (4, 8, 12)
 HORIZON_OPTIONS_BY_MODEL = {MODEL_V1: (4, 8, 12), MODEL_VERSION_V2: (4, 8, 12, 20, 40), MODEL_VERSION_V2DP: (4, 8, 12, 20, 40)}
 MODEL_VERSION = os.environ.get("PJM_ENGINE_MODEL", MODEL_VERSION_V2DP)  # default artifact for the site
 MODELS = (MODEL_V1, MODEL_VERSION_V2)
-if MODEL_VERSION == MODEL_VERSION_V2DP:          # Ticket 13g: offered only behind PJM_ENGINE_MODEL=pjm_beta_v2dp
+if MODEL_VERSION == MODEL_VERSION_V2DP:          # v2dp is loaded when it is the default (PJM_ENGINE_MODEL unset or v2dp)
     MODELS = MODELS + (MODEL_VERSION_V2DP,)
 
 

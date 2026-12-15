@@ -36,6 +36,7 @@ if [ -n "$(git status --porcelain --untracked-files=no -- research/pjm_quarterly
   exit 1
 fi
 LOG_DIR="${LOG_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/reproduce.XXXXXX")}"
+mkdir -p "$LOG_DIR"
 export PJM_ENGINE_MODEL=pjm_beta_v2dp
 T_START=$SECONDS
 N=0

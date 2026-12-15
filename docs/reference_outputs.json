@@ -1,0 +1,151 @@
+{
+ "_about": "Reference outputs for scripts/check_reference.py (Ticket 29). Computed in process on the committed pjm_beta_v2dp artifact; see the script docstring for what each block is.",
+ "_generated_at_commit": "19394af0fd15a5828e5e7dd5386be17a7f9cfb6e",
+ "_python": "3.9.6",
+ "_pandas": "2.3.3",
+ "_numpy": "2.0.2",
+ "population": {
+  "active": 1259,
+  "served": 736,
+  "closed_queue": 509,
+  "not_supported": 14,
+  "other": 0
+ },
+ "headline": {
+  "4": {
+   "ia": 43.42004580978601,
+   "withdraw_pre_ia": 80.40095616746827,
+   "withdraw_post_ia": 66.26215986393142,
+   "cod": 65.92410073066549,
+   "still_waiting": 523.4127832379348
+  },
+  "8": {
+   "ia": 148.36214332958534,
+   "withdraw_pre_ia": 125.33073839189815,
+   "withdraw_post_ia": 113.59938513760451,
+   "cod": 108.0547205398707,
+   "still_waiting": 389.0151559306267
+  },
+  "12": {
+   "ia": 148.36214332958534,
+   "withdraw_pre_ia": 125.33073839189815,
+   "withdraw_post_ia": 155.65940153279527,
+   "cod": 147.03643241776425,
+   "still_waiting": 307.9734276575427
+  }
+ },
+ "dp": {
+  "dp_share": {
+   "DP0": {
+    "rate": 0.18338658146964856,
+    "withdrawn": 287,
+    "n": 1565
+   },
+   "DP1": {
+    "rate": 0.3688639551192146,
+    "withdrawn": 263,
+    "n": 713
+   },
+   "DP2": {
+    "rate": 0.3488888888888889,
+    "withdrawn": 157,
+    "n": 450
+   },
+   "DP3": {
+    "rate": 0.33076923076923076,
+    "withdrawn": 43,
+    "n": 130
+   }
+  },
+  "rri_share": {
+   "rate": 0.1,
+   "withdrawn": 9,
+   "n": 90
+  },
+  "ia_floor_before_final_dp": 0.0005692329585883023,
+  "tc2_dp2_out_of_sample_13c": {
+   "observed_withdrawals": 68,
+   "n_exposed": 205,
+   "predicted_v2dp": 74.2847,
+   "source": "out/dp/ticket13c_events_2025q4.csv (TC2 DP2, TC2 non-RRI, v2dp_A)"
+  }
+ },
+ "parity": {
+  "engine_project_quarters": 29440,
+  "published_project_quarters": 29440,
+  "matched": 29440,
+  "max_abs_diff": {
+   "ia": 0.0,
+   "withdraw_pre_ia": 0.0,
+   "withdraw_post_ia": 0.0,
+   "cod": 0.0,
+   "still_waiting": 0.0
+  }
+ },
+ "cost": {
+  "simulation_settings": {
+   "scenario": "pjm.v2dp.default",
+   "seed": 12345,
+   "n_paths": 10000,
+   "horizon_quarters": 40
+  },
+  "model_version": "pjm_beta_v2dp",
+  "manifest_sha256": "f884dbdccd5811bc6ae71bae7a527f9f7972c160d81babcf838ca064923b9cdd",
+  "inputs": {
+   "reference_cod_quarter": "2027Q2",
+   "price_basis": "user_entered",
+   "user_price_per_mwh": "40",
+   "capacity_factor_pct": "22",
+   "operating_margin_pct": "60",
+   "discount_rate_pct": "8"
+  },
+  "projects": {
+   "AG2-411": {
+    "project": {
+     "technology": "Solar",
+     "mw": 63.0
+    },
+    "stream_identity": "6ec070f289178c750085fe7ff7b42dc84023160cfe0b996f4ff2b650ab657f83",
+    "cod_p10": "2027Q4",
+    "cod_p50": "2030Q3",
+    "cod_p90": "2034Q2",
+    "paths_reaching_cod": 1911,
+    "n_paths": 10000,
+    "share_reaching_cod": 0.1911,
+    "annual_mwh": 121413.6,
+    "annual_gross_revenue": 4856544.0,
+    "annual_operating_cash_flow": 2913926.4,
+    "value_at_target_cod": 28252550.63864703,
+    "expected_loss_if_built": 6450765.9450827055,
+    "loss_per_quarter_of_delay": 538390.4332534856,
+    "loss_p10": 1066521.1111197025,
+    "loss_p50": 6252156.734807469,
+    "loss_p90": 11767458.699339425,
+    "valuation_quarter": "2026Q1"
+   },
+   "AC2-186": {
+    "project": {
+     "technology": "Solar",
+     "mw": 10.0
+    },
+    "stream_identity": "88996977cae319e4495fd4368e09355b8adccf8266f40d5c142db0aaa9d1f247",
+    "cod_p10": "2026Q2",
+    "cod_p50": "2028Q1",
+    "cod_p90": "2032Q2",
+    "paths_reaching_cod": 7211,
+    "n_paths": 10000,
+    "share_reaching_cod": 0.7211,
+    "annual_mwh": 19272.0,
+    "annual_gross_revenue": 770880.0,
+    "annual_operating_cash_flow": 462528.0,
+    "value_at_target_cod": 4484531.84740429,
+    "expected_loss_if_built": 377558.6098078666,
+    "loss_per_quarter_of_delay": 85458.79892912424,
+    "loss_p10": -358762.54779234435,
+    "loss_p50": 251521.8328676829,
+    "loss_p90": 1432434.8254981958,
+    "valuation_quarter": "2026Q1"
+   }
+  }
+ }
+}

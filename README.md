@@ -10,36 +10,22 @@ The landing page (`/`) is a PJM map with realized withdrawal history.
 
 ## Run the demo
 
-The site calls a local Python engine. You need:
-
-1. **The Python environment** (`model/.venv`, Python 3.9):
-
-   ```bash
-   python3 -m venv model/.venv
-   model/.venv/bin/pip install -r model/requirements.txt
-   ```
-
-   On Windows, `tools/v2dp_env/setup.ps1` builds the same environment.
-
-2. **The v2dp artifact and data snapshot** under `research/pjm_quarterly/outputs/engine/`. They are LBNL derivatives, so they are git-ignored and never committed. Build them from the LBNL workbook (see `research/pjm_quarterly/engine/README.md`), or get them from someone who has them (`tools/v2dp_env/FILES_FROM_JULIAN.md` lists the folders).
-
-3. **Node.js** for the site: `cd web && npm install`.
-
-Then, from the repo root:
+Everything the demo needs is in the repository: the raw data, the built engine artifacts and the pinned environment. You need Python 3.9 (3.9.6 tested, `.python-version`) and Node 20 (`.nvmrc`). Tested on macOS (Intel x86_64).
 
 ```bash
-scripts/demo_v2dp.sh        # engine on 127.0.0.1:8765, site on http://localhost:3000
+scripts/setup.sh        # .venv from requirements-lock.txt, npm ci, artifact check (about 2-3 min)
+scripts/run_demo.sh     # engine on 127.0.0.1:8765, site on http://localhost:3000 (ENGINE_PORT / WEB_PORT override)
 ```
 
-## Checks
+On Windows, `tools/v2dp_env/setup.ps1` builds the same Python environment.
 
-| What | Command (from the folder shown) |
+## Checks and full rebuild
+
+| Command | What it does |
 |---|---|
-| Web lint, types, unit tests, build | `web/`: `npm run lint`, `npx tsc --noEmit`, `npm run test:compare`, `npm run build` |
-| Engine suites | `research/pjm_quarterly/`: `python -m engine.fast_tests`, `engine.tests`, `engine.sim_tests`, `engine.v2_tests` |
-| Cost calculation and financial research | `research/financial_layer/`: `python -m pytest tests lmp_ingest/tests pjm_pricing/tests` |
-
-Use `model/.venv/bin/python` for the Python commands (pytest is not in `model/requirements.txt`; install it separately).
+| `scripts/run_tests.sh` | Web lint, build, type-check and unit tests; financial-layer tests; the four engine suites; reference checks; data manifest |
+| `.venv/bin/python scripts/check_reference.py` | The reference numbers (population, Queue headline, DP shares, 29,440 project-quarter parity, Cost cases for AG2-411 and AC2-186) against `docs/reference_outputs.json` |
+| `scripts/reproduce.sh` | Rebuilds everything from the raw data (panel, v1/v2 fits, decision-point inputs, v2dp artifact, Queue screen data), checks the rebuild matches the commit, then runs every check (about 25 min) |
 
 ## Repo layout
 
@@ -53,10 +39,10 @@ Use `model/.venv/bin/python` for the Python commands (pytest is not in `model/re
 | `research/` | The research behind the report: validation, scorecards, delay research, financial layer, national and ERCOT studies |
 | `data/` | Data the site and the model build read (see `data/README.md` for sources and terms) |
 | `docs/` | Methodology, model decisions, validation, cleanup inventory |
-| `scripts/`, `tools/` | Demo launcher; Windows environment setup |
+| `scripts/`, `tools/` | Setup, demo, tests, rebuild and reference checks; Windows environment setup |
 
 `out/audit/demo_walkthrough.md` explains every number on the three screens and where it comes from.
 
 ## Data
 
-The model uses LBNL's *Queued Up* interconnection queue dataset (https://emp.lbl.gov/queues, CC BY 4.0). The workbook is not committed. `data/README.md` lists every input, where to get it, and what must never be committed.
+The model uses LBNL's *Queued Up* interconnection queue dataset (https://emp.lbl.gov/queues, CC BY 4.0), committed under `data/raw/lbnl/` with the PJM queue exports and the FERC IA repair. `data/MANIFEST.csv` lists every data file with its source, licence and SHA-256; `data/README.md` explains the frozen snapshots and what stays outside Git.

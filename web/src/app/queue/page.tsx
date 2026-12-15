@@ -90,7 +90,7 @@ export default function QueuePage() {
     return (
       <p className="rounded-md bg-warn-bg p-3 text-sm text-warn">
         Queue data not found (web/data/queue_overview_v2dp.json). Build it with{" "}
-        <code>model/.venv/bin/python research/export_queue_overview_v2dp.py</code>.
+        <code>.venv/bin/python research/export_queue_overview_v2dp.py</code>.
       </p>
     );
   }

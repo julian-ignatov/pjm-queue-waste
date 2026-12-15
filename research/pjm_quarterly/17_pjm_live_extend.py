@@ -1,6 +1,6 @@
 """Ticket 6b (revised): extend the PJM panel through 2026Q3 with PJM's live queue exports.
 
-Inputs (read-only, not in Git; PJM terms bar redistribution):
+Inputs (read-only; committed frozen snapshots, see data/MANIFEST.csv):
   data/pjm_live/PlanningQueues_1.xlsx    Serial Service Request Status (legacy queue), Nov 2026
   data/pjm_live/CycleProjects-All.xlsx   Cycle Service Request Status (TC1, TC2, C01), Nov 2026
   outputs/variants10.pkl                 current panel ("base", "observed": LBNL + FERC IA repair)

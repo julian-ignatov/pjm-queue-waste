@@ -12,7 +12,7 @@ Source scripts: `research/pjm_quarterly/04_validation_snapshots.py`, `05_validat
 
 ## Reproduction
 
-The validation summary was reproduced from the repository layout (`research/pjm_quarterly`, scripts `00 → 01 → 04 → 05`) and matched the recorded results exactly. The tested environment used pandas 3.0.5 and statsmodels 0.15; `model/requirements.txt` pins different versions. Dependency reconciliation is an open reproducibility task (see `research/README.md`).
+The validation summary was reproduced from the repository layout (`research/pjm_quarterly`, scripts `00 → 01 → 04 → 05`) and matched the recorded results exactly. That run used pandas 3.0.5 and statsmodels 0.15 (Windows). The repo now has one pinned environment, `requirements-lock.txt` (Python 3.9.6, pandas 2.3.3, statsmodels 0.14.6); the demo pipeline and every engine suite pass there, but scripts 04 and 05 have not been re-run in it (see `research/README.md`).
 
 ## Results (production-safe data, observed IA dates)
 

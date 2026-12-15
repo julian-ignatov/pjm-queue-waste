@@ -8,7 +8,7 @@ Read-only. Inputs (none are modified):
   $LBNL_XLSX                               current LBNL workbook
 Output: out/inventory/ticket11_report.md
 
-Run with the pinned env: model/.venv/bin/python out/inventory/ticket11_inventory.py
+Run with the pinned env: .venv/bin/python out/inventory/ticket11_inventory.py
 """
 import os
 import re

@@ -14,7 +14,7 @@
    (out/dp/ticket13h_freeze_manifest.csv).
 5. out/dp/ticket13h_report.md.
 
-Run from the repo root:  model/.venv/bin/python out/dp/ticket13h.py --suite-logs <dir with base_/h13_ logs>
+Run from the repo root:  .venv/bin/python out/dp/ticket13h.py --suite-logs <dir with base_/h13_ logs>
 """
 import argparse
 import hashlib

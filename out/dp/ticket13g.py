@@ -12,7 +12,7 @@
    worked API examples.
 6. out/dp/ticket13g_report.md (+ CSVs). Flag-unset suite results are read from --suite-logs (written by the runner).
 
-Run from the repo root:  model/.venv/bin/python out/dp/ticket13g.py --suite-logs <dir with before_/after_ logs>
+Run from the repo root:  .venv/bin/python out/dp/ticket13g.py --suite-logs <dir with before_/after_ logs>
 """
 import argparse
 import importlib.util

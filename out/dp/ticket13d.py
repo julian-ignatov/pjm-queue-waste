@@ -14,7 +14,7 @@
    measured lag. The measured lag does not force survivors to sign: after the measured quarters the pre-final-DP
    IA floor applies, so the unsigned share stays in studies.
 
-Run from the repo root:  model/.venv/bin/python out/dp/ticket13d.py [--lookup out/dp/tc1_gia_lookup.csv]
+Run from the repo root:  .venv/bin/python out/dp/ticket13d.py [--lookup out/dp/tc1_gia_lookup.csv]
 (ticket13d_gia_pdf_dates.csv must exist; see ticket13d_gia_pdfs.py.)
 """
 import argparse

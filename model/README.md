@@ -8,18 +8,18 @@ Run order:
 
 ## Setup
 
-    python3 -m venv model/.venv
-    model/.venv/bin/pip install -r model/requirements.txt
+The repo has one pinned environment: `scripts/setup.sh` creates `.venv` at the repo root from `requirements-lock.txt` (Python 3.9.6). `model/requirements.txt` points at that lock.
 
 ## Run
 
-    model/.venv/bin/python model/run.py --xlsx <path to LBNL xlsx>
+    .venv/bin/python model/run.py                  # the committed LBNL workbook (data/raw/lbnl/)
+    .venv/bin/python model/run.py --xlsx <path>    # another copy
 
 It takes under a minute. If any parity row or the backtest gate fails, the run stops and exports nothing. Intermediate files and the run report go to `model/out/`, which is gitignored.
 
 Inputs:
 
-- **LBNL "Queued Up" xlsx:** the path is set with `--xlsx`. The file is not committed (see the root README for the download).
+- **LBNL "Queued Up" xlsx:** committed at `data/raw/lbnl/LBNL_Ix_Queue_Data_File_thru2025.xlsx` (the default); `--xlsx` points elsewhere. Source and licence: `data/MANIFEST.csv`.
 - **FERC IA patch CSV:** `data/pjm_ia_patch.csv` by default, or set with `--patch`.
 
 ## Final model

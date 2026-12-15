@@ -1,6 +1,7 @@
 #!/bin/bash
 # Every check: web lint, build, type-check, unit tests; financial-layer tests; the four engine suites; and the
-# reference checks (population, headline, DP shares, 29,440 project-quarter parity, Cost cases).
+# reference checks (population, headline, DP shares, 29,440 project-quarter parity, Cost cases) and the
+# data/MANIFEST.csv hashes.
 # Runs them all, prints one line per check, exits 1 if any failed. Logs: $LOG_DIR (default: a new temp dir).
 #   scripts/run_tests.sh
 set -uo pipefail
@@ -36,6 +37,7 @@ run eng_v1        "^ALL PASS"             "$ROOT/research/pjm_quarterly" "$PY" -
 run eng_sim       "^ALL PASS"             "$ROOT/research/pjm_quarterly" "$PY" -m engine.sim_tests
 run eng_v2        "^ALL PASS"             "$ROOT/research/pjm_quarterly" "$PY" -m engine.v2_tests
 run reference     "^ALL PASS"             "$ROOT" "$PY" scripts/check_reference.py
+run data_manifest "all match"             "$ROOT" "$PY" scripts/data_manifest.py --check
 echo
 if [ $FAILED -eq 0 ]; then echo "run_tests: ALL PASS"; else echo "run_tests: FAILED (see $LOG_DIR)"; fi
 exit $FAILED

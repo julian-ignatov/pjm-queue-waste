@@ -49,7 +49,7 @@ $0. That schedule is for the new cycle process, which the 2021-2024 projects wer
 proxy of the right shape, not an estimate. Pass --cost-table <json> to swap in a real table (format: see
 out/scorecard/waste_cost_table.json, written on every run).
 
-Usage (from research/pjm_quarterly, pinned env model/.venv):
+Usage (from research/pjm_quarterly, the repo's .venv):
   python 24_ticket12_present_view.py                  # both views, present printed first
   python 24_ticket12_present_view.py --view present   # one view
 Outputs (repo root out/scorecard/): present_view.csv, all_view.csv (aggregates only), present_view.md, present_view.txt,

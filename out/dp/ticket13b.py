@@ -15,7 +15,7 @@ Layer v2dp (applies to projects with cycle TC1/TC2 still in studies at the origi
   - variant A: IA from the v2q IA hazard. variant B: no IA before or at the final DP (that IA mass stays in studies);
     final-DP survivors sign IA 1 and 2 quarters later (weights in dp_schedule.json), other hazards scaled likewise.
 
-Run from the repo root:  model/.venv/bin/python out/dp/ticket13b.py
+Run from the repo root:  .venv/bin/python out/dp/ticket13b.py
 Outputs: out/dp/ticket13b_report.md, ticket13b_events.csv, ticket13b_scores.csv, ticket13b_cycle_split.csv,
          ticket13b_forecast.csv
 """

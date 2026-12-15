@@ -1,11 +1,12 @@
-# pjm_beta engine (research only, not production)
+# pjm_beta engine
 
-The canonical PJM project-profile forecasting engine for `pjm_beta_v1`. It reuses the production `model/pjmq` fitting and simulator code unchanged. Fitting happens once, in `artifact.py`. `forecast_project()` only reads the frozen artifact.
+The PJM project-profile forecasting engine behind the site: `pjm_beta_v2dp` (default), `pjm_beta_v2` and `pjm_beta_v1`. It reuses the production `model/pjmq` fitting and simulator code unchanged. Fitting happens once, in `artifact.py`. `forecast_project()` only reads the frozen artifact.
 
-Run everything from `research/pjm_quarterly`:
+Run everything from `research/pjm_quarterly` with the repo's `.venv` (`scripts/setup.sh`); `py` below means `../../.venv/bin/python`:
 
 ```
-py -m engine.artifact        # snapshot + artifact (needs outputs/variants10.pkl, cache.pkl)
+py -m engine.artifact        # v1 snapshot + artifact (needs outputs/variants10.pkl, cache.pkl); --v2 for pjm_beta_v2
+py -m engine.v2dp            # pjm_beta_v2dp snapshot + artifact (needs the out/dp inputs)
 py -m engine.export          # active-queue export (JSONL + CSV + manifest)
 py -m engine.tests           # parity / reproducibility tests A-H
 py -m engine.representative  # representative 11-project set + mixed comparison
@@ -17,7 +18,7 @@ py -m engine.fast_tests      # fast deterministic path == reference path, bit fo
 py -m engine.compare_bench   # Compare latency, reference vs fast
 ```
 
-Artifacts, data snapshots and exports go to `outputs/engine/`. That folder has its own `.gitignore` because its contents are project-level LBNL derivatives. Never commit them.
+Artifacts, data snapshots and exports go to `outputs/engine/` and are committed (Ticket 29), so the demo runs right after a clone; `.gitattributes` keeps their bytes (and so their manifest hashes) identical on every checkout. Test results and logs written there are git-ignored.
 
 | Module | Role |
 |---|---|
@@ -50,27 +51,29 @@ py -m engine.v2_tests        # V1-V10: tables == production, hazards, identity, 
 - Action `outcomes` (`POST /outcomes`; the site no longer calls it): per quarter cumulative IA, withdraw before IA, withdraw after IA, COD and still waiting; per-output basis, validated horizon, warnings from `warnings_v2.csv`; and the simulated path table (exit type, exit quarter, IA quarter, count). `path_detail: "full"` returns per-path arrays.
 - v2 forecast records are `forecast_v2` (forecast_v1 fields plus `outcomes`); v2 simulations add `outcomes` and `path_table`.
 
-## Environment and local artifacts (required)
+## Environment and artifacts
 
-Install the pinned environment the validation suites passed in: `research/pjm_quarterly/engine/requirements.txt` (Python 3.13.7, pandas 3.0.5, statsmodels 0.15.0, numpy 2.3.4). `model/requirements.txt` pins older versions and is left unchanged; results are confirmed only for the engine pin.
+The engine runs in the repo's single pinned environment, `requirements-lock.txt` (Python 3.9.6, pandas 2.3.3, numpy 2.0.2, statsmodels 0.14.6, scipy 1.13.1), installed into `.venv` by `scripts/setup.sh`. Every suite passes there. History: the v1 suites were first validated on Windows with Python 3.13.7 / pandas 3.0.5 (`engine/requirements.txt`).
 
-The engine never ships with data. Everything it reads is generated locally from the LBNL workbook and is git-ignored, because it contains project-level LBNL derivatives:
+The committed artifacts are used as they are. `scripts/reproduce.sh` rebuilds them from the raw data in `data/` and checks the rebuild against the commit (`scripts/compare_rebuild.py`). The chain, run from `research/pjm_quarterly`:
 
-| Step (run from `research/pjm_quarterly`, with `LBNL_XLSX` pointing at `LBNL_Ix_Queue_Data_File_thru2025.xlsx`) | Produces (git-ignored) |
+| Step | Produces |
 |---|---|
 | `py 00_build_cache.py` | `outputs/cache.pkl` (panel, projects, production fit) |
-| `py 01_data_variants.py` (slow) | `outputs/variants10.pkl` (IA-date variants) |
-| `py -m engine.artifact` | `outputs/engine/artifacts/pjm_beta_v1/` and `outputs/engine/data/` (records snapshot) |
-| `py -m engine.export` (optional) | `outputs/engine/exports/` |
+| `py 01_data_variants.py` (slow) | `outputs/variants10.pkl` (IA-date variants; committed as `variants10.pkl.xz`) |
+| `py -m engine.artifact` | `outputs/engine/artifacts/pjm_beta_v1/` and `outputs/engine/data/pjm_lbnl_thru2025_v1/` |
+| `py -m engine.export` | `outputs/engine/exports/` (read by `engine.tests`) |
+| `py -m engine.artifact --v2` | `outputs/engine/artifacts/pjm_beta_v2/` |
+| `out/dp/ticket13a.py` … `ticket13h.py` (from the repo root), then `py -m engine.v2dp` | the DP inputs, `outputs/engine/artifacts/pjm_beta_v2dp/`, `outputs/engine/data/pjm_v2q_tc1patch_thru2025_v2/` |
 
-The artifact manifest records SHA-256 hashes of both source pickles, so a rebuilt artifact can be checked against the validated one.
+Each artifact manifest records SHA-256 hashes of its files and sources; `load_artifact(verify=True)` checks them at load. Its `built_at`, `code_commit` and `code_files` fields change on every rebuild, and the Monte Carlo streams are seeded from the manifest's SHA-256, so the committed manifests are the ones that reproduce the demo's numbers exactly.
 
 ## Deployment: the engine is local-only
 
 The site's Project and Cost screens (and the Queue screen's project status) need two things a hosted deployment does not have:
 
 1. **A local Python process.** The web routes call the persistent engine service (`py research/pjm_quarterly/engine/service.py`, `127.0.0.1:8765`), or fall back to spawning `py -m engine.api`. Both need Python with the pinned packages on the same machine as the Next.js server.
-2. **Locally generated, git-ignored artifacts** (`outputs/cache.pkl`, `outputs/variants10.pkl`, `outputs/engine/…`). They are LBNL derivatives and are never committed.
+2. **The artifacts** (`outputs/engine/…`), committed in this repository. A hosted service would also need their licence reviewed (see `data/README.md`).
 
 The current Vercel deployment cannot provide either dependency automatically. On Vercel the pages load, but `/api/compare/*` return "The forecasting engine is not available". Hosting the engine would need a separately deployed engine service, reachable through `PJM_ENGINE_URL` and holding artifacts whose licence allows it. That is a separate decision.
 
@@ -89,9 +92,9 @@ out["pairwise"]    # p_ia_3y pairwise status: A_HIGHER | B_HIGHER | NOT_DISTINGU
 - Records on different bases (forecast, scenario_outlook, historical_analog) give `DIFFERENT_BASIS`.
 - Never shown: withdrawal, queue position, policy or ERCOT coefficients, NPV, delay loss, 5-year outputs.
 
-## Web adapter (Comparison UI)
+## Web adapter
 
-`engine/service.py` is a persistent localhost-only HTTP service (standard library, single-threaded). It loads `pjm_beta_v1` and the records snapshot once at startup and keeps them in memory. `web/src/lib/pjmEngine.ts` calls it at `http://127.0.0.1:8765` (override with `PJM_ENGINE_URL` or `PJM_ENGINE_PORT`). If the service is not running, the adapter falls back to spawning `py -m engine.api` for each request and logs a warning. Set `PJM_ENGINE_FALLBACK=off` to get an error instead.
+`engine/service.py` is a persistent localhost-only HTTP service (standard library, single-threaded). It loads the artifacts in `api.MODELS` and their records snapshots once at startup and keeps them in memory. `scripts/run_demo.sh` starts it. `web/src/lib/pjmEngine.ts` calls it at `http://127.0.0.1:8765` (override with `PJM_ENGINE_URL` or `PJM_ENGINE_PORT`). If the service is not running, the adapter falls back to spawning `py -m engine.api` for each request and logs a warning. Set `PJM_ENGINE_FALLBACK=off` to get an error instead.
 
 ```
 py research/pjm_quarterly/engine/service.py      # from the repo root; warm-up takes about 11 s

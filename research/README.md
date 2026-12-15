@@ -13,10 +13,9 @@ Research, validation and experimental work behind the Queue Outlook beta. **Noth
 
 ## pjm_quarterly: run order
 
-Requires the LBNL workbook (see `data/README.md`) and the Python packages in `model/requirements.txt`. Caches go to `pjm_quarterly/outputs/*.pkl` (git-ignored); the `*_out.txt` files there are the recorded results the docs cite.
+Uses the committed LBNL workbook (`data/raw/lbnl/`; `LBNL_XLSX` overrides it) and the repo's `.venv` (`scripts/setup.sh`). Caches go to `pjm_quarterly/outputs/`: `cache.pkl` is committed and `variants10.pkl` is committed as `variants10.pkl.xz` (restored by `scripts/setup.sh`). The `*_out.txt` files there are the recorded results the docs cite. `scripts/reproduce.sh` runs the chain the demo needs (00, 01, the engine builds, 17 and the out/dp tickets).
 
 ```
-export LBNL_XLSX=/path/to/LBNL_Ix_Queue_Data_File_thru2025.xlsx
 python research/pjm_quarterly/00_build_cache.py          # panel + production fit
 python research/pjm_quarterly/01_data_variants.py        # 2 legacy x 5 IA-date variants (slow)
 python research/pjm_quarterly/04_validation_snapshots.py # leakage-safe historical snapshots (slow)
@@ -25,7 +24,7 @@ python research/pjm_quarterly/05_validation_eval.py      # calibration, AUC, Bri
 
 ### Reproducibility note
 
-The validation chain above (`00 → 01 → 04 → 05`) was re-run from this layout and `05_validation_eval.py` matched the recorded `outputs/q2_out.txt` exactly. That run used **pandas 3.0.5 and statsmodels 0.15**, while `model/requirements.txt` pins different versions (for example pandas 2.3.3, statsmodels 0.14.6). Results are confirmed only for the tested environment. Reconciling dependencies is a future reproducibility task; `requirements.txt` was deliberately left unchanged in this commit.
+The validation chain above (`00 → 01 → 04 → 05`) was re-run from this layout and `05_validation_eval.py` matched the recorded `outputs/q2_out.txt` exactly. Historically that run used pandas 3.0.5 and statsmodels 0.15 (Windows). Since Ticket 29 the repo has one pinned environment, `requirements-lock.txt` (Python 3.9.6, pandas 2.3.3, statsmodels 0.14.6): the demo pipeline, every engine suite and the reference checks pass there; scripts 04 and 05 have not been re-run in it.
 
 | Script | Purpose | Status |
 |---|---|---|
@@ -51,7 +50,7 @@ The validation chain above (`00 → 01 → 04 → 05`) was re-run from this layo
 | `21_ticket7_report.py` | Ticket 7: assembles `outputs/ticket7_report.txt` (V1s decision, merge notes, port check, warnings, `pjm_beta_v2` manifest, API example, UI spots) | Report |
 | `22_ticket7b_checks.py` | Ticket 7b: validated-horizon evidence (withdraw before IA, COD) and the 2021+ cohort check on the production v2 fit; gate count on active records; writes `outputs/ticket7b_checks.json` (read by `engine.artifact --v2`) | Checks |
 | `23_ticket7b_report.py` | Ticket 7b: assembles `outputs/ticket7b_report.txt` (horizons, cohort-gate decision, manifest pins, tests) | Report |
-| `17_pjm_live_extend.py` | Ticket 6b: match PJM's live queue exports (Serial + Cycle, Nov 2026) to the panel, report disagreements, build `outputs/panel_ext2026q3.parquet` (exits through 2026Q3; git-ignored, PJM terms) | Research only; needs `data/pjm_live/*.xlsx` |
+| `17_pjm_live_extend.py` | Ticket 6b: match PJM's live queue exports (Serial + Cycle, Nov 2026) to the panel, report disagreements, build `outputs/panel_ext2026q3.parquet` (exits through 2026Q3; committed) | Needs `data/pjm_live/*.xlsx` (committed frozen snapshot); read by out/dp/ticket13c |
 | `beta_generator.py` | Scratch quarterly output generator; source of record for the PJM deadline history that `engine/registry.py` mirrors (re-fits through 2025Q4 on six IA-date variants) | **Research only. Not production; Phase 2 needs G6 agreement** |
 
 ## national and ercot (R)

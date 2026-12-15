@@ -11,7 +11,7 @@
 Reads dp_schedule.json (never writes it); the measured lag is ia_lag_after_final_dp.default (13d).
 Engine code is imported read-only for its validated-horizon config. No engine or model_v2 change.
 
-Run from the repo root:  model/.venv/bin/python out/dp/ticket13f.py
+Run from the repo root:  .venv/bin/python out/dp/ticket13f.py
 """
 import importlib.util
 import json

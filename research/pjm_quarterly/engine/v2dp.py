@@ -558,8 +558,10 @@ def build_artifact_v2dp():
         "model_version": MODEL_VERSION_V2DP, "model_specification": cfg["model_specification"],
         "training_start": AR.TRAIN[0], "training_end": AR.TRAIN[1], "ia_data_method": cfg["ia_data_method"],
         "cohort_method": cfg["cohort_method"], "environment_default": cfg["environment_default"],
-        "queue_position_policy": cfg["queue_position_policy"], "adoption_note": "Tickets 13g/13h; the engine default since Ticket 26 "
-                                                                                "(PJM_ENGINE_MODEL switches it)",
+        # adoption_note is kept as built: it is part of the committed manifest (scripts/compare_rebuild.py). The
+        # default changed to pjm_beta_v2dp in Ticket 26 (engine/api.py).
+        "queue_position_policy": cfg["queue_position_policy"], "adoption_note": "Tickets 13g/13h: behind PJM_ENGINE_MODEL=pjm_beta_v2dp; "
+                                                                                "pjm_beta_v2 stays the default",
         "legacy_record_method": "none (v2q panel; no redated variant)",
         "forecast_origin_default": "2025Q4", "data_version": DATA_VERSION_V2DP, "data_asof": "2025Q4",
         "known_status_asof": x["as_of"],

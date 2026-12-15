@@ -2,7 +2,7 @@
 
 Nothing shipped is changed: the engine default, model/out/panel_pjm.parquet, outputs/variants10.pkl and the artifacts
 are left alone. New files only:
-  out/dp/panel_pjm_v2q.parquet, out/dp/projects_pjm_v2q.pkl   (project-level LBNL derivatives; git-ignored)
+  out/dp/panel_pjm_v2q.parquet, out/dp/projects_pjm_v2q.pkl   (project-level LBNL derivatives; committed since Ticket 29)
   out/dp/dp_table.csv, within_phase.csv, loo_check.csv, date_fix.csv, ticket13a_report.md
 
 Part 1, panel variant v2q (= the base/observed variant of 01_data_variants.py, plus):
@@ -23,7 +23,7 @@ Part 2, decision points, PJM Cycle export (Generation Interconnection, TC1 + TC2
   Within-phase rate: within-phase withdrawals / project-quarters at risk, per calendar quarter, pooled and by tech.
   Shrunk DP rates (m = 20) per DP index, pooled over cycles. Leave-one-DP-out check over the 5 events.
 
-Run from the repo root with the pinned env:  model/.venv/bin/python out/dp/ticket13a.py
+Run from the repo root with the pinned env:  .venv/bin/python out/dp/ticket13a.py
 """
 import importlib
 import json

@@ -22,7 +22,7 @@ Backtest 2: origin 2025Q4, 3q (2026Q1-Q3), truth = Ticket 6b's PJM-export extens
   AH2-AJ1 queues) are counted as withdrawn by 2026Q3 in the main run; a sensitivity run drops every unknown-status
   project.
 
-Run from the repo root:  model/.venv/bin/python out/dp/ticket13c.py
+Run from the repo root:  .venv/bin/python out/dp/ticket13c.py
 """
 import importlib
 import importlib.util

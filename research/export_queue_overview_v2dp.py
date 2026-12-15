@@ -11,7 +11,7 @@ No model math lives here: every number is a sum of the engine's per-project outp
 (outcomes.quarters[k], outcomes.next_dp, project.mw).
 
 Run from the repo root with the pinned env (about 25 s):
-  model/.venv/bin/python research/export_queue_overview_v2dp.py
+  .venv/bin/python research/export_queue_overview_v2dp.py
 """
 
 from __future__ import annotations

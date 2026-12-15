@@ -8,7 +8,7 @@
 # 2. Starts the engine service with PJM_ENGINE_MODEL=pjm_beta_v2dp, using model/.venv's python.
 # 3. Waits for it and confirms the site's model is pjm_beta_v2dp (engine /meta).
 # 4. Starts `next dev` in web/ with PJM_PYTHON and the flag exported (so the CLI fallback and the financial layer use
-#    the same python and model). Ticket 27: no research mode; the Cost screen works the same everywhere.
+#    the same python and model).
 # 5. Confirms /api/compare/meta reports pjm_beta_v2dp once next is up.
 # Ctrl-C stops both processes.
 #
@@ -49,7 +49,6 @@ fi
 export PJM_ENGINE_MODEL="$MODEL"
 export PJM_PYTHON="$PY"
 export PJM_ENGINE_PORT="$ENGINE_PORT"
-unset AMPLYTICO_LOCAL_RESEARCH
 
 ENGINE_PID=""
 WEB_PID=""

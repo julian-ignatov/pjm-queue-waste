@@ -1,3 +1,4 @@
+# --- dependencies, builds, environments ---
 node_modules/
 .next/
 .vercel/
@@ -5,18 +6,17 @@ node_modules/
 .venv-v2dp/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+
+# --- secrets (template: .env.example) ---
 .env*
 !.env.example
-*.xlsx
-*.parquet
-*.pkl
-model/out/
-.DS_Store
 
 # --- local tooling / OS ---
 .claude/
 .vscode/
 .idea/
+.DS_Store
 Thumbs.db
 desktop.ini
 *.log
@@ -30,20 +30,19 @@ renv/library/
 *.rds
 
 # --- raw / bulky / restricted data (see data/README.md) ---
+*.xlsx
+*.parquet
+*.pkl
+*.sqlite
+*.db
 data/raw/
 research/**/RawData/
 # Exception: Stage 2.5 inputs are aggregate monthly/quarterly ERCOT series (no project rows).
 # Git ignores case on Windows, so the RawData rule above also matches this "rawdata" folder.
 !research/ercot/Stage 2.5/rawdata/
-research/pjm_quarterly/outputs/*.pkl
+model/out/
 research/pjm_quarterly/outputs/*_log.txt
-*.sqlite
-*.db
-.ipynb_checkpoints/
-
-# Ticket 20: per-project picker tags derived from LBNL rows (regenerate with research/export_queue_overview_v2dp.py)
+# Per-project picker tags derived from LBNL rows (regenerate with research/export_queue_overview_v2dp.py)
 web/data/project_tags_v2dp.json
-
-# Ticket 26: out/ tables may hold LBNL-derived project rows; keep them local
+# out/ tables may hold LBNL-derived project rows; keep them local
 out/**/*.csv
-out/**/*.parquet

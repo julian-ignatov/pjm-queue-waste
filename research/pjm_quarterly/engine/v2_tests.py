@@ -10,7 +10,7 @@ V7 reproducibility: same request -> byte-identical simulation output; fewer path
 V8 basis / warnings / validated-horizon flags on the four example projects (Ticket 7b horizons; 2021+ entrants
    get the forecast with a cohort warning in v2 and stay scenario outlook in v1)
 V9 scenario and horizon separation: v1 scenarios rejected for v2 and vice versa; horizon 40 only for v2
-V10 API: meta defaults to v2; outcomes action returns the five outputs, warnings and path table
+V10 API: meta default is api.MODEL_VERSION (v2dp unless PJM_ENGINE_MODEL is set), v2 meta; v2 outcomes action returns the five outputs, warnings and path table
 """
 
 import json
@@ -210,15 +210,17 @@ v1_ok = sim.simulate_projects(allp[:1], n_paths=1000, generated_at=GEN)["validat
 record("V9 scenario / horizon separation (v1 keeps working)", all(rej.values()) and v1_ok, {"rejected": rej, "v1_default_run": v1_ok})
 
 # V10 ----------------------------------------------------------------------------------------------------
-m = api.handle({"action": "meta"})["result"]
+# Ticket 26 made pjm_beta_v2dp the API default (PJM_ENGINE_MODEL switches it), so v2 is requested explicitly here.
+m0 = api.handle({"action": "meta"})["result"]
+m = api.handle({"action": "meta", "model_version": MODEL_VERSION_V2})["result"]
 m1 = api.handle({"action": "meta", "model_version": MODEL_VERSION})["result"]
-o = api.handle({"action": "outcomes", "profiles": items, "n_paths": 10_000, "horizon_quarters": 40})
-ok10 = (m["model_version"] == MODEL_VERSION_V2 and [x["scenario_id"] for x in m["simulation"]["scenarios"]] == ["pjm.v2.default"]
+o = api.handle({"action": "outcomes", "model_version": MODEL_VERSION_V2, "profiles": items, "n_paths": 10_000, "horizon_quarters": 40})
+ok10 = (m0["model_version"] == api.MODEL_VERSION and m["model_version"] == MODEL_VERSION_V2 and [x["scenario_id"] for x in m["simulation"]["scenarios"]] == ["pjm.v2.default"]
         and m["simulation"]["max_horizon_quarters"] == 40 and m1["simulation"]["max_horizon_quarters"] == 12
         and len(m1["simulation"]["scenarios"]) == 3 and o["ok"] and o["result"]["validation"]["status"] == "passed"
         and all(set(p["outcomes"]["outputs"]) == {"ia", "withdraw_pre_ia", "withdraw_post_ia", "cod", "still_waiting"}
                 and p["simulation"]["path_table"]["rows"] for p in o["result"]["projects"]))
-record("V10 API defaults to v2; outcomes action", ok10, {"meta_default": m["model_version"], "v1_meta_scenarios": len(m1["simulation"]["scenarios"]),
+record("V10 API default and v2 meta; outcomes action", ok10, {"meta_default": m0["model_version"], "v2_meta": m["model_version"], "v1_meta_scenarios": len(m1["simulation"]["scenarios"]),
                                                        "outcomes_ok": o["ok"]})
 if o["ok"]:
     (OUT / "v2_examples_outcomes.json").write_text(json.dumps(o["result"], indent=1, default=str) + "\n")

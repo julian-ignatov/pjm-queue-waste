@@ -1,35 +1,62 @@
 # PJM Queue Waste
 
-A dashboard that measures what the PJM interconnection queue wastes when projects withdraw: time spent waiting, money forfeited, and study effort consumed. It reports realized waste across PJM, estimates expected waste for a single project, explains why projects withdraw, and forecasts queue activity over the next 4–8 quarters. All four pages show real data. Dollar amounts aren't estimated yet.
+A three-screen tool for the PJM interconnection queue, built on the `pjm_beta_v2dp` model:
 
-## Run the site
+- **Queue** (`/queue`): the whole active queue's expected outcomes (withdrawal before and after an interconnection agreement, COD, still waiting) over the next 40 quarters.
+- **Project** (`/projects`): one or two projects' odds and their next decision point.
+- **Cost** (`/cost`): what a delay to commercial operation costs, from a Monte Carlo COD distribution and the developer's own price.
+
+The landing page (`/`) is a PJM map with realized withdrawal history.
+
+## Run the demo
+
+The site calls a local Python engine. You need:
+
+1. **The Python environment** (`model/.venv`, Python 3.9):
+
+   ```bash
+   python3 -m venv model/.venv
+   model/.venv/bin/pip install -r model/requirements.txt
+   ```
+
+   On Windows, `tools/v2dp_env/setup.ps1` builds the same environment.
+
+2. **The v2dp artifact and data snapshot** under `research/pjm_quarterly/outputs/engine/`. They are LBNL derivatives, so they are git-ignored and never committed. Build them from the LBNL workbook (see `research/pjm_quarterly/engine/README.md`), or get them from someone who has them (`tools/v2dp_env/FILES_FROM_JULIAN.md` lists the folders).
+
+3. **Node.js** for the site: `cd web && npm install`.
+
+Then, from the repo root:
 
 ```bash
-cd web && npm install && npm run dev
+scripts/demo_v2dp.sh        # engine on 127.0.0.1:8765, site on http://localhost:3000
 ```
 
-Then open http://localhost:3000.
+## Checks
 
-### Compare projects (local only)
+| What | Command (from the folder shown) |
+|---|---|
+| Web lint, types, unit tests, build | `web/`: `npm run lint`, `npx tsc --noEmit`, `npm run test:compare`, `npm run build` |
+| Engine suites | `research/pjm_quarterly/`: `python -m engine.fast_tests`, `engine.tests`, `engine.sim_tests`, `engine.v2_tests` |
+| Cost calculation and financial research | `research/financial_layer/`: `python -m pytest tests lmp_ingest/tests pjm_pricing/tests` |
 
-The `/compare` page (project comparison and Monte Carlo simulation) calls a local Python engine. It needs the pinned Python environment (`research/pjm_quarterly/engine/requirements.txt`) and locally generated, git-ignored model artifacts built from the LBNL workbook. Start the engine service from the repo root before using the page:
-
-```bash
-py research/pjm_quarterly/engine/service.py   # 127.0.0.1:8765
-```
-
-A Vercel deployment cannot supply the Python service or the artifacts, so `/compare` shows "engine not available" there. See `research/pjm_quarterly/engine/README.md` ("Deployment").
-
-## Data
-
-The model uses LBNL's "Queued Up" interconnection queue dataset. Download the data file from https://emp.lbl.gov/queues. The xlsx is not committed; `model/run.py` takes its path with `--xlsx` (see `model/README.md`).
+Use `model/.venv/bin/python` for the Python commands (pytest is not in `model/requirements.txt`; install it separately).
 
 ## Repo layout
 
-```text
-model/   Python pipeline: build_panel → stage_model → simulate → export
-web/     Next.js dashboard, reads data/ at build time
-data/    JSON the site reads, plus small CSVs
-```
+| Folder | Holds |
+|---|---|
+| `web/` | Next.js site (Queue / Project / Cost) |
+| `research/pjm_quarterly/engine/` | The forecasting engine: v2dp layer, Monte Carlo simulation, local HTTP service, test suites |
+| `research/financial_layer/financial_impact/` | The Cost screen's calculation |
+| `model/` | `pjmq`, the production pipeline the engine imports (panel build, fits, v2 model) |
+| `out/dp/` | Decision-point schedule work (Tickets 13a–13h) and the v2dp build inputs |
+| `research/` | The research behind the report: validation, scorecards, delay research, financial layer, national and ERCOT studies |
+| `data/` | Data the site and the model build read (see `data/README.md` for sources and terms) |
+| `docs/` | Methodology, model decisions, validation, cleanup inventory |
+| `scripts/`, `tools/` | Demo launcher; Windows environment setup |
 
-The model code was ported from a separate local working folder. To run the pipeline, point `--xlsx` at your own copy of the LBNL file.
+`out/audit/demo_walkthrough.md` explains every number on the three screens and where it comes from.
+
+## Data
+
+The model uses LBNL's *Queued Up* interconnection queue dataset (https://emp.lbl.gov/queues, CC BY 4.0). The workbook is not committed. `data/README.md` lists every input, where to get it, and what must never be committed.

@@ -6,12 +6,11 @@ What lives in `data/`, where everything else comes from, and what must never be 
 
 | File | What it is | Source | Notes |
 |---|---|---|---|
-| `realized_waste.json` | Realized withdrawal history (Queue history page) | `model/run.py` export | Aggregates only |
+| `realized_waste.json` | Realized withdrawal history (landing page: withdrawn vs built) | `model/run.py` export | Aggregates only |
 | `drivers.json` | Withdrawal-equation odds ratios and descriptive shares | `model/run.py` export | Associations in 2005–2020 training data; queue-position rows under review (G6) |
-| `estimator_lookup.json` | Earlier profile grid for the waste estimator | `model/run.py` export | No longer read by the site; still written by the production pipeline |
+| `estimator_lookup.json` | Earlier profile grid for the waste estimator | `model/run.py` export | Not read by the site or any script; still written by the production pipeline (open question in `docs/cleanup_inventory.md`) |
 | `estimator_track.json` | Waste estimator by process track: per-track IA odds (serial, TC1), cost if it fails, era and deadline history, Manual 14H deposits | `research/export_estimator_track.py` (research export, not production) | Aggregates and profile grid only |
-| `forecast.json` | Aggregate queue forecast 2026–27 | `model/run.py` export | Aggregate forecast, under validation |
-| `outlook_example.json` | Validated example project for the Project Outlook page | Beta generator (`research/pjm_quarterly/beta_generator.py`), values fixed by hand | Replaced by a generated export in Phase 2 (pending G6 review) |
+| `forecast.json` | Aggregate queue forecast 2026–27 (v1) | `model/run.py` export | Not read by the site or any script; still written by the production pipeline (open question in `docs/cleanup_inventory.md`) |
 | `pjm_ia_patch.csv` | IA execution dates recovered from FERC eLibrary for PJM projects with blank LBNL IA dates | Manually assembled from public FERC filings (docket and accession number per row) | 1,228 rows, day precision; WMPAs included; window estimates excluded |
 
 ## Not in Git: download or rebuild locally
@@ -27,7 +26,7 @@ Put raw inputs under `data/raw/` (git-ignored) or point the environment variable
 | Henry Hub monthly spot prices | EIA | Stage 1 audit | Download from EIA | Public; not committed (raw) |
 | PJM Day-Ahead hourly LMPs (`data/raw/pjm_lmp/`) | PJM Data Miner 2 API, feed `da_hrl_lmps` | `research/financial_layer/lmp_ingest`, `pjm_pricing`, `06_eia_pjm_match.py` | Needs `PJM_API_KEY` in the git-ignored `.env` (see `.env.example`). `py -m lmp_ingest pull --zones --from 2013-01-01 --to 2025-12-31`, then `annual` and `audit` (run from `research/financial_layer`) | **Do not commit or ship.** PJM Data Miner terms bar redistribution without a PJM Redistribution License |
 | EIA-860 / EIA-923 workbooks (`data/raw/eia/860`, `923`) | EIA | `research/financial_layer/01_build_eia_panel.py`, `06_eia_pjm_match.py` | Download the annual zip files for 2013–2025 from EIA and unzip in place | Public; about 1 GB, not committed |
-| pjm_beta_v1 caches and artifacts (`research/pjm_quarterly/outputs/*.pkl`, `outputs/engine/`) | Built from the LBNL workbook | Engine, `/compare` | `00_build_cache.py`, `01_data_variants.py`, `py -m engine.artifact` (see the engine README) | **Do not commit**: project-level LBNL derivatives |
+| pjm_beta_v1 caches and artifacts (`research/pjm_quarterly/outputs/*.pkl`, `outputs/engine/`) | Built from the LBNL workbook | Engine (Project and Cost screens) | `00_build_cache.py`, `01_data_variants.py`, `py -m engine.artifact` (see the engine README) | **Do not commit**: project-level LBNL derivatives |
 | ERCOT ELCC values (`ercot_elcc_exact_2024_2025.csv`) | Unknown | Stage 1 analysis | — | **Provenance undocumented: not committed until the source is recorded** |
 
 ## Never commit

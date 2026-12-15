@@ -65,14 +65,14 @@ The engine never ships with data. Everything it reads is generated locally from 
 
 The artifact manifest records SHA-256 hashes of both source pickles, so a rebuilt artifact can be checked against the validated one.
 
-## Deployment: Comparison and Simulation are local-only
+## Deployment: the engine is local-only
 
-`/compare` (Comparison and Simulation) needs two things a hosted deployment does not have:
+The site's Project and Cost screens (and the Queue screen's project status) need two things a hosted deployment does not have:
 
 1. **A local Python process.** The web routes call the persistent engine service (`py research/pjm_quarterly/engine/service.py`, `127.0.0.1:8765`), or fall back to spawning `py -m engine.api`. Both need Python with the pinned packages on the same machine as the Next.js server.
 2. **Locally generated, git-ignored artifacts** (`outputs/cache.pkl`, `outputs/variants10.pkl`, `outputs/engine/…`). They are LBNL derivatives and are never committed.
 
-The current Vercel deployment cannot provide either dependency automatically. On Vercel the `/compare` page loads, but `/api/compare/*` return "The forecasting engine is not available". The other pages are unaffected. Hosting Comparison would need a separately deployed engine service, reachable through `PJM_ENGINE_URL` and holding artifacts whose licence allows it. That is a separate decision.
+The current Vercel deployment cannot provide either dependency automatically. On Vercel the pages load, but `/api/compare/*` return "The forecasting engine is not available". Hosting the engine would need a separately deployed engine service, reachable through `PJM_ENGINE_URL` and holding artifacts whose licence allows it. That is a separate decision.
 
 
 

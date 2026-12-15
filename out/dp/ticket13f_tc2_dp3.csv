@@ -1,0 +1,5 @@
+group,model,n_projects,expected_exposed,expected_withdrawals_2027Q1,share
+TC2 non-RRI,v2q,205,177.2914,5.4035,0.0305
+TC2 non-RRI,v2dp_B (production),205,121.0378,40.0356,0.3308
+TC2 RRI,v2q,26,24.2532,0.3587,0.0148
+TC2 RRI,v2dp_B (production),26,22.1303,2.2130,0.1000

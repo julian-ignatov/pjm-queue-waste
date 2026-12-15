@@ -1,0 +1,170 @@
+{
+  "rows": [
+    {
+      "direction": "over-predicted",
+      "events": "48",
+      "horizon": "1y",
+      "output": "A_IA",
+      "ratio_max": 1.782,
+      "ratio_min": 1.782,
+      "ratios": "1.78",
+      "tech": "Hybrid",
+      "views": "14-origin"
+    },
+    {
+      "direction": "over-predicted",
+      "events": "74",
+      "horizon": "2y",
+      "output": "A_IA",
+      "ratio_max": 1.862,
+      "ratio_min": 1.862,
+      "ratios": "1.86",
+      "tech": "Hybrid",
+      "views": "14-origin"
+    },
+    {
+      "direction": "over-predicted",
+      "events": "83",
+      "horizon": "3y",
+      "output": "A_IA",
+      "ratio_max": 1.869,
+      "ratio_min": 1.869,
+      "ratios": "1.87",
+      "tech": "Hybrid",
+      "views": "14-origin"
+    },
+    {
+      "direction": "under-predicted",
+      "events": "306; 249; 73",
+      "horizon": "1y",
+      "output": "B_wd_preIA",
+      "ratio_max": 0.5877,
+      "ratio_min": 0.1957,
+      "ratios": "0.26; 0.59; 0.20",
+      "tech": "Hybrid",
+      "views": "recent; 14-origin; leave-last-year-out"
+    },
+    {
+      "direction": "under-predicted",
+      "events": "488; 394",
+      "horizon": "2y",
+      "output": "B_wd_preIA",
+      "ratio_max": 0.5458,
+      "ratio_min": 0.228,
+      "ratios": "0.23; 0.55",
+      "tech": "Hybrid",
+      "views": "recent; 14-origin"
+    },
+    {
+      "direction": "under-predicted",
+      "events": "399",
+      "horizon": "3y",
+      "output": "B_wd_preIA",
+      "ratio_max": 0.5786,
+      "ratio_min": 0.5786,
+      "ratios": "0.58",
+      "tech": "Hybrid",
+      "views": "14-origin"
+    },
+    {
+      "direction": "under-predicted",
+      "events": "57",
+      "horizon": "1y",
+      "output": "A_IA",
+      "ratio_max": 0.6396,
+      "ratio_min": 0.6396,
+      "ratios": "0.64",
+      "tech": "Storage",
+      "views": "recent"
+    },
+    {
+      "direction": "under-predicted",
+      "events": "83",
+      "horizon": "2y",
+      "output": "A_IA",
+      "ratio_max": 0.7249,
+      "ratio_min": 0.7249,
+      "ratios": "0.72",
+      "tech": "Storage",
+      "views": "recent"
+    },
+    {
+      "direction": "under-predicted",
+      "events": "456; 453; 96",
+      "horizon": "1y",
+      "output": "B_wd_preIA",
+      "ratio_max": 0.7199,
+      "ratio_min": 0.2107,
+      "ratios": "0.25; 0.72; 0.21",
+      "tech": "Storage",
+      "views": "recent; 14-origin; leave-last-year-out"
+    },
+    {
+      "direction": "under-predicted",
+      "events": "721; 732",
+      "horizon": "2y",
+      "output": "B_wd_preIA",
+      "ratio_max": 0.6697,
+      "ratio_min": 0.2376,
+      "ratios": "0.24; 0.67",
+      "tech": "Storage",
+      "views": "recent; 14-origin"
+    },
+    {
+      "direction": "under-predicted",
+      "events": "799",
+      "horizon": "3y",
+      "output": "B_wd_preIA",
+      "ratio_max": 0.6934,
+      "ratio_min": 0.6934,
+      "ratios": "0.69",
+      "tech": "Storage",
+      "views": "14-origin"
+    },
+    {
+      "direction": "over-predicted",
+      "events": "34",
+      "horizon": "1y",
+      "output": "D_COD_all",
+      "ratio_max": 1.65,
+      "ratio_min": 1.65,
+      "ratios": "1.65",
+      "tech": "Storage",
+      "views": "14-origin"
+    },
+    {
+      "direction": "over-predicted",
+      "events": "62",
+      "horizon": "2y",
+      "output": "D_COD_all",
+      "ratio_max": 1.568,
+      "ratio_min": 1.568,
+      "ratios": "1.57",
+      "tech": "Storage",
+      "views": "14-origin"
+    },
+    {
+      "direction": "over-predicted",
+      "events": "74",
+      "horizon": "3y",
+      "output": "D_COD_all",
+      "ratio_max": 1.646,
+      "ratio_min": 1.646,
+      "ratios": "1.65",
+      "tech": "Storage",
+      "views": "14-origin"
+    },
+    {
+      "direction": "over-predicted",
+      "events": "71",
+      "horizon": "5y",
+      "output": "D_COD_all",
+      "ratio_max": 1.898,
+      "ratio_min": 1.898,
+      "ratios": "1.90",
+      "tech": "Storage",
+      "views": "14-origin"
+    }
+  ],
+  "source": "research/pjm_quarterly/outputs/warnings_v2.csv"
+}

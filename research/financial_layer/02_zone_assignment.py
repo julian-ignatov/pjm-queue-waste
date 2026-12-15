@@ -29,7 +29,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs"
-LBNL = Path(os.environ.get("LBNL_XLSX", HERE.parents[1] / "data" / "raw" / "LBNL_Ix_Queue_Data_File_thru2025.xlsx"))
+LBNL = Path(os.environ.get("LBNL_XLSX", HERE.parents[1] / "data" / "raw" / "lbnl" / "LBNL_Ix_Queue_Data_File_thru2025.xlsx"))
 
 # PJM transmission zones keyed by TO operating-company name patterns (EIA spelling varies).
 TO_MAP = [

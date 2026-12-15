@@ -1,0 +1,15 @@
+q_id,cycle_group,technology,mw,stage_2025Q4,reasons
+AC1-164,non-cycle,Solar,320.0,IA held,320 MW is outside the 1st-99th percentile of PJM Solar projects (1-305.308 MW)
+AE1-173,non-cycle,Solar,800.0,IA held,800 MW is outside the 1st-99th percentile of PJM Solar projects (1-305.308 MW)
+AF2-042,TC1,Solar,500.0,IA held,500 MW is outside the 1st-99th percentile of PJM Solar projects (1-305.308 MW)
+AG1-125,non-cycle,Solar,400.0,IA held,400 MW is outside the 1st-99th percentile of PJM Solar projects (1-305.308 MW)
+AG1-126,non-cycle,Solar,400.0,IA held,400 MW is outside the 1st-99th percentile of PJM Solar projects (1-305.308 MW)
+AG1-226,TC1,Solar,450.0,in studies,450 MW is outside the 1st-99th percentile of PJM Solar projects (1-305.308 MW)
+AG1-483,TC1,Battery,500.0,IA held,"500 MW is outside the 1st-99th percentile of PJM Storage projects (0.005-424 MW); Sparse history for Storage x NRIS x >150 MW (114 projects, 8 IA events); Zone PEPCO has sparse history (14 IA events)"
+AG2-436,TC2 non-RRI,Solar,350.0,in studies,"350 MW is outside the 1st-99th percentile of PJM Solar projects (1-305.308 MW); Entered 2021: 2021+ entrants have almost no resolved outcomes (12 IAs among 1,905 entrants through 2025Q4)"
+AG2-570,TC2 non-RRI,Solar,400.0,in studies,"400 MW is outside the 1st-99th percentile of PJM Solar projects (1-305.308 MW); Entered 2021: 2021+ entrants have almost no resolved outcomes (12 IAs among 1,905 entrants through 2025Q4)"
+AG2-582,TC2 non-RRI,Gas,2100.0,in studies,"2100 MW is outside the 1st-99th percentile of PJM Gas/fossil projects (0.21-1544.88 MW); Entered 2021: 2021+ entrants have almost no resolved outcomes (12 IAs among 1,905 entrants through 2025Q4)"
+AH1-552,TC2 non-RRI,Solar+Battery,670.2,in studies,"670.2 MW is outside the 1st-99th percentile of PJM Hybrid projects (1.17-500 MW); Sparse history for Hybrid x NRIS x >150 MW (64 projects, 5 IA events); Zone PEPCO has sparse history (14 IA events); Entered 2021: 2021+ entrants have almost no resolved outcomes (12 IAs among 1,905 entrants through 2025Q4)"
+AH1-716,TC2 RRI,Battery,650.0,in studies,"650 MW is outside the 1st-99th percentile of PJM Storage projects (0.005-424 MW); Sparse history for Storage x NRIS x >150 MW (114 projects, 8 IA events); Entered 2025: 2021+ entrants have almost no resolved outcomes (12 IAs among 1,905 entrants through 2025Q4)"
+AH1-725,TC2 RRI,Battery,500.0,in studies,"500 MW is outside the 1st-99th percentile of PJM Storage projects (0.005-424 MW); Sparse history for Storage x NRIS x >150 MW (114 projects, 8 IA events); Entered 2025: 2021+ entrants have almost no resolved outcomes (12 IAs among 1,905 entrants through 2025Q4)"
+AH1-727,TC2 RRI,Battery,425.0,in studies,"425 MW is outside the 1st-99th percentile of PJM Storage projects (0.005-424 MW); Sparse history for Storage x NRIS x >150 MW (114 projects, 8 IA events); Entered 2025: 2021+ entrants have almost no resolved outcomes (12 IAs among 1,905 entrants through 2025Q4)"

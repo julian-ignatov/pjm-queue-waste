@@ -1,0 +1,10 @@
+q_id,project_key,cycle_group,stage_2025Q4,export_raw_status,known_status_2026q3,known_quarter,source
+AB2-136,PJM|PJM|AB2-136,non-cycle,IA held,In Service,"in service by 2026Q3 (PJM export, no date)",,"PJM export status, no date (13f 'unknown: censored at 2025Q4')"
+AD1-025,PJM|PJM|AD1-025,non-cycle,IA held,In Service,"in service by 2026Q3 (PJM export, no date)",,"PJM export status, no date (13f 'unknown: censored at 2025Q4')"
+AD1-039,PJM|PJM|AD1-039,non-cycle,in studies,In Service,"in service by 2026Q3 (PJM export, no date)",,"PJM export status, no date (13f 'unknown: censored at 2025Q4')"
+AD1-128,PJM|PJM|AD1-128,non-cycle,in studies,In Service,"in service by 2026Q3 (PJM export, no date)",,"PJM export status, no date (13f 'unknown: censored at 2025Q4')"
+AE1-074,PJM|PJM|AE1-074,non-cycle,IA held,In Service,"in service by 2026Q3 (PJM export, no date)",,"PJM export status, no date (13f 'unknown: censored at 2025Q4')"
+AE1-243,PJM|PJM|AE1-243,non-cycle,IA held,In Service,"in service by 2026Q3 (PJM export, no date)",,"PJM export status, no date (13f 'unknown: censored at 2025Q4')"
+AF1-268,PJM|PJM|AF1-268,non-cycle,IA held,Withdrawn,"withdrawn by 2026Q3 (PJM export, no date)",,"PJM export status, no date (13f 'unknown: censored at 2025Q4')"
+AG1-191,PJM|PJM|AG1-191,non-cycle,IA held,In Service,"in service by 2026Q3 (PJM export, no date)",,"PJM export status, no date (13f 'unknown: censored at 2025Q4')"
+AG1-368,PJM|PJM|AG1-368,non-cycle,IA held,Withdrawn,"withdrawn by 2026Q3 (PJM export, no date)",,"PJM export status, no date (13f 'unknown: censored at 2025Q4')"

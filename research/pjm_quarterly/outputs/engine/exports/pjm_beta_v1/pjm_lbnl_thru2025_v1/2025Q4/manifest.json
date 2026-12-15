@@ -1,0 +1,48 @@
+{
+  "artifact_manifest_sha256": "5c826df7b6f8edb819aaf1961ea1f1a0dfa9251969da29ce9fc0c76e9be3add1",
+  "by_confidence": {
+    "HIGH": 188,
+    "LOW": 733,
+    "MEDIUM": 209,
+    "NOT_RATED": 129
+  },
+  "by_ia_status": {
+    "not_signed": 799,
+    "signed_dated": 361,
+    "signed_undated": 99
+  },
+  "by_stage": {
+    "ia_signed": 361,
+    "studies": 898
+  },
+  "by_support_level": {
+    "IN_SUPPORT": 406,
+    "LIMITED_SUPPORT": 106,
+    "OUT_OF_SUPPORT": 30,
+    "UNPROCESSED_COHORT": 717
+  },
+  "current_use_warning": "RESTRICTED CURRENT USE: project states are as observed at 2025Q4. This is not a 2026 current-queue forecast; 4 quarters have passed and roughly 29-40% of active projects typically change state in four quarters.",
+  "data_asof": "2025Q4",
+  "data_version": "pjm_lbnl_thru2025_v1",
+  "excluded_metrics": [
+    "withdrawal probability",
+    "queue position",
+    "policy coefficients",
+    "ERCOT coefficients",
+    "NPV",
+    "delay loss",
+    "5-year outputs"
+  ],
+  "export": "active_queue",
+  "files": {
+    "comparison.csv": "113b58d356a036eb480624dbd4c359bdddd3964db1c0497da6f003a501747277",
+    "projects.jsonl": "7cdc86eebd2add74a1153fb3c4c0f273daaeda8320ae8e0bea3f956af395fc07"
+  },
+  "forecast_origin": "2025Q4",
+  "generated_at": "2026-11-29T05:20:07Z",
+  "licence_note": "Project-level LBNL derivative: never commit or publish.",
+  "model_version": "pjm_beta_v1",
+  "n_projects": 1259,
+  "staleness_quarters": 4,
+  "staleness_status": "restricted"
+}

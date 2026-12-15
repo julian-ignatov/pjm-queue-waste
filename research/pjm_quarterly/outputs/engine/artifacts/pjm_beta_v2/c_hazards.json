@@ -1,0 +1,105 @@
+{
+  "by_tech": {
+    "Gas/fossil": {
+      "cumulative": [
+        0.083,
+        0.197,
+        0.281
+      ],
+      "quarterly_hazard": [
+        0.021429016580846616,
+        0.03264350395187254,
+        0.027245303492280604
+      ],
+      "signers": 13,
+      "source_row": "all"
+    },
+    "Hybrid": {
+      "cumulative": [
+        0.22,
+        0.446,
+        0.677
+      ],
+      "quarterly_hazard": [
+        0.060225512884721555,
+        0.0819765171425556,
+        0.12617756788227852
+      ],
+      "signers": 50,
+      "source_row": "Hybrid"
+    },
+    "Other": {
+      "cumulative": [
+        0.083,
+        0.197,
+        0.281
+      ],
+      "quarterly_hazard": [
+        0.021429016580846616,
+        0.03264350395187254,
+        0.027245303492280604
+      ],
+      "signers": 5,
+      "source_row": "all"
+    },
+    "Solar": {
+      "cumulative": [
+        0.058,
+        0.152,
+        0.229
+      ],
+      "quarterly_hazard": [
+        0.014826490061738307,
+        0.02593881564159639,
+        0.023517124624627295
+      ],
+      "signers": 401,
+      "source_row": "Solar"
+    },
+    "Storage": {
+      "cumulative": [
+        0.156,
+        0.261,
+        0.362
+      ],
+      "quarterly_hazard": [
+        0.04151435783916502,
+        0.032668126570666645,
+        0.03607318894973632
+      ],
+      "signers": 64,
+      "source_row": "Storage"
+    },
+    "Wind": {
+      "cumulative": [
+        0.083,
+        0.197,
+        0.281
+      ],
+      "quarterly_hazard": [
+        0.021429016580846616,
+        0.03264350395187254,
+        0.027245303492280604
+      ],
+      "signers": 24,
+      "source_row": "all"
+    },
+    "all": {
+      "cumulative": [
+        0.083,
+        0.197,
+        0.281
+      ],
+      "quarterly_hazard": [
+        0.021429016580846616,
+        0.03264350395187254,
+        0.027245303492280604
+      ],
+      "signers": 557,
+      "source_row": "all"
+    }
+  },
+  "min_signers": 30,
+  "rule": "constant quarterly hazard within each year since signing reproducing the cumulative rate; year-3 hazard after year 3",
+  "source": "research/pjm_quarterly/outputs/scorecard_ticket6.txt (C-FALLBACK)"
+}

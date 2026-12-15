@@ -1,0 +1,163 @@
+{
+  "adoption_note": "Ticket 6d V1s adopted with a +0.01 tolerance on the other-technology guard rail (Ticket 7).",
+  "built_at": "2026-11-29T07:00:50Z",
+  "central_variant": "base_observed",
+  "code_commit": "1152e82da5e0749e09edb5efc48d20e32be310e4",
+  "code_files": {
+    "model/pjmq/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model/pjmq/build_panel.py": "585d8328a34ec3c3f1b4142009007d1933fe7cff0ed172402b97c21459d4d762",
+    "model/pjmq/common.py": "6cecd91f5dd54443a1a0cea284ec639b4d6d6375bcac79675e25c5c81926d87e",
+    "model/pjmq/export.py": "cbe27727e7a5d457cfad4e95f31fc2c664f36f2a9b1132bc6e9b534e5562d184",
+    "model/pjmq/export_sim.py": "b70dee8a083c7f73640bef2ab9dc3cde1cfded8caee0f75acd61af58518c9cff",
+    "model/pjmq/features.py": "158d141e7ab327b014d0f83ae4f5d54fd09e2f9b2c0fdceb0d5367e4d425580d",
+    "model/pjmq/final_model.py": "911fdee796db0c34aac5af3916c3b61386771b5017814831d9c0863a80253e30",
+    "model/pjmq/fitting.py": "79a822002dc7553371afdff8197b5197863f535d6c0d9a192c27ea5b716cd9bb",
+    "model/pjmq/lbnl.py": "db69747e97c7244a192375964743ca4df3101fc172eb7ebd78d5891a845ee5e4",
+    "model/pjmq/model.py": "b3b52b9bc7f60239ed5eec5e0eeb343b7d3318a5ac93c313e6de497abf82b0c8",
+    "model/pjmq/model_v2.py": "477c71d913ff06027f5cc8b7299e4f906df95b225347d704b8e4606e38fd425a",
+    "model/pjmq/parity.py": "b04602ed59e14c7e38e62e90d06135c5139b4e6673be58064461e1ea3f67e4ad",
+    "model/pjmq/paths.py": "4d775e3f954e0f8a71050fe7cf1e4e8ce5337d22508d8430220dc5969a46de69",
+    "model/pjmq/qid_map.py": "887fc1a0506ce7fe60c53da1617c0a6599d194b2472d48903e210332fb0f812d",
+    "model/pjmq/simulate.py": "23ac5b0a3794a6b3b51960a62ab45ba38ff3cc2c61345a31ff10d438dd47aef7",
+    "research/pjm_quarterly/engine/__init__.py": "26f05c8315e87434bb4bfe3e6e0cb1b3af3d682e6f6fa858b93c1974198deeae",
+    "research/pjm_quarterly/engine/api.py": "7e942ab10999d991c1100e3f80e54f1c2736cc09d17f5224a7fcfe916e423edd",
+    "research/pjm_quarterly/engine/artifact.py": "13d6d8fd7112c49001ddc1c716ed3f0e7a2104308203bbae3eee3743cebde97f",
+    "research/pjm_quarterly/engine/common.py": "f54899e4fb64dcf4d5cb5ff773cc40cb01f555ecc6245ac542c905c25daee607",
+    "research/pjm_quarterly/engine/compare_bench.py": "683ae399d4691b1fb488dba0a5ea0ed86bd6ef3e5a6d85e52af5d35ed763dacd",
+    "research/pjm_quarterly/engine/export.py": "502a02f5aed5ff273ec13fb23732f5dc91d4e10d449a5193503a68b1d72f3871",
+    "research/pjm_quarterly/engine/fast_tests.py": "5483fbe13572265564c7204dc5cb6133c8efd959648e53d330547a671e24762f",
+    "research/pjm_quarterly/engine/fastpath.py": "5219a3c8451e243746d5ce74af95e1e34a90023af19ffdbc1caf4a4e87888b09",
+    "research/pjm_quarterly/engine/forecast.py": "ce0692ec80be81fb02aa84fea192abdce63ba0603e48598af320fbc1add09028",
+    "research/pjm_quarterly/engine/profile.py": "a14cd66328ac23c628d0e465e190683b135888df4fa5dd60497dd6128272f4c4",
+    "research/pjm_quarterly/engine/registry.py": "367a464186b5e672a4471569c80da7f38ccd7c1296f2b2f113a899308fdb12c2",
+    "research/pjm_quarterly/engine/representative.py": "829f95569c6caacbd0aed9ee4b7089608df89ce8462106f2e25a07846eed2f85",
+    "research/pjm_quarterly/engine/service.py": "46d63c79e15261b722ed560a16ff2b0ef1a77b5aefeb8015b5c146fa2dc23dbf",
+    "research/pjm_quarterly/engine/sim_bench.py": "5c06e73e843d67d34ff479963c9fdd4af474f8261e845f9414eb27a73175bc7e",
+    "research/pjm_quarterly/engine/sim_replay.py": "a47df4ea560711e0a36190208b650675ff89836047777d574b241dc62eb11638",
+    "research/pjm_quarterly/engine/sim_tests.py": "c3352bbfe0a624d050d224ec02d6ee2be227b185fbeabd911494b0c14911db76",
+    "research/pjm_quarterly/engine/simulate.py": "1ff68b189682864052c3eb7d47e55a53cd83e6d585376068c1bfec9953b71a61",
+    "research/pjm_quarterly/engine/support.py": "022550ee0c67521a8d9a0a4f7eb318b670d5e05fd8a4972bd99eb1ce8254508e",
+    "research/pjm_quarterly/engine/tests.py": "699292248dd7813e8a1c7d3d40c3e83296f3a1c5bf90a67d1e18e78c270b0996",
+    "research/pjm_quarterly/engine/v2_tests.py": "9a881bd9093e7aa57e621e3d18757635cf978ded23320a1d753e33f513cbc74d"
+  },
+  "cohort_method": "no cohort collapse in the fit (2021+ is its own cohort level); 2021+ entrants in studies are still marked UNPROCESSED_COHORT by the support check, but in v2 this is a warning, not a block (Ticket 7b): they get the model forecast with a 2021+ warning",
+  "data_asof": "2025Q4",
+  "data_snapshot_hash": "dd703e19608501d9c23967bacb7e699e649d1dc155936cae9929fcf7d7d7b1b5",
+  "data_version": "pjm_lbnl_thru2025_v1",
+  "deadline_registry_version": "pjm_deadlines_v1",
+  "dependencies": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "python": "3.9.6",
+    "scipy": "1.13.1",
+    "statsmodels": "0.14.6"
+  },
+  "dependency_note": "pjm_beta_v2 is pinned to the environment it was built and tested in (model/.venv: Python 3.9.6, pandas 2.3.3, numpy 2.0.2, statsmodels 0.14.6, scipy 1.13.1). Python 3.13 was not available on the build machine, so it was not rebuilt under engine/requirements.txt (Python 3.13.7, pandas 3.0.5, statsmodels 0.15.0, numpy 2.3.4, the pins pjm_beta_v1 was validated with).",
+  "environment_default": "default",
+  "files": {
+    "c_hazards.json": "49be3aff22bc6738577058de55d00029130dee4361364310e1a15b84f2d0be6a",
+    "config.json": "39f89571418114c55d2cdb801fbc3bc30ff4bafac2a0f478c9d19f4cb5059ca8",
+    "deadline_registry.json": "17e323bd3182e5100ad05832b191d0cd178a916cd05d6ecb6ec8424adfaf9780",
+    "environment_shifts.json": "a2e55c5f5a0676992a8f296f18a89a48a86240cba6690e3c978cf90283da4389",
+    "fits_base_lag.pkl": "edd6f7199125eafa51fa3f29a4f9cb455e38d51de17e81d3da7bc7a470f71c4f",
+    "fits_base_mid.pkl": "ef03b407a587f7f97c13d6505d70063cd80ce84b9dcbb3004dfcab170bcb9a8d",
+    "fits_base_observed.pkl": "1151c83d18a1dcb6cc9ddc822d1ec3983170828bed8704354818019fdfa77727",
+    "fits_redated_lag.pkl": "41fc4aae834ab5f8c0287c6aec648ac996772f85599da69033bf1558dfcdbbae",
+    "fits_redated_mid.pkl": "a4008f6ffaa663fe4d81f72584b84fba55ba22a881e466f7209f59d045cfdfa6",
+    "fits_redated_observed.pkl": "f99b5bb34ee8e41f860f678c0fd730ba0715a1a93384d0bc84126a3c7358f0a5",
+    "peers_base_lag_ia.csv": "447ec098805fe023bc582de5d30d1b9435135f63224df6c3765ec175915b611d",
+    "peers_base_lag_studies.csv": "c3fefb2c9d8bec935f62611923953b4ebcf52c9f623e945e9695111d13cc8974",
+    "peers_base_mid_ia.csv": "c634fd1062386a2890491a282a8956d25eec19d0f23739ab8261baff5f095dfb",
+    "peers_base_mid_studies.csv": "823c1a2eb877b429983fdf8a092c5a800f27b769845d5a5a7aba063921074c42",
+    "peers_base_observed_ia.csv": "1733d80497f208a9ac230b889c5c365e1d2b3bec1fc621d8ad3f22029be8bfc0",
+    "peers_base_observed_studies.csv": "cc41e18d1dfdf34a43d72c470096b8631370f1bced16d28d8cb58a422565f387",
+    "peers_redated_lag_ia.csv": "447ec098805fe023bc582de5d30d1b9435135f63224df6c3765ec175915b611d",
+    "peers_redated_lag_studies.csv": "82f1812c997f78e479c114740322a66ca5e7034c077ef3bbdf398596a526bc32",
+    "peers_redated_mid_ia.csv": "c634fd1062386a2890491a282a8956d25eec19d0f23739ab8261baff5f095dfb",
+    "peers_redated_mid_studies.csv": "c269d9ce3e6211b19d0e0d111f6dca1b4fbf6fbc82991bb9f7d86f0803d3d883",
+    "peers_redated_observed_ia.csv": "1733d80497f208a9ac230b889c5c365e1d2b3bec1fc621d8ad3f22029be8bfc0",
+    "peers_redated_observed_studies.csv": "701743b9ac3ed85961f37e394eb1f93fb22714c8a8036090c105234f1acee8a0",
+    "ref_pos_v1.json": "a824c30e95d70cc111bb4f9b19e3d171f43b1a13fcad2e9740c5c29904e466ce",
+    "support_thresholds.json": "5c83b1a7c038c90a4136cfc3846ceb9c767a92cb5840a88d9a5b53f0a96e6a97",
+    "warnings.json": "dfd83714bf8872448134cd37e1e512e6be1d02b2e1fc7ecfcef85ae013c672ff"
+  },
+  "forecast_origin_default": "2025Q4",
+  "horizon_max_quarters": 40,
+  "ia_data_method": "central base/observed; the other five IA-date variants (base/lag, base/mid, redated x observed/lag/mid) are sensitivity only (band), never central",
+  "legacy_record_method": "base (2025 dates) central; redated TC2 legacy records inside the band; TC2 flagged legacy_dating_sensitive",
+  "model_specification": "pjmq.model_v2: ridge competing-risks MNL per stage (lambda 3), production features; in-studies + TC1/TC2 group indicators + per-group wave-quarter dummies (fit only, 0 in forecasts) + storage x entry-2016+; post-IA + storage x entry-2016+, no wave dummies, no recalibration; no cohort collapse; post-IA withdrawal replaced by observed 2021+ signer hazards (output C)",
+  "model_version": "pjm_beta_v2",
+  "pinned_versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "python": "3.9.6",
+    "scipy": "1.13.1",
+    "statsmodels": "0.14.6"
+  },
+  "queue_position_policy": "fixed reference ref_pos_v1 for every profile; reported positions never used centrally",
+  "ref_pos_v1": {
+    "mw_ahead": 67580.121,
+    "n_ahead": 504
+  },
+  "scenarios": [
+    "pjm.v2.default"
+  ],
+  "sensitivity_variants_note": "Five non-central IA-date variants are sensitivity only (min-max band); all outputs and simulated paths use the central base_observed variant.",
+  "source_data_hashes": {
+    "cache.pkl": "10d21766d6b992bd03f637a2c6ded359702e1f3aca49b2372036d17f515cf167",
+    "variants10.pkl": "d7ac284e9d238cf2ac2cb3d54227d75b86852e8460c2bce200eca27bea22d581"
+  },
+  "training_end": "2025Q4",
+  "training_start": "2005Q1",
+  "unprocessed_cohort_policy": {
+    "evidence": "research/pjm_quarterly/outputs/ticket7b_checks.json gate_rows",
+    "v1": "block (scenario outlook only)",
+    "v2": "warn (forecast shown with a 2021+ warning)"
+  },
+  "validated_horizons": {
+    "by_output": {
+      "cod": {
+        "ratio_at_horizon_all_active": 0.949079932161739,
+        "ratio_at_horizon_ia_holders": 1.1473122766037849,
+        "rule": "pooled pred/obs within 0.80-1.25 (>= 30 events) at every horizon up to this one",
+        "source_view": "14-origin",
+        "validated_horizon_quarters": 12,
+        "validated_horizon_quarters_all_active": 20,
+        "validated_horizon_quarters_ia_holders": 12
+      },
+      "ia": {
+        "source": "Ticket 6 verdict: A validated to 3 years (kept)",
+        "validated_horizon_quarters": 12
+      },
+      "withdraw_post_ia": {
+        "source": "observed 2021+ signer rates cover 3 years after signing",
+        "validated_horizon_quarters": 12
+      },
+      "withdraw_pre_ia": {
+        "events_at_horizon": 603,
+        "ratio_at_horizon": 0.9590889659014659,
+        "rule": "pooled pred/obs within 0.80-1.25 (>= 30 events) at every horizon up to this one, wave-quarter withdrawals censored; recent-origin view, else 14-origin",
+        "source_view": "recent",
+        "validated_horizon_quarters": 4
+      }
+    },
+    "min_events": 30,
+    "pass_band": [
+      0.8,
+      1.25
+    ],
+    "source": "research/pjm_quarterly/outputs/ticket7b_checks.json (22_ticket7b_checks.py)",
+    "still_waiting": {
+      "source": "not checked on its own: it is 1 - withdrawals - COD, so it takes the shortest horizon of its parts (withdraw_pre_ia, 4 quarters)",
+      "validated_horizon_quarters": 4
+    }
+  },
+  "variants": [
+    "base_lag",
+    "base_observed",
+    "base_mid",
+    "redated_observed",
+    "redated_lag",
+    "redated_mid"
+  ]
+}

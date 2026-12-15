@@ -1,0 +1,15 @@
+{
+  "data_asof": "2025Q4",
+  "data_version": "pjm_lbnl_thru2025_v1",
+  "files": {
+    "records.csv": "dd703e19608501d9c23967bacb7e699e649d1dc155936cae9929fcf7d7d7b1b5"
+  },
+  "licence_note": "Project-level LBNL derivative: never commit or publish.",
+  "n_active": 1259,
+  "n_records": 7522,
+  "source": "LBNL Queued Up (thru 2025) via research/pjm_quarterly cache.pkl / variants10.pkl, IA dates observed + FERC patch (data/pjm_ia_patch.csv); no imputation",
+  "source_hashes": {
+    "cache.pkl": "10d21766d6b992bd03f637a2c6ded359702e1f3aca49b2372036d17f515cf167",
+    "variants10.pkl": "d7ac284e9d238cf2ac2cb3d54227d75b86852e8460c2bce200eca27bea22d581"
+  }
+}

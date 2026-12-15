@@ -27,8 +27,8 @@ SERIAL = LIVE / "PlanningQueues_1.xlsx"
 CYCLE = LIVE / "CycleProjects-All.xlsx"
 PANEL = ROOT / "model" / "out" / "panel_pjm.parquet"
 OUT = ROOT / "out" / "inventory" / "ticket11_report.md"
-ED = Path(os.environ.get("EDITIONS_DIR", str(ROOT.parent / "amplytico" / "data" / "raw" / "lbnl" / "editions")))
-LBNL = os.environ.get("LBNL_XLSX", str(ROOT.parent / "amplytico" / "data" / "raw" / "lbnl" / "LBNL_Ix_Queue_Data_File_thru2025.xlsx"))
+ED = Path(os.environ.get("EDITIONS_DIR", str(ROOT / "data" / "raw" / "lbnl" / "editions")))
+LBNL = os.environ.get("LBNL_XLSX", str(ROOT / "data" / "raw" / "lbnl" / "LBNL_Ix_Queue_Data_File_thru2025.xlsx"))
 EDITIONS = {  # same as research/delay_from_editions.py: data-through year -> (file, sheet, header, prop col)
     2020: ("queues_2020_clean_data.xlsx", "active", 0, "proposed_on_date"),
     2021: ("queues_2021_clean_data.xlsx", "data", 0, "prop_date"),

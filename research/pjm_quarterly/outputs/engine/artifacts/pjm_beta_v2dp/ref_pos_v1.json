@@ -1,0 +1,17 @@
+{
+  "definition": "median of mw_ahead and n_ahead over studies-stage project-quarters 2015-2019 (base/observed panel)",
+  "interpretation": "Holding queue position constant at typical 2015-19 studies-stage congestion",
+  "mw_ahead": 67580.121,
+  "n_ahead": 504,
+  "n_rows": 14735,
+  "name": "ref_pos_v1",
+  "sensitivity_p25": {
+    "mw_ahead": 45444.225999999995,
+    "n_ahead": 305
+  },
+  "sensitivity_p75": {
+    "mw_ahead": 88519.061,
+    "n_ahead": 715
+  },
+  "v2dp_note": "copied from pjm_beta_v2 (approved ref_pos_v1); the same median on the v2q panel is 67690 MW / 505 (14747 rows), not used"
+}

@@ -1,6 +1,6 @@
 """Run the pipeline: build panel -> fit final model -> parity check -> export data/*.json.
 
-Usage: python model/run.py --xlsx <path to LBNL xlsx> [--patch <path to IA patch csv>]
+Usage: python model/run.py [--xlsx <path to LBNL xlsx>] [--patch <path to IA patch csv>]
 """
 
 import argparse
@@ -94,7 +94,7 @@ def main(args):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--xlsx", required=True, help="path to the LBNL Queued Up xlsx")
+    ap.add_argument("--xlsx", default=str(paths.LBNL_XLSX), help="path to the LBNL Queued Up xlsx (default: the committed copy)")
     ap.add_argument("--patch", default=str(paths.PJM_IA_PATCH), help="path to the FERC IA patch CSV")
     args = ap.parse_args()
     paths.OUT.mkdir(parents=True, exist_ok=True)

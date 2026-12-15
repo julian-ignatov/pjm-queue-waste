@@ -1,0 +1,74 @@
+{
+  "cohort_method": "merged-cohort fit; entrants 2021+ classified UNPROCESSED_COHORT (scenario outlook only)",
+  "data_asof": "2025Q4",
+  "environment_default": "long_run",
+  "horizon_quarters": 12,
+  "ia_data_method": "central base/lag; band = min-max over 6 plausible variants (observed/lag/mid x base/redated)",
+  "ia_timing": {
+    "conditioning_quarters": 12,
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "show_if_p_ia_3y_at_least": 0.05,
+    "validated_coverage": "89-91% of realized IAs within the nominal 80% range (scratch validation, 2026-11-23)"
+  },
+  "legacy_record_method": "base (2025 dates) central; redated TC2 legacy records inside the band; TC2 flagged legacy_dating_sensitive",
+  "model_specification": "production pjmq ridge competing-risks MNL per stage (lambda 3), production features and simulator; cohort 2021+ merged into 2016-20 at fit time",
+  "model_version": "pjm_beta_v1",
+  "operation_bands": [
+    [
+      0.05,
+      "under 5%"
+    ],
+    [
+      0.15,
+      "5-15%"
+    ],
+    [
+      0.3,
+      "15-30%"
+    ],
+    [
+      1.01,
+      "30%+"
+    ]
+  ],
+  "operation_timing": {
+    "conditioning_quarters": 12,
+    "show_if_p_op_3y_at_least": 0.1
+  },
+  "peer_rules": {
+    "grouping": "model tech group x size band (<=50, 50-150, >150 MW), fallback tech group",
+    "min_events": 15,
+    "min_projects": 50,
+    "min_quarters_in_stage": 4,
+    "studies_entry_years": [
+      2015,
+      2019
+    ]
+  },
+  "probability_display_cap": 0.4,
+  "probability_upper_range_flag_at": 0.2,
+  "queue_position_policy": "fixed reference ref_pos_v1 for every profile; reported positions never used centrally",
+  "scenarios": [
+    "long_run",
+    "recent_processing",
+    "baseline_2015_19"
+  ],
+  "staleness_rules": {
+    "normal_max": 1,
+    "rationale": "share of active projects changing state within k quarters (2015-2023 origins): 7% (1q), 15% (2q), 21% (3q), 29% (4q); 40% within 4q in the deadline era",
+    "warning_max": 3
+  },
+  "training_end": "2025Q4",
+  "training_start": "2005Q1",
+  "weak_technologies": {
+    "Gas/fossil": "Gas IA ranking was weak in validation (3-year AUC about 0.58, BSS negative).",
+    "Hybrid": "Hybrid IA probabilities were over-predicted in validation (about 2-3x).",
+    "Other": "Other technologies are heterogeneous; IA calibration was weak in validation.",
+    "Wind": "Wind IA calibration was weak in validation (3-year BSS negative)."
+  },
+  "withdrawal": "internal competing risk only; never output"
+}

@@ -56,7 +56,7 @@ T0 = time.time()
 DIR = ROOT / "out" / "dp"
 DIR.mkdir(parents=True, exist_ok=True)
 CYCLE_XLSX = ROOT / "data" / "pjm_live" / "CycleProjects-All.xlsx"
-ED = Path(os.environ.get("EDITIONS_DIR", str(ROOT.parent / "amplytico" / "data" / "raw" / "lbnl" / "editions")))
+ED = Path(os.environ.get("EDITIONS_DIR", str(ROOT / "data" / "raw" / "lbnl" / "editions")))
 EDITIONS = {2020: ("queues_2020_clean_data.xlsx", "active", 0, "q_date_clean"),
             2021: ("queues_2021_clean_data.xlsx", "data", 0, "q_date"),
             2022: ("queues_2022_clean_data_0.xlsx", "data", 0, "q_date"),

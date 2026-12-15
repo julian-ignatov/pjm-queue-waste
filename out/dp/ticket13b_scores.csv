@@ -1,0 +1,511 @@
+view,model,outcome,horizon_q,validated,breakdown,cell,origins,n,events,pred,obs,ratio,judged,in_band,metric,ll_model,ll_base,diff_lo,diff_hi,skill,beats_baseline,significant
+present,pjm_beta_v1,ia,4,True,pooled,all,2024Q4,1518,96,0.091595,0.063241,1.4483,True,False,calibration,,,,,,,
+present,pjm_beta_v1,ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.26286,0.071429,3.68,False,False,calibration,,,,,,,
+present,pjm_beta_v1,ia,4,True,tech,Other,2024Q4,14,0,0.11393,0,,False,False,calibration,,,,,,,
+present,pjm_beta_v1,ia,4,True,tech,Solar,2024Q4,836,64,0.11554,0.076555,1.5093,True,False,calibration,,,,,,,
+present,pjm_beta_v1,ia,4,True,tech,Wind,2024Q4,60,2,0.077006,0.033333,2.3102,False,False,calibration,,,,,,,
+present,pjm_beta_v1,ia,4,True,tech,Storage,2024Q4,360,17,0.040441,0.047222,0.8564,False,True,calibration,,,,,,,
+present,pjm_beta_v1,ia,4,True,tech,Hybrid,2024Q4,220,11,0.065056,0.05,1.3011,False,False,calibration,,,,,,,
+present,pjm_beta_v1,ia,4,True,stage,in studies,2024Q4,1518,96,0.091595,0.063241,1.4483,True,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia,4,True,pooled,all,2024Q4,1518,541,0.23104,0.35639,0.64827,True,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.16001,0.071429,2.2402,False,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Other,2024Q4,14,5,0.25803,0.35714,0.72247,False,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Solar,2024Q4,836,296,0.24682,0.35407,0.69711,True,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Wind,2024Q4,60,18,0.19236,0.3,0.64122,False,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Storage,2024Q4,360,134,0.21293,0.37222,0.57205,True,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Hybrid,2024Q4,220,86,0.21854,0.39091,0.55906,True,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia,4,True,stage,in studies,2024Q4,1518,541,0.23104,0.35639,0.64827,True,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_post_ia,4,True,pooled,all,2024Q4,1881,60,0.030722,0.031898,0.96313,True,True,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Wind,2024Q4,86,3,0.050998,0.034884,1.4619,False,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Gas/fossil,2024Q4,33,0,0.022147,0,,False,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Solar,2024Q4,1111,35,0.037331,0.031503,1.185,True,True,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Other,2024Q4,17,3,0.046163,0.17647,0.26159,False,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Storage,2024Q4,389,8,0.015893,0.020566,0.7728,False,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Hybrid,2024Q4,245,11,0.017259,0.044898,0.38442,False,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_post_ia,4,True,stage,holds IA,2024Q4,363,52,0.15282,0.14325,1.0668,True,True,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_post_ia,4,True,stage,in studies,2024Q4,1518,8,0.001524,0.0052701,0.28917,False,False,calibration,,,,,,,
+present,pjm_beta_v1,cod,4,True,pooled,all,2024Q4,1881,47,0.020685,0.024987,0.82784,True,True,calibration,,,,,,,
+present,pjm_beta_v1,cod,4,True,tech,Wind,2024Q4,86,2,0.042032,0.023256,1.8074,False,False,calibration,,,,,,,
+present,pjm_beta_v1,cod,4,True,tech,Gas/fossil,2024Q4,33,2,0.063369,0.060606,1.0456,False,True,calibration,,,,,,,
+present,pjm_beta_v1,cod,4,True,tech,Solar,2024Q4,1111,43,0.025489,0.038704,0.65855,True,False,calibration,,,,,,,
+present,pjm_beta_v1,cod,4,True,tech,Other,2024Q4,17,0,0.065097,0,,False,False,calibration,,,,,,,
+present,pjm_beta_v1,cod,4,True,tech,Storage,2024Q4,389,0,0.006123,0,,False,False,calibration,,,,,,,
+present,pjm_beta_v1,cod,4,True,tech,Hybrid,2024Q4,245,0,0.0056986,0,,False,False,calibration,,,,,,,
+present,pjm_beta_v1,cod,4,True,stage,holds IA,2024Q4,363,38,0.094706,0.10468,0.90469,True,True,calibration,,,,,,,
+present,pjm_beta_v1,cod,4,True,stage,in studies,2024Q4,1518,9,0.0029842,0.0059289,0.50334,False,False,calibration,,,,,,,
+present,pjm_beta_v1,still_waiting,4,True,pooled,all,2024Q4,1881,1233,0.76214,0.6555,1.1627,True,True,calibration,,,,,,,
+present,pjm_beta_v1,still_waiting,4,True,tech,Wind,2024Q4,86,63,0.77276,0.73256,1.0549,True,True,calibration,,,,,,,
+present,pjm_beta_v1,still_waiting,4,True,tech,Gas/fossil,2024Q4,33,29,0.77872,0.87879,0.88613,False,True,calibration,,,,,,,
+present,pjm_beta_v1,still_waiting,4,True,tech,Solar,2024Q4,1111,737,0.75145,0.66337,1.1328,True,True,calibration,,,,,,,
+present,pjm_beta_v1,still_waiting,4,True,tech,Other,2024Q4,17,9,0.67625,0.52941,1.2774,False,False,calibration,,,,,,,
+present,pjm_beta_v1,still_waiting,4,True,tech,Storage,2024Q4,389,247,0.78093,0.63496,1.2299,True,True,calibration,,,,,,,
+present,pjm_beta_v1,still_waiting,4,True,tech,Hybrid,2024Q4,245,148,0.7808,0.60408,1.2925,True,False,calibration,,,,,,,
+present,pjm_beta_v1,still_waiting,4,True,stage,holds IA,2024Q4,363,273,0.75247,0.75207,1.0005,True,True,calibration,,,,,,,
+present,pjm_beta_v1,still_waiting,4,True,stage,in studies,2024Q4,1518,960,0.76445,0.63241,1.2088,True,True,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia_waves_censored,4,True,pooled,all,2024Q4,1518,192,0.23104,0.14045,1.645,True,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia_waves_censored,4,True,tech,Gas/fossil,2024Q4,28,1,0.16001,0.037143,4.308,False,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia_waves_censored,4,True,tech,Other,2024Q4,14,1,0.25803,0.090909,2.8383,False,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia_waves_censored,4,True,tech,Solar,2024Q4,836,86,0.24682,0.11374,2.1701,True,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia_waves_censored,4,True,tech,Wind,2024Q4,60,6,0.19236,0.1098,1.7519,False,False,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia_waves_censored,4,True,tech,Storage,2024Q4,360,59,0.21293,0.17837,1.1938,True,True,calibration,,,,,,,
+present,pjm_beta_v1,withdraw_pre_ia_waves_censored,4,True,tech,Hybrid,2024Q4,220,39,0.21854,0.20719,1.0548,True,True,calibration,,,,,,,
+present,pjm_beta_v2,ia,4,True,pooled,all,2024Q4,1518,96,0.052418,0.063241,0.82886,True,True,calibration,,,,,,,
+present,pjm_beta_v2,ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.063398,0.071429,0.88757,False,True,calibration,,,,,,,
+present,pjm_beta_v2,ia,4,True,tech,Other,2024Q4,14,0,0.0239,0,,False,False,calibration,,,,,,,
+present,pjm_beta_v2,ia,4,True,tech,Solar,2024Q4,836,64,0.068595,0.076555,0.89602,True,True,calibration,,,,,,,
+present,pjm_beta_v2,ia,4,True,tech,Wind,2024Q4,60,2,0.041584,0.033333,1.2475,False,True,calibration,,,,,,,
+present,pjm_beta_v2,ia,4,True,tech,Storage,2024Q4,360,17,0.022711,0.047222,0.48094,False,False,calibration,,,,,,,
+present,pjm_beta_v2,ia,4,True,tech,Hybrid,2024Q4,220,11,0.042931,0.05,0.85861,False,True,calibration,,,,,,,
+present,pjm_beta_v2,ia,4,True,stage,in studies,2024Q4,1518,96,0.052418,0.063241,0.82886,True,True,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia,4,True,pooled,all,2024Q4,1518,541,0.080716,0.35639,0.22648,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.10067,0.071429,1.4093,False,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Other,2024Q4,14,5,0.07367,0.35714,0.20628,False,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Solar,2024Q4,836,296,0.088962,0.35407,0.25126,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Wind,2024Q4,60,18,0.075594,0.3,0.25198,False,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Storage,2024Q4,360,134,0.068062,0.37222,0.18285,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Hybrid,2024Q4,220,86,0.069394,0.39091,0.17752,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia,4,True,stage,in studies,2024Q4,1518,541,0.080716,0.35639,0.22648,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_post_ia,4,True,pooled,all,2024Q4,1881,60,0.021525,0.031898,0.67482,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Wind,2024Q4,86,3,0.032553,0.034884,0.93318,False,True,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Gas/fossil,2024Q4,33,0,0.014914,0,,False,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Solar,2024Q4,1111,35,0.021956,0.031503,0.69694,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Other,2024Q4,17,3,0.01665,0.17647,0.094351,False,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Storage,2024Q4,389,8,0.011162,0.020566,0.54274,False,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Hybrid,2024Q4,245,11,0.033387,0.044898,0.74361,False,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_post_ia,4,True,stage,holds IA,2024Q4,363,52,0.10399,0.14325,0.72596,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_post_ia,4,True,stage,in studies,2024Q4,1518,8,0.0018046,0.0052701,0.34243,False,False,calibration,,,,,,,
+present,pjm_beta_v2,cod,4,True,pooled,all,2024Q4,1881,47,0.027134,0.024987,1.0859,True,True,calibration,,,,,,,
+present,pjm_beta_v2,cod,4,True,tech,Wind,2024Q4,86,2,0.048624,0.023256,2.0908,False,False,calibration,,,,,,,
+present,pjm_beta_v2,cod,4,True,tech,Gas/fossil,2024Q4,33,2,0.1193,0.060606,1.9685,False,False,calibration,,,,,,,
+present,pjm_beta_v2,cod,4,True,tech,Solar,2024Q4,1111,43,0.033585,0.038704,0.86775,True,True,calibration,,,,,,,
+present,pjm_beta_v2,cod,4,True,tech,Other,2024Q4,17,0,0.071284,0,,False,False,calibration,,,,,,,
+present,pjm_beta_v2,cod,4,True,tech,Storage,2024Q4,389,0,0.0071064,0,,False,False,calibration,,,,,,,
+present,pjm_beta_v2,cod,4,True,tech,Hybrid,2024Q4,245,0,0.0066569,0,,False,False,calibration,,,,,,,
+present,pjm_beta_v2,cod,4,True,stage,holds IA,2024Q4,363,38,0.11323,0.10468,1.0816,True,True,calibration,,,,,,,
+present,pjm_beta_v2,cod,4,True,stage,in studies,2024Q4,1518,9,0.0065461,0.0059289,1.1041,False,True,calibration,,,,,,,
+present,pjm_beta_v2,still_waiting,4,True,pooled,all,2024Q4,1881,1233,0.8862,0.6555,1.3519,True,False,calibration,,,,,,,
+present,pjm_beta_v2,still_waiting,4,True,tech,Wind,2024Q4,86,63,0.86608,0.73256,1.1823,True,True,calibration,,,,,,,
+present,pjm_beta_v2,still_waiting,4,True,tech,Gas/fossil,2024Q4,33,29,0.78037,0.87879,0.888,False,True,calibration,,,,,,,
+present,pjm_beta_v2,still_waiting,4,True,tech,Solar,2024Q4,1111,737,0.87752,0.66337,1.3228,True,False,calibration,,,,,,,
+present,pjm_beta_v2,still_waiting,4,True,tech,Other,2024Q4,17,9,0.8514,0.52941,1.6082,False,False,calibration,,,,,,,
+present,pjm_beta_v2,still_waiting,4,True,tech,Storage,2024Q4,389,247,0.91874,0.63496,1.4469,True,False,calibration,,,,,,,
+present,pjm_beta_v2,still_waiting,4,True,tech,Hybrid,2024Q4,245,148,0.89764,0.60408,1.486,True,False,calibration,,,,,,,
+present,pjm_beta_v2,still_waiting,4,True,stage,holds IA,2024Q4,363,273,0.78278,0.75207,1.0408,True,True,calibration,,,,,,,
+present,pjm_beta_v2,still_waiting,4,True,stage,in studies,2024Q4,1518,960,0.91093,0.63241,1.4404,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia_waves_censored,4,True,pooled,all,2024Q4,1518,192,0.080716,0.14045,0.57471,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia_waves_censored,4,True,tech,Gas/fossil,2024Q4,28,1,0.10067,0.037143,2.7103,False,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia_waves_censored,4,True,tech,Other,2024Q4,14,1,0.07367,0.090909,0.81037,False,True,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia_waves_censored,4,True,tech,Solar,2024Q4,836,86,0.088962,0.11374,0.78218,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia_waves_censored,4,True,tech,Wind,2024Q4,60,6,0.075594,0.1098,0.68844,False,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia_waves_censored,4,True,tech,Storage,2024Q4,360,59,0.068062,0.17837,0.38159,True,False,calibration,,,,,,,
+present,pjm_beta_v2,withdraw_pre_ia_waves_censored,4,True,tech,Hybrid,2024Q4,220,39,0.069394,0.20719,0.33493,True,False,calibration,,,,,,,
+present,v2q,ia,4,True,pooled,all,2024Q4,1518,96,0.05234,0.063241,0.82763,True,True,calibration,,,,,,,
+present,v2q,ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.063633,0.071429,0.89086,False,True,calibration,,,,,,,
+present,v2q,ia,4,True,tech,Other,2024Q4,14,0,0.02351,0,,False,False,calibration,,,,,,,
+present,v2q,ia,4,True,tech,Solar,2024Q4,836,64,0.068302,0.076555,0.8922,True,True,calibration,,,,,,,
+present,v2q,ia,4,True,tech,Wind,2024Q4,60,2,0.041206,0.033333,1.2362,False,True,calibration,,,,,,,
+present,v2q,ia,4,True,tech,Storage,2024Q4,360,17,0.022586,0.047222,0.47829,False,False,calibration,,,,,,,
+present,v2q,ia,4,True,tech,Hybrid,2024Q4,220,11,0.04381,0.05,0.87619,False,True,calibration,,,,,,,
+present,v2q,ia,4,True,stage,in studies,2024Q4,1518,96,0.05234,0.063241,0.82763,True,True,calibration,,,,,,,
+present,v2q,withdraw_pre_ia,4,True,pooled,all,2024Q4,1518,541,0.077111,0.35639,0.21637,True,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.099641,0.071429,1.395,False,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia,4,True,tech,Other,2024Q4,14,5,0.069325,0.35714,0.19411,False,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia,4,True,tech,Solar,2024Q4,836,296,0.083311,0.35407,0.2353,True,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia,4,True,tech,Wind,2024Q4,60,18,0.075859,0.3,0.25286,False,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia,4,True,tech,Storage,2024Q4,360,134,0.064343,0.37222,0.17286,True,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia,4,True,tech,Hybrid,2024Q4,220,86,0.072416,0.39091,0.18525,True,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia,4,True,stage,in studies,2024Q4,1518,541,0.077111,0.35639,0.21637,True,False,calibration,,,,,,,
+present,v2q,withdraw_post_ia,4,True,pooled,all,2024Q4,1881,60,0.021527,0.031898,0.67487,True,False,calibration,,,,,,,
+present,v2q,withdraw_post_ia,4,True,tech,Wind,2024Q4,86,3,0.032543,0.034884,0.93291,False,True,calibration,,,,,,,
+present,v2q,withdraw_post_ia,4,True,tech,Gas/fossil,2024Q4,33,0,0.014917,0,,False,False,calibration,,,,,,,
+present,v2q,withdraw_post_ia,4,True,tech,Solar,2024Q4,1111,35,0.021948,0.031503,0.69669,True,False,calibration,,,,,,,
+present,v2q,withdraw_post_ia,4,True,tech,Other,2024Q4,17,3,0.016638,0.17647,0.094282,False,False,calibration,,,,,,,
+present,v2q,withdraw_post_ia,4,True,tech,Storage,2024Q4,389,8,0.011154,0.020566,0.54234,False,False,calibration,,,,,,,
+present,v2q,withdraw_post_ia,4,True,tech,Hybrid,2024Q4,245,11,0.033452,0.044898,0.74506,False,False,calibration,,,,,,,
+present,v2q,withdraw_post_ia,4,True,stage,holds IA,2024Q4,363,52,0.10399,0.14325,0.72594,True,False,calibration,,,,,,,
+present,v2q,withdraw_post_ia,4,True,stage,in studies,2024Q4,1518,8,0.0018074,0.0052701,0.34296,False,False,calibration,,,,,,,
+present,v2q,cod,4,True,pooled,all,2024Q4,1881,47,0.02706,0.024987,1.083,True,True,calibration,,,,,,,
+present,v2q,cod,4,True,tech,Wind,2024Q4,86,2,0.048521,0.023256,2.0864,False,False,calibration,,,,,,,
+present,v2q,cod,4,True,tech,Gas/fossil,2024Q4,33,2,0.1176,0.060606,1.9404,False,False,calibration,,,,,,,
+present,v2q,cod,4,True,tech,Solar,2024Q4,1111,43,0.033514,0.038704,0.8659,True,True,calibration,,,,,,,
+present,v2q,cod,4,True,tech,Other,2024Q4,17,0,0.071092,0,,False,False,calibration,,,,,,,
+present,v2q,cod,4,True,tech,Storage,2024Q4,389,0,0.0071063,0,,False,False,calibration,,,,,,,
+present,v2q,cod,4,True,tech,Hybrid,2024Q4,245,0,0.0066932,0,,False,False,calibration,,,,,,,
+present,v2q,cod,4,True,stage,holds IA,2024Q4,363,38,0.11331,0.10468,1.0824,True,True,calibration,,,,,,,
+present,v2q,cod,4,True,stage,in studies,2024Q4,1518,9,0.0064362,0.0059289,1.0856,False,True,calibration,,,,,,,
+present,v2q,still_waiting,4,True,pooled,all,2024Q4,1881,1233,0.88918,0.6555,1.3565,True,False,calibration,,,,,,,
+present,v2q,still_waiting,4,True,tech,Wind,2024Q4,86,63,0.86601,0.73256,1.1822,True,True,calibration,,,,,,,
+present,v2q,still_waiting,4,True,tech,Gas/fossil,2024Q4,33,29,0.78294,0.87879,0.89093,False,True,calibration,,,,,,,
+present,v2q,still_waiting,4,True,tech,Solar,2024Q4,1111,737,0.88185,0.66337,1.3294,True,False,calibration,,,,,,,
+present,v2q,still_waiting,4,True,tech,Other,2024Q4,17,9,0.85518,0.52941,1.6153,False,False,calibration,,,,,,,
+present,v2q,still_waiting,4,True,tech,Storage,2024Q4,389,247,0.92219,0.63496,1.4524,True,False,calibration,,,,,,,
+present,v2q,still_waiting,4,True,tech,Hybrid,2024Q4,245,148,0.89483,0.60408,1.4813,True,False,calibration,,,,,,,
+present,v2q,still_waiting,4,True,stage,holds IA,2024Q4,363,273,0.7827,0.75207,1.0407,True,True,calibration,,,,,,,
+present,v2q,still_waiting,4,True,stage,in studies,2024Q4,1518,960,0.91465,0.63241,1.4463,True,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia_waves_censored,4,True,pooled,all,2024Q4,1518,192,0.077111,0.14045,0.54904,True,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia_waves_censored,4,True,tech,Gas/fossil,2024Q4,28,1,0.099641,0.037143,2.6827,False,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia_waves_censored,4,True,tech,Other,2024Q4,14,1,0.069325,0.090909,0.76257,False,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia_waves_censored,4,True,tech,Solar,2024Q4,836,86,0.083311,0.11374,0.73249,True,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia_waves_censored,4,True,tech,Wind,2024Q4,60,6,0.075859,0.1098,0.69086,False,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia_waves_censored,4,True,tech,Storage,2024Q4,360,59,0.064343,0.17837,0.36073,True,False,calibration,,,,,,,
+present,v2q,withdraw_pre_ia_waves_censored,4,True,tech,Hybrid,2024Q4,220,39,0.072416,0.20719,0.34952,True,False,calibration,,,,,,,
+present,v2dp_A,ia,4,True,pooled,all,2024Q4,1518,96,0.044544,0.063241,0.70435,True,False,calibration,,,,,,,
+present,v2dp_A,ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.061318,0.071429,0.85845,False,True,calibration,,,,,,,
+present,v2dp_A,ia,4,True,tech,Other,2024Q4,14,0,0.021261,0,,False,False,calibration,,,,,,,
+present,v2dp_A,ia,4,True,tech,Solar,2024Q4,836,64,0.058788,0.076555,0.76792,True,False,calibration,,,,,,,
+present,v2dp_A,ia,4,True,tech,Wind,2024Q4,60,2,0.031577,0.033333,0.94731,False,True,calibration,,,,,,,
+present,v2dp_A,ia,4,True,tech,Storage,2024Q4,360,17,0.018858,0.047222,0.39936,False,False,calibration,,,,,,,
+present,v2dp_A,ia,4,True,tech,Hybrid,2024Q4,220,11,0.035331,0.05,0.70663,False,False,calibration,,,,,,,
+present,v2dp_A,ia,4,True,stage,in studies,2024Q4,1518,96,0.044544,0.063241,0.70435,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia,4,True,pooled,all,2024Q4,1518,541,0.25427,0.35639,0.71345,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.18461,0.071429,2.5846,False,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Other,2024Q4,14,5,0.25958,0.35714,0.72682,False,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Solar,2024Q4,836,296,0.27155,0.35407,0.76693,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Wind,2024Q4,60,18,0.27287,0.3,0.90957,False,True,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Storage,2024Q4,360,134,0.24357,0.37222,0.65437,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Hybrid,2024Q4,220,86,0.20956,0.39091,0.53608,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia,4,True,stage,in studies,2024Q4,1518,541,0.25427,0.35639,0.71345,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_post_ia,4,True,pooled,all,2024Q4,1881,60,0.021337,0.031898,0.66891,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_post_ia,4,True,tech,Wind,2024Q4,86,3,0.03236,0.034884,0.92765,False,True,calibration,,,,,,,
+present,v2dp_A,withdraw_post_ia,4,True,tech,Gas/fossil,2024Q4,33,0,0.014863,0,,False,False,calibration,,,,,,,
+present,v2dp_A,withdraw_post_ia,4,True,tech,Solar,2024Q4,1111,35,0.021816,0.031503,0.69251,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_post_ia,4,True,tech,Other,2024Q4,17,3,0.016594,0.17647,0.094032,False,False,calibration,,,,,,,
+present,v2dp_A,withdraw_post_ia,4,True,tech,Storage,2024Q4,389,8,0.010986,0.020566,0.53419,False,False,calibration,,,,,,,
+present,v2dp_A,withdraw_post_ia,4,True,tech,Hybrid,2024Q4,245,11,0.032929,0.044898,0.73343,False,False,calibration,,,,,,,
+present,v2dp_A,withdraw_post_ia,4,True,stage,holds IA,2024Q4,363,52,0.10399,0.14325,0.72594,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_post_ia,4,True,stage,in studies,2024Q4,1518,8,0.0015718,0.0052701,0.29824,False,False,calibration,,,,,,,
+present,v2dp_A,cod,4,True,pooled,all,2024Q4,1881,47,0.026584,0.024987,1.0639,True,True,calibration,,,,,,,
+present,v2dp_A,cod,4,True,tech,Wind,2024Q4,86,2,0.04765,0.023256,2.049,False,False,calibration,,,,,,,
+present,v2dp_A,cod,4,True,tech,Gas/fossil,2024Q4,33,2,0.11556,0.060606,1.9068,False,False,calibration,,,,,,,
+present,v2dp_A,cod,4,True,tech,Solar,2024Q4,1111,43,0.033015,0.038704,0.85302,True,True,calibration,,,,,,,
+present,v2dp_A,cod,4,True,tech,Other,2024Q4,17,0,0.070465,0,,False,False,calibration,,,,,,,
+present,v2dp_A,cod,4,True,tech,Storage,2024Q4,389,0,0.006971,0,,False,False,calibration,,,,,,,
+present,v2dp_A,cod,4,True,tech,Hybrid,2024Q4,245,0,0.0061349,0,,False,False,calibration,,,,,,,
+present,v2dp_A,cod,4,True,stage,holds IA,2024Q4,363,38,0.11331,0.10468,1.0824,True,True,calibration,,,,,,,
+present,v2dp_A,cod,4,True,stage,in studies,2024Q4,1518,9,0.0058461,0.0059289,0.98604,False,True,calibration,,,,,,,
+present,v2dp_A,still_waiting,4,True,pooled,all,2024Q4,1881,1233,0.74688,0.6555,1.1394,True,True,calibration,,,,,,,
+present,v2dp_A,still_waiting,4,True,tech,Wind,2024Q4,86,63,0.72961,0.73256,0.99598,True,True,calibration,,,,,,,
+present,v2dp_A,still_waiting,4,True,tech,Gas/fossil,2024Q4,33,29,0.71293,0.87879,0.81127,False,True,calibration,,,,,,,
+present,v2dp_A,still_waiting,4,True,tech,Solar,2024Q4,1111,737,0.74084,0.66337,1.1168,True,True,calibration,,,,,,,
+present,v2dp_A,still_waiting,4,True,tech,Other,2024Q4,17,9,0.69917,0.52941,1.3207,False,False,calibration,,,,,,,
+present,v2dp_A,still_waiting,4,True,tech,Storage,2024Q4,389,247,0.75663,0.63496,1.1916,True,True,calibration,,,,,,,
+present,v2dp_A,still_waiting,4,True,tech,Hybrid,2024Q4,245,148,0.77276,0.60408,1.2792,True,False,calibration,,,,,,,
+present,v2dp_A,still_waiting,4,True,stage,holds IA,2024Q4,363,273,0.7827,0.75207,1.0407,True,True,calibration,,,,,,,
+present,v2dp_A,still_waiting,4,True,stage,in studies,2024Q4,1518,960,0.73832,0.63241,1.1675,True,True,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia_waves_censored,4,True,pooled,all,2024Q4,1518,192,0.25427,0.14045,1.8104,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia_waves_censored,4,True,tech,Gas/fossil,2024Q4,28,1,0.18461,0.037143,4.9704,False,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia_waves_censored,4,True,tech,Other,2024Q4,14,1,0.25958,0.090909,2.8554,False,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia_waves_censored,4,True,tech,Solar,2024Q4,836,86,0.27155,0.11374,2.3875,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia_waves_censored,4,True,tech,Wind,2024Q4,60,6,0.27287,0.1098,2.4851,False,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia_waves_censored,4,True,tech,Storage,2024Q4,360,59,0.24357,0.17837,1.3656,True,False,calibration,,,,,,,
+present,v2dp_A,withdraw_pre_ia_waves_censored,4,True,tech,Hybrid,2024Q4,220,39,0.20956,0.20719,1.0114,True,True,calibration,,,,,,,
+present,v2dp_B,ia,4,True,pooled,all,2024Q4,1518,96,0.028032,0.063241,0.44326,True,False,calibration,,,,,,,
+present,v2dp_B,ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.056621,0.071429,0.79269,False,False,calibration,,,,,,,
+present,v2dp_B,ia,4,True,tech,Other,2024Q4,14,0,0.015397,0,,False,False,calibration,,,,,,,
+present,v2dp_B,ia,4,True,tech,Solar,2024Q4,836,64,0.038344,0.076555,0.50086,True,False,calibration,,,,,,,
+present,v2dp_B,ia,4,True,tech,Wind,2024Q4,60,2,0.012697,0.033333,0.38091,False,False,calibration,,,,,,,
+present,v2dp_B,ia,4,True,tech,Storage,2024Q4,360,17,0.010976,0.047222,0.23243,False,False,calibration,,,,,,,
+present,v2dp_B,ia,4,True,tech,Hybrid,2024Q4,220,11,0.018108,0.05,0.36217,False,False,calibration,,,,,,,
+present,v2dp_B,ia,4,True,stage,in studies,2024Q4,1518,96,0.028032,0.063241,0.44326,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia,4,True,pooled,all,2024Q4,1518,541,0.25885,0.35639,0.7263,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.1859,0.071429,2.6027,False,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Other,2024Q4,14,5,0.26117,0.35714,0.73126,False,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Solar,2024Q4,836,296,0.27725,0.35407,0.78304,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Wind,2024Q4,60,18,0.27814,0.3,0.92714,False,True,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Storage,2024Q4,360,134,0.24574,0.37222,0.66019,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Hybrid,2024Q4,220,86,0.21424,0.39091,0.54806,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia,4,True,stage,in studies,2024Q4,1518,541,0.25885,0.35639,0.7263,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_post_ia,4,True,pooled,all,2024Q4,1881,60,0.020819,0.031898,0.65268,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_post_ia,4,True,tech,Wind,2024Q4,86,3,0.031908,0.034884,0.91468,False,True,calibration,,,,,,,
+present,v2dp_B,withdraw_post_ia,4,True,tech,Gas/fossil,2024Q4,33,0,0.014725,0,,False,False,calibration,,,,,,,
+present,v2dp_B,withdraw_post_ia,4,True,tech,Solar,2024Q4,1111,35,0.021451,0.031503,0.68092,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_post_ia,4,True,tech,Other,2024Q4,17,3,0.016433,0.17647,0.093122,False,False,calibration,,,,,,,
+present,v2dp_B,withdraw_post_ia,4,True,tech,Storage,2024Q4,389,8,0.01052,0.020566,0.51152,False,False,calibration,,,,,,,
+present,v2dp_B,withdraw_post_ia,4,True,tech,Hybrid,2024Q4,245,11,0.03154,0.044898,0.70249,False,False,calibration,,,,,,,
+present,v2dp_B,withdraw_post_ia,4,True,stage,holds IA,2024Q4,363,52,0.10399,0.14325,0.72594,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_post_ia,4,True,stage,in studies,2024Q4,1518,8,0.00093036,0.0052701,0.17654,False,False,calibration,,,,,,,
+present,v2dp_B,cod,4,True,pooled,all,2024Q4,1881,47,0.026252,0.024987,1.0506,True,True,calibration,,,,,,,
+present,v2dp_B,cod,4,True,tech,Wind,2024Q4,86,2,0.047105,0.023256,2.0255,False,False,calibration,,,,,,,
+present,v2dp_B,cod,4,True,tech,Gas/fossil,2024Q4,33,2,0.11533,0.060606,1.9029,False,False,calibration,,,,,,,
+present,v2dp_B,cod,4,True,tech,Solar,2024Q4,1111,43,0.0326,0.038704,0.8423,True,True,calibration,,,,,,,
+present,v2dp_B,cod,4,True,tech,Other,2024Q4,17,0,0.070103,0,,False,False,calibration,,,,,,,
+present,v2dp_B,cod,4,True,tech,Storage,2024Q4,389,0,0.0067841,0,,False,False,calibration,,,,,,,
+present,v2dp_B,cod,4,True,tech,Hybrid,2024Q4,245,0,0.0060121,0,,False,False,calibration,,,,,,,
+present,v2dp_B,cod,4,True,stage,holds IA,2024Q4,363,38,0.11331,0.10468,1.0824,True,True,calibration,,,,,,,
+present,v2dp_B,cod,4,True,stage,in studies,2024Q4,1518,9,0.0054346,0.0059289,0.91663,False,True,calibration,,,,,,,
+present,v2dp_B,still_waiting,4,True,pooled,all,2024Q4,1881,1233,0.74404,0.6555,1.1351,True,True,calibration,,,,,,,
+present,v2dp_B,still_waiting,4,True,tech,Wind,2024Q4,86,63,0.72694,0.73256,0.99232,True,True,calibration,,,,,,,
+present,v2dp_B,still_waiting,4,True,tech,Gas/fossil,2024Q4,33,29,0.71221,0.87879,0.81045,False,True,calibration,,,,,,,
+present,v2dp_B,still_waiting,4,True,tech,Solar,2024Q4,1111,737,0.73733,0.66337,1.1115,True,True,calibration,,,,,,,
+present,v2dp_B,still_waiting,4,True,tech,Other,2024Q4,17,9,0.69839,0.52941,1.3192,False,False,calibration,,,,,,,
+present,v2dp_B,still_waiting,4,True,tech,Storage,2024Q4,389,247,0.75528,0.63496,1.1895,True,True,calibration,,,,,,,
+present,v2dp_B,still_waiting,4,True,tech,Hybrid,2024Q4,245,148,0.77007,0.60408,1.2748,True,False,calibration,,,,,,,
+present,v2dp_B,still_waiting,4,True,stage,holds IA,2024Q4,363,273,0.7827,0.75207,1.0407,True,True,calibration,,,,,,,
+present,v2dp_B,still_waiting,4,True,stage,in studies,2024Q4,1518,960,0.73479,0.63241,1.1619,True,True,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia_waves_censored,4,True,pooled,all,2024Q4,1518,192,0.25885,0.14045,1.843,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia_waves_censored,4,True,tech,Gas/fossil,2024Q4,28,1,0.1859,0.037143,5.0051,False,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia_waves_censored,4,True,tech,Other,2024Q4,14,1,0.26117,0.090909,2.8728,False,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia_waves_censored,4,True,tech,Solar,2024Q4,836,86,0.27725,0.11374,2.4376,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia_waves_censored,4,True,tech,Wind,2024Q4,60,6,0.27814,0.1098,2.5331,False,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia_waves_censored,4,True,tech,Storage,2024Q4,360,59,0.24574,0.17837,1.3777,True,False,calibration,,,,,,,
+present,v2dp_B,withdraw_pre_ia_waves_censored,4,True,tech,Hybrid,2024Q4,220,39,0.21424,0.20719,1.0341,True,True,calibration,,,,,,,
+present,trailing_8q,ia,4,True,pooled,all,2024Q4,1518,96,0.037154,0.063241,0.5875,True,False,calibration,,,,,,,
+present,trailing_8q,ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.023174,0.071429,0.32443,False,False,calibration,,,,,,,
+present,trailing_8q,ia,4,True,tech,Other,2024Q4,14,0,0.02492,0,,False,False,calibration,,,,,,,
+present,trailing_8q,ia,4,True,tech,Solar,2024Q4,836,64,0.045497,0.076555,0.5943,True,False,calibration,,,,,,,
+present,trailing_8q,ia,4,True,tech,Wind,2024Q4,60,2,0.071557,0.033333,2.1467,False,False,calibration,,,,,,,
+present,trailing_8q,ia,4,True,tech,Storage,2024Q4,360,17,0.020507,0.047222,0.43426,False,False,calibration,,,,,,,
+present,trailing_8q,ia,4,True,tech,Hybrid,2024Q4,220,11,0.025869,0.05,0.51738,False,False,calibration,,,,,,,
+present,trailing_8q,ia,4,True,stage,in studies,2024Q4,1518,96,0.037154,0.063241,0.5875,True,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia,4,True,pooled,all,2024Q4,1518,541,0.18634,0.35639,0.52285,True,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia,4,True,tech,Gas/fossil,2024Q4,28,2,0.13675,0.071429,1.9146,False,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia,4,True,tech,Other,2024Q4,14,5,0.14502,0.35714,0.40606,False,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia,4,True,tech,Solar,2024Q4,836,296,0.19438,0.35407,0.549,True,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia,4,True,tech,Wind,2024Q4,60,18,0.17893,0.3,0.59644,False,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia,4,True,tech,Storage,2024Q4,360,134,0.17792,0.37222,0.47799,True,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia,4,True,tech,Hybrid,2024Q4,220,86,0.18051,0.39091,0.46177,True,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia,4,True,stage,in studies,2024Q4,1518,541,0.18634,0.35639,0.52285,True,False,calibration,,,,,,,
+present,trailing_8q,withdraw_post_ia,4,True,pooled,all,2024Q4,1881,60,0.028084,0.031898,0.88042,True,True,calibration,,,,,,,
+present,trailing_8q,withdraw_post_ia,4,True,tech,Wind,2024Q4,86,3,0.0052653,0.034884,0.15094,False,False,calibration,,,,,,,
+present,trailing_8q,withdraw_post_ia,4,True,tech,Gas/fossil,2024Q4,33,0,0.04775,0,,False,False,calibration,,,,,,,
+present,trailing_8q,withdraw_post_ia,4,True,tech,Solar,2024Q4,1111,35,0.029281,0.031503,0.92945,True,True,calibration,,,,,,,
+present,trailing_8q,withdraw_post_ia,4,True,tech,Other,2024Q4,17,3,0.02751,0.17647,0.15589,False,False,calibration,,,,,,,
+present,trailing_8q,withdraw_post_ia,4,True,tech,Storage,2024Q4,389,8,0.015734,0.020566,0.76506,False,False,calibration,,,,,,,
+present,trailing_8q,withdraw_post_ia,4,True,tech,Hybrid,2024Q4,245,11,0.047663,0.044898,1.0616,False,True,calibration,,,,,,,
+present,trailing_8q,withdraw_post_ia,4,True,stage,holds IA,2024Q4,363,52,0.13569,0.14325,0.94721,True,True,calibration,,,,,,,
+present,trailing_8q,withdraw_post_ia,4,True,stage,in studies,2024Q4,1518,8,0.0023518,0.0052701,0.44626,False,False,calibration,,,,,,,
+present,trailing_8q,cod,4,True,pooled,all,2024Q4,1881,47,0.02622,0.024987,1.0494,True,True,calibration,,,,,,,
+present,trailing_8q,cod,4,True,tech,Wind,2024Q4,86,2,0.023389,0.023256,1.0057,False,True,calibration,,,,,,,
+present,trailing_8q,cod,4,True,tech,Gas/fossil,2024Q4,33,2,0.13238,0.060606,2.1842,False,False,calibration,,,,,,,
+present,trailing_8q,cod,4,True,tech,Solar,2024Q4,1111,43,0.033408,0.038704,0.86318,True,True,calibration,,,,,,,
+present,trailing_8q,cod,4,True,tech,Other,2024Q4,17,0,0.060356,0,,False,False,calibration,,,,,,,
+present,trailing_8q,cod,4,True,tech,Storage,2024Q4,389,0,0.010903,0,,False,False,calibration,,,,,,,
+present,trailing_8q,cod,4,True,tech,Hybrid,2024Q4,245,0,0.0022681,0,,False,False,calibration,,,,,,,
+present,trailing_8q,cod,4,True,stage,holds IA,2024Q4,363,38,0.10416,0.10468,0.99502,True,True,calibration,,,,,,,
+present,trailing_8q,cod,4,True,stage,in studies,2024Q4,1518,9,0.0075816,0.0059289,1.2788,False,False,calibration,,,,,,,
+present,trailing_8q,still_waiting,4,True,pooled,all,2024Q4,1881,1233,0.79532,0.6555,1.2133,True,True,calibration,,,,,,,
+present,trailing_8q,still_waiting,4,True,tech,Wind,2024Q4,86,63,0.84651,0.73256,1.1556,True,True,calibration,,,,,,,
+present,trailing_8q,still_waiting,4,True,tech,Gas/fossil,2024Q4,33,29,0.70384,0.87879,0.80092,False,True,calibration,,,,,,,
+present,trailing_8q,still_waiting,4,True,tech,Solar,2024Q4,1111,737,0.79104,0.66337,1.1925,True,True,calibration,,,,,,,
+present,trailing_8q,still_waiting,4,True,tech,Other,2024Q4,17,9,0.7927,0.52941,1.4973,False,False,calibration,,,,,,,
+present,trailing_8q,still_waiting,4,True,tech,Storage,2024Q4,389,247,0.80871,0.63496,1.2736,True,False,calibration,,,,,,,
+present,trailing_8q,still_waiting,4,True,tech,Hybrid,2024Q4,245,148,0.78798,0.60408,1.3044,True,False,calibration,,,,,,,
+present,trailing_8q,still_waiting,4,True,stage,holds IA,2024Q4,363,273,0.76015,0.75207,1.0107,True,True,calibration,,,,,,,
+present,trailing_8q,still_waiting,4,True,stage,in studies,2024Q4,1518,960,0.80373,0.63241,1.2709,True,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia_waves_censored,4,True,pooled,all,2024Q4,1518,192,0.18634,0.14045,1.3268,True,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia_waves_censored,4,True,tech,Gas/fossil,2024Q4,28,1,0.13675,0.037143,3.6819,False,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia_waves_censored,4,True,tech,Other,2024Q4,14,1,0.14502,0.090909,1.5952,False,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia_waves_censored,4,True,tech,Solar,2024Q4,836,86,0.19438,0.11374,1.7091,True,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia_waves_censored,4,True,tech,Wind,2024Q4,60,6,0.17893,0.1098,1.6296,False,False,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia_waves_censored,4,True,tech,Storage,2024Q4,360,59,0.17792,0.17837,0.99749,True,True,calibration,,,,,,,
+present,trailing_8q,withdraw_pre_ia_waves_censored,4,True,tech,Hybrid,2024Q4,220,39,0.18051,0.20719,0.87125,True,True,calibration,,,,,,,
+present,pjm_beta_v1,state (5-way),4,True,pooled,all,2024Q4,1881,1881,,,,,,log_loss,0.81587,0.95014,-0.15833,-0.10775,0.14132,True,True
+present,pjm_beta_v1,state (5-way),4,True,tech,Wind,2024Q4,86,86,,,,,,log_loss,0.70857,0.79184,,,0.10515,True,False
+present,pjm_beta_v1,state (5-way),4,True,tech,Gas/fossil,2024Q4,33,33,,,,,,log_loss,0.8397,0.81748,,,-0.027178,False,False
+present,pjm_beta_v1,state (5-way),4,True,tech,Solar,2024Q4,1111,1111,,,,,,log_loss,0.82916,0.95909,,,0.13547,True,False
+present,pjm_beta_v1,state (5-way),4,True,tech,Other,2024Q4,17,17,,,,,,log_loss,0.83235,1.0443,,,0.20295,True,False
+present,pjm_beta_v1,state (5-way),4,True,tech,Storage,2024Q4,389,389,,,,,,log_loss,0.78271,0.95255,,,0.1783,True,False
+present,pjm_beta_v1,state (5-way),4,True,tech,Hybrid,2024Q4,245,245,,,,,,log_loss,0.84152,0.97264,,,0.13481,True,False
+present,pjm_beta_v1,ia,4,True,pooled,all,2024Q4,1518,96,,,,,,log_loss,0.18916,0.24417,-0.078407,-0.029977,0.2253,True,True
+present,pjm_beta_v1,ia,4,True,tech,Gas/fossil,2024Q4,28,2,,,,,,log_loss,0.44663,0.29068,,,-0.5365,False,False
+present,pjm_beta_v1,ia,4,True,tech,Other,2024Q4,14,0,,,,,,log_loss,0.13947,0.025235,,,-4.5266,False,False
+present,pjm_beta_v1,ia,4,True,tech,Solar,2024Q4,836,64,,,,,,log_loss,0.22838,0.27956,,,0.18309,True,False
+present,pjm_beta_v1,ia,4,True,tech,Wind,2024Q4,60,2,,,,,,log_loss,0.16646,0.15968,,,-0.04247,False,False
+present,pjm_beta_v1,ia,4,True,tech,Storage,2024Q4,360,17,,,,,,log_loss,0.11681,0.20329,,,0.42544,True,False
+present,pjm_beta_v1,ia,4,True,tech,Hybrid,2024Q4,220,11,,,,,,log_loss,0.13511,0.20763,,,0.34928,True,False
+present,pjm_beta_v1,withdraw_pre_ia,4,True,pooled,all,2024Q4,1518,541,,,,,,log_loss,0.63348,0.73069,-0.10991,-0.083963,0.13304,True,True
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Gas/fossil,2024Q4,28,2,,,,,,log_loss,0.36329,0.27866,,,-0.30369,False,False
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Other,2024Q4,14,5,,,,,,log_loss,0.58665,0.79032,,,0.2577,True,False
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Solar,2024Q4,836,296,,,,,,log_loss,0.61735,0.71955,,,0.14204,True,False
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Wind,2024Q4,60,18,,,,,,log_loss,0.58695,0.65423,,,0.10283,True,False
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Storage,2024Q4,360,134,,,,,,log_loss,0.66668,0.76561,,,0.12921,True,False
+present,pjm_beta_v1,withdraw_pre_ia,4,True,tech,Hybrid,2024Q4,220,86,,,,,,log_loss,0.69052,0.79048,,,0.12645,True,False
+present,pjm_beta_v1,withdraw_post_ia,4,True,pooled,all,2024Q4,1881,60,,,,,,log_loss,0.11514,0.10683,-0.00070751,0.018166,-0.077737,False,False
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Wind,2024Q4,86,3,,,,,,log_loss,0.11453,0.14828,,,0.22759,True,False
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Gas/fossil,2024Q4,33,0,,,,,,log_loss,0.02387,0.05618,,,0.57512,True,False
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Solar,2024Q4,1111,35,,,,,,log_loss,0.11732,0.10725,,,-0.093903,False,False
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Other,2024Q4,17,3,,,,,,log_loss,0.24687,0.33754,,,0.26862,True,False
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Storage,2024Q4,389,8,,,,,,log_loss,0.085034,0.08529,,,0.0030097,True,False
+present,pjm_beta_v1,withdraw_post_ia,4,True,tech,Hybrid,2024Q4,245,11,,,,,,log_loss,0.15639,0.1154,,,-0.35517,False,False
+present,pjm_beta_v1,cod,4,True,pooled,all,2024Q4,1881,47,,,,,,log_loss,0.082721,0.090562,-0.011886,-0.004133,0.086587,True,True
+present,pjm_beta_v1,cod,4,True,tech,Wind,2024Q4,86,2,,,,,,log_loss,0.086318,0.091448,,,0.056091,True,False
+present,pjm_beta_v1,cod,4,True,tech,Gas/fossil,2024Q4,33,2,,,,,,log_loss,0.19943,0.26467,,,0.24651,True,False
+present,pjm_beta_v1,cod,4,True,tech,Solar,2024Q4,1111,43,,,,,,log_loss,0.12277,0.13293,,,0.076431,True,False
+present,pjm_beta_v1,cod,4,True,tech,Other,2024Q4,17,0,,,,,,log_loss,0.076539,0.062274,,,-0.22906,False,False
+present,pjm_beta_v1,cod,4,True,tech,Storage,2024Q4,389,0,,,,,,log_loss,0.006338,0.011419,,,0.44495,True,False
+present,pjm_beta_v1,cod,4,True,tech,Hybrid,2024Q4,245,0,,,,,,log_loss,0.005824,0.0022885,,,-1.5449,False,False
+present,pjm_beta_v1,still_waiting,4,True,pooled,all,2024Q4,1881,1233,,,,,,log_loss,0.63546,0.70785,-0.08565,-0.058906,0.10227,True,True
+present,pjm_beta_v1,still_waiting,4,True,tech,Wind,2024Q4,86,63,,,,,,log_loss,0.56141,0.62367,,,0.099833,True,False
+present,pjm_beta_v1,still_waiting,4,True,tech,Gas/fossil,2024Q4,33,29,,,,,,log_loss,0.44349,0.48931,,,0.093646,True,False
+present,pjm_beta_v1,still_waiting,4,True,tech,Solar,2024Q4,1111,737,,,,,,log_loss,0.61768,0.68599,,,0.099592,True,False
+present,pjm_beta_v1,still_waiting,4,True,tech,Other,2024Q4,17,9,,,,,,log_loss,0.58527,0.87132,,,0.3283,True,False
+present,pjm_beta_v1,still_waiting,4,True,tech,Storage,2024Q4,389,247,,,,,,log_loss,0.66606,0.75251,,,0.11488,True,False
+present,pjm_beta_v1,still_waiting,4,True,tech,Hybrid,2024Q4,245,148,,,,,,log_loss,0.72282,0.78369,,,0.077676,True,False
+present,pjm_beta_v2,state (5-way),4,True,pooled,all,2024Q4,1881,1881,,,,,,log_loss,1.0653,0.95014,0.083942,0.14516,-0.12118,False,True
+present,pjm_beta_v2,state (5-way),4,True,tech,Wind,2024Q4,86,86,,,,,,log_loss,0.85757,0.79184,,,-0.083013,False,False
+present,pjm_beta_v2,state (5-way),4,True,tech,Gas/fossil,2024Q4,33,33,,,,,,log_loss,0.60287,0.81748,,,0.26253,True,False
+present,pjm_beta_v2,state (5-way),4,True,tech,Solar,2024Q4,1111,1111,,,,,,log_loss,1.0489,0.95909,,,-0.09361,False,False
+present,pjm_beta_v2,state (5-way),4,True,tech,Other,2024Q4,17,17,,,,,,log_loss,1.3044,1.0443,,,-0.24911,False,False
+present,pjm_beta_v2,state (5-way),4,True,tech,Storage,2024Q4,389,389,,,,,,log_loss,1.1407,0.95255,,,-0.19748,False,False
+present,pjm_beta_v2,state (5-way),4,True,tech,Hybrid,2024Q4,245,245,,,,,,log_loss,1.1386,0.97264,,,-0.17065,False,False
+present,pjm_beta_v2,ia,4,True,pooled,all,2024Q4,1518,96,,,,,,log_loss,0.16572,0.24417,-0.098557,-0.057374,0.32132,True,True
+present,pjm_beta_v2,ia,4,True,tech,Gas/fossil,2024Q4,28,2,,,,,,log_loss,0.24179,0.29068,,,0.16821,True,False
+present,pjm_beta_v2,ia,4,True,tech,Other,2024Q4,14,0,,,,,,log_loss,0.024879,0.025235,,,0.014123,True,False
+present,pjm_beta_v2,ia,4,True,tech,Solar,2024Q4,836,64,,,,,,log_loss,0.19711,0.27956,,,0.29492,True,False
+present,pjm_beta_v2,ia,4,True,tech,Wind,2024Q4,60,2,,,,,,log_loss,0.13623,0.15968,,,0.14688,True,False
+present,pjm_beta_v2,ia,4,True,tech,Storage,2024Q4,360,17,,,,,,log_loss,0.12152,0.20329,,,0.40227,True,False
+present,pjm_beta_v2,ia,4,True,tech,Hybrid,2024Q4,220,11,,,,,,log_loss,0.12605,0.20763,,,0.39292,True,False
+present,pjm_beta_v2,withdraw_pre_ia,4,True,pooled,all,2024Q4,1518,541,,,,,,log_loss,0.97112,0.73069,0.21589,0.26679,-0.32904,False,True
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Gas/fossil,2024Q4,28,2,,,,,,log_loss,0.23497,0.27866,,,0.15679,True,False
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Other,2024Q4,14,5,,,,,,log_loss,1.0283,0.79032,,,-0.30106,False,False
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Solar,2024Q4,836,296,,,,,,log_loss,0.94489,0.71955,,,-0.31317,False,False
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Wind,2024Q4,60,18,,,,,,log_loss,0.83952,0.65423,,,-0.28322,False,False
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Storage,2024Q4,360,134,,,,,,log_loss,1.0537,0.76561,,,-0.37629,False,False
+present,pjm_beta_v2,withdraw_pre_ia,4,True,tech,Hybrid,2024Q4,220,86,,,,,,log_loss,1.0616,0.79048,,,-0.34297,False,False
+present,pjm_beta_v2,withdraw_post_ia,4,True,pooled,all,2024Q4,1881,60,,,,,,log_loss,0.1025,0.10683,-0.0099444,0.0012618,0.040528,True,False
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Wind,2024Q4,86,3,,,,,,log_loss,0.10717,0.14828,,,0.27725,True,False
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Gas/fossil,2024Q4,33,0,,,,,,log_loss,0.015526,0.05618,,,0.72363,True,False
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Solar,2024Q4,1111,35,,,,,,log_loss,0.10786,0.10725,,,-0.0056867,False,False
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Other,2024Q4,17,3,,,,,,log_loss,0.42388,0.33754,,,-0.2558,False,False
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Storage,2024Q4,389,8,,,,,,log_loss,0.072589,0.08529,,,0.14892,True,False
+present,pjm_beta_v2,withdraw_post_ia,4,True,tech,Hybrid,2024Q4,245,11,,,,,,log_loss,0.11348,0.1154,,,0.016687,True,False
+present,pjm_beta_v2,cod,4,True,pooled,all,2024Q4,1881,47,,,,,,log_loss,0.078964,0.090562,-0.018211,-0.0057754,0.12807,True,True
+present,pjm_beta_v2,cod,4,True,tech,Wind,2024Q4,86,2,,,,,,log_loss,0.082548,0.091448,,,0.097323,True,False
+present,pjm_beta_v2,cod,4,True,tech,Gas/fossil,2024Q4,33,2,,,,,,log_loss,0.1924,0.26467,,,0.27307,True,False
+present,pjm_beta_v2,cod,4,True,tech,Solar,2024Q4,1111,43,,,,,,log_loss,0.11623,0.13293,,,0.12564,True,False
+present,pjm_beta_v2,cod,4,True,tech,Other,2024Q4,17,0,,,,,,log_loss,0.083129,0.062274,,,-0.33489,False,False
+present,pjm_beta_v2,cod,4,True,tech,Storage,2024Q4,389,0,,,,,,log_loss,0.0074048,0.011419,,,0.35154,True,False
+present,pjm_beta_v2,cod,4,True,tech,Hybrid,2024Q4,245,0,,,,,,log_loss,0.0067645,0.0022885,,,-1.9559,False,False
+present,pjm_beta_v2,still_waiting,4,True,pooled,all,2024Q4,1881,1233,,,,,,log_loss,0.89702,0.70785,0.16445,0.21463,-0.26724,False,True
+present,pjm_beta_v2,still_waiting,4,True,tech,Wind,2024Q4,86,63,,,,,,log_loss,0.72759,0.62367,,,-0.16663,False,False
+present,pjm_beta_v2,still_waiting,4,True,tech,Gas/fossil,2024Q4,33,29,,,,,,log_loss,0.3496,0.48931,,,0.28553,True,False
+present,pjm_beta_v2,still_waiting,4,True,tech,Solar,2024Q4,1111,737,,,,,,log_loss,0.85582,0.68599,,,-0.24755,False,False
+present,pjm_beta_v2,still_waiting,4,True,tech,Other,2024Q4,17,9,,,,,,log_loss,1.0014,0.87132,,,-0.14928,False,False
+present,pjm_beta_v2,still_waiting,4,True,tech,Storage,2024Q4,389,247,,,,,,log_loss,1.0195,0.75251,,,-0.35483,False,False
+present,pjm_beta_v2,still_waiting,4,True,tech,Hybrid,2024Q4,245,148,,,,,,log_loss,1.0153,0.78369,,,-0.29553,False,False
+present,v2q,state (5-way),4,True,pooled,all,2024Q4,1881,1881,,,,,,log_loss,1.1123,0.95014,0.13004,0.19197,-0.17066,False,True
+present,v2q,state (5-way),4,True,tech,Wind,2024Q4,86,86,,,,,,log_loss,0.88358,0.79184,,,-0.11587,False,False
+present,v2q,state (5-way),4,True,tech,Gas/fossil,2024Q4,33,33,,,,,,log_loss,0.60602,0.81748,,,0.25867,True,False
+present,v2q,state (5-way),4,True,tech,Solar,2024Q4,1111,1111,,,,,,log_loss,1.0979,0.95909,,,-0.1447,False,False
+present,v2q,state (5-way),4,True,tech,Other,2024Q4,17,17,,,,,,log_loss,1.3814,1.0443,,,-0.3228,False,False
+present,v2q,state (5-way),4,True,tech,Storage,2024Q4,389,389,,,,,,log_loss,1.2043,0.95255,,,-0.26429,False,False
+present,v2q,state (5-way),4,True,tech,Hybrid,2024Q4,245,245,,,,,,log_loss,1.1615,0.97264,,,-0.19412,False,False
+present,v2q,ia,4,True,pooled,all,2024Q4,1518,96,,,,,,log_loss,0.16575,0.24417,-0.098213,-0.058964,0.32119,True,True
+present,v2q,ia,4,True,tech,Gas/fossil,2024Q4,28,2,,,,,,log_loss,0.2419,0.29068,,,0.16783,True,False
+present,v2q,ia,4,True,tech,Other,2024Q4,14,0,,,,,,log_loss,0.024457,0.025235,,,0.030825,True,False
+present,v2q,ia,4,True,tech,Solar,2024Q4,836,64,,,,,,log_loss,0.19689,0.27956,,,0.29574,True,False
+present,v2q,ia,4,True,tech,Wind,2024Q4,60,2,,,,,,log_loss,0.13545,0.15968,,,0.15173,True,False
+present,v2q,ia,4,True,tech,Storage,2024Q4,360,17,,,,,,log_loss,0.12178,0.20329,,,0.40097,True,False
+present,v2q,ia,4,True,tech,Hybrid,2024Q4,220,11,,,,,,log_loss,0.12692,0.20763,,,0.38873,True,False
+present,v2q,withdraw_pre_ia,4,True,pooled,all,2024Q4,1518,541,,,,,,log_loss,1.029,0.73069,0.26768,0.3291,-0.40825,False,True
+present,v2q,withdraw_pre_ia,4,True,tech,Gas/fossil,2024Q4,28,2,,,,,,log_loss,0.23638,0.27866,,,0.15176,True,False
+present,v2q,withdraw_pre_ia,4,True,tech,Other,2024Q4,14,5,,,,,,log_loss,1.1226,0.79032,,,-0.42046,False,False
+present,v2q,withdraw_pre_ia,4,True,tech,Solar,2024Q4,836,296,,,,,,log_loss,1.0097,0.71955,,,-0.40328,False,False
+present,v2q,withdraw_pre_ia,4,True,tech,Wind,2024Q4,60,18,,,,,,log_loss,0.87773,0.65423,,,-0.34163,False,False
+present,v2q,withdraw_pre_ia,4,True,tech,Storage,2024Q4,360,134,,,,,,log_loss,1.122,0.76561,,,-0.46551,False,False
+present,v2q,withdraw_pre_ia,4,True,tech,Hybrid,2024Q4,220,86,,,,,,log_loss,1.0862,0.79048,,,-0.37411,False,False
+present,v2q,withdraw_post_ia,4,True,pooled,all,2024Q4,1881,60,,,,,,log_loss,0.10251,0.10683,-0.010533,0.0011446,0.040454,True,False
+present,v2q,withdraw_post_ia,4,True,tech,Wind,2024Q4,86,3,,,,,,log_loss,0.10716,0.14828,,,0.27731,True,False
+present,v2q,withdraw_post_ia,4,True,tech,Gas/fossil,2024Q4,33,0,,,,,,log_loss,0.015529,0.05618,,,0.72359,True,False
+present,v2q,withdraw_post_ia,4,True,tech,Solar,2024Q4,1111,35,,,,,,log_loss,0.10784,0.10725,,,-0.0055101,False,False
+present,v2q,withdraw_post_ia,4,True,tech,Other,2024Q4,17,3,,,,,,log_loss,0.4239,0.33754,,,-0.25587,False,False
+present,v2q,withdraw_post_ia,4,True,tech,Storage,2024Q4,389,8,,,,,,log_loss,0.072626,0.08529,,,0.14849,True,False
+present,v2q,withdraw_post_ia,4,True,tech,Hybrid,2024Q4,245,11,,,,,,log_loss,0.11356,0.1154,,,0.015917,True,False
+present,v2q,cod,4,True,pooled,all,2024Q4,1881,47,,,,,,log_loss,0.079098,0.090562,-0.017685,-0.0057966,0.12659,True,True
+present,v2q,cod,4,True,tech,Wind,2024Q4,86,2,,,,,,log_loss,0.082442,0.091448,,,0.098476,True,False
+present,v2q,cod,4,True,tech,Gas/fossil,2024Q4,33,2,,,,,,log_loss,0.19429,0.26467,,,0.2659,True,False
+present,v2q,cod,4,True,tech,Solar,2024Q4,1111,43,,,,,,log_loss,0.1164,0.13293,,,0.12433,True,False
+present,v2q,cod,4,True,tech,Other,2024Q4,17,0,,,,,,log_loss,0.08292,0.062274,,,-0.33153,False,False
+present,v2q,cod,4,True,tech,Storage,2024Q4,389,0,,,,,,log_loss,0.007405,0.011419,,,0.35151,True,False
+present,v2q,cod,4,True,tech,Hybrid,2024Q4,245,0,,,,,,log_loss,0.0068003,0.0022885,,,-1.9716,False,False
+present,v2q,still_waiting,4,True,pooled,all,2024Q4,1881,1233,,,,,,log_loss,0.94315,0.70785,0.20606,0.26215,-0.33241,False,True
+present,v2q,still_waiting,4,True,tech,Wind,2024Q4,86,63,,,,,,log_loss,0.75418,0.62367,,,-0.20926,False,False
+present,v2q,still_waiting,4,True,tech,Gas/fossil,2024Q4,33,29,,,,,,log_loss,0.35191,0.48931,,,0.2808,True,False
+present,v2q,still_waiting,4,True,tech,Solar,2024Q4,1111,737,,,,,,log_loss,0.90397,0.68599,,,-0.31775,False,False
+present,v2q,still_waiting,4,True,tech,Other,2024Q4,17,9,,,,,,log_loss,1.0721,0.87132,,,-0.23048,False,False
+present,v2q,still_waiting,4,True,tech,Storage,2024Q4,389,247,,,,,,log_loss,1.0824,0.75251,,,-0.43833,False,False
+present,v2q,still_waiting,4,True,tech,Hybrid,2024Q4,245,148,,,,,,log_loss,1.0368,0.78369,,,-0.32298,False,False
+present,v2dp_A,state (5-way),4,True,pooled,all,2024Q4,1881,1881,,,,,,log_loss,0.75925,0.95014,-0.22086,-0.16361,0.2009,True,True
+present,v2dp_A,state (5-way),4,True,tech,Wind,2024Q4,86,86,,,,,,log_loss,0.64524,0.79184,,,0.18514,True,False
+present,v2dp_A,state (5-way),4,True,tech,Gas/fossil,2024Q4,33,33,,,,,,log_loss,0.64014,0.81748,,,0.21694,True,False
+present,v2dp_A,state (5-way),4,True,tech,Solar,2024Q4,1111,1111,,,,,,log_loss,0.77433,0.95909,,,0.19264,True,False
+present,v2dp_A,state (5-way),4,True,tech,Other,2024Q4,17,17,,,,,,log_loss,0.79948,1.0443,,,0.23443,True,False
+present,v2dp_A,state (5-way),4,True,tech,Storage,2024Q4,389,389,,,,,,log_loss,0.73321,0.95255,,,0.23026,True,False
+present,v2dp_A,state (5-way),4,True,tech,Hybrid,2024Q4,245,245,,,,,,log_loss,0.78553,0.97264,,,0.19237,True,False
+present,v2dp_A,ia,4,True,pooled,all,2024Q4,1518,96,,,,,,log_loss,0.15786,0.24417,-0.10527,-0.068137,0.3535,True,True
+present,v2dp_A,ia,4,True,tech,Gas/fossil,2024Q4,28,2,,,,,,log_loss,0.23939,0.29068,,,0.17644,True,False
+present,v2dp_A,ia,4,True,tech,Other,2024Q4,14,0,,,,,,log_loss,0.022108,0.025235,,,0.12394,True,False
+present,v2dp_A,ia,4,True,tech,Solar,2024Q4,836,64,,,,,,log_loss,0.18674,0.27956,,,0.33202,True,False
+present,v2dp_A,ia,4,True,tech,Wind,2024Q4,60,2,,,,,,log_loss,0.12484,0.15968,,,0.21821,True,False
+present,v2dp_A,ia,4,True,tech,Storage,2024Q4,360,17,,,,,,log_loss,0.12035,0.20329,,,0.40801,True,False
+present,v2dp_A,ia,4,True,tech,Hybrid,2024Q4,220,11,,,,,,log_loss,0.11674,0.20763,,,0.43777,True,False
+present,v2dp_A,withdraw_pre_ia,4,True,pooled,all,2024Q4,1518,541,,,,,,log_loss,0.58852,0.73069,-0.16844,-0.11455,0.19458,True,True
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Gas/fossil,2024Q4,28,2,,,,,,log_loss,0.27484,0.27866,,,0.013711,True,False
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Other,2024Q4,14,5,,,,,,log_loss,0.41544,0.79032,,,0.47434,True,False
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Solar,2024Q4,836,296,,,,,,log_loss,0.57548,0.71955,,,0.20023,True,False
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Wind,2024Q4,60,18,,,,,,log_loss,0.52987,0.65423,,,0.19009,True,False
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Storage,2024Q4,360,134,,,,,,log_loss,0.6124,0.76561,,,0.20011,True,False
+present,v2dp_A,withdraw_pre_ia,4,True,tech,Hybrid,2024Q4,220,86,,,,,,log_loss,0.66591,0.79048,,,0.15759,True,False
+present,v2dp_A,withdraw_post_ia,4,True,pooled,all,2024Q4,1881,60,,,,,,log_loss,0.10232,0.10683,-0.010641,0.001056,0.042249,True,False
+present,v2dp_A,withdraw_post_ia,4,True,tech,Wind,2024Q4,86,3,,,,,,log_loss,0.10698,0.14828,,,0.27855,True,False
+present,v2dp_A,withdraw_post_ia,4,True,tech,Gas/fossil,2024Q4,33,0,,,,,,log_loss,0.015474,0.05618,,,0.72456,True,False
+present,v2dp_A,withdraw_post_ia,4,True,tech,Solar,2024Q4,1111,35,,,,,,log_loss,0.10771,0.10725,,,-0.0042785,False,False
+present,v2dp_A,withdraw_post_ia,4,True,tech,Other,2024Q4,17,3,,,,,,log_loss,0.42386,0.33754,,,-0.25574,False,False
+present,v2dp_A,withdraw_post_ia,4,True,tech,Storage,2024Q4,389,8,,,,,,log_loss,0.072457,0.08529,,,0.15046,True,False
+present,v2dp_A,withdraw_post_ia,4,True,tech,Hybrid,2024Q4,245,11,,,,,,log_loss,0.11303,0.1154,,,0.02051,True,False
+present,v2dp_A,cod,4,True,pooled,all,2024Q4,1881,47,,,,,,log_loss,0.078611,0.090562,-0.018014,-0.006378,0.13196,True,True
+present,v2dp_A,cod,4,True,tech,Wind,2024Q4,86,2,,,,,,log_loss,0.081557,0.091448,,,0.10815,True,False
+present,v2dp_A,cod,4,True,tech,Gas/fossil,2024Q4,33,2,,,,,,log_loss,0.19202,0.26467,,,0.2745,True,False
+present,v2dp_A,cod,4,True,tech,Solar,2024Q4,1111,43,,,,,,log_loss,0.1159,0.13293,,,0.12814,True,False
+present,v2dp_A,cod,4,True,tech,Other,2024Q4,17,0,,,,,,log_loss,0.082284,0.062274,,,-0.32132,False,False
+present,v2dp_A,cod,4,True,tech,Storage,2024Q4,389,0,,,,,,log_loss,0.007269,0.011419,,,0.36343,True,False
+present,v2dp_A,cod,4,True,tech,Hybrid,2024Q4,245,0,,,,,,log_loss,0.0062338,0.0022885,,,-1.724,False,False
+present,v2dp_A,still_waiting,4,True,pooled,all,2024Q4,1881,1233,,,,,,log_loss,0.59756,0.70785,-0.1332,-0.086824,0.15581,True,True
+present,v2dp_A,still_waiting,4,True,tech,Wind,2024Q4,86,63,,,,,,log_loss,0.52086,0.62367,,,0.16485,True,False
+present,v2dp_A,still_waiting,4,True,tech,Gas/fossil,2024Q4,33,29,,,,,,log_loss,0.40731,0.48931,,,0.16759,True,False
+present,v2dp_A,still_waiting,4,True,tech,Solar,2024Q4,1111,737,,,,,,log_loss,0.58587,0.68599,,,0.14596,True,False
+present,v2dp_A,still_waiting,4,True,tech,Other,2024Q4,17,9,,,,,,log_loss,0.51819,0.87132,,,0.40528,True,False
+present,v2dp_A,still_waiting,4,True,tech,Storage,2024Q4,389,247,,,,,,log_loss,0.61547,0.75251,,,0.18211,True,False
+present,v2dp_A,still_waiting,4,True,tech,Hybrid,2024Q4,245,148,,,,,,log_loss,0.6802,0.78369,,,0.13206,True,False
+present,v2dp_B,state (5-way),4,True,pooled,all,2024Q4,1881,1881,,,,,,log_loss,0.76883,0.95014,-0.21583,-0.1448,0.19083,True,True
+present,v2dp_B,state (5-way),4,True,tech,Wind,2024Q4,86,86,,,,,,log_loss,0.6295,0.79184,,,0.20502,True,False
+present,v2dp_B,state (5-way),4,True,tech,Gas/fossil,2024Q4,33,33,,,,,,log_loss,0.63597,0.81748,,,0.22203,True,False
+present,v2dp_B,state (5-way),4,True,tech,Solar,2024Q4,1111,1111,,,,,,log_loss,0.77786,0.95909,,,0.18896,True,False
+present,v2dp_B,state (5-way),4,True,tech,Other,2024Q4,17,17,,,,,,log_loss,0.79607,1.0443,,,0.23769,True,False
+present,v2dp_B,state (5-way),4,True,tech,Storage,2024Q4,389,389,,,,,,log_loss,0.7805,0.95255,,,0.18062,True,False
+present,v2dp_B,state (5-way),4,True,tech,Hybrid,2024Q4,245,245,,,,,,log_loss,0.77427,0.97264,,,0.20395,True,False
+present,v2dp_B,ia,4,True,pooled,all,2024Q4,1518,96,,,,,,log_loss,0.16953,0.24417,-0.10369,-0.039183,0.3057,True,True
+present,v2dp_B,ia,4,True,tech,Gas/fossil,2024Q4,28,2,,,,,,log_loss,0.23456,0.29068,,,0.19307,True,False
+present,v2dp_B,ia,4,True,tech,Other,2024Q4,14,0,,,,,,log_loss,0.016164,0.025235,,,0.35949,True,False
+present,v2dp_B,ia,4,True,tech,Solar,2024Q4,836,64,,,,,,log_loss,0.19217,0.27956,,,0.31262,True,False
+present,v2dp_B,ia,4,True,tech,Wind,2024Q4,60,2,,,,,,log_loss,0.10523,0.15968,,,0.34099,True,False
+present,v2dp_B,ia,4,True,tech,Storage,2024Q4,360,17,,,,,,log_loss,0.17207,0.20329,,,0.15358,True,False
+present,v2dp_B,ia,4,True,tech,Hybrid,2024Q4,220,11,,,,,,log_loss,0.098358,0.20763,,,0.52629,True,False
+present,v2dp_B,withdraw_pre_ia,4,True,pooled,all,2024Q4,1518,541,,,,,,log_loss,0.58759,0.73069,-0.17027,-0.11617,0.19585,True,True
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Gas/fossil,2024Q4,28,2,,,,,,log_loss,0.27479,0.27866,,,0.01391,True,False
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Other,2024Q4,14,5,,,,,,log_loss,0.41329,0.79032,,,0.47706,True,False
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Solar,2024Q4,836,296,,,,,,log_loss,0.57509,0.71955,,,0.20077,True,False
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Wind,2024Q4,60,18,,,,,,log_loss,0.53206,0.65423,,,0.18674,True,False
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Storage,2024Q4,360,134,,,,,,log_loss,0.61248,0.76561,,,0.20001,True,False
+present,v2dp_B,withdraw_pre_ia,4,True,tech,Hybrid,2024Q4,220,86,,,,,,log_loss,0.6604,0.79048,,,0.16455,True,False
+present,v2dp_B,withdraw_post_ia,4,True,pooled,all,2024Q4,1881,60,,,,,,log_loss,0.1018,0.10683,-0.010495,0.00058783,0.047105,True,False
+present,v2dp_B,withdraw_post_ia,4,True,tech,Wind,2024Q4,86,3,,,,,,log_loss,0.10652,0.14828,,,0.2816,True,False
+present,v2dp_B,withdraw_post_ia,4,True,tech,Gas/fossil,2024Q4,33,0,,,,,,log_loss,0.015336,0.05618,,,0.72701,True,False
+present,v2dp_B,withdraw_post_ia,4,True,tech,Solar,2024Q4,1111,35,,,,,,log_loss,0.10735,0.10725,,,-0.00087172,False,False
+present,v2dp_B,withdraw_post_ia,4,True,tech,Other,2024Q4,17,3,,,,,,log_loss,0.4237,0.33754,,,-0.25527,False,False
+present,v2dp_B,withdraw_post_ia,4,True,tech,Storage,2024Q4,389,8,,,,,,log_loss,0.071991,0.08529,,,0.15594,True,False
+present,v2dp_B,withdraw_post_ia,4,True,tech,Hybrid,2024Q4,245,11,,,,,,log_loss,0.11164,0.1154,,,0.032611,True,False
+present,v2dp_B,cod,4,True,pooled,all,2024Q4,1881,47,,,,,,log_loss,0.078276,0.090562,-0.017872,-0.0066286,0.13566,True,True
+present,v2dp_B,cod,4,True,tech,Wind,2024Q4,86,2,,,,,,log_loss,0.081006,0.091448,,,0.11418,True,False
+present,v2dp_B,cod,4,True,tech,Gas/fossil,2024Q4,33,2,,,,,,log_loss,0.19177,0.26467,,,0.27545,True,False
+present,v2dp_B,cod,4,True,tech,Solar,2024Q4,1111,43,,,,,,log_loss,0.11548,0.13293,,,0.13129,True,False
+present,v2dp_B,cod,4,True,tech,Other,2024Q4,17,0,,,,,,log_loss,0.081919,0.062274,,,-0.31546,False,False
+present,v2dp_B,cod,4,True,tech,Storage,2024Q4,389,0,,,,,,log_loss,0.0070816,0.011419,,,0.37984,True,False
+present,v2dp_B,cod,4,True,tech,Hybrid,2024Q4,245,0,,,,,,log_loss,0.0061098,0.0022885,,,-1.6698,False,False
+present,v2dp_B,still_waiting,4,True,pooled,all,2024Q4,1881,1233,,,,,,log_loss,0.59714,0.70785,-0.13217,-0.089704,0.1564,True,True
+present,v2dp_B,still_waiting,4,True,tech,Wind,2024Q4,86,63,,,,,,log_loss,0.52209,0.62367,,,0.16287,True,False
+present,v2dp_B,still_waiting,4,True,tech,Gas/fossil,2024Q4,33,29,,,,,,log_loss,0.40744,0.48931,,,0.16731,True,False
+present,v2dp_B,still_waiting,4,True,tech,Solar,2024Q4,1111,737,,,,,,log_loss,0.58573,0.68599,,,0.14616,True,False
+present,v2dp_B,still_waiting,4,True,tech,Other,2024Q4,17,9,,,,,,log_loss,0.51714,0.87132,,,0.40649,True,False
+present,v2dp_B,still_waiting,4,True,tech,Storage,2024Q4,389,247,,,,,,log_loss,0.61552,0.75251,,,0.18205,True,False
+present,v2dp_B,still_waiting,4,True,tech,Hybrid,2024Q4,245,148,,,,,,log_loss,0.67716,0.78369,,,0.13595,True,False

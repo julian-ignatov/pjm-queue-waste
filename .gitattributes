@@ -1,0 +1,20 @@
+# Hashed artifacts and data must reach every checkout byte for byte: no end-of-line conversion, no diff/merge as text.
+# (load_artifact(verify=True) checks every artifact file against the SHA-256 in its manifest.)
+research/pjm_quarterly/outputs/engine/** -text
+research/pjm_quarterly/outputs/** -text
+out/dp/** -text
+data/** -text
+web/data/** -text
+
+# Binary formats anywhere
+*.pkl binary
+*.parquet binary
+*.xlsx binary
+*.xz binary
+*.zip binary
+*.png binary
+*.pdf binary
+*.ico binary
+
+# Shell scripts keep LF on every platform
+*.sh text eol=lf

@@ -1,0 +1,80 @@
+{
+  "base_lag": {
+    "default": {
+      "ia": [
+        0.0,
+        0.0
+      ],
+      "studies": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "base_mid": {
+    "default": {
+      "ia": [
+        0.0,
+        0.0
+      ],
+      "studies": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "base_observed": {
+    "default": {
+      "ia": [
+        0.0,
+        0.0
+      ],
+      "studies": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "redated_lag": {
+    "default": {
+      "ia": [
+        0.0,
+        0.0
+      ],
+      "studies": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "redated_mid": {
+    "default": {
+      "ia": [
+        0.0,
+        0.0
+      ],
+      "studies": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "redated_observed": {
+    "default": {
+      "ia": [
+        0.0,
+        0.0
+      ],
+      "studies": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+test,pass,detail
+outcomes sum to 1 per project-quarter (withdraw pre + post + COD + still waiting),True,"29,320 project-quarters checked, 0 violations"
+closed-queue projects return no forecast,True,"509 closed-queue projects: outcomes available False, status 'queue closed (moved to Cycle 1)', p_ia None; 0 violations"
+known-withdrawn projects return withdrawal = 1 (in the right stage and quarter),True,131 served projects; 0 violations
+still-active projects have 0 withdrawal mass in 2026Q1-Q3,True,584 served projects; 0 violations
+engine stage / quarters-in-stage == 13g panel profiles (forecast population),True,733 served projects
+"engine chain == research chain (13d run_13d) on the same tables, before conditioning",True,max abs diff 1.1e-16
+"refit on the patched panel: forecast coefficients vs 13f's fit (~0; wave dummies are fit-only, reported separately)",True,"max abs diff studies 1.92e-02 (('tech_Wind', 'ia')), ia 0.00e+00 (-); wave dummies studies 6.59e-02 (('wave_TC1_2025Q4', 'ia')), ia 0.00e+00 (-)"
+"Monte Carlo == exact chain on the v2dp quarter tables (parity gate, 10,000 paths, 40 quarters)",True,"status passed; max |z| by project {'TC2 non-RRI in studies (AG2-014)': 1.82, 'TC1 in studies (AE1-092)': 1.79, 'non-cycle holding an IA (AA1-038)': 1.46, 'withdrawn, dated (studies) (AD1-106)': 0.0, 'withdrawn, no date (IA held) (AF1-268)': 0.0, 'TC2 RRI in studies (AH1-679)': 2.14}"
+closed-queue project is not simulated,True,reason queue_closed
+simulation reproducible (same request -> same output_sha256),True,be9248a82dfaedd9
+"API meta with the flag set: default model pjm_beta_v2dp, v2 and v1 still offered",True,"models_available ['pjm_beta_v1', 'pjm_beta_v2', 'pjm_beta_v2dp']; scenarios ['pjm.v2dp.default']"
+"API outcomes (v2dp): additive fields present, existing fields unchanged in name",True,3 projects; warnings 3; validation passed
+API outcomes with model_version=pjm_beta_v2 under the flag: no v2dp fields,True,v2 response keys unchanged

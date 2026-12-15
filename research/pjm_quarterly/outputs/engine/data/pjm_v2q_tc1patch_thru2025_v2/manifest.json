@@ -1,0 +1,17 @@
+{
+  "data_asof": "2025Q4",
+  "data_version": "pjm_v2q_tc1patch_thru2025_v2",
+  "files": {
+    "records.csv": "5140bd9192e6c4e29d02e38f0aaf41eec7f5355896cd83a356ce9e1369169757"
+  },
+  "licence_note": "Project-level LBNL derivative: never commit or publish.",
+  "n_active": 1259,
+  "n_records": 7522,
+  "source": "Ticket 13a v2q projects (LBNL thru 2025 + TC2 entry-date fix) + Ticket 13g TC1 IA patch (FERC effective dates from the GIA PDFs, Ticket 13d) + Ticket 13h start state for undated executed IAs (post-IA at 2025Q4, time since IA 0)",
+  "source_hashes": {
+    "panel_pjm_v2q.parquet": "fa47199ec9798c644f836915e7b7cf0e6f43e1d14b02d1f464634c178c0a8e79",
+    "projects_pjm_v2q.pkl": "c60dad3f72da4925dc3c89eea2ceeb12cf8a60ea8cfef0eff0f1bb4c4f8cc41d",
+    "ticket13g_tc1_ia_patch.csv": "9576a2883c1c982cd57293473f784732fa3c5470f3ea97eaa4bd7218a9c42ed6",
+    "ticket13h_ia_undated_patch.csv": "4a173ee3c3850a64300acaaa9dfe1a8b4a8cb16bae5e2a90687f562eeb6a0edb"
+  }
+}

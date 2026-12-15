@@ -1,0 +1,19 @@
+test,pass,detail
+outcomes sum to 1 per project-quarter (withdraw pre + post + COD + still waiting),True,"29,440 project-quarters checked, 0 violations"
+closed-queue projects return no forecast,True,509 closed-queue projects; 0 violations
+known-withdrawn projects return withdrawal = 1 (in the right stage and quarter),True,131 served projects; 0 violations
+still-active projects have 0 withdrawal mass in 2026Q1-Q3,True,587 served projects; 0 violations
+"engine stage / quarters-in-stage == 13h start states (panel profiles; undated IAs post-IA, quarters_in_stage 1)",True,736 served projects
+"engine chain == research chain (13d run_13d) on the same tables, before conditioning",True,max abs diff 5.6e-17
+refit: forecast coefficients vs 13f's fit (~0; wave dummies are fit-only); fit identical to 13g's,True,"max abs diff studies 1.92e-02 (('tech_Wind', 'ia')), ia 0.00e+00 (-); wave dummies studies 6.59e-02 (('wave_TC1_2025Q4', 'ia')), ia 0.00e+00 (-); identical to the 13g artifact's fit: True"
+"Monte Carlo == exact chain on the v2dp quarter tables (parity gate, 10,000 paths, 40 quarters)",True,"status passed; max |z| by project {'TC2 non-RRI in studies (AG2-014)': 3.04, 'TC1 in studies (AE1-092)': 2.28, 'non-cycle holding an IA (AA1-038)': 1.75, 'IA executed, no date (TC1, active) (AE2-185)': 0.86, 'in service, dated (AB1-105)': 0.0, 'in service, no date (AB2-136)': 0.0, 'withdrawn, dated (studies) (AE1-172)': 0.0, 'TC2 RRI in studies (AH1-679)': 2.24}"
+closed-queue project is not simulated (and the not-supported one is not either),True,"not simulated: {'closed queue (AH2-001)': 'queue_closed', 'not supported (AC1-164)': 'OUT_OF_SUPPORT'}"
+simulation reproducible (same request -> same output_sha256),True,3181bcf92e3337e8
+"API meta with the flag set: default model pjm_beta_v2dp, v2 and v1 still offered",True,"models_available ['pjm_beta_v1', 'pjm_beta_v2', 'pjm_beta_v2dp']; scenarios ['pjm.v2dp.default']"
+"API outcomes (v2dp): additive fields present, existing fields unchanged in name",True,9 projects; warnings 3; validation passed/passed
+API outcomes with model_version=pjm_beta_v2 under the flag: no v2dp fields,True,v2 response keys unchanged
+"13h: undated executed IAs start post-IA at 2025Q4 (quarters_in_stage 1): no withdrawal before IA, no new IA, note set",True,"98 served of 98 forecast; 0 violations; note 'IA executed; date unknown, time since IA assumed 0'"
+"13h: in service by 2026Q3: COD = 1 in its quarter (undated: 2026Q3), no withdrawal",True,18 served projects; 0 violations
+13h: out-of-support projects return outcomes.status/reason 'not supported (MW out of range or >40 quarters in stage)',True,14 projects; 0 violations; API status field: ['not supported (MW out of range or >40 quarters in stage)']
+"13h: engine == script arithmetic per project (served), so the 13g -> fix 1 -> fix 2 split adds up",True,max abs diff 5.6e-17
+13h: script arithmetic with 13g's start states and status rules == 13g's published totals,True,max abs diff 2.8e-14

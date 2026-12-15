@@ -1,0 +1,52 @@
+{
+  "as_of": "2025Q4",
+  "groups": {
+    "TC1": {
+      "prefixes": [
+        "AE1",
+        "AE2",
+        "AF1",
+        "AF2",
+        "AG1"
+      ],
+      "process": "Transition Cycle 1",
+      "source": "PJM transition rules, FERC ER22-2110 (Nov 2022)",
+      "upcoming": []
+    },
+    "TC2": {
+      "legacy_dating_sensitive": true,
+      "prefixes": [
+        "AG2",
+        "AH1"
+      ],
+      "process": "Transition Cycle 2",
+      "source": "PJM transition rules, FERC ER22-2110 (Nov 2022)",
+      "upcoming": [
+        {
+          "source": "PJM IPS materials (Nov 2024; Mar 2026 summary)",
+          "what": "Transition Cycle 2 Decision Point II: opens after Phase 2 (expected to end around June 2026) and runs 30 days; projects must meet DP II requirements or be terminated.",
+          "when": "2026Q2-2026Q3 (estimated)"
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "label": "TC1 affected group, 2023Q3",
+      "source": "research/pjm_quarterly/outputs/g7_out.txt",
+      "withdrawn_share": 0.112
+    },
+    {
+      "label": "TC2 affected group, 2024Q4",
+      "source": "research/pjm_quarterly/outputs/g7_out.txt",
+      "withdrawn_share": 0.769
+    },
+    {
+      "label": "Projects not exposed (same quarters)",
+      "source": "research/pjm_quarterly/outputs/g7_out.txt",
+      "withdrawn_share": 0.035
+    }
+  ],
+  "note": "Exposure is flagged by rule. The size of a future withdrawal wave cannot be forecast from past events.",
+  "version": "pjm_deadlines_v1"
+}

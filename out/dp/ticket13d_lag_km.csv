@@ -1,0 +1,11 @@
+k,quarter,n_at_risk,signed,withdrew_unsigned,censored_unsigned_at_export,hazard,share_signed_by_k,share_unsigned,partial_quarter,version
+0,2025Q4,85,11,0,0,0.1294,0.1294,0.8706,False,main
+1,2026Q1,74,64,4,0,0.8649,0.8824,0.1176,False,main
+2,2026Q2,6,6,0,0,1.0000,1.0000,0.0000,False,main
+3,2026Q3,0,0,0,0,0.0000,1.0000,0.0000,False,main
+4,2026Q4,0,0,0,0,0.0000,1.0000,0.0000,True,main
+0,2025Q4,85,11,0,0,0.1294,0.1294,0.8706,False,unexecuted = unsigned
+1,2026Q1,74,64,4,0,0.8649,0.8824,0.1176,False,unexecuted = unsigned
+2,2026Q2,6,1,0,0,0.1667,0.9020,0.0980,False,unexecuted = unsigned
+3,2026Q3,5,0,0,0,0.0000,0.9020,0.0980,False,unexecuted = unsigned
+4,2026Q4,5,0,0,5,0.0000,0.9020,0.0980,True,unexecuted = unsigned

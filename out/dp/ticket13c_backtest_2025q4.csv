@@ -1,0 +1,181 @@
+outcome,group,model,n,observed,obs_share,predicted,ratio,ll,ll_base,skill,diff_lo,diff_hi,significant,truth
+withdrawn by 2026Q3,all,trailing_8q,1259,640,0.50834,261.37,0.4084,0.82917,0.82917,,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,all,pjm_beta_v1,1259,640,0.50834,277.51,0.4336,0.80281,0.82917,0.03178,-0.038104,-0.014626,True,main (undated export withdrawals counted)
+withdrawn by 2026Q3,all,v2q,1259,640,0.50834,129.37,0.20213,1.1619,0.82917,-0.40134,0.30589,0.35657,True,main (undated export withdrawals counted)
+withdrawn by 2026Q3,all,v2dp_A,1259,640,0.50834,201.52,0.31488,1.1297,0.82917,-0.36248,0.2771,0.32595,True,main (undated export withdrawals counted)
+withdrawn by 2026Q3,all,v2dp_B,1259,640,0.50834,197.9,0.30921,1.1305,0.82917,-0.36348,0.27695,0.32678,True,main (undated export withdrawals counted)
+withdrawn by 2026Q3,all,v2dp_B lag 2-4q,1259,640,0.50834,200.17,0.31277,1.1297,0.82917,-0.36251,0.27279,0.32661,True,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC1,trailing_8q,87,8,0.091954,21.108,2.6385,0.3888,0.3888,,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC1,pjm_beta_v1,87,8,0.091954,20.777,2.5971,0.40283,0.3888,-0.036102,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC1,v2q,87,8,0.091954,8.8976,1.1122,0.30575,0.3888,0.2136,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC1,v2dp_A,87,8,0.091954,8.8976,1.1122,0.30575,0.3888,0.2136,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC1,v2dp_B,87,8,0.091954,4.7142,0.58928,0.31511,0.3888,0.18953,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC1,v2dp_B lag 2-4q,87,8,0.091954,6.9935,0.87419,0.30345,0.3888,0.21952,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 non-RRI,trailing_8q,205,68,0.33171,51.646,0.75949,0.65332,0.65332,,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 non-RRI,pjm_beta_v1,205,68,0.33171,62.053,0.91255,0.63946,0.65332,0.021204,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 non-RRI,v2q,205,68,0.33171,18.375,0.27022,0.86452,0.65332,-0.32328,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 non-RRI,v2dp_A,205,68,0.33171,86.821,1.2768,0.65286,0.65332,0.0007032,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 non-RRI,v2dp_B,205,68,0.33171,87.377,1.285,0.65397,0.65332,-0.00099852,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 non-RRI,v2dp_B lag 2-4q,205,68,0.33171,87.377,1.285,0.65397,0.65332,-0.00099852,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 RRI,trailing_8q,26,1,0.038462,3.9706,3.9706,0.24286,0.24286,,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 RRI,pjm_beta_v1,26,1,0.038462,2.6901,2.6901,0.18836,0.24286,0.22442,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 RRI,v2q,26,1,0.038462,1.3464,1.3464,0.16175,0.24286,0.33396,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 RRI,v2dp_A,26,1,0.038462,5.0589,5.0589,0.2704,0.24286,-0.11339,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 RRI,v2dp_B,26,1,0.038462,5.057,5.057,0.27032,0.24286,-0.11306,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,TC2 RRI,v2dp_B lag 2-4q,26,1,0.038462,5.057,5.057,0.27032,0.24286,-0.11306,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,non-cycle,trailing_8q,941,563,0.5983,184.65,0.32797,0.92439,0.92439,,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,non-cycle,pjm_beta_v1,941,563,0.5983,191.99,0.341,0.89236,0.92439,0.03465,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,non-cycle,v2q,941,563,0.5983,100.75,0.17895,1.3335,0.92439,-0.44261,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,non-cycle,v2dp_A,941,563,0.5983,100.75,0.17895,1.3335,0.92439,-0.44261,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,non-cycle,v2dp_B,941,563,0.5983,100.75,0.17895,1.3335,0.92439,-0.44261,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,non-cycle,v2dp_B lag 2-4q,941,563,0.5983,100.75,0.17895,1.3335,0.92439,-0.44261,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,all,trailing_8q,1259,601,0.47736,963.93,1.6039,0.8445,0.8445,,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,all,pjm_beta_v1,1259,601,0.47736,952.94,1.5856,0.81881,0.8445,0.030416,-0.034787,-0.014977,True,main (undated export withdrawals counted)
+still active at 2026Q3,all,v2q,1259,601,0.47736,1094,1.8203,1.1802,0.8445,-0.39753,0.31159,0.3628,True,main (undated export withdrawals counted)
+still active at 2026Q3,all,v2dp_A,1259,601,0.47736,1021.9,1.7003,1.1486,0.8445,-0.36015,0.28277,0.32972,True,main (undated export withdrawals counted)
+still active at 2026Q3,all,v2dp_B,1259,601,0.47736,1023.9,1.7037,1.1484,0.8445,-0.35989,0.27764,0.32962,True,main (undated export withdrawals counted)
+still active at 2026Q3,all,v2dp_B lag 2-4q,1259,601,0.47736,1023.1,1.7023,1.1485,0.8445,-0.35995,0.27966,0.33169,True,main (undated export withdrawals counted)
+still active at 2026Q3,TC1,trailing_8q,87,79,0.90805,65.19,0.82519,0.39385,0.39385,,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC1,pjm_beta_v1,87,79,0.90805,65.733,0.83206,0.39885,0.39385,-0.012706,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC1,v2q,87,79,0.90805,76.902,0.97344,0.3055,0.39385,0.22431,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC1,v2dp_A,87,79,0.90805,76.902,0.97344,0.3055,0.39385,0.22431,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC1,v2dp_B,87,79,0.90805,79.482,1.0061,0.29976,0.39385,0.23889,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC1,v2dp_B lag 2-4q,87,79,0.90805,78.634,0.99537,0.30051,0.39385,0.23698,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 non-RRI,trailing_8q,205,137,0.66829,152.36,1.1121,0.65048,0.65048,,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 non-RRI,pjm_beta_v1,205,137,0.66829,142.48,1.04,0.63894,0.65048,0.017738,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 non-RRI,v2q,205,137,0.66829,186.37,1.3604,0.86088,0.65048,-0.32346,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 non-RRI,v2dp_A,205,137,0.66829,117.95,0.86096,0.65323,0.65048,-0.0042323,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 non-RRI,v2dp_B,205,137,0.66829,117.43,0.85717,0.65428,0.65048,-0.0058453,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 non-RRI,v2dp_B lag 2-4q,205,137,0.66829,117.43,0.85717,0.65428,0.65048,-0.0058453,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 RRI,trailing_8q,26,25,0.96154,21.687,0.86747,0.25175,0.25175,,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 RRI,pjm_beta_v1,26,25,0.96154,23.278,0.93111,0.18903,0.25175,0.24917,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 RRI,v2q,26,25,0.96154,24.648,0.98591,0.16175,0.25175,0.35751,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 RRI,v2dp_A,26,25,0.96154,20.935,0.83742,0.27059,0.25175,-0.074814,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 RRI,v2dp_B,26,25,0.96154,20.937,0.83748,0.27052,0.25175,-0.074556,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,TC2 RRI,v2dp_B lag 2-4q,26,25,0.96154,20.937,0.83748,0.27052,0.25175,-0.074556,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,non-cycle,trailing_8q,941,360,0.38257,724.69,2.013,0.94481,0.94481,,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,non-cycle,pjm_beta_v1,941,360,0.38257,721.45,2.004,0.91422,0.94481,0.032369,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,non-cycle,v2q,941,360,0.38257,806.07,2.2391,1.3588,0.94481,-0.43816,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,non-cycle,v2dp_A,941,360,0.38257,806.07,2.2391,1.3588,0.94481,-0.43816,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,non-cycle,v2dp_B,941,360,0.38257,806.07,2.2391,1.3588,0.94481,-0.43816,,,False,main (undated export withdrawals counted)
+still active at 2026Q3,non-cycle,v2dp_B lag 2-4q,941,360,0.38257,806.07,2.2391,1.3588,0.94481,-0.43816,,,False,main (undated export withdrawals counted)
+withdrawn by 2026Q3,all,trailing_8q,888,276,0.31081,168.69,0.61118,0.60736,0.60736,,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,all,pjm_beta_v1,888,276,0.31081,177.12,0.64173,0.59671,0.60736,0.017532,-0.024841,0.0030897,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,all,v2q,888,276,0.31081,83.495,0.30252,0.78051,0.60736,-0.28509,0.14648,0.20487,True,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,all,v2dp_A,888,276,0.31081,155.65,0.56396,0.73483,0.60736,-0.20987,0.10304,0.1532,True,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,all,v2dp_B,888,276,0.31081,152.02,0.55081,0.736,0.60736,-0.2118,0.10353,0.15572,True,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,all,v2dp_B lag 2-4q,888,276,0.31081,154.3,0.55907,0.73486,0.60736,-0.20992,0.10271,0.15373,True,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC1,trailing_8q,87,8,0.091954,21.108,2.6385,0.3888,0.3888,,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC1,pjm_beta_v1,87,8,0.091954,20.777,2.5971,0.40283,0.3888,-0.036102,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC1,v2q,87,8,0.091954,8.8976,1.1122,0.30575,0.3888,0.2136,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC1,v2dp_A,87,8,0.091954,8.8976,1.1122,0.30575,0.3888,0.2136,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC1,v2dp_B,87,8,0.091954,4.7142,0.58928,0.31511,0.3888,0.18953,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC1,v2dp_B lag 2-4q,87,8,0.091954,6.9935,0.87419,0.30345,0.3888,0.21952,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 non-RRI,trailing_8q,205,68,0.33171,51.646,0.75949,0.65332,0.65332,,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 non-RRI,pjm_beta_v1,205,68,0.33171,62.053,0.91255,0.63946,0.65332,0.021204,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 non-RRI,v2q,205,68,0.33171,18.375,0.27022,0.86452,0.65332,-0.32328,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 non-RRI,v2dp_A,205,68,0.33171,86.821,1.2768,0.65286,0.65332,0.0007032,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 non-RRI,v2dp_B,205,68,0.33171,87.377,1.285,0.65397,0.65332,-0.00099852,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 non-RRI,v2dp_B lag 2-4q,205,68,0.33171,87.377,1.285,0.65397,0.65332,-0.00099852,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 RRI,trailing_8q,26,1,0.038462,3.9706,3.9706,0.24286,0.24286,,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 RRI,pjm_beta_v1,26,1,0.038462,2.6901,2.6901,0.18836,0.24286,0.22442,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 RRI,v2q,26,1,0.038462,1.3464,1.3464,0.16175,0.24286,0.33396,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 RRI,v2dp_A,26,1,0.038462,5.0589,5.0589,0.2704,0.24286,-0.11339,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 RRI,v2dp_B,26,1,0.038462,5.057,5.057,0.27032,0.24286,-0.11306,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,TC2 RRI,v2dp_B lag 2-4q,26,1,0.038462,5.057,5.057,0.27032,0.24286,-0.11306,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,non-cycle,trailing_8q,570,199,0.34912,91.961,0.46212,0.64082,0.64082,,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,non-cycle,pjm_beta_v1,570,199,0.34912,91.598,0.46029,0.62955,0.64082,0.017577,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,non-cycle,v2q,570,199,0.34912,54.876,0.27576,0.85098,0.64082,-0.32797,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,non-cycle,v2dp_A,570,199,0.34912,54.876,0.27576,0.85098,0.64082,-0.32797,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,non-cycle,v2dp_B,570,199,0.34912,54.876,0.27576,0.85098,0.64082,-0.32797,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,non-cycle,v2dp_B lag 2-4q,570,199,0.34912,54.876,0.27576,0.85098,0.64082,-0.32797,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,all,trailing_8q,888,601,0.6768,687.38,1.1437,0.62393,0.62393,,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,all,pjm_beta_v1,888,601,0.6768,683.22,1.1368,0.60992,0.62393,0.022457,-0.025766,-0.0027528,True,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,all,v2q,888,601,0.6768,769.99,1.2812,0.7977,0.62393,-0.27852,0.14074,0.20064,True,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,all,v2dp_A,888,601,0.6768,697.86,1.1612,0.75295,0.62393,-0.20679,0.10386,0.15236,True,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,all,v2dp_B,888,601,0.6768,699.92,1.1646,0.75263,0.62393,-0.20628,0.10508,0.15317,True,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,all,v2dp_B lag 2-4q,888,601,0.6768,699.08,1.1632,0.7527,0.62393,-0.20639,0.10362,0.15381,True,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC1,trailing_8q,87,79,0.90805,65.19,0.82519,0.39385,0.39385,,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC1,pjm_beta_v1,87,79,0.90805,65.733,0.83206,0.39885,0.39385,-0.012706,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC1,v2q,87,79,0.90805,76.902,0.97344,0.3055,0.39385,0.22431,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC1,v2dp_A,87,79,0.90805,76.902,0.97344,0.3055,0.39385,0.22431,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC1,v2dp_B,87,79,0.90805,79.482,1.0061,0.29976,0.39385,0.23889,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC1,v2dp_B lag 2-4q,87,79,0.90805,78.634,0.99537,0.30051,0.39385,0.23698,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 non-RRI,trailing_8q,205,137,0.66829,152.36,1.1121,0.65048,0.65048,,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 non-RRI,pjm_beta_v1,205,137,0.66829,142.48,1.04,0.63894,0.65048,0.017738,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 non-RRI,v2q,205,137,0.66829,186.37,1.3604,0.86088,0.65048,-0.32346,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 non-RRI,v2dp_A,205,137,0.66829,117.95,0.86096,0.65323,0.65048,-0.0042323,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 non-RRI,v2dp_B,205,137,0.66829,117.43,0.85717,0.65428,0.65048,-0.0058453,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 non-RRI,v2dp_B lag 2-4q,205,137,0.66829,117.43,0.85717,0.65428,0.65048,-0.0058453,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 RRI,trailing_8q,26,25,0.96154,21.687,0.86747,0.25175,0.25175,,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 RRI,pjm_beta_v1,26,25,0.96154,23.278,0.93111,0.18903,0.25175,0.24917,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 RRI,v2q,26,25,0.96154,24.648,0.98591,0.16175,0.25175,0.35751,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 RRI,v2dp_A,26,25,0.96154,20.935,0.83742,0.27059,0.25175,-0.074814,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 RRI,v2dp_B,26,25,0.96154,20.937,0.83748,0.27052,0.25175,-0.074556,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,TC2 RRI,v2dp_B lag 2-4q,26,25,0.96154,20.937,0.83748,0.27052,0.25175,-0.074556,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,non-cycle,trailing_8q,570,360,0.63158,448.14,1.2448,0.66647,0.66647,,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,non-cycle,pjm_beta_v1,570,360,0.63158,451.73,1.2548,0.65089,0.66647,0.023379,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,non-cycle,v2q,570,360,0.63158,482.07,1.3391,0.87912,0.66647,-0.31905,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,non-cycle,v2dp_A,570,360,0.63158,482.07,1.3391,0.87912,0.66647,-0.31905,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,non-cycle,v2dp_B,570,360,0.63158,482.07,1.3391,0.87912,0.66647,-0.31905,,,False,sensitivity (unknown 2026 status dropped)
+still active at 2026Q3,non-cycle,v2dp_B lag 2-4q,570,360,0.63158,482.07,1.3391,0.87912,0.66647,-0.31905,,,False,sensitivity (unknown 2026 status dropped)
+withdrawn by 2026Q3,all,trailing_8q,750,131,0.17467,132.72,1.0131,0.45588,0.45588,,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,all,pjm_beta_v1,750,131,0.17467,136.82,1.0444,0.4666,0.45588,-0.023509,-0.0064502,0.030649,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,all,v2q,750,131,0.17467,67.55,0.51565,0.50422,0.45588,-0.10603,0.024667,0.075841,True,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,all,v2dp_A,750,131,0.17467,139.71,1.0665,0.45013,0.45588,0.012618,-0.023278,0.011658,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,all,v2dp_B,750,131,0.17467,136.08,1.0388,0.45152,0.45588,0.0095752,-0.025014,0.016807,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,all,v2dp_B lag 2-4q,750,131,0.17467,138.36,1.0562,0.45016,0.45588,0.012543,-0.024789,0.012976,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC1,trailing_8q,87,8,0.091954,21.108,2.6385,0.3888,0.3888,,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC1,pjm_beta_v1,87,8,0.091954,20.777,2.5971,0.40283,0.3888,-0.036102,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC1,v2q,87,8,0.091954,8.8976,1.1122,0.30575,0.3888,0.2136,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC1,v2dp_A,87,8,0.091954,8.8976,1.1122,0.30575,0.3888,0.2136,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC1,v2dp_B,87,8,0.091954,4.7142,0.58928,0.31511,0.3888,0.18953,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC1,v2dp_B lag 2-4q,87,8,0.091954,6.9935,0.87419,0.30345,0.3888,0.21952,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 non-RRI,trailing_8q,205,68,0.33171,51.646,0.75949,0.65332,0.65332,,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 non-RRI,pjm_beta_v1,205,68,0.33171,62.053,0.91255,0.63946,0.65332,0.021204,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 non-RRI,v2q,205,68,0.33171,18.375,0.27022,0.86452,0.65332,-0.32328,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 non-RRI,v2dp_A,205,68,0.33171,86.821,1.2768,0.65286,0.65332,0.0007032,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 non-RRI,v2dp_B,205,68,0.33171,87.377,1.285,0.65397,0.65332,-0.00099852,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 non-RRI,v2dp_B lag 2-4q,205,68,0.33171,87.377,1.285,0.65397,0.65332,-0.00099852,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 RRI,trailing_8q,26,1,0.038462,3.9706,3.9706,0.24286,0.24286,,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 RRI,pjm_beta_v1,26,1,0.038462,2.6901,2.6901,0.18836,0.24286,0.22442,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 RRI,v2q,26,1,0.038462,1.3464,1.3464,0.16175,0.24286,0.33396,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 RRI,v2dp_A,26,1,0.038462,5.0589,5.0589,0.2704,0.24286,-0.11339,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 RRI,v2dp_B,26,1,0.038462,5.057,5.057,0.27032,0.24286,-0.11306,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,TC2 RRI,v2dp_B lag 2-4q,26,1,0.038462,5.057,5.057,0.27032,0.24286,-0.11306,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,non-cycle,trailing_8q,432,54,0.125,55.991,1.0369,0.38852,0.38852,,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,non-cycle,pjm_beta_v1,432,54,0.125,51.301,0.95002,0.41415,0.38852,-0.065978,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,non-cycle,v2q,432,54,0.125,38.931,0.72095,0.39382,0.38852,-0.013639,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,non-cycle,v2dp_A,432,54,0.125,38.931,0.72095,0.39382,0.38852,-0.013639,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,non-cycle,v2dp_B,432,54,0.125,38.931,0.72095,0.39382,0.38852,-0.013639,,,False,"main truth, AH2-AJ1 queues excluded"
+withdrawn by 2026Q3,non-cycle,v2dp_B lag 2-4q,432,54,0.125,38.931,0.72095,0.39382,0.38852,-0.013639,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,all,trailing_8q,750,601,0.80133,585.54,0.97428,0.49249,0.49249,,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,all,pjm_beta_v1,750,601,0.80133,585.06,0.97348,0.49538,0.49249,-0.0058608,-0.01006,0.018032,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,all,v2q,750,601,0.80133,647.21,1.0769,0.53882,0.49249,-0.094073,0.022294,0.072525,True,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,all,v2dp_A,750,601,0.80133,575.07,0.95686,0.48583,0.49249,0.013514,-0.02302,0.011466,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,all,v2dp_B,750,601,0.80133,577.14,0.9603,0.48545,0.49249,0.014288,-0.024667,0.010611,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,all,v2dp_B lag 2-4q,750,601,0.80133,576.29,0.95888,0.48554,0.49249,0.014111,-0.023816,0.010367,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC1,trailing_8q,87,79,0.90805,65.19,0.82519,0.39385,0.39385,,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC1,pjm_beta_v1,87,79,0.90805,65.733,0.83206,0.39885,0.39385,-0.012706,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC1,v2q,87,79,0.90805,76.902,0.97344,0.3055,0.39385,0.22431,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC1,v2dp_A,87,79,0.90805,76.902,0.97344,0.3055,0.39385,0.22431,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC1,v2dp_B,87,79,0.90805,79.482,1.0061,0.29976,0.39385,0.23889,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC1,v2dp_B lag 2-4q,87,79,0.90805,78.634,0.99537,0.30051,0.39385,0.23698,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 non-RRI,trailing_8q,205,137,0.66829,152.36,1.1121,0.65048,0.65048,,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 non-RRI,pjm_beta_v1,205,137,0.66829,142.48,1.04,0.63894,0.65048,0.017738,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 non-RRI,v2q,205,137,0.66829,186.37,1.3604,0.86088,0.65048,-0.32346,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 non-RRI,v2dp_A,205,137,0.66829,117.95,0.86096,0.65323,0.65048,-0.0042323,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 non-RRI,v2dp_B,205,137,0.66829,117.43,0.85717,0.65428,0.65048,-0.0058453,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 non-RRI,v2dp_B lag 2-4q,205,137,0.66829,117.43,0.85717,0.65428,0.65048,-0.0058453,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 RRI,trailing_8q,26,25,0.96154,21.687,0.86747,0.25175,0.25175,,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 RRI,pjm_beta_v1,26,25,0.96154,23.278,0.93111,0.18903,0.25175,0.24917,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 RRI,v2q,26,25,0.96154,24.648,0.98591,0.16175,0.25175,0.35751,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 RRI,v2dp_A,26,25,0.96154,20.935,0.83742,0.27059,0.25175,-0.074814,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 RRI,v2dp_B,26,25,0.96154,20.937,0.83748,0.27052,0.25175,-0.074556,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,TC2 RRI,v2dp_B lag 2-4q,26,25,0.96154,20.937,0.83748,0.27052,0.25175,-0.074556,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,non-cycle,trailing_8q,432,360,0.83333,346.3,0.96195,0.45187,0.45187,,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,non-cycle,pjm_beta_v1,432,360,0.83333,353.57,0.98215,0.46513,0.45187,-0.029331,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,non-cycle,v2q,432,360,0.83333,359.29,0.99802,0.45567,0.45187,-0.0084029,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,non-cycle,v2dp_A,432,360,0.83333,359.29,0.99802,0.45567,0.45187,-0.0084029,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,non-cycle,v2dp_B,432,360,0.83333,359.29,0.99802,0.45567,0.45187,-0.0084029,,,False,"main truth, AH2-AJ1 queues excluded"
+still active at 2026Q3,non-cycle,v2dp_B lag 2-4q,432,360,0.83333,359.29,0.99802,0.45567,0.45187,-0.0084029,,,False,"main truth, AH2-AJ1 queues excluded"

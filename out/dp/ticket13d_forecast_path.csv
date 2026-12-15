@@ -1,0 +1,49 @@
+lag,quarter,share_in_studies,share_ia_or_cod,exp_withdrawals
+v2q (no DP layer),2026Q1,0.9657,0.0042,6.9570
+v2q (no DP layer),2026Q2,0.9335,0.0082,13.4731
+v2q (no DP layer),2026Q3,0.9024,0.0122,19.7211
+v2q (no DP layer),2026Q4,0.8725,0.0160,25.7538
+v2q (no DP layer),2027Q1,0.8437,0.0196,31.5915
+v2q (no DP layer),2027Q2,0.8164,0.0228,37.1339
+v2q (no DP layer),2027Q3,0.7901,0.0259,42.5038
+v2q (no DP layer),2027Q4,0.7648,0.0286,47.7189
+v2dp-A,2026Q1,0.9657,0.0042,6.9570
+v2dp-A,2026Q2,0.9335,0.0082,13.4731
+v2dp-A,2026Q3,0.5916,0.0107,91.8796
+v2dp-A,2026Q4,0.5724,0.0130,95.7753
+v2dp-A,2027Q1,0.3963,0.0145,136.1194
+v2dp-A,2027Q2,0.3841,0.0158,138.6322
+v2dp-A,2027Q3,0.3724,0.0169,141.0714
+v2dp-A,2027Q4,0.3610,0.0180,143.4420
+v2dp-B old guess 1-2q,2026Q1,0.9690,0.0009,6.9570
+v2dp-B old guess 1-2q,2026Q2,0.9399,0.0017,13.4815
+v2dp-B old guess 1-2q,2026Q3,0.5976,0.0023,92.4341
+v2dp-B old guess 1-2q,2026Q4,0.5802,0.0027,96.3335
+v2dp-B old guess 1-2q,2027Q1,0.4029,0.0031,137.2304
+v2dp-B old guess 1-2q,2027Q2,0.1960,0.2045,138.4927
+v2dp-B old guess 1-2q,2027Q3,0.0000,0.3953,139.6821
+v2dp-B old guess 1-2q,2027Q4,0.0000,0.3855,141.9609
+v2dp-B 2-4q (13c sensitivity),2026Q1,0.9690,0.0009,6.9570
+v2dp-B 2-4q (13c sensitivity),2026Q2,0.9399,0.0017,13.4815
+v2dp-B 2-4q (13c sensitivity),2026Q3,0.5976,0.0023,92.4341
+v2dp-B 2-4q (13c sensitivity),2026Q4,0.5802,0.0027,96.3335
+v2dp-B 2-4q (13c sensitivity),2027Q1,0.4029,0.0031,137.2304
+v2dp-B 2-4q (13c sensitivity),2027Q2,0.3917,0.0034,139.7314
+v2dp-B 2-4q (13c sensitivity),2027Q3,0.2541,0.1340,141.3606
+v2dp-B 2-4q (13c sensitivity),2027Q4,0.1236,0.2577,142.9214
+v2dp-B measured lag,2026Q1,0.9690,0.0009,6.9570
+v2dp-B measured lag,2026Q2,0.9399,0.0017,13.4815
+v2dp-B measured lag,2026Q3,0.5976,0.0023,92.4341
+v2dp-B measured lag,2026Q4,0.5802,0.0027,96.3335
+v2dp-B measured lag,2027Q1,0.3509,0.0550,137.2304
+v2dp-B measured lag,2027Q2,0.0461,0.3572,137.8402
+v2dp-B measured lag,2027Q3,0.0000,0.3943,139.9156
+v2dp-B measured lag,2027Q4,0.0000,0.3846,142.1653
+"v2dp-B measured, unexecuted = unsigned",2026Q1,0.9690,0.0009,6.9570
+"v2dp-B measured, unexecuted = unsigned",2026Q2,0.9399,0.0017,13.4815
+"v2dp-B measured, unexecuted = unsigned",2026Q3,0.5976,0.0023,92.4341
+"v2dp-B measured, unexecuted = unsigned",2026Q4,0.5802,0.0027,96.3335
+"v2dp-B measured, unexecuted = unsigned",2027Q1,0.3509,0.0550,137.2304
+"v2dp-B measured, unexecuted = unsigned",2027Q2,0.0461,0.3572,137.8402
+"v2dp-B measured, unexecuted = unsigned",2027Q3,0.0374,0.3559,140.1535
+"v2dp-B measured, unexecuted = unsigned",2027Q4,0.0364,0.3471,142.4097

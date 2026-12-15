@@ -1,0 +1,124 @@
+{
+  "adoption_note": "Ticket 6d V1s adopted with a +0.01 tolerance on the other-technology guard rail (Ticket 7).",
+  "as_of": "2026Q3 (withdrawals from PJM export)",
+  "closed_queue_status": "queue closed (moved to Cycle 1)",
+  "cohort_method": "no cohort collapse in the fit (2021+ is its own cohort level); 2021+ entrants in studies are still marked UNPROCESSED_COHORT by the support check, but in v2 this is a warning, not a block (Ticket 7b): they get the model forecast with a 2021+ warning",
+  "data_asof": "2025Q4",
+  "dp_layer": {
+    "files": [
+      "dp_production.json",
+      "dp_schedule.json",
+      "population.json"
+    ],
+    "rule": "(variant B, studies rows only; Tickets 13b-13f):\n    * DP quarter: withdrawal = the DP's production share s; the other events are scaled by (1 - s) / (1 - wd_model).\n    * before the cycle's final DP: IA capped at the pre-final-DP floor (the capped mass stays in studies).\n    * from the final DP: IA = the measured lag's conditional hazard w_k / (1 - cum_k); if a DP and the lag fall in the\n      same quarter: wd = s, IA = (1 - s) h, the rest split between stay and COD in the model's proportions.\n    * after the lag window: the floor again (after_window = floor).",
+    "variant": "B"
+  },
+  "environment_default": "default",
+  "horizon_quarters": 40,
+  "ia_data_method": "base/observed only; the IA-date sensitivity band is not available for v2dp",
+  "ia_date_sensitivity_note": "not available for v2dp (base_observed only; lo/hi are null)",
+  "ia_timing": {
+    "conditioning_quarters": 12,
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "show_if_p_ia_3y_at_least": 0.05,
+    "validated_coverage": "89-91% of realized IAs within the nominal 80% range (scratch validation, 2026-11-23)"
+  },
+  "ia_undated_start_state": "IA executed; date unknown, time since IA assumed 0 (post-IA state at 2025Q4; ticket13h_ia_undated_patch.csv)",
+  "known_status": {
+    "as_of": "2026Q3 (withdrawals from PJM export)",
+    "rule": "closed_queue: not forecast; withdrawn by 2026Q3: withdrawal = 1 in its quarter (undated: by 2026Q3, the third quarter); in service by 2026Q3: COD = 1 in its quarter (undated: the third quarter); active at 2026Q3: conditioned on no withdrawal in 2026Q1-Q3 (exact path conditioning; IA not conditioned); not in the export: not conditioned",
+    "upto_quarters": 3
+  },
+  "legacy_record_method": "base (2025 dates) central; redated TC2 legacy records inside the band; TC2 flagged legacy_dating_sensitive",
+  "model_specification": "pjmq.model_v2: ridge competing-risks MNL per stage (lambda 3), production features; in-studies + TC1/TC2 group indicators + per-group wave-quarter dummies (fit only, 0 in forecasts) + storage x entry-2016+; post-IA + storage x entry-2016+, no wave dummies, no recalibration; no cohort collapse; post-IA withdrawal replaced by observed 2021+ signer hazards (output C); refit on the v2q panel (TC2 entry dates fixed) + TC1 IA patch; decision-point layer variant B (production DP shares, measured final-DP -> agreement lag, IA floor before the final DP); known status as of 2026Q3",
+  "model_version": "pjm_beta_v2dp",
+  "not_supported_status": "not supported (MW out of range or >40 quarters in stage)",
+  "operation_bands": [
+    [
+      0.05,
+      "under 5%"
+    ],
+    [
+      0.15,
+      "5-15%"
+    ],
+    [
+      0.3,
+      "15-30%"
+    ],
+    [
+      1.01,
+      "30%+"
+    ]
+  ],
+  "operation_timing": {
+    "conditioning_quarters": 12,
+    "show_if_p_op_3y_at_least": 0.1
+  },
+  "output_basis": {
+    "cod": {
+      "as_of": "2026Q3 (withdrawals from PJM export)",
+      "basis": "model, historical pace",
+      "note": "Recent projects have been slower to reach COD in their first 1-2 years after IA.",
+      "validated_horizon_quarters": 12
+    },
+    "ia": {
+      "as_of": "2026Q3 (withdrawals from PJM export)",
+      "basis": "validated",
+      "validated_horizon_quarters": 12
+    },
+    "still_waiting": {
+      "as_of": "2026Q3 (withdrawals from PJM export)",
+      "basis": "remainder (1 - withdrawals - COD)",
+      "validated_horizon_quarters": 4
+    },
+    "withdraw_post_ia": {
+      "as_of": "2026Q3 (withdrawals from PJM export)",
+      "basis": "observed 2021+ rates",
+      "note": "Observed over the first 3 years after signing; the year-3 quarterly hazard is held after that.",
+      "validated_horizon_quarters": 12
+    },
+    "withdraw_pre_ia": {
+      "as_of": "2026Q3 (withdrawals from PJM export)",
+      "basis": "model, no-wave baseline",
+      "validated_horizon_quarters": 4
+    }
+  },
+  "peer_rules": {
+    "grouping": "model tech group x size band (<=50, 50-150, >150 MW), fallback tech group",
+    "min_events": 15,
+    "min_projects": 50,
+    "min_quarters_in_stage": 4,
+    "studies_entry_years": [
+      2015,
+      2019
+    ]
+  },
+  "probability_display_cap": 0.4,
+  "probability_upper_range_flag_at": 0.2,
+  "queue_position_policy": "v2dp: each 2025Q4 queue project's actual mw_ahead / n_ahead at the origin (v2q panel; the covariates the model is fit on, as in Ticket 13f); ref_pos_v1 for profiles outside the 2025Q4 queue (user-defined, historical)",
+  "scenarios": [
+    "default"
+  ],
+  "staleness_rules": {
+    "normal_max": 1,
+    "rationale": "share of active projects changing state within k quarters (2015-2023 origins): 7% (1q), 15% (2q), 21% (3q), 29% (4q); 40% within 4q in the deadline era",
+    "warning_max": 3
+  },
+  "training_end": "2025Q4",
+  "training_start": "2005Q1",
+  "unprocessed_cohort_policy": "warn",
+  "unprocessed_cohort_warning": "Entered 2021 or later: few of these projects have resolved yet. In recent validation (origins 2022Q4-2024Q2) the model under-predicted withdrawal before IA for 2021+ entrants: 0.62x of observed at 1 year and 0.46x at 2 years (wave quarters censored), against 0.96x and 0.77x for all projects in studies. Too few 2021+ entrants have signed an IA to check the IA forecast.",
+  "validated_horizon_note": "validated_horizon_quarters marks how far each output was checked against held-out outcomes (Ticket 7b); quarters past it are flagged beyond_validated. The basis field is unchanged.",
+  "weak_technologies": {
+    "Gas/fossil": "Gas IA ranking was weak in validation (3-year AUC about 0.58, BSS negative).",
+    "Hybrid": "Hybrid IA probabilities were over-predicted in validation (about 2-3x).",
+    "Other": "Other technologies are heterogeneous; IA calibration was weak in validation.",
+    "Wind": "Wind IA calibration was weak in validation (3-year BSS negative)."
+  },
+  "withdrawal": "output in v2: before IA from the in-studies model (no-wave baseline); after IA from observed 2021+ hazards"
+}

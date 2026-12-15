@@ -1,0 +1,46 @@
+{
+  "as_of": "2026Q3 (withdrawals from PJM export)",
+  "as_of_quarter": "2026Q3",
+  "known_upto_quarters": 3,
+  "next_dp_exposure": {
+    "TC2 RRI": {
+      "DP3": {
+        "expected_withdrawals": 2.4564,
+        "n_exposed": 24.5639,
+        "quarter": "2027Q1"
+      }
+    },
+    "TC2 non-RRI": {
+      "DP3": {
+        "expected_withdrawals": 43.7203,
+        "n_exposed": 132.1777,
+        "quarter": "2027Q1"
+      }
+    }
+  },
+  "warnings": [
+    {
+      "applies_to": [
+        "TC1"
+      ],
+      "code": "tc1_small_sample",
+      "text": "TC1: small sample. 87 TC1 projects are forecast from 2025Q4 (51 in studies, 36 holding an IA, after the Ticket 13g TC1 IA patch), so TC1 shares rest on few projects."
+    },
+    {
+      "applies_to": [
+        "non-cycle"
+      ],
+      "code": "noncycle_under_prediction",
+      "text": "Non-cycle: withdrawals are under-predicted. Backtests: 53% of observed withdrawals before IA at origin 2024Q4 (68 vs 127, Ticket 13c) and 72% of the export's withdrawals 2026Q1-Q3 (38.9 vs 54.0, Ticket 13f). The DP layer does not change non-cycle projects."
+    },
+    {
+      "applies_to": [
+        "TC1",
+        "TC2 non-RRI",
+        "TC2 RRI"
+      ],
+      "code": "agreement_lag_one_cycle",
+      "text": "Agreement lag measured on one cycle: the final-DP -> signed-agreement lag comes from TC1 only (85 final-DP survivors, Ticket 13d); TC2's lag may differ."
+    }
+  ]
+}

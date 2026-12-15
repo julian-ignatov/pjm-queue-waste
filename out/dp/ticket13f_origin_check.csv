@@ -1,0 +1,6 @@
+group,n,export_withdrawn,export_withdrawn_dated,export_withdrawn_undated,export_active,export_cod,export_unresolved,v2q_withdrawn,v2q_active,v2q_cod,v2dp_B_withdrawn,v2dp_B_active,v2dp_B_cod
+TC1,87,8,8,0,79,0,0,8.898,76.902,1.201,4.246,79.596,3.159
+TC2 non-RRI,205,68,68,0,137,0,0,18.375,186.372,0.253,79.542,125.265,0.193
+TC2 RRI,26,1,1,0,25,0,0,1.346,24.648,0.006,3.476,22.518,0.006
+non-cycle,432,54,52,2,360,18,0,38.931,359.286,33.782,38.931,359.286,33.782
+all,750,131,129,2,601,18,0,67.550,647.208,35.242,126.195,586.665,37.140

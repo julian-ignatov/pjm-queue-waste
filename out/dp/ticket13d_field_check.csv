@@ -1,0 +1,42 @@
+source,field,fill,n,examples
+PJM Cycle export,Stage,1.000,87,FINAL AGREEMENT | PHASE 2 | PHASE 1
+PJM Cycle export,Status,1.000,87,EP | Withdrawn | Pending Termination | UC | UC-ISP
+PJM Cycle export,Submitted Date,1.000,87,9/30/2020 | 3/28/2019 | 3/31/2020 | 8/31/2020 | 2/13/2020
+PJM Cycle export,Requested In-Service Date,1.000,87,12/15/2030 | 5/31/2030 | 5/31/2028 | 3/21/2030 | 3/31/2031
+PJM Cycle export,Actual In-Service Date,0.000,0,
+PJM Cycle export,Commercial Operation Milestone,0.931,81,12/15/2030 | 5/31/2030 | 5/31/2028 | 3/21/2030 | 3/31/2031
+PJM Cycle export,Backfeed Date,0.862,75,10/15/2030 | 2/28/2030 | 11/8/2027 | 12/31/2029 | 12/31/2030
+PJM Cycle export,Test Energy Date,0.897,78,10/29/2030 | 4/30/2030 | 11/22/2027 | 2/11/2030 | 1/14/2031
+PJM Cycle export,Last Updated,1.000,87,5/5/2026 | 2/6/2026 | 10/7/2026 | 9/14/2026 | 2/23/2026
+PJM Cycle export,Withdrawn Date,0.080,7,9/9/2026 | 2/9/2026 | 1/15/2026 | 8/11/2026 | 6/22/2026
+PJM Cycle export,Withdrawn Remarks,0.126,11,Customer Milestone Not Met | Customer Initiated Withdrawal
+PJM Cycle export,Phase 1 SIS Report,0.954,83,https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE...
+PJM Cycle export,Phase 1 SIS Report Status,1.000,87,Posted | Not Applicable
+PJM Cycle export,Phase 2 SIS Report,0.966,84,https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE...
+PJM Cycle export,Phase 2 SIS Report Status,1.000,87,Posted | Not Applicable
+PJM Cycle export,Phase 3 SIS Report,0.977,85,https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/PHASE...
+PJM Cycle export,Phase 3 SIS Report Status,1.000,87,Posted | Not Required
+PJM Cycle export,Final SIS Report,0.977,85,https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/FINAL... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/FINAL... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/FINAL... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/FINAL... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/TC1/FINAL...
+PJM Cycle export,Final SIS Report Status,1.000,87,Posted | Not Required
+PJM Cycle export,EPA/GIA/WMPA Report,0.966,84,https://www.pjm.com//pjmfiles/pub/planning/project-queues/gia/ag1_4... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/gia/ae2_2... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/gia/af2_4... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/gia/ag1_1... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/gia/ag1_1...
+PJM Cycle export,EPA/GIA/WMPA Report Status,1.000,87,Posted | Not Started
+PJM Cycle export,CSA/USCA Report,0.218,19,https://www.pjm.com//pjmfiles/pub/planning/project-queues/csa/ag1_4... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/csa/af2_1... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/csa/af2_3... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/csa/ag1_2... | https://www.pjm.com//pjmfiles/pub/planning/project-queues/csa/ag1_4...
+PJM Cycle export,CSA/USCA Report Status,1.000,87,Not Started | Posted
+PJM Cycle export,TSR ID,0.000,0,
+PJM Cycle export,TSR Start Date,0.000,0,
+PJM Cycle export,TSR End Date,0.000,0,
+PJM Serial export,Interim/Interconnection Service/Generation Interconnection Agreement,0.000,0,0 survivor rows in the Serial export
+PJM Serial export,Interim/Interconnection Service/Generation Interconnection Agreement Status,0.000,0,0 survivor rows in the Serial export
+PJM Serial export,Wholesale Market Participation Agreement,0.000,0,0 survivor rows in the Serial export
+PJM Serial export,Construction Service Agreement Status,0.000,0,0 survivor rows in the Serial export
+LBNL / v2q panel,LBNL IA_phase_clean,0.989,86,System Impact Study | IA Executed | IA Pending | Feasibility Study
+LBNL / v2q panel,LBNL ia_date,0.000,0,
+LBNL / v2q panel,v2q panel ia_date_used (LBNL + FERC patch),0.287,25,2026-01-05 | 2026-01-14 | 2026-01-12 | 2025-03-19 | 2025-12-19
+data/pjm_ia_patch.csv (FERC eLibrary),ia_date_filled,0.287,25,2026-01-05 ER26-1255-000 | 2026-01-05 ER26-1256-000 | 2026-01-14 ER26-1371-000 | 2026-01-14 ER26-1387-000 | 2026-01-12 ER26-1335-000
+linked agreement PDF (FERC order / filing letter),doc_type,0.966,84,original | unexecuted GIA | cancellation | amendment | E&P agreement
+linked agreement PDF (FERC order / filing letter),ferc_docket,0.954,83,ER26-1681-000 | ER26-1630-000 | ER26-1580-000 | ER26-1400-002 | ER26-1885-000
+linked agreement PDF (FERC order / filing letter),effective_date,0.966,84,2026-02-06 | 2026-02-04 | 2026-01-30 | 2026-04-15 | 2026-02-20
+linked agreement PDF (FERC order / filing letter),original_effective_date,0.115,10,2026-02-06 | 2026-01-20 | 2026-01-30 | 2026-01-07 | 2026-01-14
+linked agreement PDF (FERC order / filing letter),filed_date,0.759,66,2026-03-09 | 2026-03-05 | 2026-03-02 | 2026-03-23 | 2026-02-20
+linked agreement PDF (FERC order / filing letter),tendered_date,0.126,11,2025-12-17
+linked agreement PDF (FERC order / filing letter),order_issued,0.931,81,2026-05-08 | 2026-04-30 | 2026-04-24 | 2026-05-18 | 2026-05-07

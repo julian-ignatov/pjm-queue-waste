@@ -25,7 +25,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs"
-LBNL = Path(os.environ.get("LBNL_XLSX", HERE.parents[1] / "data" / "raw" / "LBNL_Ix_Queue_Data_File_thru2025.xlsx"))
+LBNL = Path(os.environ.get("LBNL_XLSX", HERE.parents[1] / "data" / "raw" / "lbnl" / "LBNL_Ix_Queue_Data_File_thru2025.xlsx"))
 STOP = {"solar", "wind", "farm", "energy", "center", "centre", "project", "llc", "park", "power", "facility",
         "generating", "generation", "station", "plant", "pv", "the", "inc", "lp", "co", "of", "and", "renewable",
         "renewables", "windfarm", "windpower", "wf", "kv", "array", "site", "community", "garden", "system"}

@@ -1,3 +1,6 @@
+# Raw inputs and built engine artifacts ARE tracked (Ticket 29: the demo runs right after a clone).
+# data/MANIFEST.csv lists every data file with its source, licence and SHA-256. Only scratch is ignored here.
+
 # --- dependencies, builds, environments ---
 node_modules/
 .next/
@@ -6,6 +9,7 @@ node_modules/
 .venv-v2dp/
 __pycache__/
 *.pyc
+.pytest_cache/
 .ipynb_checkpoints/
 
 # --- secrets (template: .env.example) ---
@@ -29,20 +33,25 @@ desktop.ini
 renv/library/
 *.rds
 
-# --- raw / bulky / restricted data (see data/README.md) ---
-*.xlsx
-*.parquet
-*.pkl
-*.sqlite
-*.db
-data/raw/
+# --- regenerated scratch (rebuilt by scripts/setup.sh or scripts/reproduce.sh) ---
+model/out/
+# 179 MB; committed compressed as variants10.pkl.xz and decompressed by scripts/setup.sh
+research/pjm_quarterly/outputs/variants10.pkl
+research/pjm_quarterly/outputs/*_log.txt
+research/pjm_quarterly/outputs/engine/*.json
+research/pjm_quarterly/outputs/engine/*.txt
+out/audit/**/*_screens/
+share/
+
+# --- data that is NOT tracked (see data/README.md) ---
+# PJM day-ahead LMPs (Data Miner 2) and EIA-860/923 workbooks: financial-layer research only, not on the build machine
+data/raw/pjm_lmp/
+data/raw/eia/
 research/**/RawData/
 # Exception: Stage 2.5 inputs are aggregate monthly/quarterly ERCOT series (no project rows).
 # Git ignores case on Windows, so the RawData rule above also matches this "rawdata" folder.
 !research/ercot/Stage 2.5/rawdata/
-model/out/
-research/pjm_quarterly/outputs/*_log.txt
-# Per-project picker tags derived from LBNL rows (regenerate with research/export_queue_overview_v2dp.py)
-web/data/project_tags_v2dp.json
-# out/ tables may hold LBNL-derived project rows; keep them local
-out/**/*.csv
+*.sqlite
+*.db
+# superseded Ticket 13g snapshot (no artifact references it; pjm_beta_v2dp uses pjm_v2q_tc1patch_thru2025_v2)
+research/pjm_quarterly/outputs/engine/data/pjm_v2q_tc1patch_thru2025_v1/

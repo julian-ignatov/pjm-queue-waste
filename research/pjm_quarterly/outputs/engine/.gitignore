@@ -1,3 +1,0 @@
-# Engine artifacts, data snapshots and exports contain project-level LBNL derivatives: never commit.
-*
-!.gitignore

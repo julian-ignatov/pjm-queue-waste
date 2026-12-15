@@ -1,0 +1,379 @@
+{
+  "cell_min_ia": 15,
+  "cell_min_projects": 50,
+  "cells": {
+    "Gas/fossil|ERIS|50-150 MW": {
+      "ia": 2,
+      "n": 8
+    },
+    "Gas/fossil|ERIS|<=50 MW": {
+      "ia": 20,
+      "n": 75
+    },
+    "Gas/fossil|ERIS|>150 MW": {
+      "ia": 0,
+      "n": 3
+    },
+    "Gas/fossil|NRIS|50-150 MW": {
+      "ia": 8,
+      "n": 142
+    },
+    "Gas/fossil|NRIS|<=50 MW": {
+      "ia": 72,
+      "n": 501
+    },
+    "Gas/fossil|NRIS|>150 MW": {
+      "ia": 62,
+      "n": 496
+    },
+    "Hybrid|ERIS|<=50 MW": {
+      "ia": 34,
+      "n": 59
+    },
+    "Hybrid|NRIS|50-150 MW": {
+      "ia": 10,
+      "n": 183
+    },
+    "Hybrid|NRIS|<=50 MW": {
+      "ia": 29,
+      "n": 211
+    },
+    "Hybrid|NRIS|>150 MW": {
+      "ia": 5,
+      "n": 64
+    },
+    "Other|ERIS|50-150 MW": {
+      "ia": 1,
+      "n": 17
+    },
+    "Other|ERIS|<=50 MW": {
+      "ia": 10,
+      "n": 62
+    },
+    "Other|ERIS|>150 MW": {
+      "ia": 1,
+      "n": 21
+    },
+    "Other|NRIS|50-150 MW": {
+      "ia": 2,
+      "n": 41
+    },
+    "Other|NRIS|<=50 MW": {
+      "ia": 53,
+      "n": 324
+    },
+    "Other|NRIS|>150 MW": {
+      "ia": 2,
+      "n": 24
+    },
+    "Solar|ERIS|50-150 MW": {
+      "ia": 0,
+      "n": 2
+    },
+    "Solar|ERIS|<=50 MW": {
+      "ia": 44,
+      "n": 201
+    },
+    "Solar|ERIS|>150 MW": {
+      "ia": 0,
+      "n": 5
+    },
+    "Solar|NRIS|50-150 MW": {
+      "ia": 201,
+      "n": 885
+    },
+    "Solar|NRIS|<=50 MW": {
+      "ia": 555,
+      "n": 2300
+    },
+    "Solar|NRIS|>150 MW": {
+      "ia": 48,
+      "n": 259
+    },
+    "Storage|ERIS|50-150 MW": {
+      "ia": 0,
+      "n": 4
+    },
+    "Storage|ERIS|<=50 MW": {
+      "ia": 40,
+      "n": 186
+    },
+    "Storage|NRIS|50-150 MW": {
+      "ia": 11,
+      "n": 296
+    },
+    "Storage|NRIS|<=50 MW": {
+      "ia": 40,
+      "n": 311
+    },
+    "Storage|NRIS|>150 MW": {
+      "ia": 8,
+      "n": 114
+    },
+    "Wind|ERIS|50-150 MW": {
+      "ia": 1,
+      "n": 6
+    },
+    "Wind|ERIS|<=50 MW": {
+      "ia": 1,
+      "n": 16
+    },
+    "Wind|ERIS|>150 MW": {
+      "ia": 1,
+      "n": 5
+    },
+    "Wind|NRIS|50-150 MW": {
+      "ia": 44,
+      "n": 275
+    },
+    "Wind|NRIS|<=50 MW": {
+      "ia": 15,
+      "n": 145
+    },
+    "Wind|NRIS|>150 MW": {
+      "ia": 45,
+      "n": 281
+    }
+  },
+  "mw_pct": {
+    "Gas/fossil": {
+      "max": 2562.7,
+      "min": 0.21,
+      "n": 1225,
+      "p1": 0.21,
+      "p5": 2.0,
+      "p50": 65.5,
+      "p95": 1023.8599999999998,
+      "p99": 1544.8799999999997
+    },
+    "Hybrid": {
+      "max": 800.0,
+      "min": 0.4,
+      "n": 517,
+      "p1": 1.17,
+      "p5": 2.746,
+      "p50": 50.0,
+      "p95": 250.0,
+      "p99": 500.0
+    },
+    "Other": {
+      "max": 1640.0,
+      "min": 0.02,
+      "n": 489,
+      "p1": 0.3664,
+      "p5": 1.1520000000000001,
+      "p50": 11.0,
+      "p95": 489.99999999999915,
+      "p99": 1071.2800000000027
+    },
+    "Solar": {
+      "max": 1210.0,
+      "min": 0.008,
+      "n": 3652,
+      "p1": 1.0,
+      "p5": 2.0,
+      "p50": 20.0,
+      "p95": 200.0,
+      "p99": 305.307999999998
+    },
+    "Storage": {
+      "max": 1122.0,
+      "min": 0.005,
+      "n": 911,
+      "p1": 0.005,
+      "p5": 1.0,
+      "p50": 50.0,
+      "p95": 250.0,
+      "p99": 423.9999999999998
+    },
+    "Wind": {
+      "max": 2500.0,
+      "min": 0.5,
+      "n": 728,
+      "p1": 2.0216,
+      "p5": 10.0,
+      "p50": 120.0,
+      "p95": 800.1,
+      "p99": 1500.0
+    }
+  },
+  "raw_types": {
+    "Battery": 911,
+    "Coal": 133,
+    "Diesel": 24,
+    "Gas": 1015,
+    "Gas+Battery": 1,
+    "Gas+Battery+Diesel": 1,
+    "Hydro": 88,
+    "Nuclear": 75,
+    "Offshore Wind": 76,
+    "Oil": 51,
+    "Other": 318,
+    "Solar": 3652,
+    "Solar+Battery": 513,
+    "Solar+Diesel": 1,
+    "Solar+Gas": 1,
+    "Solar+Gas+Battery": 2,
+    "Solar+Other": 2,
+    "Solar+Wind": 2,
+    "Solar+Wind+Battery": 1,
+    "Wind": 652,
+    "Wind+Battery": 3
+  },
+  "size_bands": [
+    "<=50 MW",
+    "50-150 MW",
+    ">150 MW"
+  ],
+  "stage_age": {
+    "limited_above": 28,
+    "out_above": 40
+  },
+  "states": {
+    "DC": 3,
+    "DE": 146,
+    "IA": 2,
+    "IL": 607,
+    "IN": 350,
+    "KY": 211,
+    "MD": 550,
+    "MI": 47,
+    "NC": 190,
+    "ND": 1,
+    "NJ": 1168,
+    "OH": 864,
+    "PA": 1769,
+    "SD": 3,
+    "TN": 5,
+    "VA": 1324,
+    "WV": 228
+  },
+  "unprocessed_entry_year": 2021,
+  "zone_min_ia": 15,
+  "zones": {
+    "AEC": {
+      "ia": 56,
+      "n": 368
+    },
+    "AEP": {
+      "ia": 181,
+      "n": 1175
+    },
+    "AMPT": {
+      "ia": 1,
+      "n": 2
+    },
+    "APS": {
+      "ia": 143,
+      "n": 622
+    },
+    "ATSI": {
+      "ia": 43,
+      "n": 275
+    },
+    "BGE": {
+      "ia": 17,
+      "n": 96
+    },
+    "ComEd": {
+      "ia": 85,
+      "n": 623
+    },
+    "DEOK": {
+      "ia": 9,
+      "n": 53
+    },
+    "DL": {
+      "ia": 11,
+      "n": 49
+    },
+    "DPL": {
+      "ia": 68,
+      "n": 399
+    },
+    "Dayton": {
+      "ia": 27,
+      "n": 137
+    },
+    "Dominion": {
+      "ia": 246,
+      "n": 1254
+    },
+    "Duke": {
+      "ia": 0,
+      "n": 4
+    },
+    "EKPC": {
+      "ia": 10,
+      "n": 149
+    },
+    "Essential Power": {
+      "ia": 0,
+      "n": 4
+    },
+    "ITCI": {
+      "ia": 1,
+      "n": 2
+    },
+    "JCPL": {
+      "ia": 148,
+      "n": 451
+    },
+    "ME": {
+      "ia": 44,
+      "n": 200
+    },
+    "ODEC": {
+      "ia": 2,
+      "n": 31
+    },
+    "OVEC": {
+      "ia": 0,
+      "n": 6
+    },
+    "PECO": {
+      "ia": 10,
+      "n": 129
+    },
+    "PENELEC": {
+      "ia": 90,
+      "n": 580
+    },
+    "PEPCO": {
+      "ia": 14,
+      "n": 105
+    },
+    "PPL": {
+      "ia": 80,
+      "n": 434
+    },
+    "PSEG": {
+      "ia": 74,
+      "n": 348
+    },
+    "PSEG; PSEG": {
+      "ia": 0,
+      "n": 1
+    },
+    "RE": {
+      "ia": 0,
+      "n": 1
+    },
+    "RECO": {
+      "ia": 0,
+      "n": 1
+    },
+    "SMECO": {
+      "ia": 4,
+      "n": 14
+    },
+    "UGI": {
+      "ia": 1,
+      "n": 5
+    },
+    "Unknown": {
+      "ia": 0,
+      "n": 4
+    }
+  }
+}

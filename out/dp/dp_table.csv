@@ -1,0 +1,61 @@
+cycle,dp,tech,n_entering,n_withdrawn,share_withdrawn,population,shrunk_rate
+TC1,1,solar,170,43,0.2529,excl. RRI,
+TC1,1,storage,77,38,0.4935,excl. RRI,
+TC1,1,hybrid,37,10,0.2703,excl. RRI,
+TC1,1,wind,26,8,0.3077,excl. RRI,
+TC1,1,gas/other,2,0,0.0000,excl. RRI,
+TC1,1,pooled,312,99,0.3173,excl. RRI,
+TC1,2,solar,127,44,0.3465,excl. RRI,
+TC1,2,storage,39,14,0.3590,excl. RRI,
+TC1,2,hybrid,27,20,0.7407,excl. RRI,
+TC1,2,wind,18,4,0.2222,excl. RRI,
+TC1,2,gas/other,2,1,0.5000,excl. RRI,
+TC1,2,pooled,213,83,0.3897,excl. RRI,
+TC1,3,solar,83,31,0.3735,excl. RRI,
+TC1,3,storage,25,7,0.2800,excl. RRI,
+TC1,3,hybrid,7,2,0.2857,excl. RRI,
+TC1,3,wind,14,3,0.2143,excl. RRI,
+TC1,3,gas/other,1,0,0.0000,excl. RRI,
+TC1,3,pooled,130,43,0.3308,excl. RRI,
+TC2,1,solar,252,101,0.4008,excl. RRI,
+TC2,1,storage,103,46,0.4466,excl. RRI,
+TC2,1,hybrid,33,13,0.3939,excl. RRI,
+TC2,1,wind,6,3,0.5000,excl. RRI,
+TC2,1,gas/other,7,1,0.1429,excl. RRI,
+TC2,1,pooled,401,164,0.4090,excl. RRI,
+TC2,2,solar,151,45,0.2980,excl. RRI,
+TC2,2,storage,57,17,0.2982,excl. RRI,
+TC2,2,hybrid,20,10,0.5000,excl. RRI,
+TC2,2,wind,3,0,0.0000,excl. RRI,
+TC2,2,gas/other,6,2,0.3333,excl. RRI,
+TC2,2,pooled,237,74,0.3122,excl. RRI,
+TC2,1,solar,0,0,,RRI only,
+TC2,1,storage,4,1,0.2500,RRI only,
+TC2,1,hybrid,0,0,,RRI only,
+TC2,1,wind,1,0,0.0000,RRI only,
+TC2,1,gas/other,44,7,0.1591,RRI only,
+TC2,1,pooled,49,8,0.1633,RRI only,
+TC2,2,solar,0,0,,RRI only,
+TC2,2,storage,3,0,0.0000,RRI only,
+TC2,2,hybrid,0,0,,RRI only,
+TC2,2,wind,1,1,1.0000,RRI only,
+TC2,2,gas/other,37,0,0.0000,RRI only,
+TC2,2,pooled,41,1,0.0244,RRI only,
+pooled (TC1+TC2),1,solar,422,144,0.3412,"excl. RRI, pooled over cycles",0.3425
+pooled (TC1+TC2),1,storage,180,84,0.4667,"excl. RRI, pooled over cycles",0.4569
+pooled (TC1+TC2),1,hybrid,70,23,0.3286,"excl. RRI, pooled over cycles",0.3375
+pooled (TC1+TC2),1,wind,32,11,0.3438,"excl. RRI, pooled over cycles",0.3534
+pooled (TC1+TC2),1,gas/other,9,1,0.1111,"excl. RRI, pooled over cycles",0.2889
+pooled (TC1+TC2),1,pooled,713,263,0.3689,"excl. RRI, pooled over cycles",0.3689
+pooled (TC1+TC2),2,solar,278,89,0.3201,"excl. RRI, pooled over cycles",0.3221
+pooled (TC1+TC2),2,storage,96,31,0.3229,"excl. RRI, pooled over cycles",0.3274
+pooled (TC1+TC2),2,hybrid,47,30,0.6383,"excl. RRI, pooled over cycles",0.5519
+pooled (TC1+TC2),2,wind,21,4,0.1905,"excl. RRI, pooled over cycles",0.2678
+pooled (TC1+TC2),2,gas/other,8,3,0.3750,"excl. RRI, pooled over cycles",0.3563
+pooled (TC1+TC2),2,pooled,450,157,0.3489,"excl. RRI, pooled over cycles",0.3489
+pooled (TC1),3,solar,83,31,0.3735,"excl. RRI, pooled over cycles",0.3652
+pooled (TC1),3,storage,25,7,0.2800,"excl. RRI, pooled over cycles",0.3026
+pooled (TC1),3,hybrid,7,2,0.2857,"excl. RRI, pooled over cycles",0.3191
+pooled (TC1),3,wind,14,3,0.2143,"excl. RRI, pooled over cycles",0.2828
+pooled (TC1),3,gas/other,1,0,0.0000,"excl. RRI, pooled over cycles",0.3150
+pooled (TC1),3,pooled,130,43,0.3308,"excl. RRI, pooled over cycles",0.3308

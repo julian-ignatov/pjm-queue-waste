@@ -14,6 +14,9 @@
 #  8 PJM live-export panel          17_pjm_live_extend.py -> outputs/panel_ext2026q3*.parquet
 #  9-15 decision-point inputs       out/dp/ticket13a, 13b, 13c, 13d, 13f, 13g, 13h -> v2q panel, DP shares, patches,
 #                                   project status (13g and 13h also build the v2dp artifact)
+#                                   On today's engine, 13g's own report shows 2 of 13 checks failing (13h later moved
+#                                   undated executed IAs to the post-IA state, which 13g's research chain predates);
+#                                   13h's checks all pass and every file the engine reads reproduces.
 # 16 v2dp artifact                  engine.v2dp -> artifacts/pjm_beta_v2dp, data/pjm_v2q_tc1patch_thru2025_v2
 # 17 Queue screen data              research/export_queue_overview_v2dp.py -> web/data/queue_overview_v2dp.json
 # 18 compare with the commit        scripts/compare_rebuild.py --restore: every consumed file must be identical or

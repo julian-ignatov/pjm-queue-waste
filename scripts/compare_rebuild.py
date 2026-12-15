@@ -5,8 +5,8 @@
 
 "Consumed" files are the ones the engine, the site or the tests read. Each must be byte-identical to the committed
 version, or equal in content when only build metadata differs:
-  * JSON: equal after dropping build metadata keys (built_at, generated_at, code_commit, code_files and the hashes of
-    inputs that are themselves judged equal; see VOLATILE). The artifact manifests carry these, so a rebuild never
+  * JSON / JSONL: equal after dropping build metadata keys (timestamps, commit, code hashes and hashes of rebuilt
+    manifests; see VOLATILE), and hashes of inputs that are themselves judged equal. The artifact manifests carry these, so a rebuild never
     reproduces them byte for byte.
   * pickle / parquet / CSV: equal as data (DataFrame.equals / exact values) when the bytes differ.
 --restore then puts the committed bytes back for every changed tracked file under the rebuilt folders (consumed files
@@ -40,7 +40,10 @@ CONSUMED_FILES = [f"{RQ}/cache.pkl", f"{RQ}/panel_ext2026q3.parquet", f"{RQ}/pan
                   "data/realized_waste.json", "data/drivers.json", "data/estimator_lookup.json", "data/forecast.json",
                   "web/data/queue_overview_v2dp.json"]
 REBUILT_DIRS = ["research/pjm_quarterly/outputs", "out/dp", "data", "web/data"]
-VOLATILE = {"built_at", "generated_at", "code_commit", "code_files", "generated_at_utc", "runtime_s", "seconds"}
+# build metadata: timestamps, the commit and code hashes, and hashes of rebuilt manifests (which differ because they
+# carry these timestamps). Every other key, every number in particular, must be equal.
+VOLATILE = {"built_at", "generated_at", "code_commit", "code_files", "generated_at_utc", "runtime_s", "seconds",
+            "artifact_built_at", "artifact_code_commit", "artifact_manifest_sha256", "manifest_sha256", "output_sha256"}
 HASH_KEYS = {"source_hashes", "source_data_hashes", "dp_source_hashes", "data_snapshot_hash", "files"}
 
 
@@ -90,6 +93,10 @@ def compare(path, data_equal):
             if data_equal and strip(a, True) == strip(b, True):
                 return "equal content", "build metadata and hashes of equal-content inputs"
             return "DIFFERENT", "JSON content differs"
+        if suf == ".jsonl":
+            a = [strip(json.loads(l), False) for l in new.decode().splitlines()]
+            b = [strip(json.loads(l), False) for l in old.decode().splitlines()]
+            return ("equal content", "JSONL: build metadata only") if a == b else ("DIFFERENT", "JSONL content differs")
         if suf == ".pkl":
             return ("equal content", "pickle bytes differ, data equal") if same_frames(
                 pickle.loads(new), pickle.loads(old)) else ("DIFFERENT", "pickled data differs")

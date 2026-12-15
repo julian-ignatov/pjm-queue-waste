@@ -7,9 +7,7 @@ import { useState } from "react";
 type NavLink = { href: string; label: string };
 type NavSection = { id: string; title: string; defaultOpen: boolean; links: NavLink[] };
 
-// Ticket 20 (demo-simplify): the nav shows only the three demo screens. The earlier sections are kept below as
-// LEGACY_NAV (unused) so restoring them is a one-line change; their pages and routes still exist and show a banner
-// (components/LegacyBanner.tsx).
+// The nav shows the three demo screens.
 export const NAV: NavSection[] = [
   {
     id: "demo",
@@ -19,30 +17,6 @@ export const NAV: NavSection[] = [
       { href: "/queue", label: "Queue" },
       { href: "/projects", label: "Project" },
       { href: "/cost", label: "Cost" },
-    ],
-  },
-];
-
-export const LEGACY_NAV: NavSection[] = [
-  {
-    id: "developer-tools",
-    title: "Developer Tools",
-    defaultOpen: true,
-    links: [
-      { href: "/projects", label: "My Projects" },
-      { href: "/compare", label: "Compare Projects" },
-      { href: "/waste-estimator", label: "Waste Estimator" },
-    ],
-  },
-  {
-    id: "context",
-    title: "Context",
-    defaultOpen: false,
-    links: [
-      { href: "/drivers", label: "Drivers & Environment" },
-      { href: "/forecast", label: "Queue Forecast" },
-      { href: "/history", label: "Queue History" },
-      { href: "/methodology", label: "Methodology" },
     ],
   },
 ];

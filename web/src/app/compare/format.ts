@@ -1,6 +1,6 @@
-// Display copy and formatting for the Comparison UI. Translates backend states into words;
+// Display copy and formatting for the Project and Cost screens. Translates backend states into words;
 // it never computes probabilities, rankings or support levels.
-import type { Basis, Deadline, ForecastRecord, PairResult, PairStatus, Peers, ScenarioKey, SupportLevel } from "./types";
+import type { Basis, ForecastRecord, PairResult, SupportLevel } from "./types";
 
 export const BASIS_LABEL: Record<Basis, string> = {
   forecast: "Forecast",
@@ -16,13 +16,6 @@ export const BASIS_NOUN: Record<Basis, string> = {
   not_available: "not modelled",
 };
 
-export const BASIS_STYLE: Record<Basis, string> = {
-  forecast: "bg-model-bg text-model border-model/40",
-  scenario_outlook: "bg-scen-bg text-scen border-scen/60 border-dashed",
-  historical_analog: "bg-bench-bg text-bench border-bench/40",
-  not_available: "bg-surface text-muted border-line",
-};
-
 export const SUPPORT_LABEL: Record<SupportLevel, string> = {
   IN_SUPPORT: "In model support",
   LIMITED_SUPPORT: "Limited support",
@@ -31,55 +24,7 @@ export const SUPPORT_LABEL: Record<SupportLevel, string> = {
   OUT_OF_SUPPORT: "Outside model support",
 };
 
-export const SCENARIO_LABEL: Record<ScenarioKey, string> = {
-  long_run: "Long-run processing",
-  recent_processing: "Recent processing",
-  baseline_2015_19: "2015–19 environment",
-};
-export const SCENARIOS: ScenarioKey[] = ["long_run", "recent_processing", "baseline_2015_19"];
-
 export const STAGE_LABEL = { pre_queue: "Pre-queue (planned)", studies: "In studies", ia_signed: "IA signed" } as const;
-
-export const DEADLINE_LABEL: Record<Deadline["state"], string> = {
-  exposed: "Exposed",
-  not_exposed: "Not exposed",
-  unknown: "Unknown",
-  not_applicable: "Not applicable",
-};
-
-export const CONFIDENCE_STYLE: Record<string, string> = {
-  HIGH: "bg-ok-bg text-ok",
-  MEDIUM: "bg-model-bg text-model",
-  LOW: "bg-warn-bg text-warn",
-  NOT_RATED: "bg-surface text-muted",
-};
-
-export const FLAG_COPY: Record<string, string> = {
-  IA_data_sensitive: "IA-date data sensitivity: the 3-year IA range across plausible IA-date constructions is wide.",
-  probability_capped: "At least one IA probability is 40% or higher and is shown as “40%+”: high probabilities were over-confident in validation.",
-  probability_upper_range: "At least one IA probability is 20% or higher, where calibration is weaker.",
-  weak_technology: "This technology had weak IA calibration or ranking in historical validation.",
-  weak_operation_support: "Low chance of operation within 3 years; operation is shown in coarse bands only.",
-  deadline_exposure: "The project is in a group facing a documented PJM decision point. This is a rules-based flag, not a probability.",
-  legacy_dating_sensitive: "Transition Cycle 2 legacy record: results move if the 2025 queue date is treated as a re-dated 2020–21 request.",
-  peer_sample_weak: "The peer benchmark fell back to technology-only peers or is not available.",
-  sparse_zone_support: "Few historical IA events in this zone. Zone is not a model input.",
-  extrapolated_MW: "Project size is outside the typical historical range for this technology.",
-  assumed_service: "Service type not provided; scored as NRIS.",
-  hypothetical_input: "User-entered project: inputs are not verified against PJM records.",
-  pre_queue_assumption: "Planned project: outputs describe how comparable historical projects progressed, not PJM's reformed process.",
-  unprocessed_cohort: "2021+ entrants have almost no resolved outcomes (12 IAs among 1,905), so only scenario values are shown.",
-  signed_undated: "IA executed but the date is unknown: IA probability and timing are not applicable.",
-  stale_data_warning: "Model data are 2–3 quarters old; some project states may have changed.",
-  stale_data_restricted: "Model data are 4+ quarters old (as of 2025Q4): not a current-queue forecast.",
-};
-
-export function flagLabel(f: string) {
-  return f.replace(/^stale_data_/, "stale data: ").replace(/_/g, " ").replace(/\bIA\b/i, "IA").replace(/\bMW\b/i, "MW");
-}
-
-export const pctText = (x: number) => `${Math.round(x * 100)}%`;
-export const bandText = (b: { lo: number; hi: number }) => `${Math.round(b.lo * 100)}–${Math.round(b.hi * 100)}%`;
 
 export function quarterIndex(q: string) {
   const [y, n] = q.split("Q").map(Number);
@@ -87,37 +32,7 @@ export function quarterIndex(q: string) {
 }
 export const quarterLabel = (q: string) => q.replace("Q", " Q");
 
-export function peerSentence(p: Peers): string {
-  if (p.status !== "shown") return p.status === "too_early" ? "Peer benchmark shown after 4 quarters in stage." : "Peer group too small for a benchmark.";
-  if (p.reached_by_age && p.quarters_in_stage != null) {
-    return `${pctText(p.reached_by_age.central)} (${bandText(p.reached_by_age)}) of ${p.n.toLocaleString("en-US")} comparable projects reached ${p.event} by ${p.quarters_in_stage} quarters in stage.`;
-  }
-  if (p.progression) {
-    const last = p.progression[p.progression.length - 1];
-    return `${pctText(last.central)} (${bandText(last)}) of ${p.n.toLocaleString("en-US")} comparable projects reached ${p.event} within ${last.quarters} quarters.`;
-  }
-  return "";
-}
-
 // --- pairwise and summary: words for backend statuses only -----------------------------------------
-
-export function pairSentence(pr: PairResult): string {
-  const s: PairStatus = pr.comparison_status;
-  const basisWords = pr.basis_a === "forecast" ? "modeled IA outlook" : pr.basis_a === "scenario_outlook" ? "scenario IA outlook" : "historical-analog IA outlook";
-  if (s === "A_HIGHER") return `${pr.a} has a stronger ${basisWords} than ${pr.b}; the sensitivity ranges do not overlap.`;
-  if (s === "B_HIGHER") return `${pr.b} has a stronger ${basisWords} than ${pr.a}; the sensitivity ranges do not overlap.`;
-  if (s === "NOT_DISTINGUISHABLE") return `${pr.a} vs ${pr.b}: the difference is not meaningful given the model's data sensitivity.`;
-  if (s === "DIFFERENT_BASIS") return `${pr.a} vs ${pr.b}: shown on different analytical bases (${BASIS_LABEL[pr.basis_a].toLowerCase()} vs ${BASIS_LABEL[pr.basis_b].toLowerCase()}) and should not be ranked directly.`;
-  return `${pr.a} vs ${pr.b}: the current model does not support a direct comparison.`;
-}
-
-export const PAIR_BADGE: Record<PairStatus, { text: string; style: string }> = {
-  A_HIGHER: { text: "Meaningful difference", style: "bg-model-bg text-model" },
-  B_HIGHER: { text: "Meaningful difference", style: "bg-model-bg text-model" },
-  NOT_DISTINGUISHABLE: { text: "Not distinguishable", style: "bg-surface text-foreground" },
-  DIFFERENT_BASIS: { text: "Different basis", style: "bg-scen-bg text-scen" },
-  NOT_COMPARABLE: { text: "Not comparable", style: "bg-surface text-muted" },
-};
 
 function whyNotComparable(r: ForecastRecord) {
   if (r.support.level === "OUT_OF_SUPPORT") return `${r.project.label} is outside historical model support`;

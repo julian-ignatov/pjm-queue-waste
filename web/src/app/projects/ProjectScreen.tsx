@@ -7,7 +7,6 @@
 // Display only. Everything comes from POST /api/compare/forecast (forecast record incl. the v2dp `outcomes` block)
 // and, in the collapsed Monte Carlo section, the existing SimulationPanel (/api/compare/simulate; with two projects
 // it runs both in one batch and shows main's Milestone Explorer for both).
-// The earlier My Projects view (saved projects, hand-entry form) is kept in ProjectsApp.tsx, unused here.
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight } from "@/components/ArrowRight";

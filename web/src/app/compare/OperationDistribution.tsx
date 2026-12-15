@@ -16,24 +16,6 @@ import type { SimTiming, SimulatedProject, SimulationResult } from "./types";
 type ShownTiming = Extract<SimTiming, { shown: true }>;
 const pct1 = (x: number) => `${(x * 100).toFixed(1)}%`;
 
-export function codStats(p: SimulatedProject, n: number) {
-  const t = p.operation_timing;
-  if (!t?.shown) return null;
-  return { median: t.p50, p10: t.p10, p90: t.p90, reached: t.event_count, share: t.event_count / n, conditioning: t.conditioning };
-}
-
-/** One-line model COD summary (Waste Estimator header, Compare table). */
-export function ModelCodLine({ p, n, horizon }: { p: SimulatedProject; n: number; horizon: number }) {
-  const s = codStats(p, n);
-  if (!s) return <span className="text-muted">{p.operation_timing && !p.operation_timing.shown ? `Not shown: ${p.operation_timing.reason ?? "not available"}` : "—"}</span>;
-  return (
-    <span>
-      <b className="tabular-nums">{quarterLabel(s.median)}</b> <span className="text-muted">model-estimated COD (median of the {s.reached.toLocaleString("en-US")} paths,
-        {" "}{pct1(s.share)}, that reach COD within {horizon} quarters) · 80% of those paths {quarterLabel(s.p10)} – {quarterLabel(s.p90)}</span>
-    </span>
-  );
-}
-
 function CodHistogram({ p, t, referenceCod }: { p: SimulatedProject; t: ShownTiming; referenceCod?: string | null }) {
   const ref = referenceCod && /^\d{4}Q[1-4]$/.test(referenceCod) ? referenceCod : null;
   const [hover, setHover] = useState<{ q: string; count: number; share: number } | null>(null);

@@ -4,7 +4,6 @@
 import { financialEligible, resolvePricing } from "./projectModel";
 import type { ProjectInput, SimulatedProject, SimulationResult } from "./types";
 
-export const OPERATING_LIFE_YEARS = 25; // fixed prototype assumption (shown to the user)
 /** Ticket 27: the developer's own price is the only price source (the PJM zonal price was removed). */
 export type PriceBasis = "user_entered";
 export type FinancialAssumptions = {
@@ -27,24 +26,8 @@ export type FinancialAssumptions = {
 
 // --- combined-cycle gas inputs (labels mirror research/financial_layer/gas_cashflow) ---
 export type GasConfiguration = "combined_cycle" | "simple_cycle" | "other";
-export const GAS_CONFIGURATIONS: { value: GasConfiguration; label: string }[] = [
-  { value: "combined_cycle", label: "Combined cycle (CC)" },
-  { value: "simple_cycle", label: "Simple-cycle turbine / peaker" },
-  { value: "other", label: "Other (cogeneration, engines, repowering)" },
-];
 export type GasPriceScenario = "average_2019_2025" | "recent_2024" | "low_2020" | "high_2022";
-export const GAS_PRICE_SCENARIOS: { value: GasPriceScenario; label: string; note: string }[] = [
-  { value: "average_2019_2025", label: "Average of 2019–2025", note: "each year's result in 2025 dollars, averaged" },
-  { value: "recent_2024", label: "2024 prices", note: "recent, moderate year" },
-  { value: "low_2020", label: "2020 prices", note: "low gas and power prices" },
-  { value: "high_2022", label: "2022 prices", note: "high gas and power prices" },
-];
 export type LongRunCapacity = "lr_cp_history" | "lr_forward_cleared_level" | "lr_none";
-export const LONG_RUN_CAPACITY: { value: LongRunCapacity; label: string; note: string }[] = [
-  { value: "lr_cp_history", label: "Historical average (default)", note: "2018/19–2024/25 auction average for the zone, in 2025 dollars" },
-  { value: "lr_forward_cleared_level", label: "Recent cleared level persists", note: "the 2025/26–2028/29 cleared level continues in real terms" },
-  { value: "lr_none", label: "None after 2028/29", note: "no capacity revenue after the last cleared auction" },
-];
 export const DEFAULT_GAS_ESCALATION_PCT = "2.5";
 
 /** NRIS/ERIS from My Projects ("" when the saved record does not carry a service type). */
@@ -71,14 +54,6 @@ export const DEFAULT_ASSUMPTIONS: FinancialAssumptions = {
  */
 export function withPriceDefault(a: FinancialAssumptions): FinancialAssumptions {
   return (a.price_basis as string) === "user_entered" ? a : { ...a, price_basis: "user_entered" };
-}
-
-/** How the project's pricing zone was set, in words (shown next to the historical price benchmark). */
-export function pricingProvenance(p: ProjectInput): string {
-  const s = resolvePricing(p);
-  if (s.status === "selected") return "pricing zone selected by the developer";
-  if (s.status === "from_queue_zone") return `pricing zone matched from the queue zone ${s.queueZone} (exact alias)`;
-  return "pricing zone not set";
 }
 
 export function projectTechnology(p: ProjectInput): string {

@@ -16,15 +16,6 @@ import type { ProjectInput, SimulationResult } from "./types";
 // the PJM zonal price option and the research-mode switch are gone.
 
 export type Status = "calculated" | "hypothetical" | "conditional" | "blocked";
-const BADGE: Record<Status, string> = {
-  calculated: "bg-ok-bg text-ok border-ok/40",
-  hypothetical: "bg-scen-bg text-scen border-scen/60 border-dashed",
-  conditional: "bg-model-bg text-model border-model/40",
-  blocked: "bg-warn-bg text-warn border-warn/40",
-};
-export const Badge = ({ s }: { s: Status }) => (
-  <span className={`ml-1.5 inline-flex rounded border px-1.5 py-px text-[10.5px] font-medium align-middle ${BADGE[s]}`}>{s}</span>
-);
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type FinResult = Record<string, any>;

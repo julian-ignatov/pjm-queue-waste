@@ -4,7 +4,6 @@ import { ViewTransition } from "react";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { HeaderIllustration } from "@/components/HeaderIllustration";
 import { InlineScript } from "@/components/InlineScript";
-import { LegacyBanner } from "@/components/LegacyBanner";
 import { Sidebar } from "@/components/Sidebar";
 import { THEME_INIT_SCRIPT } from "@/components/theme";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -53,7 +52,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex flex-1 flex-col md:flex-row">
           <Sidebar />
           <main className="min-w-0 flex-1 p-4 md:p-6">
-            <LegacyBanner />
             {/* Animates only for the landing page's "Explore the queue" link (transitionTypes ["landing-exit"]);
                 every other navigation is unchanged. CSS: .lp-fade in globals.css. */}
             <ViewTransition default="none" update={{ "landing-exit": "lp-fade", default: "none" }}>

@@ -13,7 +13,6 @@ import type { ProjectInput, UserForm } from "./types";
 export const LIBRARY_KEY = "pjm-compare-projects-v1";
 export const SELECTION_KEY = "pjm-compare-selection-v1";
 export const DEMO_SELECTION_KEY = "pjm-compare-selection-demo-financial-v1";
-export const COMPARE_MIN = 2;
 export const COMPARE_MAX = 5;
 
 export type KV = { getItem(k: string): string | null; setItem(k: string, v: string): void; removeItem(k: string): void };
@@ -92,10 +91,6 @@ export function parseSelection(raw: string | null, lib: ProjectInput[]): string[
 
 export function loadSelection(kv: KV, ws: Workspace, lib: ProjectInput[]): string[] {
   return parseSelection(kv.getItem(ws.selectionKey), lib);
-}
-
-export function newProjectId(): string {
-  return `prj_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 }
 
 export function uniqueLabel(base: string, taken: string[]): string {

@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getProjectTags } from "@/lib/queueOverview";
-import { WasteEstimatorApp } from "../waste-estimator/WasteEstimatorApp";
+import { CostApp } from "./CostApp";
 
 export const metadata: Metadata = { title: "Cost | Queue Outlook" };
 
-// Ticket 25: the Cost screen (screen 3 of 3). /waste-estimator redirects here. Accepts ?ids=A or ?ids=A,B (from the
+// Ticket 25: the Cost screen (screen 3 of 3). /waste and /waste-estimator redirect here. Accepts ?ids=A or ?ids=A,B (from the
 // Project screen; at most two PJM queue IDs), ?queue_id= (older links) and saved My Projects entries (?project=).
 async function App() {
   await connection(); // project status comes from the engine: read at request time
-  return <WasteEstimatorApp tags={await getProjectTags()} />;
+  return <CostApp tags={await getProjectTags()} />;
 }
 
 export default function CostPage() {

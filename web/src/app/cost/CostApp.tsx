@@ -1,6 +1,6 @@
 "use client";
 
-// Cost screen (route /cost; /waste-estimator redirects here): financial impact of COD delay.
+// Cost screen (route /cost; /waste and /waste-estimator redirect here): financial impact of COD delay.
 // One project (?ids=A, ?queue_id=A or a saved My Projects entry) works as before. Ticket 25: two PJM projects
 // (?ids=A,B from the Project screen) are shown side by side: a summary table (pricing zone, model COD vs your target
 // COD, expected loss), then each project's own simulation and financial panel.
@@ -335,7 +335,7 @@ function CompareSummary({ projects, states, assumptionsOf, meta }: {
   );
 }
 
-export function WasteEstimatorApp({ tags = {} }: { tags?: Record<string, ProjectTag> }) {
+export function CostApp({ tags = {} }: { tags?: Record<string, ProjectTag> }) {
   const { meta, error: metaError } = useEngineMeta();
   const { ready, workspace, projects: saved } = useProjectLibrary();
   const sm = meta?.simulation;

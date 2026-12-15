@@ -2,8 +2,6 @@
 // pricing_zones_v1: the 21 PJM transmission-zone pricing nodes (validated aggregate pnode IDs) and the
 // queue-zone crosswalk. Financial metadata only: nothing here is sent to the forecasting engine.
 
-export const PRICING_LOOKUP_VERSION = "pricing_zones_v1";
-
 export type PricingZone = { id: string; name: string; utility: string; pnodeId: number; pnodeName: string;
   coverageStart: string; coverageEnd: string; limitations: string };
 export type QueueZoneMapping = { status: "exact_alias"; zoneId: string } | { status: "confirm_required"; note: string };

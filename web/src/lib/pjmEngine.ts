@@ -9,7 +9,7 @@ import path from "node:path";
 // Fallback (developer convenience): spawn `<PJM_PYTHON> -m engine.api` for one request, as before (it inherits
 // PJM_ENGINE_MODEL from next's environment). Set PJM_ENGINE_FALLBACK=off to disable it. No analytical logic lives here.
 
-export type EngineAction = "meta" | "compare" | "forecast" | "simulate" | "outcomes";
+export type EngineAction = "meta" | "forecast" | "simulate";
 export type EngineResponse<T> = { ok: true; result: T } | { ok: false; error: string; index: number | null };
 
 const ENGINE_URL = process.env.PJM_ENGINE_URL ?? `http://127.0.0.1:${process.env.PJM_ENGINE_PORT ?? "8765"}`;
@@ -19,10 +19,8 @@ const PYTHON = process.env.PJM_PYTHON ?? (process.platform === "win32" ? "py" : 
 const TIMEOUT_MS = 90_000;
 const ROUTE: Record<EngineAction, { method: "GET" | "POST"; path: string }> = {
   meta: { method: "GET", path: "/meta" },
-  compare: { method: "POST", path: "/compare" },
   forecast: { method: "POST", path: "/forecast" },
   simulate: { method: "POST", path: "/simulate" },
-  outcomes: { method: "POST", path: "/outcomes" },
 };
 const START_HINT =
   "Start the engine service from the repo root: py research/pjm_quarterly/engine/service.py (listens on 127.0.0.1:8765).";

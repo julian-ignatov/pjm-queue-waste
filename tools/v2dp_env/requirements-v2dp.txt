@@ -1,11 +1,2 @@
-# Environment for Julian's pjm_beta_v2 / pjm_beta_v2dp engine (inference only). Install into .venv-v2dp with
-# tools/v2dp_env/setup.ps1. Nothing here changes his code, artifacts or pins.
-#
-# Sources (verified in the repository, not assumed):
-#   - research/pjm_quarterly/engine/artifact.py, PINNED_V2 (also written into every v2 / v2dp manifest as
-#     "pinned_versions"): python 3.9.6, pandas 2.3.3, numpy 2.0.2, statsmodels 0.14.6, scipy 1.13.1
-#   - model/requirements.txt (Julian's model/.venv, the environment PINNED_V2 refers to): included verbatim below
-# scipy is not in model/requirements.txt (it came in as a statsmodels dependency), so PINNED_V2's scipy is added.
-# Python 3.9.6 itself is not pip-installable: setup.ps1 checks the interpreter version.
--r ../../model/requirements.txt
-scipy==1.13.1
+# Windows .venv-v2dp (tools/v2dp_env/setup.ps1): the repo's single pinned environment (Python 3.9.6).
+-r ../../requirements-lock.txt

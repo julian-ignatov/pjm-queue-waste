@@ -1,0 +1,41 @@
+# The single pinned Python environment for this repo (Ticket 29): pip freeze of a clean install on
+# Python 3.9.6 (see .python-version), macOS 26 on Intel x86_64. scripts/setup.sh installs it into .venv.
+# Every suite passes in it: engine fast_tests / tests / sim_tests / v2_tests, the financial-layer tests and
+# the 29,440 project-quarter parity check. The pjm_beta_v2 / v2dp artifacts were built with these versions
+# (their manifests' "dependencies"); pjm_beta_v1 was first validated on Windows, Python 3.13.7 / pandas 3.0.5
+# (research/pjm_quarterly/engine/requirements.txt has that history) and reproduces here.
+certifi==2026.11.20
+charset-normalizer==3.5.3
+contourpy==1.3.0
+cycler==0.12.1
+et_xmlfile==2.0.0
+exceptiongroup==1.3.2
+fonttools==4.60.2
+idna==3.20
+importlib_resources==6.5.2
+iniconfig==2.1.0
+kiwisolver==1.4.7
+matplotlib==3.9.4
+numpy==2.0.2
+openpyxl==3.1.5
+packaging==26.3
+pandas==2.3.3
+patsy==1.0.3
+pillow==11.3.0
+pluggy==1.6.0
+pyarrow==21.0.0
+Pygments==2.21.0
+pyparsing==3.3.3
+pypdf==6.21.4
+pytest==8.4.2
+python-dateutil==3.0.0
+pytz==2026.6
+requests==2.32.5
+scipy==1.13.1
+six==1.17.0
+statsmodels==0.14.6
+tomli==2.5.0
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.6.3
+zipp==3.23.1

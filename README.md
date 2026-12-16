@@ -1,48 +1,28 @@
-# PJM Queue Waste
+# Queue Outlook
 
-A three-screen tool for the PJM interconnection queue, built on the `pjm_beta_v2dp` model:
+Queue Outlook forecasts what happens to projects in PJM's interconnection queue. For every active project it gives the probability, quarter by quarter for up to 10 years, of signing an interconnection agreement, withdrawing, reaching commercial operation, or still waiting. It models PJM's transition-cycle decision points explicitly. A local website shows the whole queue's outlook, one or two projects' odds and next decision point, and what a delay to commercial operation would cost a project.
 
-- **Queue** (`/queue`): the whole active queue's expected outcomes (withdrawal before and after an interconnection agreement, COD, still waiting) over the next 40 quarters.
-- **Project** (`/projects`): one or two projects' odds and their next decision point.
-- **Cost** (`/cost`): what a delay to commercial operation costs, from a Monte Carlo COD distribution and the developer's own price.
+**Status:** Cal Poly MSBA GSB 5598 industry project for Amplytico, Group 2. The engagement ended in December 2026. The repository is unmaintained and provided as-is.
 
-The landing page (`/`) is a PJM map with realized withdrawal history.
+## Quick start
 
-## Run the demo
-
-Everything the demo needs is in the repository: the raw data, the built engine artifacts and the pinned environment. You need Python 3.9 (3.9.6 tested, `.python-version`) and Node 20 (`.nvmrc`). Tested on macOS (Intel x86_64).
+Needs Python 3.9 (3.9.6 tested) and Node.js 20. Tested on macOS.
 
 ```bash
-scripts/setup.sh        # .venv from requirements-lock.txt, npm ci, artifact check (about 2-3 min)
-scripts/run_demo.sh     # engine on 127.0.0.1:8765, site on http://localhost:3000 (ENGINE_PORT / WEB_PORT override)
+git clone https://github.com/julian-ignatov/pjm-queue-waste.git
+cd pjm-queue-waste
+scripts/setup.sh      # Python environment, website packages, model check
+scripts/run_demo.sh   # starts the engine and the website
 ```
 
-On Windows, `tools/v2dp_env/setup.ps1` builds the same Python environment.
+Then open http://localhost:3000.
 
-## Checks and full rebuild
+## Documentation
 
-| Command | What it does |
-|---|---|
-| `scripts/run_tests.sh` | Web lint, build, type-check and unit tests; financial-layer tests; the four engine suites; reference checks; data manifest |
-| `.venv/bin/python scripts/check_reference.py` | The reference numbers (population, Queue headline, DP shares, 29,440 project-quarter parity, Cost cases for AG2-411 and AC2-186) against `docs/reference_outputs.json` |
-| `scripts/reproduce.sh` | Rebuilds everything from the raw data (panel, v1/v2 fits, decision-point inputs, v2dp artifact, Queue screen data), checks the rebuild matches the commit, then runs every check (about 25 min) |
+Full documentation: [`docs/APPENDIX.md`](docs/APPENDIX.md) (PDF: [`docs/APPENDIX.pdf`](docs/APPENDIX.pdf)): install and configuration, rebuilding and verifying the model, the code, the data, the model specification, validation, and how to maintain it.
 
-## Repo layout
+## License and data
 
-| Folder | Holds |
-|---|---|
-| `web/` | Next.js site (Queue / Project / Cost) |
-| `research/pjm_quarterly/engine/` | The forecasting engine: v2dp layer, Monte Carlo simulation, local HTTP service, test suites |
-| `research/financial_layer/financial_impact/` | The Cost screen's calculation |
-| `model/` | `pjmq`, the production pipeline the engine imports (panel build, fits, v2 model) |
-| `out/dp/` | Decision-point schedule work (Tickets 13a–13h) and the v2dp build inputs |
-| `research/` | The research behind the report: validation, scorecards, delay research, financial layer, national and ERCOT studies |
-| `data/` | Data the site and the model build read (see `data/README.md` for sources and terms) |
-| `docs/` | Methodology, model decisions, validation, cleanup inventory |
-| `scripts/`, `tools/` | Setup, demo, tests, rebuild and reference checks; Windows environment setup |
+Code: MIT License, see [`LICENSE`](LICENSE). Data files keep their own licenses, see [`DATA_ATTRIBUTION.md`](DATA_ATTRIBUTION.md) and [`data/MANIFEST.csv`](data/MANIFEST.csv).
 
-`out/audit/demo_walkthrough.md` explains every number on the three screens and where it comes from.
-
-## Data
-
-The model uses LBNL's *Queued Up* interconnection queue dataset (https://emp.lbl.gov/queues, CC BY 4.0), committed under `data/raw/lbnl/` with the PJM queue exports and the FERC IA repair. `data/MANIFEST.csv` lists every data file with its source, licence and SHA-256; `data/README.md` explains the frozen snapshots and what stays outside Git.
+Interconnection queue data: Lawrence Berkeley National Laboratory and GridTracker, *Queued Up: 2026 Edition* ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), modified with IA dates recovered from FERC filings.

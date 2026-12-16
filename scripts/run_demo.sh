@@ -4,6 +4,14 @@
 #   scripts/run_demo.sh                              # engine on 127.0.0.1:8765, site on http://localhost:3000
 #   ENGINE_PORT=8766 WEB_PORT=3200 scripts/run_demo.sh
 #
+# Variables it reads (all optional):
+#   ENGINE_PORT   engine port, default 8765 (PJM_ENGINE_PORT is accepted too)
+#   WEB_PORT      website port, default 3000
+# Variables it sets for the engine and the website:
+#   PJM_ENGINE_MODEL=pjm_beta_v2dp, PJM_ENGINE_PORT=<ENGINE_PORT>, PJM_PYTHON=<repo>/.venv/bin/python
+# The website also reads PJM_ENGINE_URL (default http://127.0.0.1:<PJM_ENGINE_PORT>) and PJM_ENGINE_FALLBACK
+# (default on; "off" disables the spawn fallback), see web/src/lib/pjmEngine.ts.
+#
 # 1. Checks .venv (scripts/setup.sh) and that the v2dp artifact loads and matches its manifest hashes.
 # 2. Starts the engine service (research/pjm_quarterly/engine/service.py) with PJM_ENGINE_MODEL=pjm_beta_v2dp.
 # 3. Waits for it and confirms it serves pjm_beta_v2dp (engine /meta).

@@ -36,7 +36,9 @@ run eng_fast      "^ALL PASS"             "$ROOT/research/pjm_quarterly" "$PY" -
 run eng_v1        "^ALL PASS"             "$ROOT/research/pjm_quarterly" "$PY" -m engine.tests
 run eng_sim       "^ALL PASS"             "$ROOT/research/pjm_quarterly" "$PY" -m engine.sim_tests
 run eng_v2        "^ALL PASS"             "$ROOT/research/pjm_quarterly" "$PY" -m engine.v2_tests
-run reference     "^ALL PASS"             "$ROOT" "$PY" scripts/check_reference.py
+if [ "${SKIP_REFERENCE:-0}" != "1" ]; then
+  run reference     "^ALL PASS"             "$ROOT" "$PY" scripts/check_reference.py
+fi
 run data_manifest "all match"             "$ROOT" "$PY" scripts/data_manifest.py --check
 echo
 if [ $FAILED -eq 0 ]; then echo "run_tests: ALL PASS"; else echo "run_tests: FAILED (see $LOG_DIR)"; fi

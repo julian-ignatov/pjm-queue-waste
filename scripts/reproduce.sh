@@ -2,7 +2,12 @@
 # Full rebuild from the raw data in data/raw and data/pjm_live, then every check. Stops at the first broken step and
 # prints the time per step. About 25 minutes on a 2019 Intel MacBook.
 #
-#   scripts/reproduce.sh
+#   scripts/reproduce.sh            # rebuild and prove it matches the commit
+#   scripts/reproduce.sh --update   # after replacing an input (new PJM export, new LBNL edition): rebuild, keep the
+#                                   # new outputs, rewrite data/MANIFEST.csv, skip the comparison with the commit and
+#                                   # the reference checks (differences are expected), then run the other tests.
+#                                   # Review the new numbers, then regenerate docs/reference_outputs.json (delete it,
+#                                   # then .venv/bin/python scripts/check_reference.py --write) and commit with a reason.
 #
 #  1 panel + v1 model + site data   model/run.py -> model/out/, data/realized_waste.json (+ drivers, estimator, forecast)
 #  2 research cache                 research/pjm_quarterly/00_build_cache.py -> outputs/cache.pkl
@@ -32,7 +37,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 PY="$ROOT/.venv/bin/python"
 [ -x "$PY" ] || { echo "reproduce: .venv not found. Run scripts/setup.sh first." >&2; exit 1; }
-if [ -n "$(git status --porcelain --untracked-files=no -- research/pjm_quarterly/outputs out/dp data web/data)" ]; then
+UPDATE=0
+[ "${1:-}" = "--update" ] && UPDATE=1
+if [ $UPDATE -eq 0 ] && [ -n "$(git status --porcelain --untracked-files=no -- research/pjm_quarterly/outputs out/dp data web/data)" ]; then
   echo "reproduce: uncommitted changes under research/pjm_quarterly/outputs, out/dp, data or web/data:" >&2
   git status --short --untracked-files=no -- research/pjm_quarterly/outputs out/dp data web/data >&2
   echo "reproduce: commit or stash them first (step 18 restores the committed bytes there)." >&2
@@ -78,9 +85,15 @@ step "DP 13g patches + status"      "$ROOT" "$PY" out/dp/ticket13g.py
 step "DP 13h start state + status"  "$ROOT" "$PY" out/dp/ticket13h.py
 step "v2dp artifact"                "$RQ"   "$PY" -m engine.v2dp
 step "Queue screen data"            "$ROOT" "$PY" research/export_queue_overview_v2dp.py
-step "compare with the commit"      "$ROOT" "$PY" scripts/compare_rebuild.py --restore
-cat "$LOG_DIR/$(printf '%02d' $N).log"
-step "reference checks"             "$ROOT" "$PY" scripts/check_reference.py
-step "all tests + web build"        "$ROOT" env LOG_DIR="$LOG_DIR/tests" scripts/run_tests.sh
+if [ $UPDATE -eq 0 ]; then
+  step "compare with the commit"    "$ROOT" "$PY" scripts/compare_rebuild.py --restore
+  cat "$LOG_DIR/$(printf '%02d' $N).log"
+  step "reference checks"           "$ROOT" "$PY" scripts/check_reference.py
+  step "all tests + web build"      "$ROOT" env LOG_DIR="$LOG_DIR/tests" scripts/run_tests.sh
+else
+  step "data manifest (rewrite)"    "$ROOT" "$PY" scripts/data_manifest.py
+  step "tests + web build (no ref)" "$ROOT" env LOG_DIR="$LOG_DIR/tests" SKIP_REFERENCE=1 scripts/run_tests.sh
+  echo "reproduce: --update: outputs rebuilt and kept. Review 'git diff --stat', then regenerate docs/reference_outputs.json."
+fi
 cat "$LOG_DIR/$(printf '%02d' $N).log" | tail -14
 echo "reproduce: ALL STEPS PASSED in $(( (SECONDS - T_START) / 60 )) min $(( (SECONDS - T_START) % 60 )) s"
